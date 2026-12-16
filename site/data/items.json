@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-16T16:11:17.096Z",
+ "updatedAt": "2026-12-16T16:13:29.163Z",
  "today": "2026-12-17",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-16T16:11:16.349Z"
+   "at": "2026-12-16T16:13:28.361Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-16T16:11:16.830Z"
+   "at": "2026-12-16T16:13:29.006Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "幹部轉傳",
    "state": "ok",
    "count": 1,
-   "at": "2026-12-16T16:11:16.831Z"
+   "at": "2026-12-16T16:13:29.007Z"
   },
   "ai": {
    "name": "AI 整理",
-   "state": "partial",
+   "state": "skipped",
    "count": 0,
-   "note": "github"
+   "note": "沒有可用的 AI，暫用規則判斷"
   }
  },
  "items": [
@@ -47,13 +47,14 @@
    "pinned": false,
    "fp": "1isq2jt",
    "ai": {
-    "summary": "科展特優作品決選結果，以下四件將參加市賽。 1.啡常防線：洗一洗菜發芽，洗太多蝸牛爬 2.魔屆的挑戰書: 結合闖關桌遊與…",
+    "summary": "科展特優作品決選結果，以下四件將參加市賽。",
     "category": "資訊",
     "audience": "staff",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -75,13 +76,14 @@
    "pinned": false,
    "fp": "k1y9tp",
    "ai": {
-    "summary": "環境部為推廣惜食環境教育，於第4屆首惜廚師徵選活動首度增設「學校午餐特別賽」，期能徵選兼具營養均衡、食材全食利用、在地飲…",
+    "summary": "環境部為推廣惜食環境教育，於第4屆首惜廚師徵選活動首度增設「學校午餐特別賽」，期能徵選兼具營養均…",
     "category": "報名",
     "audience": "staff",
     "grades": [],
     "deadline": "2027-06-01",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -103,13 +105,14 @@
    "pinned": false,
    "fp": "t3hvnx",
    "ai": {
-    "summary": "假投資陷阱多，房產抵押要三思！切勿輕信保證獲利、高額報酬等話術，更別為投資抵押房屋，以免血本無歸，有疑問請撥165查證。…",
+    "summary": "假投資陷阱多，房產抵押要三思！",
     "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -131,7 +134,7 @@
    "pinned": true,
    "fp": "d652i1",
    "ai": {
-    "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 2.五…",
+    "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年…",
     "category": "報名",
     "audience": "staff",
     "grades": [
@@ -140,7 +143,8 @@
     ],
     "deadline": "2027-07-31",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -162,13 +166,14 @@
    "pinned": false,
    "fp": "orfx3g",
    "ai": {
-    "summary": "「臺北市STEAM教育期刊」第六期已出版，本期刊係依據115年「臺北STEAM教育期刊實施計畫」辦理，旨在推動本市STE…",
+    "summary": "「臺北市STEAM教育期刊」第六期已出版，本期刊係依據115年「臺北STEAM教育期刊實施計畫」…",
     "category": "行政",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -185,13 +190,14 @@
    "pinned": false,
    "fp": "pkp3n1",
    "ai": {
-    "summary": "為加強教師專業素養及學生語言能力，本校推廣教育部終 身學習中心開設課程，學員修畢並符合出席時數者， 核發研習結業證書。 …",
+    "summary": "為加強教師專業素養及學生語言能力，本校推廣教育部終 身學習中心開設課程，學員修畢並符合出席時數者…",
     "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -213,13 +219,14 @@
    "pinned": false,
    "fp": "wgrn1u",
    "ai": {
-    "summary": "依據教育部高級中等以下學校及幼兒園推動臺灣母語日活 動實施要點及本市國民小學推動臺灣母語日及世界母語日 暨本土語文績優學…",
+    "summary": "依據教育部高級中等以下學校及幼兒園推動臺灣母語日活 動實施要點及本市國民小學推動臺灣母語日及世界…",
     "category": "報名",
     "audience": "parent",
     "grades": [],
     "deadline": "2027-02-12",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -236,13 +243,14 @@
    "pinned": false,
    "fp": "11smjnu",
    "ai": {
-    "summary": "由本校教務處數位學習組、進修學院共同規劃線上非學分 班數位學習課程，學員依規定完成線上數位課程後，將頒 發國立彰化師範大…",
+    "summary": "由本校教務處數位學習組、進修學院共同規劃線上非學分 班數位學習課程，學員依規定完成線上數位課程後…",
     "category": "繳費",
     "audience": "staff",
     "grades": [],
     "deadline": "2027-07-31",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -264,13 +272,14 @@
    "pinned": false,
    "fp": "1n5zzwj",
    "ai": {
-    "summary": "116年度中正區參與式預算提案說明會暨住民大會場次資訊如下： 時間：116年1月5日19:00-21:00 地點：臺北市…",
+    "summary": "116年度中正區參與式預算提案說明會暨住民大會場次資訊如下： 時間：116年1月5日19:00-…",
     "category": "報名",
     "audience": "parent",
     "grades": [],
     "deadline": "2026-12-31",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -296,13 +305,14 @@
    "pinned": false,
    "fp": "p2i6lq",
    "ai": {
-    "summary": "活動時間： 116 年 2 月 26 日 ( 星期五 ) 下午 6:30 至 116 年 2 月 08 日 ( 星期日 …",
+    "summary": "活動時間： 116 年 2 月 26 日 ( 星期五 ) 下午 6:30 至 116 年 2 月…",
     "category": "活動",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -336,7 +346,8 @@
     ],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -369,7 +380,8 @@
     ],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -391,13 +403,14 @@
    "pinned": false,
    "fp": "4ay5sf",
    "ai": {
-    "summary": "研習對象係針對本市公私立國民小學、公立實驗小學、私立實驗教育機構教師，每校一人為限，辦理時間為115年12月24日13:…",
+    "summary": "研習對象係針對本市公私立國民小學、公立實驗小學、私立實驗教育機構教師，每校一人為限，辦理時間為1…",
     "category": "報名",
     "audience": "staff",
     "grades": [],
     "deadline": "2026-12-17",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -435,13 +448,14 @@
    "pinned": false,
    "fp": "17g9pum",
    "ai": {
-    "summary": "臺北市東門國小115學年度第1學期午餐臨時供應委員會會議紀錄，如附件。",
+    "summary": "詳見原文附件。",
     "category": "會議",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -458,13 +472,14 @@
    "pinned": false,
    "fp": "ol6juv",
    "ai": {
-    "summary": "依據臺北市政府教育局115年11月18日北市教終字第 1153020211號函核准辦理。 課程由臺北市政府教育局主辦，本…",
+    "summary": "依據臺北市政府教育局115年11月18日北市教終字第 1153020211號函核准辦理。",
     "category": "報名",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -481,13 +496,14 @@
    "pinned": true,
    "fp": "hlrzzu",
    "ai": {
-    "summary": "林于歆同學能夠取得臺北市的代表權進入全國賽已經很不容易，在全國賽中拿到特優，更是莫大的榮耀，我們以妳為榮!!",
+    "summary": "林于歆同學能夠取得臺北市的代表權進入全國賽已經很不容易，在全國賽中拿到特優，更是莫大的榮耀，我們…",
     "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -509,13 +525,14 @@
    "pinned": false,
    "fp": "v0tie7",
    "ai": {
-    "summary": "因應環境污染問題、生物多樣性消失乃至氣候變遷衝擊，期引導孩子更了解永續議題的重要性，進而關懷環境，因此本會策劃環境教育體…",
+    "summary": "因應環境污染問題、生物多樣性消失乃至氣候變遷衝擊，期引導孩子更了解永續議題的重要性，進而關懷環境…",
     "category": "報名",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -549,7 +566,8 @@
     ],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -566,7 +584,7 @@
    "pinned": true,
    "fp": "10ic8uj",
    "ai": {
-    "summary": "空手道隊 榮獲 國小男子組總錦標 第一名、國小女子組總錦標 第一名 甲組 303 林筠恩 榮獲 國小女子甲組個人對打三年…",
+    "summary": "空手道隊 榮獲 國小男子組總錦標 第一名、國小女子組總錦標 第一名 甲組 303 林筠恩 榮獲 …",
     "category": "榮譽",
     "audience": "parent",
     "grades": [
@@ -579,7 +597,8 @@
     ],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -596,13 +615,14 @@
    "pinned": true,
    "fp": "1xvgehu",
    "ai": {
-    "summary": "賀！東門國小珍愛演戲劇社參加115學年度學生創意戲劇比賽 舞台劇類國小組西區優等第一名 ，取得全國決賽資格！ 這是對大家…",
+    "summary": "",
     "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -628,13 +648,14 @@
    "pinned": false,
    "fp": "j74x9a",
    "ai": {
-    "summary": "為精進臺北市校園食安事件通報認定機制、明確分級停餐範圍及跨校聯防分工，特修訂「臺北市校園疑似食品中毒事件緊急應變及處理標…",
+    "summary": "為精進臺北市校園食安事件通報認定機制、明確分級停餐範圍及跨校聯防分工，特修訂「臺北市校園疑似食品…",
     "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": true,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -660,13 +681,14 @@
    "pinned": true,
    "fp": "1knbxqz",
    "ai": {
-    "summary": "敬愛的家長，您好： 本校向來高度重視學生的食品安全與飲食健康，針對十一月份新北食品發生的環境衛生事件，本校秉持嚴格把關的…",
+    "summary": "敬愛的家長，您好： 本校向來高度重視學生的食品安全與飲食健康，針對十一月份新北食品發生的環境衛生…",
     "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -683,7 +705,7 @@
    "pinned": false,
    "fp": "1tngwb4",
    "ai": {
-    "summary": "射箭隊 榮獲 國小男子團體組 冠軍、國小女子團體組 冠軍 510 陳姸希 榮獲 國小五年級個人女子組 第一名 601 李…",
+    "summary": "射箭隊 榮獲 國小男子團體組 冠軍、國小女子團體組 冠軍 510 陳姸希 榮獲 國小五年級個人女…",
     "category": "榮譽",
     "audience": "parent",
     "grades": [
@@ -692,7 +714,8 @@
     ],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -709,13 +732,14 @@
    "pinned": false,
    "fp": "1js95b8",
    "ai": {
-    "summary": "直排輪隊 榮獲 國小男女自由式輪滑溜冰組 第一名 401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名…",
+    "summary": "直排輪隊 榮獲 國小男女自由式輪滑溜冰組 第一名 401 林楷宸 榮獲 自由式輪滑類國小男生中年…",
     "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -737,13 +761,14 @@
    "pinned": false,
    "fp": "10ktyd7",
    "ai": {
-    "summary": "如附件",
+    "summary": "詳見原文附件。",
     "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -760,13 +785,14 @@
    "pinned": false,
    "fp": "1gpm9lg",
    "ai": {
-    "summary": "親愛的家長您好： 有關昨日媒體報導本校營養午餐供餐廠商「新北食品」涉及製餐環境及病媒防治等衛生安全疑慮一事，學校高度重視…",
+    "summary": "親愛的家長您好： 有關昨日媒體報導本校營養午餐供餐廠商「新北食品」涉及製餐環境及病媒防治等衛生安…",
     "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -788,13 +814,14 @@
    "pinned": false,
    "fp": "1upungz",
    "ai": {
-    "summary": "國教署為透過觀摩學校視力保健推動成果及實務經驗分享，促進跨縣市及跨校交流學習，特辦理觀摩活動， 時間：115年12月24…",
+    "summary": "國教署為透過觀摩學校視力保健推動成果及實務經驗分享，促進跨縣市及跨校交流學習，特辦理觀摩活動， …",
     "category": "報名",
     "audience": "parent",
     "grades": [],
     "deadline": "2026-12-19",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -816,7 +843,7 @@
    "pinned": false,
    "fp": "10gq0nd",
    "ai": {
-    "summary": "臺北市聯醫為及早篩出氣喘高危險群學童，即時提供轉介服務及適當的衛教資訊，辦理116年「臺北市國小學童氣喘高危險群過敏原篩…",
+    "summary": "臺北市聯醫為及早篩出氣喘高危險群學童，即時提供轉介服務及適當的衛教資訊，辦理116年「臺北市國小…",
     "category": "回條",
     "audience": "parent",
     "grades": [
@@ -824,7 +851,8 @@
     ],
     "deadline": "2027-01-24",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -841,13 +869,14 @@
    "pinned": false,
    "fp": "my2hhx",
    "ai": {
-    "summary": "401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名 601 沈昕辰 榮獲 自由式輪滑類國小女生高年級…",
+    "summary": "401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名 601 沈昕辰 榮獲 自…",
     "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -869,13 +898,14 @@
    "pinned": false,
    "fp": "gis4as",
    "ai": {
-    "summary": "主軸：AI時代的親子共學——從理解、體驗到陪伴 您是否也想了解如何陪伴孩子善用AI學習？歡迎臺北市公私立各級學校的家長與…",
+    "summary": "主軸：AI時代的親子共學——從理解、體驗到陪伴 您是否也想了解如何陪伴孩子善用AI學習？",
     "category": "報名",
     "audience": "parent",
     "grades": [],
     "deadline": "2026-12-15",
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -924,7 +954,8 @@
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   },
   {
@@ -950,7 +981,8 @@
     "grades": [],
     "deadline": null,
     "urgent": false,
-    "by": "rule"
+    "by": "rule",
+    "rv": 2
    }
   }
  ]
