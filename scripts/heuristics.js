@@ -1,7 +1,7 @@
 // 沒有 AI 金鑰、或 AI 失敗時的備案：用規則判斷。也用來檢查 AI 的輸出是否合理。
 import { daysBetween } from './util.js';
 
-export const RULE_VERSION = 3; // 改了規則就加 1，舊資料會用新規則重算
+export const RULE_VERSION = 4; // 改了規則就加 1，舊資料會用新規則重算
 export const CATEGORIES = ['繳費', '回條', '報名', '活動', '異動', '會議', '榮譽', '行政', '資訊'];
 const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
 
@@ -87,9 +87,12 @@ export function heuristic(item) {
   let summary = (t.split(/(?<=[。！？!?])/)[0] || '').trim();
   if (summary.length > 50) summary = summary.slice(0, 48) + '…';
   if (summary.length < 6 || /^(相關資訊)?(請)?(詳|參閱|參見|如)(見)?附件/.test(summary)) summary = (item.attachments || []).length ? '詳見原文附件。' : '';
+  const category = guessCategory(item.title, item.text || '');
+  // 得獎公告常列出學生班級與姓名：摘要不轉載，請家長看原文
+  if (category === '榮譽' || /\d{3}\s*[\u4e00-\u9fff]{2,3}\s*(同學|榮獲)/.test(summary)) summary = '得獎名單詳見原文。';
   return {
     summary,
-    category: guessCategory(item.title, item.text || ''),
+    category,
     audience: guessAudience(item.title, item.text || ''),
     grades: guessGrades(all),
     deadline: guessDeadline(all, item.posted),
