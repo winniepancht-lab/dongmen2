@@ -28,8 +28,9 @@ test('規則：截止日、年級、對象', () => {
   assert.equal(guessDeadline('活動報名時間：即日起至12/21享早鳥優惠', '2026-12-09'), '2026-12-21');
   assert.equal(guessDeadline('報名時間：115年12月7日起至116年1月13日止', '2026-12-08'), '2027-01-13');
   assert.deepEqual(guessGrades('招募對象：國小三至六年級學生'), [3, 4, 5, 6]);
-  assert.equal(guessAudience('國小教師均可報名參與研習'), 'staff');
-  assert.equal(guessAudience('歡迎家長與學生參加'), 'parent');
+  assert.equal(guessAudience('研習', '國小教師均可報名參與研習'), 'staff');
+  assert.equal(guessAudience('冬令營', '歡迎家長與學生參加'), 'parent');
+  assert.equal(guessAudience('轉知 荒野保護協會課程', '因應環境污染'), 'external');
 });
 
 test('AI 輸出檢查', () => {

@@ -60,7 +60,7 @@
     const box = $('todos');
     box.replaceChildren();
     const list = items
-      .filter((it) => it.ai.deadline && days(today, it.ai.deadline) >= 0 && it.ai.audience !== 'staff')
+      .filter((it) => it.ai.deadline && days(today, it.ai.deadline) >= 0 && it.ai.audience === 'parent')
       .sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
     $('todoCount').textContent = list.length + ' 件';
     if (!list.length) { box.append(el('div', 'empty', state.q ? '沒有符合的待辦' : '目前沒有要處理的事')); return; }
@@ -85,7 +85,7 @@
   function renderNews(items) {
     const box = $('news');
     box.replaceChildren();
-    const pool = items.filter((it) => !(it.ai.deadline && days(today, it.ai.deadline) >= 0));
+    const pool = items.filter((it) => !(it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0));
     const staffN = pool.filter((it) => it.ai.audience === 'staff').length;
     const list = pool.filter((it) => state.showStaff || state.q || it.ai.audience !== 'staff');
     const groups = [
@@ -105,7 +105,7 @@
         const meta = el('div', 'item-meta');
         if (isNew(it)) { meta.append(el('span', 'dot')); newN++; }
         meta.append(el('span', 'src src-' + it.source, SRC[it.source]));
-        meta.append(el('span', '', '・' + (it.unit || '') + (it.ai.audience === 'staff' ? '・給老師／行政' : '')));
+        meta.append(el('span', '', '・' + (it.unit || '') + (it.ai.audience === 'staff' ? '・給老師／行政' : it.ai.audience === 'external' ? '・轉知校外資訊' : '')));
         a.append(meta, el('div', 'item-title', it.title));
         if (it.ai.summary) a.append(el('div', 'item-sum', it.ai.summary));
         ul.append(a);

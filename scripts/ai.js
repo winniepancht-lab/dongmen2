@@ -7,7 +7,7 @@ const SCHEMA = {
   properties: {
     summary: { type: 'STRING', description: '繁體中文摘要，40 字以內' },
     category: { type: 'STRING', enum: CATEGORIES },
-    audience: { type: 'STRING', enum: ['parent', 'staff'] },
+    audience: { type: 'STRING', enum: ['parent', 'staff', 'external'] },
     grades: { type: 'ARRAY', items: { type: 'INTEGER' } },
     deadline: { type: 'STRING', nullable: true, description: 'YYYY-MM-DD 或 null' },
     urgent: { type: 'BOOLEAN' },
@@ -22,7 +22,7 @@ export function buildPrompt(item) {
 規則：
 - summary：用繁體中文寫給家長看的摘要，40 字以內。只寫家長需要知道的：要做什麼、什麼時候、對象是誰。不要重複標題，不要寫任何人名、電話、email、網址。內容只有「詳見附件」時，就根據標題與附件檔名簡短說明。
 - category：從 ${CATEGORIES.join('、')} 選一個。繳費＝要交錢；回條＝要交同意書或回條；報名＝可以報名或申請；異動＝停課、時間地點改變；榮譽＝得獎、賀報；行政＝規範、制度、計畫；資訊＝其他參考資訊。
-- audience：家長或學生需要知道、可以參加的填 parent；主要寫給老師、行政人員、或他校教師的研習、招募、甄選，填 staff。
+- audience：東門國小或家長會要家長、學生知道或配合的填 parent；主要寫給老師、行政人員的研習、招募、甄選填 staff；其他單位的活動、轉知的校外資訊填 external。
 - grades：只限特定年級時，列出年級數字（1～6）；全校或沒有限制就給空陣列。
 - deadline：家長要完成某個動作（報名、繳費、交回條、申請）的最後一天，格式 YYYY-MM-DD。民國年加 1911 換成西元年。沒有這種期限就填 null。活動舉辦日不是截止日。
 - urgent：停課、停班、颱風、食安、校安等需要家長立刻知道的才填 true。
@@ -83,7 +83,7 @@ async function analyzeGitHub(item) {
       temperature: 0.2,
       response_format: { type: 'json_object' },
       messages: [
-        { role: 'system', content: '你只輸出一個 JSON 物件，欄位：summary(字串)、category(字串)、audience("parent"或"staff")、grades(整數陣列)、deadline("YYYY-MM-DD"或null)、urgent(布林)。不要輸出其他文字。' },
+        { role: 'system', content: '你只輸出一個 JSON 物件，欄位：summary(字串)、category(字串)、audience("parent"、"staff"或"external")、grades(整數陣列)、deadline("YYYY-MM-DD"或null)、urgent(布林)。不要輸出其他文字。' },
         { role: 'user', content: buildPrompt(item) },
       ],
     }),

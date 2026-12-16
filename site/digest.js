@@ -9,9 +9,9 @@
   function build() {
     const grades = grade ? [grade] : [];
     const items = data.items.filter((it) => it.ai && it.ai.audience !== 'staff' && mine(it, grades));
-    const todo = items.filter((it) => it.ai.deadline && days(today, it.ai.deadline) >= 0 && days(today, it.ai.deadline) <= 14)
+    const todo = items.filter((it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0 && days(today, it.ai.deadline) <= 14)
       .sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
-    const news = items.filter((it) => !(it.ai.deadline && days(today, it.ai.deadline) >= 0) && days(it.posted, today) <= 7);
+    const news = items.filter((it) => !todo.includes(it) && days(it.posted, today) <= 7);
     const L = [];
     L.push('📮 東門資訊站｜' + md(today) + ' 每週摘要' + (grade ? '（' + gradeText([grade]) + '）' : ''));
     L.push('');

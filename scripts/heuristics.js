@@ -1,7 +1,7 @@
 // 沒有 AI 金鑰、或 AI 失敗時的備案：用規則判斷。也用來檢查 AI 的輸出是否合理。
 import { daysBetween } from './util.js';
 
-export const RULE_VERSION = 2; // 改了規則就加 1，舊資料會用新規則重算
+export const RULE_VERSION = 3; // 改了規則就加 1，舊資料會用新規則重算
 export const CATEGORIES = ['繳費', '回條', '報名', '活動', '異動', '會議', '榮譽', '行政', '資訊'];
 const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
 
@@ -54,14 +54,18 @@ export function guessGrades(text) {
   return [...g].sort();
 }
 
-export function guessAudience(text) {
-  return /(教師|老師們|種子教師|研習|工作坊|教學設計|行政人員|校長|甄選簡章|廚工|代理教師|教育人員)/.test(text) &&
-    !/(家長|學生|親子|小朋友|同學)/.test(text) ? 'staff' : 'parent';
+// parent＝家長要知道；staff＝給老師或行政；external＝轉知的校外資訊（顯示在消息，但不列入待辦）
+export function guessAudience(title, text = '') {
+  if (/(代理教師|教師甄選|研習|工作坊|種子教師|教師專業|教育人員|教學實踐|教師參考|歡迎教師)/.test(title)) return 'staff';
+  if (/(教師|老師們|種子教師|研習|工作坊|教學設計|行政人員|校長|甄選簡章|廚工|代理教師|教育人員)/.test(text) &&
+    !/(家長|親子|小朋友|同學|學童|學生參加|學生報名)/.test(title + text)) return 'staff';
+  if (/^[【\[(（]?轉知/.test(title) || /依據.{0,40}(函|字第)/.test(text.slice(0, 120))) return 'external';
+  return 'parent';
 }
 
 export function guessCategory(title, text) {
   const t = title + ' ' + text.slice(0, 300);
-  if (/(停課|停班|颱風|延期|取消|異動|調整|暫停)/.test(t)) return '異動';
+  if (/(停課|停班|颱風|延期|取消|異動|調整|暫停|停餐|事件說明)/.test(t)) return '異動';
   if (/(繳費|費用繳交|代收|繳交.*元)/.test(t)) return '繳費';
   if (/(回條|同意書)/.test(t)) return '回條';
   if (/(報名|招生|招募|申請|徵件|徵選)/.test(t)) return '報名';
@@ -86,10 +90,10 @@ export function heuristic(item) {
   return {
     summary,
     category: guessCategory(item.title, item.text || ''),
-    audience: guessAudience(all),
+    audience: guessAudience(item.title, item.text || ''),
     grades: guessGrades(all),
     deadline: guessDeadline(all, item.posted),
-    urgent: /(停課|停班|颱風假|食物中毒|緊急)/.test(item.title),
+    urgent: /(停課|停班|颱風假|停餐|事件說明|緊急通知)/.test(item.title),
     by: 'rule',
     rv: RULE_VERSION,
   };
@@ -99,7 +103,7 @@ export function heuristic(item) {
 export function sanitize(ai, item) {
   const out = { ...ai };
   if (!CATEGORIES.includes(out.category)) out.category = '資訊';
-  if (!['parent', 'staff'].includes(out.audience)) out.audience = 'parent';
+  if (!['parent', 'staff', 'external'].includes(out.audience)) out.audience = 'parent';
   out.grades = [...new Set((out.grades || []).map(Number).filter((n) => n >= 1 && n <= 6))].sort();
   if (out.grades.length === 6) out.grades = [];
   if (out.deadline && (!/^\d{4}-\d{2}-\d{2}$/.test(out.deadline) || daysBetween(item.posted, out.deadline) < -7 || daysBetween(item.posted, out.deadline) > 400)) out.deadline = null;

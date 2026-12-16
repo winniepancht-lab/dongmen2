@@ -33,7 +33,7 @@ export function buildIcs(items, today, grade) {
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dongmen-info//ZH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     'X-WR-CALNAME:' + esc(name), 'X-WR-TIMEZONE:Asia/Taipei', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H',
   ];
-  const list = items.filter((it) => it.ai && it.ai.deadline && it.ai.audience !== 'staff' && daysBetween(today, it.ai.deadline) >= -30)
+  const list = items.filter((it) => it.ai && it.ai.deadline && it.ai.audience === 'parent' && daysBetween(today, it.ai.deadline) >= -30)
     .filter((it) => !grade || !it.ai.grades.length || it.ai.grades.includes(grade));
   for (const it of list) {
     lines.push(
