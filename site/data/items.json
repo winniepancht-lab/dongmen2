@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-16T16:14:41.512Z",
+ "updatedAt": "2026-12-16T16:15:31.446Z",
  "today": "2026-12-17",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-16T16:14:40.981Z"
+   "at": "2026-12-16T16:15:30.870Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-16T16:14:41.500Z"
+   "at": "2026-12-16T16:15:31.415Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,7 +23,7 @@
    "name": "幹部轉傳",
    "state": "ok",
    "count": 1,
-   "at": "2026-12-16T16:14:41.501Z"
+   "at": "2026-12-16T16:15:31.416Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -54,7 +54,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -83,7 +83,7 @@
     "deadline": "2027-06-01",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -112,7 +112,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -144,7 +144,7 @@
     "deadline": "2027-07-31",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -173,7 +173,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -197,7 +197,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -226,7 +226,7 @@
     "deadline": "2027-02-12",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -250,7 +250,7 @@
     "deadline": "2027-07-31",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -279,7 +279,7 @@
     "deadline": "2026-12-31",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -312,7 +312,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -338,7 +338,7 @@
    "pinned": false,
    "fp": "gbyxe0",
    "ai": {
-    "summary": "詳細名單如附件，恭喜得獎同學 !",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [
@@ -347,7 +347,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -369,7 +369,7 @@
    "pinned": false,
    "fp": "18c9x7m",
    "ai": {
-    "summary": "詳細名單如附件，恭喜得獎同學 !",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [
@@ -381,7 +381,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -410,7 +410,7 @@
     "deadline": "2026-12-17",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -455,7 +455,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -479,7 +479,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -496,14 +496,14 @@
    "pinned": true,
    "fp": "hlrzzu",
    "ai": {
-    "summary": "林于歆同學能夠取得臺北市的代表權進入全國賽已經很不容易，在全國賽中拿到特優，更是莫大的榮耀，我們…",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -532,7 +532,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -558,7 +558,7 @@
    "pinned": false,
    "fp": "12vhwpq",
    "ai": {
-    "summary": "詳細名單如附件，恭喜得獎同學 !",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [
@@ -567,7 +567,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -584,7 +584,7 @@
    "pinned": true,
    "fp": "10ic8uj",
    "ai": {
-    "summary": "空手道隊 榮獲 國小男子組總錦標 第一名、國小女子組總錦標 第一名 甲組 303 林筠恩 榮獲 …",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [
@@ -598,7 +598,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -615,14 +615,14 @@
    "pinned": true,
    "fp": "1xvgehu",
    "ai": {
-    "summary": "",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -655,7 +655,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -688,7 +688,7 @@
     "deadline": null,
     "urgent": true,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -705,7 +705,7 @@
    "pinned": false,
    "fp": "1tngwb4",
    "ai": {
-    "summary": "射箭隊 榮獲 國小男子團體組 冠軍、國小女子團體組 冠軍 510 陳姸希 榮獲 國小五年級個人女…",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [
@@ -715,7 +715,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -732,14 +732,14 @@
    "pinned": false,
    "fp": "1js95b8",
    "ai": {
-    "summary": "直排輪隊 榮獲 國小男女自由式輪滑溜冰組 第一名 401 林楷宸 榮獲 自由式輪滑類國小男生中年…",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -768,7 +768,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -792,7 +792,7 @@
     "deadline": null,
     "urgent": true,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -821,7 +821,7 @@
     "deadline": "2026-12-19",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -852,7 +852,7 @@
     "deadline": "2027-01-24",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -869,14 +869,14 @@
    "pinned": false,
    "fp": "my2hhx",
    "ai": {
-    "summary": "401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名 601 沈昕辰 榮獲 自…",
+    "summary": "得獎名單詳見原文。",
     "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -905,7 +905,7 @@
     "deadline": "2026-12-15",
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -955,7 +955,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   },
   {
@@ -982,7 +982,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 3
+    "rv": 4
    }
   }
  ]
