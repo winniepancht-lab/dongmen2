@@ -33,7 +33,7 @@ export async function fetchJson(url, options = {}, timeoutMs = 20000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { ...options, signal: ctrl.signal, headers: { 'user-agent': 'dongmen-info-bot (家長會資訊整理)', ...(options.headers || {}) } });
+    const res = await fetch(url, { ...options, signal: ctrl.signal, headers: { 'user-agent': 'dongmen-info-bot/0.1 (parents association news digest)', ...(options.headers || {}) } });
     if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
     return await res.json();
   } finally {

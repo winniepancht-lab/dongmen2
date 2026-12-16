@@ -72,7 +72,12 @@ async function analyzeGemini(item) {
 async function analyzeGitHub(item) {
   const res = await fetch('https://models.github.ai/inference/chat/completions', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + config.ai.githubToken },
+    headers: {
+      'content-type': 'application/json',
+      accept: 'application/vnd.github+json',
+      'x-github-api-version': '2022-11-28',
+      authorization: 'Bearer ' + config.ai.githubToken,
+    },
     body: JSON.stringify({
       model: config.ai.githubModel,
       temperature: 0.2,
@@ -84,7 +89,9 @@ async function analyzeGitHub(item) {
     }),
   });
   if (!res.ok) throw await fail(res, 'GitHub Models');
-  const json = await res.json();
+  const raw = await res.text();
+  let json;
+  try { json = JSON.parse(raw); } catch { throw new Error('GitHub Models 回應不是 JSON：' + raw.slice(0, 120)); }
   const text = json?.choices?.[0]?.message?.content || '';
   return { ...sanitize(JSON.parse(text.replace(/^```(json)?|```$/g, '').trim()), item), by: 'ai' };
 }
