@@ -1,36 +1,35 @@
 {
- "updatedAt": "2026-12-16T16:09:47.223Z",
- "today": "2026-12-09",
+ "updatedAt": "2026-12-16T16:10:20.125Z",
+ "today": "2026-12-17",
  "sources": {
   "school": {
    "name": "學校官網",
-   "state": "ok",
-   "count": 11,
-   "at": "2026-12-16T16:09:47.218Z"
+   "state": "error",
+   "note": "Cannot convert argument to a ByteString because the character at index 18 has a value of 23478 which is greater than 255.",
+   "at": "2026-12-16T16:10:19.085Z"
   },
   "pa": {
    "name": "家長會網站",
-   "state": "ok",
-   "count": 4,
-   "at": "2026-12-16T16:09:47.219Z"
+   "state": "error",
+   "note": "Cannot convert argument to a ByteString because the character at index 18 has a value of 23478 which is greater than 255.",
+   "at": "2026-12-16T16:10:19.085Z"
   },
   "fb": {
    "name": "家長會粉專",
-   "state": "ok",
-   "count": 1,
-   "at": "2026-12-16T16:09:47.220Z"
+   "state": "skipped",
+   "note": "尚未設定"
   },
   "manual": {
    "name": "幹部轉傳",
    "state": "ok",
    "count": 1,
-   "at": "2026-12-16T16:09:47.220Z"
+   "at": "2026-12-16T16:10:19.088Z"
   },
   "ai": {
    "name": "AI 整理",
-   "state": "skipped",
+   "state": "partial",
    "count": 0,
-   "note": "沒有可用的 AI，暫用規則判斷"
+   "note": "github"
   }
  },
  "items": [
@@ -321,29 +320,6 @@
    }
   },
   {
-   "id": "fb:100000000000001_1",
-   "source": "fb",
-   "unit": "家長會粉專",
-   "title": "（示範貼文）聖誕愛心義賣攤位招募開始囉！",
-   "text": "（示範貼文）聖誕愛心義賣攤位招募開始囉！\n歡迎各班家長認領攤位，12/18（五）前填寫表單報名，攤位規則請見表單說明。",
-   "url": "https://www.facebook.com/",
-   "attachments": [],
-   "posted": "2026-12-06",
-   "postedAt": "2026-12-06T10:00:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "1ufl7b3",
-   "ai": {
-    "summary": "（示範貼文）聖誕愛心義賣攤位招募開始囉！ 歡迎各班家長認領攤位，12/18前填寫表單報名，攤位規則請見表單說明。",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": "2026-12-18",
-    "urgent": false,
-    "by": "rule"
-   }
-  },
-  {
    "id": "school:6b124218d087615f02aeb931",
    "source": "school",
    "unit": "學務處",
@@ -409,30 +385,6 @@
    "ai": {
     "summary": "愛心捐款芳名錄 114-2學年度捐款 (自2026/1/1至2026/5/5止)",
     "category": "資訊",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule"
-   }
-  },
-  {
-   "id": "pa:1451",
-   "source": "pa",
-   "unit": "家長會・家長會計畫",
-   "title": "115學年度九月計畫",
-   "text": "115學年度9月家長會會務計畫",
-   "url": "https://uschoolnet.ai/pa/3?tab=posts",
-   "attachments": [],
-   "images": [],
-   "posted": "2026-10-16",
-   "postedAt": "2026-10-16T01:46:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "3slvy6",
-   "ai": {
-    "summary": "115學年度9月家長會會務計畫",
-    "category": "行政",
     "audience": "parent",
     "grades": [],
     "deadline": null,
