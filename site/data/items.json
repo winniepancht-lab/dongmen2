@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-16T16:10:20.125Z",
+ "updatedAt": "2026-12-16T16:11:17.096Z",
  "today": "2026-12-17",
  "sources": {
   "school": {
    "name": "學校官網",
-   "state": "error",
-   "note": "Cannot convert argument to a ByteString because the character at index 18 has a value of 23478 which is greater than 255.",
-   "at": "2026-12-16T16:10:19.085Z"
+   "state": "ok",
+   "count": 30,
+   "at": "2026-12-16T16:11:16.349Z"
   },
   "pa": {
    "name": "家長會網站",
-   "state": "error",
-   "note": "Cannot convert argument to a ByteString because the character at index 18 has a value of 23478 which is greater than 255.",
-   "at": "2026-12-16T16:10:19.085Z"
+   "state": "ok",
+   "count": 5,
+   "at": "2026-12-16T16:11:16.830Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,7 +23,7 @@
    "name": "幹部轉傳",
    "state": "ok",
    "count": 1,
-   "at": "2026-12-16T16:10:19.088Z"
+   "at": "2026-12-16T16:11:16.831Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -34,25 +34,76 @@
  },
  "items": [
   {
-   "id": "school:6b18c6cfafd9d0ce8f9a96fb",
+   "id": "school:6b225f0f7e08b07aae497ee0",
    "source": "school",
-   "unit": "學務處 訓育組",
-   "title": "佛光山台北道場2027彩繪燈籠走秀趣",
-   "text": "相關資訊請參閱附件。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b18c6cfafd9d0ce8f9a96fb?vector=private&static=false",
+   "unit": "教務處",
+   "title": "115學年度校內科展特優作品決選結果",
+   "text": "科展特優作品決選結果，以下四件將參加市賽。\n 1.啡常防線：洗一洗菜發芽，洗太多蝸牛爬 \n2.魔屆的挑戰書: 結合闖關桌遊與隨機命運牌之魔方教學設計與學習成效探討 \n3.「啡」比尋常！！高抗氧化咖啡的沖泡祕笈\n4.「乒」盡全力-自製乒乓球發射器之結構改良與應用\n 相關資訊將另行通知。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b225f0f7e08b07aae497ee0?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T09:50:00.000Z",
+   "expires": "2027-01-15",
+   "pinned": false,
+   "fp": "1isq2jt",
+   "ai": {
+    "summary": "科展特優作品決選結果，以下四件將參加市賽。 1.啡常防線：洗一洗菜發芽，洗太多蝸牛爬 2.魔屆的挑戰書: 結合闖關桌遊與…",
+    "category": "資訊",
+    "audience": "staff",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b224d3b93225877b7c1ab52",
+   "source": "school",
+   "unit": "學務處",
+   "title": "轉知 環境部第4屆首惜廚師「學校午餐特別賽」之活動簡章",
+   "text": "一、環境部為推廣惜食環境教育，於第4屆首惜廚師徵選活動首度增設「學校午餐特別賽」，期能徵選兼具營養均衡、食材全食利用、在地飲食文化及健康飲食創新之優良午餐料理及教學案例，並促進各縣市校園交流觀摩，本次賽事分為「料理食譜－學校午餐團膳組」及「創意教案－學校午餐教案組」兩大組別，開放全國高級中等以下學校自由報名參加，資訊摘要如下：\n (一)料理食譜－學校午餐團膳組：\n １、組隊方式：以高級中等以下學校為單位組隊報名，每隊由營養師（學校現職或學校合作團膳業者配合之合格營養師）及學校現職廚勤人員各1名組成（共2名）。\n ２、初選報名：請於116年6月1日（星期二）下午4時前，至線上報名網頁（https://reurl.cc/jVbe9q）完成資料提報。\n ３、全國決賽：初選擇優6組晉級，訂於116年8月7日（星期六）假國立高雄餐旅大學辦理現場料理及說菜評比；最高獎項「金獎」頒發新臺幣3萬元禮券。\n (二)創意教案－學校午餐教案組：\n １、組隊方式：以高級中等以下學校為單位組隊報名，每隊由學校教師、營養師及校內現職相關專業人員組成（至多6人），第一作者須為學校現職編制內教職員。\n ２、初選報名：請於116年6月15日（星期二）下午4時前，至線上報名網頁（https://reurl.cc/jVbe9q）完成資料提報。\n ３、全國大賽：初選擇優10組晉級，訂於116年8月21日（星期六）於環境部後棟會議中心辦理12分鐘現場教學展演與問答；最高獎項「學惜金獎」頒發新臺幣7萬元禮券。\n 二、本競賽活動簡章之「附件編輯檔」可至雲端下載（網址： https://reurl.cc/3ydELM ）；另活動詳情，得參閱活動網頁（ https://eatnfinishwell.com.tw/ ）。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b224d3b93225877b7c1ab52?vector=private&static=false",
    "attachments": [
     {
-     "name": "佛光山台北道場2027彩繪燈籠走秀趣海報.jpg",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1796785867528l2iCit09.jpg"
+     "name": "環境部第4屆首惜廚師「學校午餐特別賽」之活動簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797408817259OXh9LrCd.pdf"
     }
    ],
-   "posted": "2026-12-09",
-   "postedAt": "2026-12-09T03:08:00.000Z",
-   "expires": "2027-01-08",
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T08:09:00.000Z",
+   "expires": null,
    "pinned": false,
-   "fp": "18lcctq",
+   "fp": "k1y9tp",
    "ai": {
-    "summary": "相關資訊請參閱附件。",
+    "summary": "環境部為推廣惜食環境教育，於第4屆首惜廚師徵選活動首度增設「學校午餐特別賽」，期能徵選兼具營養均衡、食材全食利用、在地飲…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [],
+    "deadline": "2027-06-01",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b224100f12004730d5baff6",
+   "source": "school",
+   "unit": "學務處",
+   "title": "假投資陷阱多，房產抵押要三思！切勿輕信保證獲利、高額報酬等話術，有疑問請撥165查證。",
+   "text": "假投資陷阱多，房產抵押要三思！切勿輕信保證獲利、高額報酬等話術，更別為投資抵押房屋，以免血本無歸，有疑問請撥165查證。\n 宣導圖片請參考附件，宣導影片於學務處外電視循環播放。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b224100f12004730d5baff6?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "防詐宣導.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797406922665gtCPAL5I.pdf"
+    }
+   ],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T07:39:00.000Z",
+   "expires": "2027-01-15",
+   "pinned": false,
+   "fp": "t3hvnx",
+   "ai": {
+    "summary": "假投資陷阱多，房產抵押要三思！切勿輕信保證獲利、高額報酬等話術，更別為投資抵押房屋，以免血本無歸，有疑問請撥165查證。…",
     "category": "資訊",
     "audience": "parent",
     "grades": [],
@@ -62,20 +113,352 @@
    }
   },
   {
-   "id": "school:6b18af4de1708ec88c107cb2",
+   "id": "school:6b222caf70e5ec6d855bb111",
+   "source": "school",
+   "unit": "人事室",
+   "title": "本校115學年度第2學期代理教師（級任代理教師、科任代理教師）甄選第1次招考公告（1次公告，多次招考）",
+   "text": "甄選教師類別及名額： \n 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 \n 2.五年級體育科代理教師 ：正取1名、備取2名（聘期：自116年2月1日起至116年7月31日止）。 \n 報名日期： 115 年7月15日（星期三）上午 9 時至 11 時 \n 報名地點：本校人事室 ( 臺北市中正區仁愛路一段 2-4 號 ) \n 應徵資格條件及甄試日期、榜示等相關訊息詳如附件簡章",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b222caf70e5ec6d855bb111?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115-2代理教師甄選簡章1216.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797401756814ocwXu1BY.pdf"
+    }
+   ],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T06:03:00.000Z",
+   "expires": "2027-01-15",
+   "pinned": true,
+   "fp": "d652i1",
+   "ai": {
+    "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 2.五…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [
+     3,
+     5
+    ],
+    "deadline": "2027-07-31",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b22057e14eae96608dadced",
    "source": "school",
    "unit": "教務處",
-   "title": "116年寒假「臺北市國中小機器人自主學習課程推廣計畫」材料包申請與線上學習資訊",
-   "text": "為配合臺北市 2027 FRC 國際機器人競賽推動與科技教育向下扎根，本市辦理「國中小機器人自主學習課程推廣計畫」。透過免寫程式的「All_car 免螺絲馬達座」自走車動手實作，協助同學認識基礎機電與機器人原理，歡迎有興趣的同學把握寒假期間踴躍參與！一、 計畫資訊承辦單位：臺北市立成德國民中學參加對象：臺北市公私立國民中小學學生實施時間：116 年 1 月至 116 年 2 月（寒假期間推廣）名額限制：限量 1,000 份（由學生線上登記申請，額滿或依審核規則辦理）二、 參與方式與實施內容免費材料包登記索取請有意參與的同學至「酷課 APP」登記免費索取（全市限量 1,000 份），經審核通過後將統一派送至各校發放。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b18af4de1708ec88c107cb2?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-09",
-   "postedAt": "2026-12-09T01:28:00.000Z",
-   "expires": "2027-01-08",
+   "title": "「臺北市STEAM教育期刊」第六期出版，歡迎教師參考運用",
+   "text": "「臺北市STEAM教育期刊」第六期已出版，本期刊係依據115年「臺北STEAM教育期刊實施計畫」辦理，旨在推動本市STEAM教育向下扎根與永續發展，建立交流與知識共享平臺，凝聚教育現場與產官學界能量，協助教師精進專業與創新教學，拓展學生跨域思維。\n 期刊公告於臺北市科技教育網，教師可線上參閱：\n 線上閱讀：臺北市科技教育網 https://techpro.tp.edu.tw/ \n 歡迎老師參考運用期刊內容，將STEAM教育理念融入教學，並多加交流與分享。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b22057e14eae96608dadced?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "臺北市STEAM教育期刊第六期.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797391676394XcL64rxU.pdf"
+    }
+   ],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T03:24:00.000Z",
+   "expires": "2027-01-15",
    "pinned": false,
-   "fp": "17giqkw",
+   "fp": "orfx3g",
    "ai": {
-    "summary": "為配合臺北市 2027 FRC 國際機器人競賽推動與科技教育向下扎根，本市辦理「國中小機器人自主學習課程推廣計畫」。透過…",
+    "summary": "「臺北市STEAM教育期刊」第六期已出版，本期刊係依據115年「臺北STEAM教育期刊實施計畫」辦理，旨在推動本市STE…",
+    "category": "行政",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b21ffa7409a5a63d930ad44",
+   "source": "school",
+   "unit": "教務處",
+   "title": "轉知中國文化大學推廣教育部辦理「臺灣台語語言能力認證 【考試衝刺班】」課程",
+   "text": "一、為加強教師專業素養及學生語言能力，本校推廣教育部終 身學習中心開設旨揭課程，學員修畢並符合出席時數者， 核發研習結業證書。 \n 二、課程資訊如下： \n (一)課程名稱：臺灣台語語言能力認證【考試衝刺班】。 （確定開班）\n (二)上課日期與時間：116年1月10日至116年1月31日，每週 日9時00分至16時00分，共計24小時，分4次上課。\n (三)上課方式：實體及遠距同步教學（Google Meet），學員 擇一方式參加。 \n １、實體地點：臺北市大安區建國南路二段231號（本校推 廣教育部建國本部）。 \n ２、遠距方式：Google Meet。\n (四)課程費用：新臺幣5,400元整；舊生報名享9折優惠；早 鳥報名享95折優惠。 \n (五)課程詳情及報名方式請參見本校推廣教育部網站（連結 https://m.sce.pccu.edu.tw/class_detail? id=0K35B6017）。\n 三、課程目標：加強學員在臺灣台語（台羅拼音）聽、說、 讀、寫等能力，進行全面性訓練，以通過臺灣台語語言能 力認證中高級（B2）為目標，掌握解題要領與作答技巧， 以提升就業與個人價值。 \n 四、若有相關問題，請洽本案承辦人員林裕浤先生，電話：02- 2700-5858分機8553或總機1；電子郵件信箱： yuhulin@sce.pccu.edu.tw",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21ffa7409a5a63d930ad44?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T03:02:00.000Z",
+   "expires": "2027-01-15",
+   "pinned": false,
+   "fp": "pkp3n1",
+   "ai": {
+    "summary": "為加強教師專業素養及學生語言能力，本校推廣教育部終 身學習中心開設課程，學員修畢並符合出席時數者， 核發研習結業證書。 …",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b21fef931b2355e9318ecc8",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度「聲聲不息母語情—親子說故事」徵件活動",
+   "text": "一、依據教育部高級中等以下學校及幼兒園推動臺灣母語日活 動實施要點及本市國民小學推動臺灣母語日及世界母語日 暨本土語文績優學校評選實施計畫辦理。 \n 二、為鼓勵學校推動母語融入家庭生活，延續母語傳承聲聲不 息的精神，培養學生運用母語對話及創作欣賞的能力，本 局委託本市中山區長安國民小學（以下簡稱長安國小）自 即日起至116年2月12日（星期五）中午12時前，以徵件方 式辦理旨揭活動。 \n 三、活動分為中、高年級臺灣台語、臺灣客語及原住民族語計6 組，報名方式請參閱實施計畫，獲獎作品將頒贈本局獎狀 及圖書禮券以資鼓勵。 \n 四、倘有活動相關問題，可洽長安國小楊皎瑜教師，聯絡電 話：（02）2561-7600轉282。 五、檢送「聲聲不息母語情—親子說故事」徵件活動實施計畫1 份。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21fef931b2355e9318ecc8?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "「聲聲不息母語情-親子說故事」徵件活動實施計畫.odt",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797390070750EniDwFGn.odt"
+    }
+   ],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T02:59:00.000Z",
+   "expires": "2027-01-15",
+   "pinned": false,
+   "fp": "wgrn1u",
+   "ai": {
+    "summary": "依據教育部高級中等以下學校及幼兒園推動臺灣母語日活 動實施要點及本市國民小學推動臺灣母語日及世界母語日 暨本土語文績優學…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2027-02-12",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b21f4725d4d745e81baf333",
+   "source": "school",
+   "unit": "教務處",
+   "title": "轉知國立彰化師範大學推廣教育「精緻Moocs系列課程」數位課程招生",
+   "text": "一、由本校教務處數位學習組、進修學院共同規劃線上非學分 班數位學習課程，學員依規定完成線上數位課程後，將頒 發國立彰化師範大學「精緻Moocs 系列課程研習證書」， 若具有教師資格本校會自動在全國教師在職進修網登錄研 習時數。 \n 二、精緻Moocs系列課程之招生簡章，請詳網站說明 (https://reurl.cc/Y9o0ro)。 \n 三、課程時間：完成繳費後，自指定開課日起算21天，不限時 段，隨時至本校雲端學院上課。 \n 四、課程費用：請參閱各課程簡章。 \n 五、報名時間：即日起至116年7月31日止，隨報名隨開班。\n 六、線上報名連結：https://reurl.cc/Y9o0ro。 \n 七、如有課程相關問題，請向本校教務處數位學習組洽詢：04- 7232105分機1776蘇小姐，E-mail：suyujui@gm.ncue.edu. tw",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21f4725d4d745e81baf333?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T02:14:00.000Z",
+   "expires": "2027-01-15",
+   "pinned": false,
+   "fp": "11smjnu",
+   "ai": {
+    "summary": "由本校教務處數位學習組、進修學院共同規劃線上非學分 班數位學習課程，學員依規定完成線上數位課程後，將頒 發國立彰化師範大…",
+    "category": "繳費",
+    "audience": "staff",
+    "grades": [],
+    "deadline": "2027-07-31",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b21f0b7cc3f4c60e75960d2",
+   "source": "school",
+   "unit": "學務處",
+   "title": "116年度中正區參與式預算提案說明會暨住民大會，歡迎符合報名資格者參加及提案。",
+   "text": "一、116年度中正區參與式預算提案說明會暨住民大會場次資訊如下：\n (一)時間：116年1月5日（二）19:00-21:00\n (二)地點：臺北市中正區公所7樓多功能會議室 \n (三)地址：臺北市中正區羅斯福路1段8號 \n 二、報名資格：年滿18歲（高中職學生為年滿16歲）且設籍、 就學、就業或居住於臺北市中正區者，皆可提案（擇一符 合即可）。\n 三、報名方式：\n (一)網路報名：https://reurl.cc/M91Vpn \n (二)電話報名：02-2341-6721轉282，陳小姐 \n (三)臨櫃報名：自即日起至115年12月31日下午5時\n (四)現場報名：開會前半小時內至會場報名\n 四、宣傳海報如附件。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21f0b7cc3f4c60e75960d2?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "參與式預算提案說明會暨住民大會宣傳海報.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797386416594TeyV3JFM.pdf"
+    }
+   ],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T01:56:00.000Z",
+   "expires": "2027-01-05",
+   "pinned": false,
+   "fp": "1n5zzwj",
+   "ai": {
+    "summary": "116年度中正區參與式預算提案說明會暨住民大會場次資訊如下： 時間：116年1月5日19:00-21:00 地點：臺北市…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-31",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b21134eab58412c5995aa90",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "社團法人台中市象數棋教育協會辦理「第45屆人格心智潛能激發特訓營——大腦藍海策略：理性分析與感性覺知」",
+   "text": "一、活動時間： 116 年 2 月 26 日 ( 星期五 ) 下午 6:30 至 116 年 2 月 08 日 ( 星期日 ) 下午 4:00 \n 二、活動地點： 2100 教育訓練會館 ( 臺中市豐原區水源路坪頂巷 8-7 號 ) \n 三、活動內容：詳如附件 \n 四、活動官網 https://www.wisdomcamp347.com/",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21134eab58412c5995aa90?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "45人格心智潛能激發特訓營.jpg",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797329738343BMztAOgY.jpg"
+    },
+    {
+     "name": "課程表.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797329738269070tKJIn.pdf"
+    }
+   ],
+   "posted": "2026-12-15",
+   "postedAt": "2026-12-15T10:12:00.000Z",
+   "expires": "2027-01-14",
+   "pinned": false,
+   "fp": "p2i6lq",
+   "ai": {
+    "summary": "活動時間： 116 年 2 月 26 日 ( 星期五 ) 下午 6:30 至 116 年 2 月 08 日 ( 星期日 …",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b2102ede1c33d2b2eb5b6c4",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告-- 四五年級寫字組比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2102ede1c33d2b2eb5b6c4?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "四年級寫字組成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17973255460158sT1CVjg.pdf"
+    },
+    {
+     "name": "五年級寫字組成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797329093790lqVHkZg8.pdf"
+    }
+   ],
+   "posted": "2026-12-15",
+   "postedAt": "2026-12-15T09:04:00.000Z",
+   "expires": "2027-01-14",
+   "pinned": false,
+   "fp": "gbyxe0",
+   "ai": {
+    "summary": "詳細名單如附件，恭喜得獎同學 !",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b20df7dcb23e2242faac1a5",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告-- 二~五年級硬筆書法比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b20df7dcb23e2242faac1a5?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "二~五年級硬筆書法比賽-成績公告.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17973254323150ylSa6HZ.pdf"
+    }
+   ],
+   "posted": "2026-12-15",
+   "postedAt": "2026-12-15T06:31:00.000Z",
+   "expires": "2027-01-14",
+   "pinned": false,
+   "fp": "18c9x7m",
+   "ai": {
+    "summary": "詳細名單如附件，恭喜得獎同學 !",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b20a8644173c712c5cadd00",
+   "source": "school",
+   "unit": "學務處",
+   "title": "轉知 臺北市政府教育局115學年度世界海洋日國小海洋教育桌遊競賽「龍王爭奪戰」參賽說明會資訊",
+   "text": "一、研習對象係針對本市公私立國民小學、公立實驗小學、私立實驗教育機構教師，每校一人為限，辦理時間為115年12月24日(四)13:30-16:30，辦理地點為臺北市大安區銘傳國民小學。\n 三、敬請各校核予參與研習教師公假及課務派代。全程參與研習者核發3小時研習時數。\n 四、請欲報名教師於115年12月17日前至臺北市教師在職研習網報名。\n 五、本案聯繫人為泉源實小謝一韡組長，連絡電話：02-28951258分機123，電子信箱：simon@cyps.tp.edu.tw",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b20a8644173c712c5cadd00?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "「龍王爭奪戰」參賽說明會實施計畫.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797302369962Dkpy6mF7.pdf"
+    }
+   ],
+   "posted": "2026-12-15",
+   "postedAt": "2026-12-15T02:38:00.000Z",
+   "expires": "2027-01-14",
+   "pinned": false,
+   "fp": "4ay5sf",
+   "ai": {
+    "summary": "研習對象係針對本市公私立國民小學、公立實驗小學、私立實驗教育機構教師，每校一人為限，辦理時間為115年12月24日13:…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [],
+    "deadline": "2026-12-17",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b20a3fbad55d0152592a1f2",
+   "source": "school",
+   "unit": "學務處",
+   "title": "臺北市東門國小115學年度第1學期午餐臨時供應委員會會議紀錄",
+   "text": "臺北市東門國小115學年度第1學期午餐臨時供應委員會會議紀錄，如附件。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b20a3fbad55d0152592a1f2?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115-1午餐臨時供應委員會會議紀錄 -核章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153522lRxLDf5r.pdf"
+    },
+    {
+     "name": "附件1.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153518IXm9T8JR.pdf"
+    },
+    {
+     "name": "附件2.1.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153630rDd9w3i3.pdf"
+    },
+    {
+     "name": "附件2.2.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153538BXDDXBCH.pdf"
+    },
+    {
+     "name": "附件3.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153606gyBeD7LK.pdf"
+    }
+   ],
+   "posted": "2026-12-15",
+   "postedAt": "2026-12-15T02:17:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "17g9pum",
+   "ai": {
+    "summary": "臺北市東門國小115學年度第1學期午餐臨時供應委員會會議紀錄，如附件。",
+    "category": "會議",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b208b95db79f30ea035faf4",
+   "source": "school",
+   "unit": "教務處",
+   "title": "轉知臺北醫學大學進修推廣處116年「兒童課後照顧服務人員職前 180小時訓練第21期」招生",
+   "text": "一、依據臺北市政府教育局115年11月18日北市教終字第 1153020211號函核准辦理。 二、旨揭課程由臺北市政府教育局主辦，本校進修推廣處承 辦。參訓學員全程參與課程並經測驗及格者，將由臺北市 政府核發「課後照顧服務人員合格證書」乙紙，符合「兒 童課後照顧服務班與中心設立及管理辦法」第二十三條第 五款所定之合格人員資格。 \n 三、兒童課後照顧服務人員職前180小時訓練課程第21期假日 班，課程期間116年2月20日至116年06月27日，每週六、日 上午9時至下午4時。 \n 四、可逕至本校進修推廣處 網站政府委訓（https://cee.tmu.edu.tw/）查詢與報名。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b208b95db79f30ea035faf4?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-15",
+   "postedAt": "2026-12-15T00:34:00.000Z",
+   "expires": "2027-01-14",
+   "pinned": false,
+   "fp": "ol6juv",
+   "ai": {
+    "summary": "依據臺北市政府教育局115年11月18日北市教終字第 1153020211號函核准辦理。 課程由臺北市政府教育局主辦，本…",
     "category": "報名",
     "audience": "parent",
     "grades": [],
@@ -85,53 +468,222 @@
    }
   },
   {
-   "id": "school:6b18a785445539c84e6c1150",
+   "id": "school:6b1fbb2a780371dfb09f3110",
    "source": "school",
-   "unit": "學務處 訓育組",
-   "title": "財團法人伊甸社會福利基金會於116年1月26日至1月29日，辦理「2027伊甸兒童體驗營-暖冬森友會x認識長輩」的營隊活動",
-   "text": "一、活動說明：伊甸兒童體驗營，是以「認識長輩」為主軸的營隊，包含小小志工體驗、劇場課程、科學活動...等豐富的暖冬活動。二、活動招募對象：國小三至六年級學生。三、活動報名時間：即日起至12/21享早鳥優惠，之後則恢復原價。四、活動報名方式：即日起開放營隊報名，可掃描附件一海報上的QRCODE，或點擊報名網站https://pse.is/9v785u。五、聯絡方式聯絡電話：(02）2230-7715 # 6122 戴專員",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b18a785445539c84e6c1150?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "2027伊甸兒童體驗營-暖冬森友會x認識長輩海報.jpg",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1796777853755HnDKeqLo.jpg"
-    }
-   ],
-   "posted": "2026-12-09",
-   "postedAt": "2026-12-09T00:56:00.000Z",
-   "expires": "2027-01-08",
-   "pinned": false,
-   "fp": "16mjav7",
+   "unit": "教務處",
+   "title": "賀!本校601林于歆參加115年全國語文競賽臺灣客語朗讀國小組，榮獲特優!!",
+   "text": "林于歆同學能夠取得臺北市的代表權進入全國賽已經很不容易，在全國賽中拿到特優，更是莫大的榮耀，我們以妳為榮!!",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1fbb2a780371dfb09f3110?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-14",
+   "postedAt": "2026-12-14T09:46:00.000Z",
+   "expires": "2027-01-13",
+   "pinned": true,
+   "fp": "hlrzzu",
    "ai": {
-    "summary": "活動說明：伊甸兒童體驗營，是以「認識長輩」為主軸的營隊，包含小小志工體驗、劇場課程、科學活動...等豐富的暖冬活動。活動…",
-    "category": "報名",
+    "summary": "林于歆同學能夠取得臺北市的代表權進入全國賽已經很不容易，在全國賽中拿到特優，更是莫大的榮耀，我們以妳為榮!!",
+    "category": "榮譽",
     "audience": "parent",
-    "grades": [
-     3,
-     4,
-     5,
-     6
-    ],
-    "deadline": "2026-12-21",
+    "grades": [],
+    "deadline": null,
     "urgent": false,
     "by": "rule"
    }
   },
   {
-   "id": "school:6b17d7836348de986750d54f",
+   "id": "school:6b1fb0f219c645dd0f854a51",
    "source": "school",
-   "unit": "學務處 訓育組",
-   "title": "恭喜本校合唱團參加臺北市115學年度師生本土語及新住民語歌謠比賽榮獲佳績！",
-   "text": "恭喜本校合唱團參加臺北市115學年度師生本土語及新住民語歌謠比賽榮獲佳績！掌聲鼓勵鼓勵！※五年級合唱團參加臺北市115學年度師生本土語及新住民語歌謠比賽，榮獲國小組「臺灣原住民族語言語系類」西區優等。※五、六年級合唱團榮獲國小組「東南亞語系類」西區優等第2名。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17d7836348de986750d54f?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-08",
-   "postedAt": "2026-12-08T10:08:00.000Z",
-   "expires": "2027-01-07",
-   "pinned": true,
-   "fp": "19sqadc",
+   "unit": "學務處",
+   "title": "轉知 荒野保護協會 – 校園兒童環境教育課程",
+   "text": "一、因應環境污染問題、生物多樣性消失乃至氣候變遷衝擊，期引導孩子更了解永續議題的重要性，進而關懷環境，因此本會策劃環境教育體驗課程，並於今年升級內容。\n 二、本課程對象為雙北地區國小兒童，入班推廣課程部分共十一套單元課程（每單元80分鐘，詳課程簡章)。以貼近生活的主題與實際操作方式，引導孩子觀察、體驗、反思與實踐，從日常生活中培養守護環境行動力，歡迎各校踴躍申請。\n 三、隨文檢附荒野兒童環境教育課程簡章乙式，線上申請網址： https://pse.is/8kbstu",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1fb0f219c645dd0f854a51?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "校園兒童環境教育課程.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797239019143NBsR7Zm9.pdf"
+    }
+   ],
+   "posted": "2026-12-14",
+   "postedAt": "2026-12-14T09:03:00.000Z",
+   "expires": "2027-01-13",
+   "pinned": false,
+   "fp": "v0tie7",
    "ai": {
-    "summary": "恭喜本校合唱團參加臺北市115學年度師生本土語及新住民語歌謠比賽榮獲佳績！掌聲鼓勵鼓勵！※五年級合唱團參加臺北市115學…",
+    "summary": "因應環境污染問題、生物多樣性消失乃至氣候變遷衝擊，期引導孩子更了解永續議題的重要性，進而關懷環境，因此本會策劃環境教育體…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1fa7f5c1c4c5d74bdaf025",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告-- 四五年級國語字音字形比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1fa7f5c1c4c5d74bdaf025?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "四年級字音字形成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797236718972dMrIQ5As.pdf"
+    },
+    {
+     "name": "五年級字音字形成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797325474098zzVza8pQ.pdf"
+    }
+   ],
+   "posted": "2026-12-14",
+   "postedAt": "2026-12-14T08:19:00.000Z",
+   "expires": "2027-01-13",
+   "pinned": false,
+   "fp": "12vhwpq",
+   "ai": {
+    "summary": "詳細名單如附件，恭喜得獎同學 !",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1fa35cc86f3bd56be606ba",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "狂賀！本校空手道隊參加臺北市115年教育盃中小學空手道錦標賽榮獲國小男子組總錦標第一名、國小女子組總錦標第一名13連霸及16金15銀37銅！感謝空手道教練辛苦指導！",
+   "text": "空手道隊 榮獲 國小男子組總錦標 第一名、國小女子組總錦標 第一名 \n 甲組 \n 303 林筠恩 榮獲 國小女子甲組個人對打三年級第 1-2 量級 第一名、國小女子甲組個人形三年級第五名 \n 304 李杰恩 榮獲 國小男子甲組個人形三年級 第一名、國小男子甲組個人對打三四年級第 4 量級 第三名 \n 503 李星韶 榮獲 國小女子甲組個人形五年級 第一名、國小女子甲組個人對打五年級第 2-3 量級 第一名 \n 504 陳奕均 榮獲 國小男子甲組個人對打五年級第 6 量級 第一名、國小男子甲組個人形五年級第五名 \n 507 杜勒 榮獲 國小男子甲組個人對打五年級第 5 量級 第一名 \n 604 邱靖杰 榮獲 國小男子甲組個人對打六年級第 4 量級 第一名、國小男子甲組個人形六年級第三名 \n 606 詹喬薰 榮獲 國小女子甲組個人形六年級 第一名、國小女子甲組個人對打六年級第 5 量級 第一名 \n 101 歐陽和 榮獲 國小男子甲組個人形 1-2 年級 第二名 \n 308 洪心甯 榮獲 國小女子甲組個人對打三年級第 1-2 量級 第二名、國小女子甲組個人形三年級第三名 \n 403 石偌希 榮獲 國小女子甲組個人對打四年級第 3 量級 第二名、國小女子甲組個人形四年級第三名 \n 405 丁翊庭 榮獲 國小女子甲組個人對打四年級第 1 量級 第二名 \n 406 劉語晞 榮獲 國小女子甲組個人形四年級 第二名、國小女子甲組個人對打四年級第 2 量級 第二名 \n 408 郭士彰 榮獲 國小男子甲組個人對打四年級第 2 量級 第二名 \n 501 莊宇智 榮獲 國小男子甲組個人形五年級 第二名 \n 503 洪元灝 榮獲 國小男子甲組個人對打五年級第 1-2 量級 第二名 \n 607 陳恭哲 榮獲 國小男子甲組個人對打六年級第 6 量級 第二名 \n 309 歐陽融 榮獲 國小女子甲組個人形三年級 第三名、國小女子甲組個人對打三年級第 1-2 量級 第五名 \n 403 李昀修 榮獲 國小男子甲組個人對打四年級第 4 量級 第三名 \n 405 曾子桐 榮獲 國小女子甲組個人形四年級 第三名、國小女子甲組個人對打四年級第 2 量級 第五名 \n 405 丁翊菲 榮獲 國小女子甲組個人對打四年級第 2 量級 第三名 \n 408 謝羽程 榮獲 國小女子甲組個人對打四年級第 2 量級 第三名、國小女子甲組個人形四年級第五名 \n 408 郭士睿 榮獲 國小男子甲組個人對打四年級第 2 量級 第三名 \n 502 楊孟恒 榮獲 國小男子甲組個人對打五年級第 1-2 量級 第三名 \n 503 陳靖仁 榮獲 國小男子甲組個人對打五年級第 3 量級 第三名 \n 504 江昕芸 榮獲 國小女子甲組個人對打五年級第 4-5 量級 第三名、國小女子甲組個人形五年級第五名 \n 506 蔡勛任 榮獲 國小男子甲組個人對打五年級第 4 量級 第三名、國小男子甲組個人形五年級第五名 \n 510 許家喨 榮獲 國小男子甲組個人形五年級 第三名、國小男子甲組個人對打五年級第 1-2 量級 第三名 \n 607 林力玄 榮獲 國小男子甲組個人對打六年級第 4 量級 第三名 \n 404 嚴浩允 榮獲 國小男子甲組個人形四年級 第五名、國小男子甲組個人對打四年級第 2 量級 第五名 \n 502 楊孟晅 榮獲 國小男子甲組個人對打五年級第 1-2 量級 第五名 \n 507 吳昕睿 榮獲 國小男子甲組個人對打五年級第 4 量級 第五名 \n 乙組 \n 203 黃品澔 榮獲 國小男子乙組個人形 1-2 年級 第一名 \n 306 杜映 榮獲 國小男子乙組個人形三年級 第一名 \n 204 戴惟德 榮獲 國小男子乙組個人形 1-2 年級 第二名 \n 203 張益睿 榮獲 國小男子乙組個人形 1-2 年級 第三名 \n 203 劉康宇 榮獲 國小男子乙組個人形 1-2 年級 第三名 \n 306 陳韻融 榮獲 國小女子乙組個人形三年級 第三名 \n 307 黃奕菲 榮獲 國小男子乙組個人形三年級 第三名 \n 407 吳芮希 榮獲 國小女子乙組個人形四年級 第三名 \n 410 簡佑勳 榮獲 國小男子乙組個人形四年級 第三名 \n 410 焦琪珉 榮獲 國小女子乙組個人形四年級 第三名 \n 504 陳詠心 榮獲 國小女子乙組個人形五年級 第三名 \n 503 曾祺晏 榮獲 國小男子乙組個人形五年級 第三名 \n 105 陳昱任 榮獲 國小男子乙組個人形 1-2 年級 第五名 \n 410 劉宗善 榮獲 國小男子乙組個人形四年級 第五名 \n 511 張雲睎 榮獲 國小女子乙組個人形五年級 第五名 \n 丙組 \n 307 陳妙瑜 榮獲 國小女子丙組個人形三年級 第一名 \n 407 郭夏妍 榮獲 國小女子丙組個人形四年級 第一名 \n 208 黃睦桓 榮獲 國小男子丙組個人形二年級 第五名 \n 301 吳承翰 榮獲 國小男子丙組個人形三年級 第五名 \n 503 劉柏辰 榮獲 國小男子丙組個人形五年級 第五名 \n 丁組 \n 302 大野弘皓 榮獲 國小男子丁組個人形三年級 第一名 \n 309 陳畇希 榮獲 國小女子丁組個人形 3-4 年級 第一名 \n 408 林熙 榮獲 國小男子丁組個人形四年級 第一名 \n 303 林宣帆 榮獲 國小男子丁組個人形三年級 第二名 \n 409 林煦 榮獲 國小男子丁組個人形四年級 第二名 \n 107 陳宸 榮獲 國小男子丁組個人形一年級 第三名 \n 203 楊若愷 榮獲 國小女子丁組個人形二年級 第三名 \n 204 黃靖恩 榮獲 國小女子丁組個人形二年級 第三名 \n 404 梁家豪 榮獲 國小男子丁組個人形四年級 第三名 \n 310 楊子琦 榮獲 國小女子丁組個人形 3-4 年級 第五名 \n 團體 \n 404 嚴浩允、 408 郭士彰、 408 郭士睿 榮獲 國小男子組團體形 第二名 \n 507 杜勒、 510 許家喨、 501 莊宇智 榮獲 國小男子組團體形 第三名 \n 309 歐陽融、 406 劉語晞、 303 林筠恩 榮獲 國小女子組團體形 第三名 \n 405 曾子桐、 503 李星韶、 504 江昕芸 榮獲 國小女子組團體形 第三名 \n 403 石偌希、 405 丁翊庭、 405 丁翊菲 榮獲 國小女子組團體形 第五名",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1fa35cc86f3bd56be606ba?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-14",
+   "postedAt": "2026-12-14T08:05:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "fp": "10ic8uj",
+   "ai": {
+    "summary": "空手道隊 榮獲 國小男子組總錦標 第一名、國小女子組總錦標 第一名 甲組 303 林筠恩 榮獲 國小女子甲組個人對打三年…",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1f77d3294430cc642c19c8",
+   "source": "school",
+   "unit": "教務處",
+   "title": "賀!!本校珍愛演戲劇社參加115學年度學生創意戲劇比賽成績優異!!",
+   "text": "賀！東門國小珍愛演戲劇社參加115學年度學生創意戲劇比賽 舞台劇類國小組西區優等第一名 ，取得全國決賽資格！ \n 這是對大家的熱情與創意最佳肯定。 \n 感謝瑪莉老師、蠻頭老師及大樹老師指導、家長全力支援、師長們的鼓勵及團員們的努力！ \n 我們未來將繼續在舞台上閃耀，創造更多精彩的演出 ！ \n 也歡迎有興趣的同學快來加入劇團的行列喔！ \n 聯絡人：設備組長分機15",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1f77d3294430cc642c19c8?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-14",
+   "postedAt": "2026-12-14T04:58:00.000Z",
+   "expires": "2027-01-13",
+   "pinned": true,
+   "fp": "1xvgehu",
+   "ai": {
+    "summary": "賀！東門國小珍愛演戲劇社參加115學年度學生創意戲劇比賽 舞台劇類國小組西區優等第一名 ，取得全國決賽資格！ 這是對大家…",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1f73a9e115d2c945e7e584",
+   "source": "school",
+   "unit": "學務處",
+   "title": "「臺北市校園疑似食品中毒事件緊急應變及處理標準作業流程」及「臺北市各級學校疑似食品中毒事件處理流程」",
+   "text": "為精進臺北市校園食安事件通報認定機制、明確分級停餐範圍及跨校聯防分工，特修訂「臺北市校園疑似食品中毒事件緊急應變及處理標準作業流程標準作業流程」及「臺北市各級學校疑似食品中毒事件處理流程」。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1f73a9e115d2c945e7e584?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "臺北市各級學校疑似食品中毒事件處理流程.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797223302005fOTo6au9.pdf"
+    },
+    {
+     "name": "臺北市校園疑似食品中毒事件緊急應變及處理標準作業流程.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797223302036yPSDHWza.pdf"
+    }
+   ],
+   "posted": "2026-12-14",
+   "postedAt": "2026-12-14T04:37:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "j74x9a",
+   "ai": {
+    "summary": "為精進臺北市校園食安事件通報認定機制、明確分級停餐範圍及跨校聯防分工，特修訂「臺北市校園疑似食品中毒事件緊急應變及處理標…",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": true,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1c07bff67b650a7a50bb27",
+   "source": "school",
+   "unit": "學務處",
+   "title": "營養午餐事件說明1151211",
+   "text": "敬愛的家長，您好：\n 本校向來高度重視學生的食品安全與飲食健康，針對十一月份新北食品發生的環境衛生事件，本校秉持嚴格把關的原則，已要求廠商全面檢討並提升衛生標準；校方亦將加強稽核，全力守護學童的飲食安全。\n 附上新北食品提供之相關檢驗資料，敬請參閱。\n 讓我們一起守護孩子的健康與安全，感謝您的支持與配合！\n 臺北市東門國小 謹啟 115.12.11",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1c07bff67b650a7a50bb27?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "新北食品廠區環境衛生事件說明暨改善聲明書1151211.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796999062921Gisw2UXY.pdf"
+    },
+    {
+     "name": "新北食品_廠區衛生事件說明 pdf.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17969990624819xTLNpCu.pdf"
+    }
+   ],
+   "posted": "2026-12-11",
+   "postedAt": "2026-12-11T14:18:00.000Z",
+   "expires": "2027-01-10",
+   "pinned": true,
+   "fp": "1knbxqz",
+   "ai": {
+    "summary": "敬愛的家長，您好： 本校向來高度重視學生的食品安全與飲食健康，針對十一月份新北食品發生的環境衛生事件，本校秉持嚴格把關的…",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1b9a4319ffd5eefda16fcc",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "賀！本校射箭隊參加臺北市115學年度教育盃國小射箭錦標賽榮獲國小男子團體組冠軍、國小女子團體組冠軍及10金1銀！感謝射箭教練辛苦指導！",
+   "text": "射箭隊 榮獲 國小男子團體組 冠軍、國小女子團體組 冠軍 \n 510 陳姸希 榮獲 國小五年級個人女子組 第一名 \n 601 李振赫 榮獲 國小六年級個人男子組 第一名 \n 606 李知芸 榮獲 國小六年級個人女子組 第二名 \n 510 陳姸均 榮獲 國小五年級個人女子組 第四名 \n 606 謝家葳 榮獲 國小六年級個人女子組 第四名 \n 609 鄭至詠 榮獲 國小六年級個人男子組 第四名 \n 607 蔡沛霓 榮獲 國小六年級個人女子組 第六名 \n 602 賴亮衡 榮獲 國小六年級個人男子組 第七名 \n 504 陳奕均 榮獲 國小五年級個人男子組 第八名 \n 609 鄭至詠、 601 李振赫、 602 賴亮衡、 504 陳奕均 榮獲 國小男子團體組 第一名 \n 606 謝家葳、 606 李知芸、 510 陳姸希、 607 蔡沛霓 榮獲 國小女子團體組 第一名",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1b9a4319ffd5eefda16fcc?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-11",
+   "postedAt": "2026-12-11T06:36:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "1tngwb4",
+   "ai": {
+    "summary": "射箭隊 榮獲 國小男子團體組 冠軍、國小女子團體組 冠軍 510 陳姸希 榮獲 國小五年級個人女子組 第一名 601 李…",
     "category": "榮譽",
     "audience": "parent",
     "grades": [
@@ -144,26 +696,21 @@
    }
   },
   {
-   "id": "school:6b17a0b341a15d8bd92d9a9f",
+   "id": "school:6b1b99f5c45f4aeca86e1c6a",
    "source": "school",
-   "unit": "學務處",
-   "title": "臺北市校園午餐學生不適快篩雙軌檢驗經費補助方案",
-   "text": "二、方案適用對象及申請方式說明如下：(一)適用對象：就讀本市公私立高級中等以下學校學生，於學校食用營養午餐後，出現發燒、腹瀉、嘔吐等疑似食物中毒或食品安全相關不適症狀，經醫師診斷建議進行篩檢並完成檢驗者。(二)申請方式：由家長或學生檢具就醫收據（載明項目）或診斷證明為憑，於就診後7日內提交學校申請補助，單一事件中每案每人最高補助新臺幣2,000元（覈實支應）。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17a0b341a15d8bd92d9a9f?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "校園午餐學生不適快篩雙軌檢驗經費補助項目與金額.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1796710568512rmwqz8Uw.pdf"
-    }
-   ],
-   "posted": "2026-12-08",
-   "postedAt": "2026-12-08T06:13:00.000Z",
+   "unit": "學務處 體育組",
+   "title": "賀！本校直排輪校隊參加臺北市115學年度教育盃中小學滑輪溜冰錦標賽榮獲國小男女自由式輪滑溜冰組第一名及4金1銀2銅！感謝直排輪教練辛苦指導！",
+   "text": "直排輪隊 榮獲 國小男女自由式輪滑溜冰組 第一名 \n 401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名 \n 601 沈昕辰 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第一名 \n 309 廖俞安 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第二名 \n 409 許奕品 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第三名 \n 604 周福興 榮獲 自由式輪滑類國小男生高年級組單人花式繞樁 第三名 \n 510 唐巧凌 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第六名 \n 201 吳淮安 榮獲 自由式輪滑類國小男生低年級組前溜雙足 S 型 第六名 \n 306 杜映 榮獲 自由式輪滑類國小男生中年級組前溜雙足 S 型 第六名 \n 509 王婕恩 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第七名 \n 103 李天樂 榮獲 自由式輪滑類國小女生低年級組前溜雙足 S 型 第八名 \n 610 龔宥威 榮獲 自由式輪滑類國小男生高年級組前溜雙足 S 型 第八名 \n 510 唐巧凌、 309 廖俞安 榮獲 自由式輪滑類國小組雙人花式繞樁第一名",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1b99f5c45f4aeca86e1c6a?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-11",
+   "postedAt": "2026-12-11T06:35:00.000Z",
    "expires": null,
    "pinned": false,
-   "fp": "1qu3l3e",
+   "fp": "1js95b8",
    "ai": {
-    "summary": "方案適用對象及申請方式適用對象：就讀本市公私立高級中等以下學校學生，於學校食用營養午餐後，出現發燒、腹瀉、嘔吐等疑似食物…",
-    "category": "報名",
+    "summary": "直排輪隊 榮獲 國小男女自由式輪滑溜冰組 第一名 401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名…",
+    "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
@@ -172,96 +719,27 @@
    }
   },
   {
-   "id": "school:6b17705f7ae54582cc533cdf",
+   "id": "school:6b1a550d3c4cf425f50d7eaa",
    "source": "school",
-   "unit": "教務處",
-   "title": "「兒童深耕閱讀教育網」115年第12期專題任務主題 為「免費神裝的誘惑:你能破解網路陷阱嗎？」",
-   "text": "115年第12期專題任務主題為「免費神裝的誘惑:你能破解 網路陷阱嗎？」，請鼓勵學生踴躍上網參加，作答日期為 115年12月1日至115年12月31日止。活動網址: http://reading.tp.edu.tw/",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17705f7ae54582cc533cdf?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-08",
-   "postedAt": "2026-12-08T02:49:00.000Z",
-   "expires": "2027-01-07",
-   "pinned": false,
-   "fp": "7633mi",
-   "ai": {
-    "summary": "115年第12期專題任務主題為「免費神裝的誘惑:你能破解 網路陷阱嗎？」，請鼓勵學生踴躍上網參加，作答日期為 115年1…",
-    "category": "活動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": "2026-12-31",
-    "urgent": false,
-    "by": "rule"
-   }
-  },
-  {
-   "id": "school:6b177017fdc71382801de94d",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度第2學期美 感智能閱讀－安妮新聞種子教師招募計畫",
-   "text": "(一)有意願於115學年度第2學期使用美感智能閱讀刊物《安 妮新聞》報紙於課堂中的國小、國中及高中職教師均可 報名參與。 (二)報名時間：115年12月7日（星期一）起至116年1月13日 （星期三）止。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b177017fdc71382801de94d?vector=private&static=false",
+   "unit": "學務處",
+   "title": "學生外出單",
+   "text": "如附件",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1a550d3c4cf425f50d7eaa?vector=private&static=false",
    "attachments": [
     {
-     "name": "計畫.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1796697484080rbqVSZmw.pdf"
+     "name": "東門國小外出單 (1).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796887815508PBGkhqXJ.pdf"
     }
    ],
-   "posted": "2026-12-08",
-   "postedAt": "2026-12-08T02:34:00.000Z",
-   "expires": "2027-01-07",
+   "posted": "2026-12-10",
+   "postedAt": "2026-12-10T07:26:00.000Z",
+   "expires": null,
    "pinned": false,
-   "fp": "m6nufp",
+   "fp": "10ktyd7",
    "ai": {
-    "summary": "有意願於115學年度第2學期使用美感智能閱讀刊物《安 妮新聞》報紙於課堂中的國小、國中及高中職教師均可 報名參與。 報名…",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [],
-    "deadline": "2027-01-13",
-    "urgent": false,
-    "by": "rule"
-   }
-  },
-  {
-   "id": "school:6b17683f39f681812557b874",
-   "source": "school",
-   "unit": "輔導室",
-   "title": "三和國中「116學年度藝才音樂班招生說明會」",
-   "text": "一、旨揭說明會資訊如下： (一)時間：115年12月19日星期六下午14:00。 (二)地點：三和國中音樂廳地下室 (四)報名方式：使用goole表單報名，線上報名時間自即日起 至115年12月18日(星期五)下午16:00止。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17683f39f681812557b874?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-08",
-   "postedAt": "2026-12-08T02:13:00.000Z",
-   "expires": "2027-01-07",
-   "pinned": false,
-   "fp": "1qd94lg",
-   "ai": {
-    "summary": "說明會資訊如下： 時間：115年12月19日星期六下午14:00。 地點：三和國中音樂廳地下室 報名方式：使用goole…",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": "2026-12-18",
-    "urgent": false,
-    "by": "rule"
-   }
-  },
-  {
-   "id": "school:6b17633edbbee078b7458ba6",
-   "source": "school",
-   "unit": "輔導室",
-   "title": "桂冠2026創新線上小聚-SEL教學不卡關！如何從概念設計走向課堂實踐",
-   "text": "當 SEL越來越受到重視，許多一線教師與教育工作者在課堂上 也有了明確的需求與課題。特別邀請第一線教師分享經驗。●時間：2027/1/23(六) 10:00~12:00 ●形式：線上zoom",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17633edbbee078b7458ba6?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-08",
-   "postedAt": "2026-12-08T01:51:00.000Z",
-   "expires": "2027-01-07",
-   "pinned": false,
-   "fp": "hb8ba7",
-   "ai": {
-    "summary": "當 SEL越來越受到重視，許多一線教師與教育工作者在課堂上 也有了明確的需求與課題。特別邀請第一線教師分享經驗。●時間：…",
+    "summary": "如附件",
     "category": "資訊",
-    "audience": "staff",
+    "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
@@ -269,29 +747,133 @@
    }
   },
   {
-   "id": "school:6b1760dcdbbee078b744c7dc",
+   "id": "school:6b19f72e9c387a128ead9757",
    "source": "school",
-   "unit": "輔導室",
-   "title": "116年度教師心靈活水（第1-2期）工作坊實施計畫",
-   "text": "請詳見附件",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1760dcdbbee078b744c7dc?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "01.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1796694227139Pas3VlKi.pdf"
-    }
-   ],
-   "posted": "2026-12-08",
-   "postedAt": "2026-12-08T01:41:00.000Z",
-   "expires": "2027-01-07",
+   "unit": "學務處",
+   "title": "營養午餐事件說明1151210",
+   "text": "親愛的家長您好：\n 有關昨日媒體報導本校營養午餐供餐廠商「新北食品」涉及製餐環境及病媒防治等衛生安全疑慮一事，學校高度重視，也充分理解家長的關心與擔憂。\n依據臺北市教育局目前公布的資訊，11月17日他校訪廠發現相關缺失後，教育局已啟動專案查核，受影響食材已全數報廢，並要求廠商加強庫房管理及病媒防治措施。新北市衛生局亦已進行稽查，要求廠商限期改善。\n 為確保本校學生用餐安全，學校將積極採取以下措施：\n 一、要求供餐廠商提出完整事件說明、食材流向及改善佐證資料。\n二、主動聯繫教育局“食安辦、營養辦及衛生局”，掌握相關稽查、改善及複查結果。\n三、加強每日午餐食材及餐點衛生安全查驗，並規劃無預警訪廠。\n四、由午餐供應委員會代表共同檢視廠商改善情形，依契約規定及主管機關查核結果，審慎評估後續供餐安排。\n孩子的健康與安全是學校最優先的考量，食品安全更是不能妥協的原則。學校將以積極態度處理。\n感謝家長的關心，讓我們一起為孩子的健康與用餐安全把關。\n 臺北市東門國小 敬啟 115年12月10日",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b19f72e9c387a128ead9757?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-10",
+   "postedAt": "2026-12-10T00:44:00.000Z",
+   "expires": "2027-01-09",
    "pinned": false,
-   "fp": "gk77nm",
+   "fp": "1gpm9lg",
    "ai": {
-    "summary": "請詳見附件",
-    "category": "行政",
-    "audience": "staff",
+    "summary": "親愛的家長您好： 有關昨日媒體報導本校營養午餐供餐廠商「新北食品」涉及製餐環境及病媒防治等衛生安全疑慮一事，學校高度重視…",
+    "category": "資訊",
+    "audience": "parent",
     "grades": [],
     "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1925e4d27196e79874d4b7",
+   "source": "school",
+   "unit": "學務處",
+   "title": "轉知 教育部國民及學前教育署115學年度北區視力保健觀摩活動",
+   "text": "一、國教署為透過觀摩學校視力保健推動成果及實務經驗分享，促進跨縣市及跨校交流學習，特辦理旨揭觀摩活動，相關資訊如下：\n (一)時間：115年12月24日（星期四）上午9時至12時10分。\n (二)地點：新北市樹林區山佳國民小學（新北市樹林區中山路三段5號）。\n (三)參加對象：縣市政府教育局（處）視力保健業務承辦人員、縣市視力保健議題中心學校及夥伴學校相關人員及其他對視力保健議題有興趣之學校人員。\n (四)報名方式：自即日起至115年12月19日（星期六）止，採線上報名，報名網址：https://forms.gle/kLKYAy8ZU6js6j9n7。\n 二、檢附115學年度北區視力保健觀摩活動實施計畫1份，倘有相關問題，請逕洽國立中山大學視力保健計畫辦公室研究助理賴宛昀小姐，聯絡電話：（07）525-1566或（07）525-2000轉5878；電子郵箱：eyecare1150901@gmail.com",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1925e4d27196e79874d4b7?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115學年度北區視力保健觀摩活動實施計畫.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796810153852AIZPyane.pdf"
+    }
+   ],
+   "posted": "2026-12-09",
+   "postedAt": "2026-12-09T09:52:00.000Z",
+   "expires": "2027-01-30",
+   "pinned": false,
+   "fp": "1upungz",
+   "ai": {
+    "summary": "國教署為透過觀摩學校視力保健推動成果及實務經驗分享，促進跨縣市及跨校交流學習，特辦理觀摩活動， 時間：115年12月24…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-19",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1921faa8dbe6e4ec439ad4",
+   "source": "school",
+   "unit": "學務處",
+   "title": "轉知 臺北市立聯合醫院116年「臺北市國小學童氣喘高危險群過敏原篩檢與追蹤計畫」",
+   "text": "一、臺北市聯醫為及早篩出氣喘高危險群學童，即時提供轉介服務及適當的衛教資訊，辦理116年「臺北市國小學童氣喘高危險群過敏原篩檢與追蹤計畫」提供前述高危險群過敏原血液檢測、衛教說明與追蹤等服務。\n 二、計畫說明如下：\n (一)請學校協助發放轉交一年級學童家長，並於116年1月24日前於線上表單填寫電子同意書及電子初篩問卷。\n (二)聯醫將依據問卷結果篩選「氣喘高危險群學童」，並免費提供過敏原血液檢測，前述檢驗相關表單將以掛號郵件寄送至問卷所填之地址。\n (三)過敏原血液檢測結果為陽性者，由聯醫提供免費評估、診斷及衛教（本案補助單次掛號及診察費）；若確定診斷為氣喘的兒童，將由計畫個管師提供氣喘學童個案追蹤關懷及個別化照護服務。\n 三、倘有相關問題請逕洽家長通知單上聯絡窗口。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1921faa8dbe6e4ec439ad4?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "臺北市立聯合醫院116年「臺北市國小學童氣喘高危險群過敏原篩檢與追蹤計畫」家長通知單.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17968091320155HhmsZOe.pdf"
+    }
+   ],
+   "posted": "2026-12-09",
+   "postedAt": "2026-12-09T09:35:00.000Z",
+   "expires": "2027-03-31",
+   "pinned": false,
+   "fp": "10gq0nd",
+   "ai": {
+    "summary": "臺北市聯醫為及早篩出氣喘高危險群學童，即時提供轉介服務及適當的衛教資訊，辦理116年「臺北市國小學童氣喘高危險群過敏原篩…",
+    "category": "回條",
+    "audience": "parent",
+    "grades": [
+     1
+    ],
+    "deadline": "2027-01-24",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b19017ceac3badd3e6e9680",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "賀！本校直排輪校隊參加臺北市115學年度教育盃中小學滑輪錦標賽榮獲4金1銀2銅！感謝直排輪教練辛苦指導！",
+   "text": "401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名 \n 601 沈昕辰 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第一名 \n 309 廖俞安 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第二名 \n 409 許奕品 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第三名 \n 604 周福興 榮獲 自由式輪滑類國小男生高年級組單人花式繞樁 第三名 \n 510 唐巧凌 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第六名 \n 201 吳淮安 榮獲 自由式輪滑類國小男生低年級組前溜雙足 S 型 第六名 \n 306 杜映 榮獲 自由式輪滑類國小男生中年級組前溜雙足 S 型 第六名 \n 103 李天樂 榮獲 自由式輪滑類國小女生低年級組前溜雙足 S 型 第八名 \n 610 龔宥威 榮獲 自由式輪滑類國小男生高年級組前溜雙足 S 型 第八名 \n 510 唐巧凌、 309 廖俞安 榮獲 自由式輪滑類國小組雙人花式繞樁第一名",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b19017ceac3badd3e6e9680?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-09",
+   "postedAt": "2026-12-09T07:20:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "my2hhx",
+   "ai": {
+    "summary": "401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名 601 沈昕辰 榮獲 自由式輪滑類國小女生高年級…",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b18d06ece2174d05ec40ab3",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115年度「臺北市AI親子共學嘉年華」",
+   "text": "主軸：AI時代的親子共學——從理解、體驗到陪伴 \n 您是否也想了解如何陪伴孩子善用AI學習？歡迎臺北市公私立各級學校的家長與學生一同參加！\n 活動資訊\n 項目 內容 日期 115年12月19日（星期六） 時間 9時45分至13時（9時15分開放入場報到） 地點 蓬萊國民小學 5樓演藝廳、英語情境中心 地址 臺北市大同區（請由 太原路校門 進出） 對象 臺北市公私立高級中等以下各級學校之家長、學生 名額 80組親子（另設候補約10組） \n 報名方式\n 報名時間： 即日起至**115年12月15日（星期二）**止\n 報名管道： 至「 臺北酷課雲 」或「 酷課APP 」線上報名\n 錄取公告： 預計115年12月16日（星期三）公告於臺北酷課雲「最新消息」，並以電子郵件通知錄取者\n 小提醒： 報名人數額滿為止，建議盡早報名！\n 活動特色\n 本次活動採「 先分流、再合流 」共學設計，家長與學生同步進行不同活動，最後一起合體：\n 1. 分流階段（10:00–11:00）\n 【家長論壇】「看懂AI：回應家長的焦慮，四個面向一起談」 \n 家長最常擔心什麼？這些擔心有多少是真的？\n 學生用AI寫作業，算不算作弊？\n 家長可以怎麼陪著使用，而不是禁止？\n 聽完今天，回家可以先做的一件事是什麼？\n 【學生闖關】三大體驗攤位 \n 酷AI & CooC+ — 個人專屬數位助教互動體驗\n AI素養與倫理 — 科技倫理與資訊判讀闖關\n Active AI — 「問AI」對話式引導體驗\n 2.合流階段（11:10–12:00）\n 【親子微課程】 \n 臺北酷課雲／酷AI應用體驗\n Active AI親子故事創作\n 共同制定「回家的約定」\n 完成護照集章、領取結業證書及抽獎\n 3.自由參加（12:10–13:00）\n 數位學習資源展示與體驗： 現場由專人講解酷課雲及均一數位學習平臺\n 參加须知\n 帳號準備： 請事先準備「臺北市校園單一身分驗證服務」之家長與學生帳號密碼（可洽所屬學校資訊組確認）。\n 進出動線： 當日請由 太原路校門 進出，依工作人員引導前往5樓指定場域，請勿於校園其他區域逗留。\n 結業證書： 參與學生完成「AI親子護照」集章（闖關攤位＋親子微課程）即可領取正式結業證書。\n 抽獎說明： 限本人或同組家長於現場領取，唱名未到者視同放棄。\n 聯絡窗口\n 臺北市數位學習教育中心 \n 聯絡人 電話 電子信箱 吳孟倫老師 (02)2556-9835 分機580轉13 menglun0502@gs.tp.edu.tw 許雅涵臨僱管理師 (02)2556-9835 分機580轉26 angel94312@cooc.tp.edu.tw \n 主辦單位： 臺北市政府教育局\n 承辦單位： 臺北市數位學習教育中心、蓬萊國民小學\n 協辦單位： 財團法人均一平台教育基金會",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b18d06ece2174d05ec40ab3?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115年度「臺北市AI親子共學嘉年華」實施計畫.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796788404494ELMMooEW.pdf"
+    }
+   ],
+   "posted": "2026-12-09",
+   "postedAt": "2026-12-09T03:50:00.000Z",
+   "expires": "2027-01-08",
+   "pinned": false,
+   "fp": "gis4as",
+   "ai": {
+    "summary": "主軸：AI時代的親子共學——從理解、體驗到陪伴 您是否也想了解如何陪伴孩子善用AI學習？歡迎臺北市公私立各級學校的家長與…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-15",
     "urgent": false,
     "by": "rule"
    }
@@ -317,29 +899,6 @@
     ],
     "deadline": "2026-12-11",
     "urgent": false
-   }
-  },
-  {
-   "id": "school:6b124218d087615f02aeb931",
-   "source": "school",
-   "unit": "學務處",
-   "title": "田徑隊參加115年臺北市國小西區運動會勇奪 12金、4銀、1銅",
-   "text": "東門國小田徑隊在「臺北市國小分區運動會（西區田徑賽）」再創巔峰！最終勇奪 12金、4銀、1銅的亮眼佳績，一舉包辦多項團體大獎：男生甲組田徑總錦標 總冠軍。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b124218d087615f02aeb931?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-04",
-   "postedAt": "2026-12-04T04:28:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "1ire2eu",
-   "ai": {
-    "summary": "東門國小田徑隊在「臺北市國小分區運動會（西區田徑賽）」再創巔峰！最終勇奪 12金、4銀、1銅的亮眼佳績，一舉包辦多項團體…",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule"
    }
   },
   {
@@ -376,7 +935,9 @@
    "text": "愛心捐款芳名錄 \n 114-2學年度捐款 (自2026/1/1至2026/5/5止)",
    "url": "https://uschoolnet.ai/pa/3?tab=posts",
    "attachments": [],
-   "images": [],
+   "images": [
+    "https://uschoolnet.ai/api/storage/objects/uploads/0da93053-f6e7-460e-b54c-e0c5309b180d"
+   ],
    "posted": "2026-11-02",
    "postedAt": "2026-11-02T08:30:00.000Z",
    "expires": null,

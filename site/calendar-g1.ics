@@ -8,53 +8,116 @@ X-WR-TIMEZONE:Asia/Taipei
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:school:6b17705f7ae54582cc533cdf@dongmen-info
-DTSTAMP:20261216T161020Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:【截止】「兒童深耕閱讀教育網」115年第12期專題
- 任務主題 為「免費神裝的誘惑:你能破解網路陷阱嗎？」
-DESCRIPTION:115年第12期專題任務主題為「免費神裝的誘惑:你
- 能破解 網路陷阱嗎？」，請鼓勵學生踴躍上網參加，作
- 答日期為 115年1…\n原文：https://www.tmps.tp.edu.tw/nss/main/free
- ze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17705f7ae54582cc533cdf?vector=pr
- ivate&static=false
+UID:school:6b21fef931b2355e9318ecc8@dongmen-info
+DTSTAMP:20261216T161117Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:【截止】115學年度「聲聲不息母語情—親子說故事
+ 」徵件活動
+DESCRIPTION:依據教育部高級中等以下學校及幼兒園推動臺灣
+ 母語日活 動實施要點及本市國民小學推動臺灣母語日及
+ 世界母語日 暨本土語文績優學…\n原文：https://www.tmps.tp.
+ edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21fef931b235
+ 5e9318ecc8?vector=private&static=false
 URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
- HGsx3849/6b17705f7ae54582cc533cdf?vector=private&static=false
+ HGsx3849/6b21fef931b2355e9318ecc8?vector=private&static=false
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天截止：「兒童深耕閱讀教育網」115年第12期
- 專題任務主題 為「免費神裝的誘惑:你能破解網路陷阱嗎
- ？」
+DESCRIPTION:明天截止：115學年度「聲聲不息母語情—親子說
+ 故事」徵件活動
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:school:6b17683f39f681812557b874@dongmen-info
-DTSTAMP:20261216T161020Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:【截止】三和國中「116學年度藝才音樂班招生說明
- 會」
-DESCRIPTION:說明會資訊如下： 時間：115年12月19日星期六下
- 午14:00。 地點：三和國中音樂廳地下室 報名方式：使用g
- oole…\n原文：https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef375
- 31ea27bf1b0/7qiHGsx3849/6b17683f39f681812557b874?vector=private&static=fal
- se
+UID:school:6b21f0b7cc3f4c60e75960d2@dongmen-info
+DTSTAMP:20261216T161117Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:【截止】116年度中正區參與式預算提案說明會暨住
+ 民大會，歡迎符合報名資格者參加及提案。
+DESCRIPTION:116年度中正區參與式預算提案說明會暨住民大會
+ 場次資訊如下： 時間：116年1月5日19:00-21:00 地點：臺北
+ 市…\n原文：https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef3753
+ 1ea27bf1b0/7qiHGsx3849/6b21f0b7cc3f4c60e75960d2?vector=private&static=fals
+ e
 URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
- HGsx3849/6b17683f39f681812557b874?vector=private&static=false
+ HGsx3849/6b21f0b7cc3f4c60e75960d2?vector=private&static=false
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天截止：三和國中「116學年度藝才音樂班招生
- 說明會」
+DESCRIPTION:明天截止：116年度中正區參與式預算提案說明會
+ 暨住民大會，歡迎符合報名資格者參加及提案。
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:school:6b1925e4d27196e79874d4b7@dongmen-info
+DTSTAMP:20261216T161117Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:【截止】轉知 教育部國民及學前教育署115學年度北
+ 區視力保健觀摩活動
+DESCRIPTION:國教署為透過觀摩學校視力保健推動成果及實務
+ 經驗分享，促進跨縣市及跨校交流學習，特辦理觀摩活
+ 動， 時間：115年12月24…\n原文：https://www.tmps.tp.edu.tw/nss/
+ main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1925e4d27196e79874d4b7?
+ vector=private&static=false
+URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
+ HGsx3849/6b1925e4d27196e79874d4b7?vector=private&static=false
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:明天截止：轉知 教育部國民及學前教育署115學
+ 年度北區視力保健觀摩活動
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:school:6b1921faa8dbe6e4ec439ad4@dongmen-info
+DTSTAMP:20261216T161117Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:【截止】轉知 臺北市立聯合醫院116年「臺北市國小
+ 學童氣喘高危險群過敏原篩檢與追蹤計畫」
+DESCRIPTION:臺北市聯醫為及早篩出氣喘高危險群學童，即時
+ 提供轉介服務及適當的衛教資訊，辦理116年「臺北市國
+ 小學童氣喘高危險群過敏原篩…\n原文：https://www.tmps.tp.e
+ du.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1921faa8dbe6e
+ 4ec439ad4?vector=private&static=false
+URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
+ HGsx3849/6b1921faa8dbe6e4ec439ad4?vector=private&static=false
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:明天截止：轉知 臺北市立聯合醫院116年「臺北
+ 市國小學童氣喘高危險群過敏原篩檢與追蹤計畫」
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:school:6b18d06ece2174d05ec40ab3@dongmen-info
+DTSTAMP:20261216T161117Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:【截止】115年度「臺北市AI親子共學嘉年華」
+DESCRIPTION:主軸：AI時代的親子共學——從理解、體驗到陪
+ 伴 您是否也想了解如何陪伴孩子善用AI學習？歡迎臺北
+ 市公私立各級學校的家長與…\n原文：https://www.tmps.tp.edu.
+ tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b18d06ece2174d05e
+ c40ab3?vector=private&static=false
+URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
+ HGsx3849/6b18d06ece2174d05ec40ab3?vector=private&static=false
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:明天截止：115年度「臺北市AI親子共學嘉年華」
 TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:manual:example-1@dongmen-info
-DTSTAMP:20261216T161020Z
+DTSTAMP:20261216T161117Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:【截止】（範例）一年級冬季戶外教學費用繳交
