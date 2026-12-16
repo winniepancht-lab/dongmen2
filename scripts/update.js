@@ -11,7 +11,7 @@ import { fetchFB } from './sources/fb.js';
 import { fetchManual } from './sources/manual.js';
 import { analyze, aiEnabled } from './ai.js';
 import { writeCalendars } from './calendar.js';
-import { heuristic } from './heuristics.js';
+import { heuristic, RULE_VERSION } from './heuristics.js';
 
 const FIX = !!process.env.FIXTURES;
 const today = process.env.TODAY || taipeiDate();
@@ -58,7 +58,7 @@ export async function main() {
     if (it.reviewed) return it; // 幹部手動確認過的
     const fp = fingerprint(it.title + '|' + (it.text || ''));
     const old = prevById.get(it.id);
-    const reuse = old && old.fp === fp && old.ai && !(old.ai.by === 'rule' && aiEnabled());
+    const reuse = old && old.fp === fp && old.ai && !(old.ai.by === 'rule' && (aiEnabled() || old.ai.rv !== RULE_VERSION));
     const out = { ...it, fp, ai: reuse ? old.ai : null };
     if (!reuse) queue.push(out);
     return out;

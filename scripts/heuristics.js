@@ -1,6 +1,7 @@
 // 沒有 AI 金鑰、或 AI 失敗時的備案：用規則判斷。也用來檢查 AI 的輸出是否合理。
 import { daysBetween } from './util.js';
 
+export const RULE_VERSION = 2; // 改了規則就加 1，舊資料會用新規則重算
 export const CATEGORIES = ['繳費', '回條', '報名', '活動', '異動', '會議', '榮譽', '行政', '資訊'];
 const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
 
@@ -90,6 +91,7 @@ export function heuristic(item) {
     deadline: guessDeadline(all, item.posted),
     urgent: /(停課|停班|颱風假|食物中毒|緊急)/.test(item.title),
     by: 'rule',
+    rv: RULE_VERSION,
   };
 }
 
