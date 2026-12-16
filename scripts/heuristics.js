@@ -73,13 +73,17 @@ export function guessCategory(title, text) {
 
 export function heuristic(item) {
   const all = item.title + '\n' + (item.text || '');
-  const summary = (item.text || '')
+  let t = (item.text || '')
     .replace(/[（(]?[一二三四五六七八九十]+[、)）]\s*/g, '')
     .replace(/(旨揭|相關資訊如下|說明如下)[:：]?/g, '')
     .replace(/https?:\/\/\S+/g, '')
-    .replace(/\s+/g, ' ').trim().slice(0, 60) || '詳見原文。';
+    .replace(/\s+/g, ' ').trim();
+  if (t.startsWith(item.title)) t = t.slice(item.title.length).replace(/^[！!。，,\s]+/, '');
+  let summary = (t.split(/(?<=[。！？!?])/)[0] || '').trim();
+  if (summary.length > 50) summary = summary.slice(0, 48) + '…';
+  if (summary.length < 6 || /^(相關資訊)?(請)?(詳|參閱|參見|如)(見)?附件/.test(summary)) summary = (item.attachments || []).length ? '詳見原文附件。' : '';
   return {
-    summary: summary.length >= 60 ? summary + '…' : summary,
+    summary,
     category: guessCategory(item.title, item.text || ''),
     audience: guessAudience(all),
     grades: guessGrades(all),

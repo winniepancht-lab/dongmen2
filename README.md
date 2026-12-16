@@ -3,7 +3,7 @@
 自動整理東門國小**學校官網、家長會網站、家長會粉專、幹部轉傳**的公告，讓家長一頁看完「要處理的事」和「最新消息」。
 
 - 每天台北時間 07:05、12:05、18:05 自動更新
-- 0 成本：GitHub Actions ＋ GitHub Pages ＋ GitHub Models（免費 AI，不用申請任何金鑰）
+- 0 成本：GitHub Actions ＋ GitHub Pages，不需要任何金鑰
 - 截止日可以訂閱到手機行事曆，自動提醒
 - 不需要資料庫、不用租主機
 
@@ -18,11 +18,9 @@
 ### 2. 開啟 GitHub Pages
 `Settings` → `Pages` → **Source** 選 `GitHub Actions`。
 
-### 3. AI 整理（不用做任何事）
-程式在 GitHub Actions 裡會用內建的權杖呼叫 **GitHub Models**（GitHub 提供的免費 AI），不用申請金鑰、不用綁卡。
-免費額度約每天 150 次，這個網站一天用不到 50 次。
-
-AI 暫時不能用時（額度用完、服務異常），程式會自動改用規則判斷，網站照常更新，下次再補整理。
+### 3. 公告整理（不用做任何事）
+預設**不需要任何 AI 金鑰**：程式用規則判斷類別、年級、截止日，摘要取公告的第一句。
+想要更好的摘要，可以之後再加 Gemini 金鑰（見下方「AI 的選擇」）。
 
 ### 4. 第一次執行
 `Actions` → 左邊選「更新公告並發佈網站」→ 右邊 `Run workflow`。
@@ -70,9 +68,9 @@ https://<你的 GitHub 帳號>.github.io/dongmen-info/
 ### AI 的選擇
 | 情況 | 做法 |
 |---|---|
-| 預設 | GitHub Models，模型 `openai/gpt-4o-mini`。要換模型就在 `Variables` 新增 `GH_MODEL` |
-| 想改用 Gemini | 在 `Secrets` 新增 `GEMINI_API_KEY`，程式會自動優先用 Gemini |
-| 完全不用 AI | 在 `Variables` 新增 `AI_PROVIDER`，值填 `rule` |
+| 預設 | 規則判斷，不需要金鑰 |
+| 想要 AI 摘要 | 到 Google AI Studio 申請免費金鑰，在 `Secrets` 新增 `GEMINI_API_KEY`，程式會自動改用 Gemini，之前的公告也會補整理 |
+| 試用 GitHub Models | 在 `Variables` 新增 `AI_PROVIDER`＝`github`（2026/12 測試時服務沒有正常回應，不建議） |
 
 ---
 

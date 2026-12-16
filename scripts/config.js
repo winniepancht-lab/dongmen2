@@ -26,9 +26,10 @@ export const config = {
     file: 'data/manual.json',
     sheetCsvUrl: process.env.SHEET_CSV_URL || '',
   },
-  // AI 整理。依序使用：有 GEMINI_API_KEY 用 Gemini；在 GitHub Actions 裡用 GitHub Models（免申請金鑰）；都沒有就用規則判斷
+  // AI 整理：有 GEMINI_API_KEY 就用 Gemini，否則用規則判斷（不需要任何金鑰）。
+  // AI_PROVIDER=github 可試用 GitHub Models（2026/12 測試時服務沒有正常回應，所以預設不開）
   ai: {
-    provider: process.env.AI_PROVIDER || (process.env.GEMINI_API_KEY ? 'gemini' : process.env.GITHUB_TOKEN ? 'github' : 'rule'),
+    provider: process.env.AI_PROVIDER || (process.env.GEMINI_API_KEY ? 'gemini' : 'rule'),
     key: process.env.GEMINI_API_KEY || '',
     model: process.env.GEMINI_MODEL || 'gemini-flash-latest',
     githubToken: process.env.GITHUB_TOKEN || '',
