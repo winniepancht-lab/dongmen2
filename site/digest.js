@@ -1,0 +1,54 @@
+(function () {
+  const { taipeiToday, days, md, gradeText, store, load, mine } = window.DM;
+  const $ = (id) => document.getElementById(id);
+  const today = taipeiToday();
+  let grade = store('digestGrade') || 0;
+  let data = null;
+  const site = location.href.replace(/digest\.html.*$/, '');
+
+  function build() {
+    const grades = grade ? [grade] : [];
+    const items = data.items.filter((it) => it.ai && it.ai.audience !== 'staff' && mine(it, grades));
+    const todo = items.filter((it) => it.ai.deadline && days(today, it.ai.deadline) >= 0 && days(today, it.ai.deadline) <= 14)
+      .sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
+    const news = items.filter((it) => !(it.ai.deadline && days(today, it.ai.deadline) >= 0) && days(it.posted, today) <= 7);
+    const L = [];
+    L.push('📮 東門資訊站｜' + md(today) + ' 每週摘要' + (grade ? '（' + gradeText([grade]) + '）' : ''));
+    L.push('');
+    L.push('⏰ 兩週內要處理');
+    if (!todo.length) L.push('・目前沒有');
+    todo.forEach((it) => L.push('・' + md(it.ai.deadline) + ' 截止｜' + it.title + (it.ai.grades.length ? '（' + gradeText(it.ai.grades) + '）' : '')));
+    L.push('');
+    L.push('📢 這週新消息');
+    if (!news.length) L.push('・這週沒有新消息');
+    news.slice(0, 8).forEach((it) => L.push('・' + it.title + (it.ai.summary && it.ai.by !== 'rule' && it.ai.summary.length <= 45 ? '：' + it.ai.summary : '')));
+    if (news.length > 8) L.push('・…還有 ' + (news.length - 8) + ' 則');
+    L.push('');
+    L.push('完整內容與原文連結 👉 ' + site);
+    L.push('（摘要由 AI 整理，請以原文為準）');
+    $('out').value = L.join('\n');
+    sync();
+  }
+
+  function sync() { $('share').href = 'https://line.me/R/share?text=' + encodeURIComponent($('out').value); }
+
+  function chips() {
+    const box = $('gradeChips');
+    box.replaceChildren();
+    ['全校', '一年級', '二年級', '三年級', '四年級', '五年級', '六年級'].forEach((label, v) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = label;
+      b.setAttribute('aria-pressed', String(v === grade));
+      b.onclick = () => { grade = v; store('digestGrade', v); chips(); build(); };
+      box.append(b);
+    });
+  }
+
+  $('out').addEventListener('input', sync);
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('out').value); $('msg').textContent = '已複製，可以貼到班群了'; }
+    catch (e) { $('out').select(); $('msg').textContent = '請長按文字框選取後複製'; }
+  };
+  chips();
+  load().then((d) => { data = d; build(); }).catch(() => { $('msg').textContent = '資料讀取失敗'; });
+})();

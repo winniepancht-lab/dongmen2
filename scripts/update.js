@@ -1,0 +1,115 @@
+// 主程式：抓取所有來源 → 只把新的或有改過的公告交給 AI → 合併 → 寫出網站資料
+// 用法：node scripts/update.js       （正式抓取）
+//       FIXTURES=1 node scripts/update.js （用 test/fixtures 的範例資料，不連網）
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { dirname } from 'node:path';
+import { config } from './config.js';
+import { fingerprint, sleep, taipeiDate, daysBetween } from './util.js';
+import { fetchSchool } from './sources/school.js';
+import { fetchPA } from './sources/pa.js';
+import { fetchFB } from './sources/fb.js';
+import { fetchManual } from './sources/manual.js';
+import { analyze, aiEnabled } from './ai.js';
+import { writeCalendars } from './calendar.js';
+import { heuristic } from './heuristics.js';
+
+const FIX = !!process.env.FIXTURES;
+const today = process.env.TODAY || taipeiDate();
+
+async function readJson(path, fallback) {
+  try { return JSON.parse(await readFile(path, 'utf8')); } catch { return fallback; }
+}
+
+const SOURCES = [
+  { key: 'school', name: '學校官網', run: fetchSchool },
+  { key: 'pa', name: '家長會網站', run: fetchPA },
+  { key: 'fb', name: '家長會粉專', run: fetchFB },
+  { key: 'manual', name: '幹部轉傳', run: fetchManual },
+];
+
+export async function main() {
+  const prev = await readJson(config.output, { items: [] });
+  const prevById = new Map(prev.items.map((it) => [it.id, it]));
+  const status = {};
+  const fetched = [];
+  const failed = new Set();
+
+  for (const s of SOURCES) {
+    try {
+      const fixture = FIX ? await readJson(`test/fixtures/${s.key}.json`, null) : undefined;
+      if (FIX && fixture && s.key === 'pa') fixture.__today = today;
+      const items = FIX && !fixture ? null : await s.run(fixture);
+      if (items === null) { status[s.key] = { name: s.name, state: 'skipped', note: '尚未設定' }; continue; }
+      fetched.push(...items);
+      status[s.key] = { name: s.name, state: 'ok', count: items.length, at: new Date().toISOString() };
+    } catch (e) {
+      failed.add(s.key);
+      status[s.key] = { name: s.name, state: 'error', note: String(e.message || e).slice(0, 200), at: new Date().toISOString() };
+      console.error(`✗ ${s.name} 抓取失敗：`, e.message);
+    }
+  }
+
+  // 抓取失敗的來源，保留上一次的資料，網站不會突然空掉
+  for (const it of prev.items) if (failed.has(it.source)) fetched.push(it);
+
+  // 決定哪些要交給 AI
+  const queue = [];
+  const items = fetched.map((it) => {
+    if (it.reviewed) return it; // 幹部手動確認過的
+    const fp = fingerprint(it.title + '|' + (it.text || ''));
+    const old = prevById.get(it.id);
+    const reuse = old && old.fp === fp && old.ai && !(old.ai.by === 'rule' && aiEnabled());
+    const out = { ...it, fp, ai: reuse ? old.ai : null };
+    if (!reuse) queue.push(out);
+    return out;
+  });
+
+  // 新的先處理
+  queue.sort((a, b) => (b.postedAt || '').localeCompare(a.postedAt || ''));
+  let aiStopped = !aiEnabled();
+  let done = 0;
+  let fails = 0;
+  for (const it of queue) {
+    if (!aiStopped && done < config.ai.maxPerRun) {
+      try {
+        it.ai = await analyze(it);
+        done++;
+        fails = 0;
+        if (aiEnabled()) await sleep(config.ai.delayMs);
+        continue;
+      } catch (e) {
+        console.error(`AI 整理失敗（${it.title.slice(0, 20)}）：`, e.message);
+        fails++;
+        // 額度用完、權限不足、模型名稱錯誤，或連續失敗 3 次：這次就不再呼叫 AI
+        if ([400, 401, 403, 404, 429].includes(e.status) || fails >= 3) aiStopped = true;
+      }
+    }
+    it.ai = heuristic(it); // 備案；下次執行會再試 AI
+  }
+  status.ai = { name: 'AI 整理', state: aiEnabled() ? (aiStopped && queue.length ? 'partial' : 'ok') : 'skipped', count: done, note: aiEnabled() ? config.ai.provider : '沒有可用的 AI，暫用規則判斷' };
+
+  // 清理：學校已下架的、太舊又沒有未來截止日的
+  const kept = items.filter((it) => {
+    if (it.expires && daysBetween(it.expires, today) > 0) return false;
+    const futureDl = it.ai?.deadline && daysBetween(today, it.ai.deadline) >= 0;
+    return futureDl || daysBetween(it.posted, today) <= config.keepDays;
+  });
+
+  // 去重（同一來源同一 id）
+  const seen = new Set();
+  const final = kept.filter((it) => (seen.has(it.id) ? false : seen.add(it.id)))
+    .sort((a, b) => (b.postedAt || '').localeCompare(a.postedAt || ''));
+
+  await mkdir(dirname(config.output), { recursive: true });
+  await writeFile(config.output, JSON.stringify({ updatedAt: new Date().toISOString(), today, sources: status, items: final }, null, 1));
+
+  await writeCalendars(final, today);
+
+  console.log(`完成：共 ${final.length} 則，AI 整理 ${done} 則`);
+  for (const s of Object.values(status)) console.log(`  ${s.name}：${s.state}${s.count !== undefined ? ' ' + s.count : ''}${s.note ? '（' + s.note + '）' : ''}`);
+  return failed.size ? 2 : 0;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().then((code) => process.exit(code)).catch((e) => { console.error(e); process.exit(1); });
+}

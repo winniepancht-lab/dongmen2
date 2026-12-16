@@ -1,0 +1,444 @@
+{
+ "updatedAt": "2026-12-16T16:09:47.223Z",
+ "today": "2026-12-09",
+ "sources": {
+  "school": {
+   "name": "學校官網",
+   "state": "ok",
+   "count": 11,
+   "at": "2026-12-16T16:09:47.218Z"
+  },
+  "pa": {
+   "name": "家長會網站",
+   "state": "ok",
+   "count": 4,
+   "at": "2026-12-16T16:09:47.219Z"
+  },
+  "fb": {
+   "name": "家長會粉專",
+   "state": "ok",
+   "count": 1,
+   "at": "2026-12-16T16:09:47.220Z"
+  },
+  "manual": {
+   "name": "幹部轉傳",
+   "state": "ok",
+   "count": 1,
+   "at": "2026-12-16T16:09:47.220Z"
+  },
+  "ai": {
+   "name": "AI 整理",
+   "state": "skipped",
+   "count": 0,
+   "note": "沒有可用的 AI，暫用規則判斷"
+  }
+ },
+ "items": [
+  {
+   "id": "school:6b18c6cfafd9d0ce8f9a96fb",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "佛光山台北道場2027彩繪燈籠走秀趣",
+   "text": "相關資訊請參閱附件。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b18c6cfafd9d0ce8f9a96fb?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "佛光山台北道場2027彩繪燈籠走秀趣海報.jpg",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796785867528l2iCit09.jpg"
+    }
+   ],
+   "posted": "2026-12-09",
+   "postedAt": "2026-12-09T03:08:00.000Z",
+   "expires": "2027-01-08",
+   "pinned": false,
+   "fp": "18lcctq",
+   "ai": {
+    "summary": "相關資訊請參閱附件。",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b18af4de1708ec88c107cb2",
+   "source": "school",
+   "unit": "教務處",
+   "title": "116年寒假「臺北市國中小機器人自主學習課程推廣計畫」材料包申請與線上學習資訊",
+   "text": "為配合臺北市 2027 FRC 國際機器人競賽推動與科技教育向下扎根，本市辦理「國中小機器人自主學習課程推廣計畫」。透過免寫程式的「All_car 免螺絲馬達座」自走車動手實作，協助同學認識基礎機電與機器人原理，歡迎有興趣的同學把握寒假期間踴躍參與！一、 計畫資訊承辦單位：臺北市立成德國民中學參加對象：臺北市公私立國民中小學學生實施時間：116 年 1 月至 116 年 2 月（寒假期間推廣）名額限制：限量 1,000 份（由學生線上登記申請，額滿或依審核規則辦理）二、 參與方式與實施內容免費材料包登記索取請有意參與的同學至「酷課 APP」登記免費索取（全市限量 1,000 份），經審核通過後將統一派送至各校發放。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b18af4de1708ec88c107cb2?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-09",
+   "postedAt": "2026-12-09T01:28:00.000Z",
+   "expires": "2027-01-08",
+   "pinned": false,
+   "fp": "17giqkw",
+   "ai": {
+    "summary": "為配合臺北市 2027 FRC 國際機器人競賽推動與科技教育向下扎根，本市辦理「國中小機器人自主學習課程推廣計畫」。透過…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b18a785445539c84e6c1150",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "財團法人伊甸社會福利基金會於116年1月26日至1月29日，辦理「2027伊甸兒童體驗營-暖冬森友會x認識長輩」的營隊活動",
+   "text": "一、活動說明：伊甸兒童體驗營，是以「認識長輩」為主軸的營隊，包含小小志工體驗、劇場課程、科學活動...等豐富的暖冬活動。二、活動招募對象：國小三至六年級學生。三、活動報名時間：即日起至12/21享早鳥優惠，之後則恢復原價。四、活動報名方式：即日起開放營隊報名，可掃描附件一海報上的QRCODE，或點擊報名網站https://pse.is/9v785u。五、聯絡方式聯絡電話：(02）2230-7715 # 6122 戴專員",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b18a785445539c84e6c1150?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "2027伊甸兒童體驗營-暖冬森友會x認識長輩海報.jpg",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796777853755HnDKeqLo.jpg"
+    }
+   ],
+   "posted": "2026-12-09",
+   "postedAt": "2026-12-09T00:56:00.000Z",
+   "expires": "2027-01-08",
+   "pinned": false,
+   "fp": "16mjav7",
+   "ai": {
+    "summary": "活動說明：伊甸兒童體驗營，是以「認識長輩」為主軸的營隊，包含小小志工體驗、劇場課程、科學活動...等豐富的暖冬活動。活動…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "deadline": "2026-12-21",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b17d7836348de986750d54f",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "恭喜本校合唱團參加臺北市115學年度師生本土語及新住民語歌謠比賽榮獲佳績！",
+   "text": "恭喜本校合唱團參加臺北市115學年度師生本土語及新住民語歌謠比賽榮獲佳績！掌聲鼓勵鼓勵！※五年級合唱團參加臺北市115學年度師生本土語及新住民語歌謠比賽，榮獲國小組「臺灣原住民族語言語系類」西區優等。※五、六年級合唱團榮獲國小組「東南亞語系類」西區優等第2名。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17d7836348de986750d54f?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T10:08:00.000Z",
+   "expires": "2027-01-07",
+   "pinned": true,
+   "fp": "19sqadc",
+   "ai": {
+    "summary": "恭喜本校合唱團參加臺北市115學年度師生本土語及新住民語歌謠比賽榮獲佳績！掌聲鼓勵鼓勵！※五年級合唱團參加臺北市115學…",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5,
+     6
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b17a0b341a15d8bd92d9a9f",
+   "source": "school",
+   "unit": "學務處",
+   "title": "臺北市校園午餐學生不適快篩雙軌檢驗經費補助方案",
+   "text": "二、方案適用對象及申請方式說明如下：(一)適用對象：就讀本市公私立高級中等以下學校學生，於學校食用營養午餐後，出現發燒、腹瀉、嘔吐等疑似食物中毒或食品安全相關不適症狀，經醫師診斷建議進行篩檢並完成檢驗者。(二)申請方式：由家長或學生檢具就醫收據（載明項目）或診斷證明為憑，於就診後7日內提交學校申請補助，單一事件中每案每人最高補助新臺幣2,000元（覈實支應）。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17a0b341a15d8bd92d9a9f?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "校園午餐學生不適快篩雙軌檢驗經費補助項目與金額.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796710568512rmwqz8Uw.pdf"
+    }
+   ],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T06:13:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "1qu3l3e",
+   "ai": {
+    "summary": "方案適用對象及申請方式適用對象：就讀本市公私立高級中等以下學校學生，於學校食用營養午餐後，出現發燒、腹瀉、嘔吐等疑似食物…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b17705f7ae54582cc533cdf",
+   "source": "school",
+   "unit": "教務處",
+   "title": "「兒童深耕閱讀教育網」115年第12期專題任務主題 為「免費神裝的誘惑:你能破解網路陷阱嗎？」",
+   "text": "115年第12期專題任務主題為「免費神裝的誘惑:你能破解 網路陷阱嗎？」，請鼓勵學生踴躍上網參加，作答日期為 115年12月1日至115年12月31日止。活動網址: http://reading.tp.edu.tw/",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17705f7ae54582cc533cdf?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T02:49:00.000Z",
+   "expires": "2027-01-07",
+   "pinned": false,
+   "fp": "7633mi",
+   "ai": {
+    "summary": "115年第12期專題任務主題為「免費神裝的誘惑:你能破解 網路陷阱嗎？」，請鼓勵學生踴躍上網參加，作答日期為 115年1…",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-31",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b177017fdc71382801de94d",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度第2學期美 感智能閱讀－安妮新聞種子教師招募計畫",
+   "text": "(一)有意願於115學年度第2學期使用美感智能閱讀刊物《安 妮新聞》報紙於課堂中的國小、國中及高中職教師均可 報名參與。 (二)報名時間：115年12月7日（星期一）起至116年1月13日 （星期三）止。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b177017fdc71382801de94d?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "計畫.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796697484080rbqVSZmw.pdf"
+    }
+   ],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T02:34:00.000Z",
+   "expires": "2027-01-07",
+   "pinned": false,
+   "fp": "m6nufp",
+   "ai": {
+    "summary": "有意願於115學年度第2學期使用美感智能閱讀刊物《安 妮新聞》報紙於課堂中的國小、國中及高中職教師均可 報名參與。 報名…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [],
+    "deadline": "2027-01-13",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b17683f39f681812557b874",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "三和國中「116學年度藝才音樂班招生說明會」",
+   "text": "一、旨揭說明會資訊如下： (一)時間：115年12月19日星期六下午14:00。 (二)地點：三和國中音樂廳地下室 (四)報名方式：使用goole表單報名，線上報名時間自即日起 至115年12月18日(星期五)下午16:00止。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17683f39f681812557b874?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T02:13:00.000Z",
+   "expires": "2027-01-07",
+   "pinned": false,
+   "fp": "1qd94lg",
+   "ai": {
+    "summary": "說明會資訊如下： 時間：115年12月19日星期六下午14:00。 地點：三和國中音樂廳地下室 報名方式：使用goole…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-18",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b17633edbbee078b7458ba6",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "桂冠2026創新線上小聚-SEL教學不卡關！如何從概念設計走向課堂實踐",
+   "text": "當 SEL越來越受到重視，許多一線教師與教育工作者在課堂上 也有了明確的需求與課題。特別邀請第一線教師分享經驗。●時間：2027/1/23(六) 10:00~12:00 ●形式：線上zoom",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b17633edbbee078b7458ba6?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T01:51:00.000Z",
+   "expires": "2027-01-07",
+   "pinned": false,
+   "fp": "hb8ba7",
+   "ai": {
+    "summary": "當 SEL越來越受到重視，許多一線教師與教育工作者在課堂上 也有了明確的需求與課題。特別邀請第一線教師分享經驗。●時間：…",
+    "category": "資訊",
+    "audience": "staff",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b1760dcdbbee078b744c7dc",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "116年度教師心靈活水（第1-2期）工作坊實施計畫",
+   "text": "請詳見附件",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1760dcdbbee078b744c7dc?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "01.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1796694227139Pas3VlKi.pdf"
+    }
+   ],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T01:41:00.000Z",
+   "expires": "2027-01-07",
+   "pinned": false,
+   "fp": "gk77nm",
+   "ai": {
+    "summary": "請詳見附件",
+    "category": "行政",
+    "audience": "staff",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "manual:example-1",
+   "source": "manual",
+   "unit": "一年級家代",
+   "title": "（範例）一年級冬季戶外教學費用繳交",
+   "url": "",
+   "attachments": [],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T00:00:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "這是示範用的幹部轉傳公告，確認網站正常後請刪除這筆。",
+    "category": "繳費",
+    "audience": "parent",
+    "grades": [
+     1
+    ],
+    "deadline": "2026-12-11",
+    "urgent": false
+   }
+  },
+  {
+   "id": "fb:100000000000001_1",
+   "source": "fb",
+   "unit": "家長會粉專",
+   "title": "（示範貼文）聖誕愛心義賣攤位招募開始囉！",
+   "text": "（示範貼文）聖誕愛心義賣攤位招募開始囉！\n歡迎各班家長認領攤位，12/18（五）前填寫表單報名，攤位規則請見表單說明。",
+   "url": "https://www.facebook.com/",
+   "attachments": [],
+   "posted": "2026-12-06",
+   "postedAt": "2026-12-06T10:00:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "1ufl7b3",
+   "ai": {
+    "summary": "（示範貼文）聖誕愛心義賣攤位招募開始囉！ 歡迎各班家長認領攤位，12/18前填寫表單報名，攤位規則請見表單說明。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-18",
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "school:6b124218d087615f02aeb931",
+   "source": "school",
+   "unit": "學務處",
+   "title": "田徑隊參加115年臺北市國小西區運動會勇奪 12金、4銀、1銅",
+   "text": "東門國小田徑隊在「臺北市國小分區運動會（西區田徑賽）」再創巔峰！最終勇奪 12金、4銀、1銅的亮眼佳績，一舉包辦多項團體大獎：男生甲組田徑總錦標 總冠軍。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b124218d087615f02aeb931?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-04",
+   "postedAt": "2026-12-04T04:28:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "1ire2eu",
+   "ai": {
+    "summary": "東門國小田徑隊在「臺北市國小分區運動會（西區田徑賽）」再創巔峰！最終勇奪 12金、4銀、1銅的亮眼佳績，一舉包辦多項團體…",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "pa:1453",
+   "source": "pa",
+   "unit": "家長會・家長會計畫",
+   "title": "115學年度十月~十一月計畫",
+   "text": "115學年度十月～十一月會務與活動分享",
+   "url": "https://uschoolnet.ai/pa/3?tab=posts",
+   "attachments": [],
+   "images": [
+    "https://uschoolnet.ai/api/storage/objects/uploads/84063f98-309e-4445-8390-c400e15bcc34"
+   ],
+   "posted": "2026-11-03",
+   "postedAt": "2026-11-03T01:38:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "usy7x3",
+   "ai": {
+    "summary": "115學年度十月～十一月會務與活動分享",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "pa:1452",
+   "source": "pa",
+   "unit": "家長會・捐款芳名錄",
+   "title": "114-2 家長會捐款芳名錄",
+   "text": "愛心捐款芳名錄 \n 114-2學年度捐款 (自2026/1/1至2026/5/5止)",
+   "url": "https://uschoolnet.ai/pa/3?tab=posts",
+   "attachments": [],
+   "images": [],
+   "posted": "2026-11-02",
+   "postedAt": "2026-11-02T08:30:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "1fhz2n0",
+   "ai": {
+    "summary": "愛心捐款芳名錄 114-2學年度捐款 (自2026/1/1至2026/5/5止)",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  },
+  {
+   "id": "pa:1451",
+   "source": "pa",
+   "unit": "家長會・家長會計畫",
+   "title": "115學年度九月計畫",
+   "text": "115學年度9月家長會會務計畫",
+   "url": "https://uschoolnet.ai/pa/3?tab=posts",
+   "attachments": [],
+   "images": [],
+   "posted": "2026-10-16",
+   "postedAt": "2026-10-16T01:46:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "3slvy6",
+   "ai": {
+    "summary": "115學年度9月家長會會務計畫",
+    "category": "行政",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule"
+   }
+  }
+ ]
+}

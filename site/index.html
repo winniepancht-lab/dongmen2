@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東門資訊站｜東門國小學校與家長會公告整理</title>
+<meta name="description" content="學校官網、家長會網站、家長會粉專與家代轉傳的公告，一頁看完。">
+<meta property="og:title" content="東門資訊站">
+<meta property="og:description" content="東門國小學校與家長會公告，一頁看完：要處理的事、最新消息。">
+<meta name="theme-color" content="#1D4F8C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231D4F8C'/%3E%3Cpath d='M5 11l7-5 7 5v8H5z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand-row">
+      <a class="brand" href="./">
+        <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+        <span><span class="brand-name">東門資訊站</span><span class="updated" id="updated">讀取中…</span></span>
+      </a>
+      <button type="button" class="icon-btn" id="searchToggle" aria-label="搜尋公告" aria-expanded="false">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+      </button>
+    </div>
+    <div class="search-row" id="searchRow" hidden>
+      <label for="q" class="sr-only">搜尋公告</label>
+      <input id="q" type="search" placeholder="搜尋：冬令營、繳費、回條…" autocomplete="off">
+    </div>
+    <div class="chips" role="group" aria-label="我的孩子年級（可複選）">
+      <span class="chips-label">我的孩子</span>
+      <div id="gradeChips" class="chips-scroll"></div>
+    </div>
+  </div>
+</header>
+
+<div id="alerts"></div>
+
+<main class="wrap layout">
+  <section class="col-todo" aria-labelledby="todoTitle">
+    <div class="sec-head"><h2 id="todoTitle">要處理的事</h2><span class="muted"><span id="todoCount"></span>・<a href="subscribe.html">訂閱到行事曆</a></span></div>
+    <div id="todos" class="stack"></div>
+  </section>
+  <section class="col-news" aria-labelledby="newsTitle">
+    <div class="sec-head"><h2 id="newsTitle">最新消息</h2><span id="newCount" class="muted"></span></div>
+    <div id="news"></div>
+    <button type="button" id="staffToggle" class="ghost-btn" hidden></button>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>摘要由 AI 整理，日期與金額請以原文為準。</p>
+  <p id="sourceStatus"></p>
+  <p><a href="subscribe.html">截止日訂閱到手機行事曆</a>　·　<a href="digest.html">家代專用：產生每週摘要</a>　·　東門國小家長會志工維護</p>
+</footer>
+
+<template id="tplTodo">
+  <article class="todo">
+    <div class="count"><b></b><small>天後截止</small></div>
+    <div class="todo-body">
+      <div class="meta"></div>
+      <h3></h3>
+      <p class="sum"></p>
+      <div class="actions">
+        <a class="act cal" target="_blank" rel="noopener">加入行事曆</a>
+        <a class="act share" target="_blank" rel="noopener">分享到 LINE</a>
+        <a class="act link" target="_blank" rel="noopener">原文 ›</a>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

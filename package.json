@@ -1,0 +1,13 @@
+{
+  "name": "dongmen-info",
+  "version": "0.1.0",
+  "private": true,
+  "description": "東門資訊站：自動整理東門國小學校官網、家長會網站、家長會粉專與幹部轉傳的公告",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "update": "node scripts/update.js",
+    "test": "node --test test/*.test.js",
+    "demo": "FIXTURES=1 node scripts/update.js"
+  }
+}

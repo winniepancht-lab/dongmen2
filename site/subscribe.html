@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>訂閱截止日行事曆｜東門資訊站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand-row">
+      <a class="brand" href="./">
+        <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+        <span><span class="brand-name">訂閱截止日行事曆</span><span class="updated">訂一次，之後自動更新</span></span>
+      </a>
+    </div>
+    <div class="chips" role="group" aria-label="孩子年級">
+      <span class="chips-label">孩子年級</span>
+      <div id="gradeChips" class="chips-scroll"></div>
+    </div>
+  </div>
+</header>
+<main class="wrap digest">
+  <p>繳費、回條、報名的截止日會自動出現在你手機的行事曆裡，新公告出現時也會自動加上去，不用再一則一則記。</p>
+  <p class="muted">有兩個孩子在不同年級：兩個年級各訂閱一次。</p>
+
+  <h2 class="group-label">iPhone</h2>
+  <div class="list"><div class="item">
+    <div class="item-title">點下面的按鈕 →「訂閱」→「加入」</div>
+    <div class="btn-row"><a class="btn primary" id="webcal">在 iPhone 行事曆訂閱</a></div>
+  </div></div>
+
+  <h2 class="group-label">Google 日曆（Android 也用這個）</h2>
+  <div class="list"><div class="item">
+    <div class="item-title">用電腦或手機瀏覽器打開下面的按鈕 →「新增」</div>
+    <div class="item-sum">Google 日曆 App 本身不能用網址訂閱，要用瀏覽器加一次，之後 App 裡就看得到。Google 約半天到一天同步一次。</div>
+    <div class="btn-row"><a class="btn primary" id="gcal" target="_blank" rel="noopener">加到 Google 日曆</a></div>
+  </div></div>
+
+  <h2 class="group-label">其他行事曆</h2>
+  <div class="list"><div class="item">
+    <div class="item-title">複製這個網址，在行事曆 App 選「以網址訂閱」</div>
+    <label for="url" class="sr-only">行事曆網址</label>
+    <input id="url" readonly style="width:100%;height:44px;margin-top:8px;padding:0 12px;border:1px solid #CDD2D9;border-radius:10px;font:inherit;font-size:13px">
+    <div class="btn-row"><button type="button" class="btn line" id="copy">複製網址</button></div>
+    <p class="muted" id="msg" role="status"></p>
+  </div></div>
+  <p class="muted" style="margin-top:20px"><a href="./">回首頁</a></p>
+</main>
+<script src="shared.js"></script>
+<script>
+(function () {
+  const { store } = window.DM;
+  const $ = (id) => document.getElementById(id);
+  let grade = (store('grades') || [])[0] || 0;
+  const base = location.href.replace(/subscribe\.html.*$/, '');
+  function update() {
+    const https = base + (grade ? 'calendar-g' + grade + '.ics' : 'calendar.ics');
+    const webcal = https.replace(/^https?:/, 'webcal:');
+    $('webcal').href = webcal;
+    $('gcal').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal);
+    $('url').value = https;
+  }
+  function chips() {
+    const box = $('gradeChips');
+    box.replaceChildren();
+    ['全校', '一年級', '二年級', '三年級', '四年級', '五年級', '六年級'].forEach((label, v) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = label;
+      b.setAttribute('aria-pressed', String(v === grade));
+      b.onclick = () => { grade = v; chips(); update(); };
+      box.append(b);
+    });
+  }
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('url').value); $('msg').textContent = '已複製'; }
+    catch (e) { $('url').select(); $('msg').textContent = '請長按網址選取後複製'; }
+  };
+  chips(); update();
+})();
+</script>
+</body>
+</html>

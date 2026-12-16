@@ -1,0 +1,72 @@
+name: 更新公告並發佈網站
+
+on:
+  schedule:
+    # GitHub 用 UTC 時間：23:05、04:05、10:05 UTC ＝ 台北 07:05、12:05、18:05
+    - cron: '5 23 * * *'
+    - cron: '5 4 * * *'
+    - cron: '5 10 * * *'
+  workflow_dispatch: # 可以在 Actions 頁面手動按「Run workflow」
+  push:
+    branches: [main]
+    paths: ['site/**', 'data/**', 'scripts/**']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  models: read # 讓內建的 GITHUB_TOKEN 可以呼叫 GitHub Models（免費 AI，不用另外申請金鑰）
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 抓取並整理公告
+        id: fetch
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          GH_MODEL: ${{ vars.GH_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+        run: node scripts/update.js
+
+      - name: 儲存整理結果
+        run: |
+          git config user.name "dongmen-info-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data/items.json site/*.ics
+          git diff --cached --quiet || git commit -m "更新公告 $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
+          git push || echo "沒有新的變更"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: 發佈到 GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+      # 有來源抓取失敗時讓這次執行標成失敗，GitHub 會寄 email 通知（網站仍會用上次的資料）
+      - name: 檢查抓取結果
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "有資料來源抓取失敗，請看「抓取並整理公告」這一步的紀錄。"
+          exit 1
