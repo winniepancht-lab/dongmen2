@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-17T03:11:28.221Z",
+ "updatedAt": "2026-12-17T10:53:40.168Z",
  "today": "2026-12-17",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-17T03:11:27.743Z"
+   "at": "2026-12-17T10:53:39.746Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-17T03:11:28.213Z"
+   "at": "2026-12-17T10:53:40.157Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,7 +23,7 @@
    "name": "幹部轉傳",
    "state": "ok",
    "count": 1,
-   "at": "2026-12-17T03:11:28.214Z"
+   "at": "2026-12-17T10:53:40.158Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -33,6 +33,148 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b23941c8f4956ce6a731158",
+   "source": "school",
+   "unit": "總務處",
+   "title": "12/20(日)上午08:00-12:00後籃球場施工公告，暫停開放使用",
+   "text": "中正運動中心通知12/20(日)上午08:00-12:00進行修剪學校後籃球場與該中心交界的樹木，當日籃球場上午暫停開放使用，以維護安全，敬請見諒。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b23941c8f4956ce6a731158?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-17",
+   "postedAt": "2026-12-17T07:40:00.000Z",
+   "expires": "2027-01-16",
+   "pinned": false,
+   "fp": "1ywmrgr",
+   "ai": {
+    "summary": "中正運動中心通知12/20(日)上午08:00-12:00進行修剪學校後籃球場與該中心交界的樹木…",
+    "category": "異動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 4
+   }
+  },
+  {
+   "id": "school:6b238161506499c56d49f76b",
+   "source": "school",
+   "unit": "學務處 李達鈞",
+   "title": "115學年度第二學期校隊報名簡章",
+   "text": "",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b238161506499c56d49f76b?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115(下)空手道基站晚上招生簡章列印用.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466026gz80bOg4.pdf"
+    },
+    {
+     "name": "115(下)空手道早上校隊招生簡章列印用.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466024IlUA2A8b.pdf"
+    },
+    {
+     "name": "115(下)中低年級桌球培訓班簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466026xc33ZM4A.pdf"
+    },
+    {
+     "name": "115(下)桌球球校隊簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466031WLeWBALZ.pdf"
+    },
+    {
+     "name": "115(下)籃球校隊招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466046KM7cXvpL.pdf"
+    },
+    {
+     "name": "115(下)羽球隊招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466050o0miBsW3.pdf"
+    },
+    {
+     "name": "115(下)直排輪校隊招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466046oE4yWulk.pdf"
+    },
+    {
+     "name": "115(下學期)田徑隊招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466050tFCp62OZ.pdf"
+    },
+    {
+     "name": "115下射箭校隊(一四)下午簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17974884660540kbRb0oF.pdf"
+    },
+    {
+     "name": "115下射箭校隊(二~五)簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466059OIEvFv5r.pdf"
+    },
+    {
+     "name": "115下射箭校隊(三)簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466070Hyti7scj.pdf"
+    }
+   ],
+   "posted": "2026-12-17",
+   "postedAt": "2026-12-17T06:17:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "fp": "26n2jg",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 4
+   }
+  },
+  {
+   "id": "school:6b237e36506499c56d483d7c",
+   "source": "school",
+   "unit": "學務處 李達鈞",
+   "title": "115學年度寒訓校隊報名簡章",
+   "text": "",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b237e36506499c56d483d7c?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115(寒假)空手道校隊招生簡章列印版.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17974881624910lqfBxcG.pdf"
+    },
+    {
+     "name": "115(寒假)籃球隊招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488162505sKqubzIf.pdf"
+    },
+    {
+     "name": "115(寒假)桌球校隊儲訓班招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17974881624972dcWYGaa.pdf"
+    },
+    {
+     "name": "115射箭校隊寒訓簡章1210.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488162492FWsaOEof.pdf"
+    },
+    {
+     "name": "115(寒假)田徑隊招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488162491bAMucW8t.pdf"
+    },
+    {
+     "name": "116羽球寒假訓練營招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797488162491saphV1Te.pdf"
+    }
+   ],
+   "posted": "2026-12-17",
+   "postedAt": "2026-12-17T06:13:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "fp": "1blua02",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 4
+   }
+  },
   {
    "id": "school:6b23416baa4dd8b7c84a1a32",
    "source": "school",
@@ -815,90 +957,6 @@
     "grades": [],
     "deadline": null,
     "urgent": true,
-    "by": "rule",
-    "rv": 4
-   }
-  },
-  {
-   "id": "school:6b1925e4d27196e79874d4b7",
-   "source": "school",
-   "unit": "學務處",
-   "title": "轉知 教育部國民及學前教育署115學年度北區視力保健觀摩活動",
-   "text": "一、國教署為透過觀摩學校視力保健推動成果及實務經驗分享，促進跨縣市及跨校交流學習，特辦理旨揭觀摩活動，相關資訊如下：\n (一)時間：115年12月24日（星期四）上午9時至12時10分。\n (二)地點：新北市樹林區山佳國民小學（新北市樹林區中山路三段5號）。\n (三)參加對象：縣市政府教育局（處）視力保健業務承辦人員、縣市視力保健議題中心學校及夥伴學校相關人員及其他對視力保健議題有興趣之學校人員。\n (四)報名方式：自即日起至115年12月19日（星期六）止，採線上報名，報名網址：https://forms.gle/kLKYAy8ZU6js6j9n7。\n 二、檢附115學年度北區視力保健觀摩活動實施計畫1份，倘有相關問題，請逕洽國立中山大學視力保健計畫辦公室研究助理賴宛昀小姐，聯絡電話：（07）525-1566或（07）525-2000轉5878；電子郵箱：eyecare1150901@gmail.com",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1925e4d27196e79874d4b7?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115學年度北區視力保健觀摩活動實施計畫.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1796810153852AIZPyane.pdf"
-    }
-   ],
-   "posted": "2026-12-09",
-   "postedAt": "2026-12-09T09:52:00.000Z",
-   "expires": "2027-01-30",
-   "pinned": false,
-   "fp": "1upungz",
-   "ai": {
-    "summary": "國教署為透過觀摩學校視力保健推動成果及實務經驗分享，促進跨縣市及跨校交流學習，特辦理觀摩活動， …",
-    "category": "報名",
-    "audience": "external",
-    "grades": [],
-    "deadline": "2026-12-19",
-    "urgent": false,
-    "by": "rule",
-    "rv": 4
-   }
-  },
-  {
-   "id": "school:6b1921faa8dbe6e4ec439ad4",
-   "source": "school",
-   "unit": "學務處",
-   "title": "轉知 臺北市立聯合醫院116年「臺北市國小學童氣喘高危險群過敏原篩檢與追蹤計畫」",
-   "text": "一、臺北市聯醫為及早篩出氣喘高危險群學童，即時提供轉介服務及適當的衛教資訊，辦理116年「臺北市國小學童氣喘高危險群過敏原篩檢與追蹤計畫」提供前述高危險群過敏原血液檢測、衛教說明與追蹤等服務。\n 二、計畫說明如下：\n (一)請學校協助發放轉交一年級學童家長，並於116年1月24日前於線上表單填寫電子同意書及電子初篩問卷。\n (二)聯醫將依據問卷結果篩選「氣喘高危險群學童」，並免費提供過敏原血液檢測，前述檢驗相關表單將以掛號郵件寄送至問卷所填之地址。\n (三)過敏原血液檢測結果為陽性者，由聯醫提供免費評估、診斷及衛教（本案補助單次掛號及診察費）；若確定診斷為氣喘的兒童，將由計畫個管師提供氣喘學童個案追蹤關懷及個別化照護服務。\n 三、倘有相關問題請逕洽家長通知單上聯絡窗口。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1921faa8dbe6e4ec439ad4?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "臺北市立聯合醫院116年「臺北市國小學童氣喘高危險群過敏原篩檢與追蹤計畫」家長通知單.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17968091320155HhmsZOe.pdf"
-    }
-   ],
-   "posted": "2026-12-09",
-   "postedAt": "2026-12-09T09:35:00.000Z",
-   "expires": "2027-03-31",
-   "pinned": false,
-   "fp": "10gq0nd",
-   "ai": {
-    "summary": "臺北市聯醫為及早篩出氣喘高危險群學童，即時提供轉介服務及適當的衛教資訊，辦理116年「臺北市國小…",
-    "category": "回條",
-    "audience": "external",
-    "grades": [
-     1
-    ],
-    "deadline": "2027-01-24",
-    "urgent": false,
-    "by": "rule",
-    "rv": 4
-   }
-  },
-  {
-   "id": "school:6b19017ceac3badd3e6e9680",
-   "source": "school",
-   "unit": "學務處 體育組",
-   "title": "賀！本校直排輪校隊參加臺北市115學年度教育盃中小學滑輪錦標賽榮獲4金1銀2銅！感謝直排輪教練辛苦指導！",
-   "text": "401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名 \n 601 沈昕辰 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第一名 \n 309 廖俞安 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第二名 \n 409 許奕品 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第三名 \n 604 周福興 榮獲 自由式輪滑類國小男生高年級組單人花式繞樁 第三名 \n 510 唐巧凌 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第六名 \n 201 吳淮安 榮獲 自由式輪滑類國小男生低年級組前溜雙足 S 型 第六名 \n 306 杜映 榮獲 自由式輪滑類國小男生中年級組前溜雙足 S 型 第六名 \n 103 李天樂 榮獲 自由式輪滑類國小女生低年級組前溜雙足 S 型 第八名 \n 610 龔宥威 榮獲 自由式輪滑類國小男生高年級組前溜雙足 S 型 第八名 \n 510 唐巧凌、 309 廖俞安 榮獲 自由式輪滑類國小組雙人花式繞樁第一名",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b19017ceac3badd3e6e9680?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-09",
-   "postedAt": "2026-12-09T07:20:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "my2hhx",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
     "by": "rule",
     "rv": 4
    }
