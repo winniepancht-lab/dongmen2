@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-18T02:08:13.776Z",
+ "updatedAt": "2026-12-18T10:27:44.850Z",
  "today": "2026-12-18",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-18T02:08:13.309Z"
+   "at": "2026-12-18T10:27:44.144Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-18T02:08:13.767Z"
+   "at": "2026-12-18T10:27:44.839Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,7 +23,7 @@
    "name": "幹部轉傳",
    "state": "ok",
    "count": 1,
-   "at": "2026-12-18T02:08:13.768Z"
+   "at": "2026-12-18T10:27:44.840Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -33,6 +33,105 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b24ecd7e12fe6414ffd341c",
+   "source": "school",
+   "unit": "學務處",
+   "title": "116年1月菜單(第一餐盒供應)",
+   "text": "116年1月菜單(第一餐盒供應)，詳見附件。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b24ecd7e12fe6414ffd341c?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "116年1月菜單 -東門國小.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17975820324778PYtjwuZ.pdf"
+    }
+   ],
+   "posted": "2026-12-18",
+   "postedAt": "2026-12-18T08:19:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "1qmkgzs",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 4
+   }
+  },
+  {
+   "id": "school:6b24ec882190b041c9692963",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告-- 四五年級國語朗讀比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b24ec882190b041c9692963?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "四年級國語朗讀成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797582056116Sj5R8QIq.pdf"
+    },
+    {
+     "name": "五年級國語朗讀成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797582056115UxrkaEta.pdf"
+    }
+   ],
+   "posted": "2026-12-18",
+   "postedAt": "2026-12-18T08:19:00.000Z",
+   "expires": "2027-01-17",
+   "pinned": false,
+   "fp": "9ygjr0",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 4
+   }
+  },
+  {
+   "id": "school:6b24ec52d5b89b419161f943",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告-- 四五年級英語演說比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b24ec52d5b89b419161f943?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "四年級英語演說成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797581901217zSDXUseh.pdf"
+    },
+    {
+     "name": "五年級英語演說成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797581901210jMIW5Cf2.pdf"
+    }
+   ],
+   "posted": "2026-12-18",
+   "postedAt": "2026-12-18T08:17:00.000Z",
+   "expires": "2027-01-17",
+   "pinned": false,
+   "fp": "9dg7zp",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 4
+   }
+  },
   {
    "id": "school:6b248e922180b419f9a0e1c2",
    "source": "school",
@@ -315,7 +414,7 @@
    "source": "school",
    "unit": "人事室",
    "title": "本校115學年度第2學期代理教師（級任代理教師、科任代理教師）甄選第1次招考公告（1次公告，多次招考）",
-   "text": "甄選教師類別及名額： \n 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 \n 2.五年級體育科代理教師 ：正取1名、備取2名（聘期：自116年2月1日起至116年7月31日止）。 \n 報名日期： 115 年7月15日（星期三）上午 9 時至 11 時 \n 報名地點：本校人事室 ( 臺北市中正區仁愛路一段 2-4 號 ) \n 應徵資格條件及甄試日期、榜示等相關訊息詳如附件簡章",
+   "text": "甄選教師類別及名額： \n 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 \n 2.五年級體育科代理教師 ：正取1名、備取2名（聘期：自116年2月1日起至116年7月31日止）。 \n 報名日期： 115 年12月21日（星期ㄧ）上午 9 時至 11 時 \n 報名地點：本校人事室 ( 臺北市中正區仁愛路一段 2-4 號 ) \n 應徵資格條件及甄試日期、榜示等相關訊息詳如附件簡章",
    "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b222caf70e5ec6d855bb111?vector=private&static=false",
    "attachments": [
     {
@@ -327,7 +426,7 @@
    "postedAt": "2026-12-16T06:03:00.000Z",
    "expires": "2027-01-15",
    "pinned": true,
-   "fp": "d652i1",
+   "fp": "8lvpqy",
    "ai": {
     "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年…",
     "category": "報名",
@@ -681,15 +780,15 @@
    "id": "school:6b1fbb2a780371dfb09f3110",
    "source": "school",
    "unit": "教務處",
-   "title": "賀!本校601林于歆參加115年全國語文競賽臺灣客語朗讀國小組，榮獲特優!!",
-   "text": "林于歆同學能夠取得臺北市的代表權進入全國賽已經很不容易，在全國賽中拿到特優，更是莫大的榮耀，我們以妳為榮!!",
+   "title": "賀!本校參加115年全國語文競賽成績優異~~ 601林于歆榮獲臺灣客語朗讀國小組特優!!609鄭至詠榮獲臺灣台語朗讀國小組優等!!",
+   "text": "601 林于歆榮獲臺灣客語朗讀國小組特優 !! \n 609 鄭至詠榮獲臺灣台語朗讀國小組優等 !! \n 兩位同學能夠取得臺北市的代表權進入全國賽已經很不容易，在全國賽中拿到佳績，更是莫大的榮耀，東門以你們為榮 !! \n 也感謝辛勞的指導老師:温含笑老師、余晉旼老師。",
    "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1fbb2a780371dfb09f3110?vector=private&static=false",
    "attachments": [],
    "posted": "2026-12-14",
    "postedAt": "2026-12-14T09:46:00.000Z",
    "expires": "2027-01-13",
    "pinned": true,
-   "fp": "hlrzzu",
+   "fp": "efuqe6",
    "ai": {
     "summary": "得獎名單詳見原文。",
     "category": "榮譽",
@@ -882,86 +981,6 @@
     "grades": [],
     "deadline": null,
     "urgent": true,
-    "by": "rule",
-    "rv": 4
-   }
-  },
-  {
-   "id": "school:6b1b9a4319ffd5eefda16fcc",
-   "source": "school",
-   "unit": "學務處 體育組",
-   "title": "賀！本校射箭隊參加臺北市115學年度教育盃國小射箭錦標賽榮獲國小男子團體組冠軍、國小女子團體組冠軍及10金1銀！感謝射箭教練辛苦指導！",
-   "text": "射箭隊 榮獲 國小男子團體組 冠軍、國小女子團體組 冠軍 \n 510 陳姸希 榮獲 國小五年級個人女子組 第一名 \n 601 李振赫 榮獲 國小六年級個人男子組 第一名 \n 606 李知芸 榮獲 國小六年級個人女子組 第二名 \n 510 陳姸均 榮獲 國小五年級個人女子組 第四名 \n 606 謝家葳 榮獲 國小六年級個人女子組 第四名 \n 609 鄭至詠 榮獲 國小六年級個人男子組 第四名 \n 607 蔡沛霓 榮獲 國小六年級個人女子組 第六名 \n 602 賴亮衡 榮獲 國小六年級個人男子組 第七名 \n 504 陳奕均 榮獲 國小五年級個人男子組 第八名 \n 510 陳姸均、 510 李奕承 榮獲 國小組混雙 第三名 \n 609 鄭至詠、 601 李振赫、 602 賴亮衡、 504 陳奕均 榮獲 國小男子團體組 第一名 \n 606 謝家葳、 606 李知芸、 510 陳姸希、 607 蔡沛霓 榮獲 國小女子團體組 第一名",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1b9a4319ffd5eefda16fcc?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-11",
-   "postedAt": "2026-12-11T06:36:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "r4xfbt",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5,
-     6
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 4
-   }
-  },
-  {
-   "id": "school:6b1b99f5c45f4aeca86e1c6a",
-   "source": "school",
-   "unit": "學務處 體育組",
-   "title": "賀！本校直排輪校隊參加臺北市115學年度教育盃中小學滑輪溜冰錦標賽榮獲國小男女自由式輪滑溜冰組第一名及4金1銀2銅！感謝直排輪教練辛苦指導！",
-   "text": "直排輪隊 榮獲 國小男女自由式輪滑溜冰組 第一名 \n 401 林楷宸 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第一名 \n 601 沈昕辰 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第一名 \n 309 廖俞安 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第二名 \n 409 許奕品 榮獲 自由式輪滑類國小男生中年級組單人花式繞樁 第三名 \n 604 周福興 榮獲 自由式輪滑類國小男生高年級組單人花式繞樁 第三名 \n 510 唐巧凌 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第六名 \n 201 吳淮安 榮獲 自由式輪滑類國小男生低年級組前溜雙足 S 型 第六名 \n 306 杜映 榮獲 自由式輪滑類國小男生中年級組前溜雙足 S 型 第六名 \n 509 王婕恩 榮獲 自由式輪滑類國小女生高年級組單人花式繞樁 第七名 \n 103 李天樂 榮獲 自由式輪滑類國小女生低年級組前溜雙足 S 型 第八名 \n 610 龔宥威 榮獲 自由式輪滑類國小男生高年級組前溜雙足 S 型 第八名 \n 510 唐巧凌、 309 廖俞安 榮獲 自由式輪滑類國小組雙人花式繞樁第一名",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1b99f5c45f4aeca86e1c6a?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-11",
-   "postedAt": "2026-12-11T06:35:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "1js95b8",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 4
-   }
-  },
-  {
-   "id": "school:6b1a550d3c4cf425f50d7eaa",
-   "source": "school",
-   "unit": "學務處",
-   "title": "學生外出單",
-   "text": "如附件",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1a550d3c4cf425f50d7eaa?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "東門國小外出單 (1).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1796887815508PBGkhqXJ.pdf"
-    }
-   ],
-   "posted": "2026-12-10",
-   "postedAt": "2026-12-10T07:26:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "10ktyd7",
-   "ai": {
-    "summary": "詳見原文附件。",
-    "category": "資訊",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
     "by": "rule",
     "rv": 4
    }
