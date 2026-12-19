@@ -1,0 +1,25 @@
+{
+ "updatedAt": "2026-12-19T23:43:05.071Z",
+ "links": [
+  {
+   "name": "學校官網",
+   "url": "https://www.tmps.tp.edu.tw/nss/p/index",
+   "note": "東門國小校園資訊網"
+  },
+  {
+   "name": "家長會官網",
+   "url": "https://uschoolnet.ai/pa/3",
+   "note": "家長會公告、募款、檔案"
+  },
+  {
+   "name": "家長會粉絲頁",
+   "url": "https://www.facebook.com/share/1DNStdym5u/?mibextid=wwXIfr",
+   "note": "家長會 Facebook 粉絲專頁"
+  },
+  {
+   "name": "試菜網",
+   "url": "https://winniepancht-lab.github.io/115dmpaslunch/",
+   "note": "營養午餐試菜紀錄"
+  }
+ ]
+}

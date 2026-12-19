@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-19T22:09:44.765Z",
+ "updatedAt": "2026-12-19T23:43:05.528Z",
  "today": "2026-12-20",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-19T22:09:36.895Z"
+   "at": "2026-12-19T23:42:56.275Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-19T22:09:37.372Z"
+   "at": "2026-12-19T23:42:57.008Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 9,
-   "at": "2026-12-19T22:09:39.731Z"
+   "at": "2026-12-19T23:42:58.774Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-19T22:09:39.731Z"
+   "at": "2026-12-19T23:42:58.775Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -45,13 +45,13 @@
   },
   "issues": {
    "name": "家長提問",
-   "state": "error",
-   "note": "Unexpected token '<', \"<!doctype \"... is not valid JSON（保留上一版；布達管理需要更新到新版）"
+   "state": "ok",
+   "count": 42
   },
   "site": {
    "name": "網站連結",
-   "state": "error",
-   "note": "Unexpected token '<', \"<!doctype \"... is not valid JSON（保留上一版；布達管理需要更新到新版）"
+   "state": "ok",
+   "count": 4
   }
  },
  "items": [
