@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-19T18:01:17.764Z",
+ "updatedAt": "2026-12-19T18:17:32.774Z",
  "today": "2026-12-20",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-19T18:01:14.689Z"
+   "at": "2026-12-19T18:17:26.593Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-19T18:01:15.251Z"
+   "at": "2026-12-19T18:17:27.319Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -22,14 +22,14 @@
   "board": {
    "name": "家長會布達",
    "state": "ok",
-   "count": 3,
-   "at": "2026-12-19T18:01:17.668Z"
+   "count": 5,
+   "at": "2026-12-19T18:17:32.766Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-19T18:01:17.668Z"
+   "at": "2026-12-19T18:17:32.766Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -279,6 +279,39 @@
    }
   },
   {
+   "id": "board:261220015305042",
+   "source": "board",
+   "unit": "家長會",
+   "tag": "115學年度香香廁所計畫開跑",
+   "title": "115學年度香香廁所計畫開跑",
+   "text": "【115學年度香香廁所計畫開跑】\n\n香香廁所專案進度分享\n\n115學年度廁所清潔維護合約已完成簽訂！\n\n新的一學年，家長會將持續提供每日8小時、寒暑假不間斷的專人清潔服務， 從國小部到幼兒園，守護孩子們乾淨、舒適的如廁環境。\n\n特別感謝各位家代在募款期間的協助，以及每一位家長的捐款與支持，讓這份照顧得以延續。\n\n也請各位家代協助轉發至班級群組，讓家長們一起看見每一份愛心所帶來的美好成果！",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [
+    {
+     "id": "1SPRLCsLU1FCvysAts8OSAwTsO1xC-hjh",
+     "type": "image",
+     "name": "IMG_3146.jpeg"
+    }
+   ],
+   "links": [],
+   "posted": "2026-12-17",
+   "postedAt": "2026-12-17T06:45:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "115學年度廁所清潔維護合約已完成簽訂！",
+    "category": "行政",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
    "id": "school:6b238161506499c56d49f76b",
    "source": "school",
    "unit": "學務處",
@@ -418,6 +451,44 @@
     "urgent": false,
     "by": "rule",
     "rv": 5
+   }
+  },
+  {
+   "id": "board:261220015305050",
+   "source": "board",
+   "unit": "家長會",
+   "tag": "",
+   "title": "東門國小家長會第五期會訊公開徵稿",
+   "text": "📣東門國小家長會第五期會訊公開徵稿\n\n親愛的各位家代們～\n\n家長會第五期會訊開始籌備囉！\n\n孩子們在東門的每一段成長、每一次嘗試，以及家長與師長陪伴的點點滴滴，都是值得被記錄的美好故事。\n\n本期除了迎向創校130週年特輯，也將特別介紹東門的運動校隊。\n\n誠摯邀請家長、孩子、老師及志工們一起投稿，不論是校園生活、親職心得、班級風采、學生作品，或是志工服務的故事，都歡迎與我們分享！\n\n📅 截稿日期：2026/12/31（四）23:59\n📮 投稿信箱：dongmen2020@gmail.com\n📖 預計出刊：115學年度第二學期學校日\n\n詳細徵稿內容及投稿方式請參閱附件，也再麻煩各位家代協助轉發至班級群組。\n\n期待透過大家的文字與照片，一起收藏屬於東門的美好回憶！💚\n\n東門國小家長會",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [
+    {
+     "id": "1cs2g1QNFzjwuxFZ7gz68xGsuW1TAbayj",
+     "type": "image",
+     "name": "IMG_3038.jpeg"
+    },
+    {
+     "id": "1aSdKeRRz1vAmS7h2g7F7EJo_47tWuGZF",
+     "type": "file",
+     "name": "東門國小_家長會會訊_第五期_公開徵稿_公告.docx"
+    }
+   ],
+   "links": [],
+   "posted": "2026-12-16",
+   "postedAt": "2026-12-16T12:01:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "親愛的各位家代們～ 家長會第五期會訊開始籌備囉！",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-31",
+    "urgent": false,
+    "by": "board"
    }
   },
   {
