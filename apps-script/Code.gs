@@ -246,6 +246,128 @@ function apiDelete(pin, id) {
   return { instant: triggerSite_() };
 }
 
+// ---------- 匯入 LINE 對話紀錄 ----------
+// 分析在使用者的手機上完成，只有勾選的布達會送到這裡，其他人的訊息不會離開手機
+function apiImportedKeys(pin) {
+  checkPin_(pin);
+  var sh = sheet_(), last = sh.getLastRow();
+  if (last < 2) return [];
+  return sh.getRange(2, col_('LINE訊息'), last - 1, 1).getValues().map(function (r) { return String(r[0]); }).filter(String);
+}
+
+function apiImport(pin, list, status) {
+  checkPin_(pin);
+  if (CONFIG.STATUS.indexOf(status) < 0) status = '待審';
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  var added = 0, skipped = 0;
+  try {
+    var sh = sheet_(), last = sh.getLastRow();
+    var known = {};
+    if (last >= 2) sh.getRange(2, col_('LINE訊息'), last - 1, 1).getValues().forEach(function (r) { if (r[0]) known[String(r[0])] = 1; });
+    var now = new Date(), rows = [];
+    (list || []).slice(0, 300).forEach(function (a, i) {
+      var key = String(a.key || '');
+      if (!key || known[key]) { skipped++; return; }
+      known[key] = 1;
+      var text = String(a.text || '').replace(/@All/gi, '').trim().slice(0, 8000);
+      if (!text) { skipped++; return; }
+      var v = { 'ID': Utilities.formatDate(now, 'Asia/Taipei', 'yyMMddHHmmss') + ('0' + (i % 100)).slice(-2) + Math.floor(Math.random() * 10),
+        '建立時間': new Date(a.ts), '來源': 'LINE匯入', '發布者': String(a.who || '').slice(0, 30), '狀態': status, '標題': '', '內容': text,
+        '圖片影片': '[]', '連結': extractLinks_(text).join('\n'), '類別': '', '年級': '', '截止日': '', '緊急': false, '最後修改': now, 'LINE訊息': key };
+      rows.push(COLS.map(function (c) { return v[c] === undefined ? '' : v[c]; }));
+      added++;
+    });
+    if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, COLS.length).setValues(rows);
+  } finally { lock.releaseLock(); }
+  return { added: added, skipped: skipped, instant: added && status === '發佈' ? triggerSite_() : false };
+}
+
+// 在手機瀏覽器裡執行：讀 LINE 匯出的 .txt、找出布達、讓使用者勾選後匯入
+function importClient_() {
+  var MEDIA_RE = /^\[(照片|影片|檔案|相簿|記事本)\]$/;
+  var cands = [];
+  function parseLine(txt) {
+    var lines = String(txt).replace(/\r/g, '').split('\n'), out = [], date = null, cur = null;
+    var dRe = /^(\d{4})[\/.](\d{1,2})[\/.](\d{1,2})/;
+    var mRe = /^(上午|下午|AM|PM)?\s?(\d{1,2}):(\d{2})(?:\s?(AM|PM))?\t([^\t]*)\t?(.*)$/i;
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i], d = ln.match(dRe);
+      if (d && ln.length < 30 && !/\t/.test(ln)) { date = [d[1], ('0' + d[2]).slice(-2), ('0' + d[3]).slice(-2)].join('-'); cur = null; continue; }
+      var m = date && ln.match(mRe);
+      if (m) {
+        var h = Number(m[2]), ap = (m[1] || m[4] || '').toUpperCase();
+        if ((ap === '下午' || ap === 'PM') && h < 12) h += 12;
+        if ((ap === '上午' || ap === 'AM') && h === 12) h = 0;
+        cur = { ts: new Date(date + 'T' + ('0' + h).slice(-2) + ':' + m[3] + ':00+08:00').getTime(), who: m[5], text: m[6] };
+        out.push(cur); continue;
+      }
+      if (cur) cur.text += '\n' + ln;
+    }
+    out.forEach(function (x, i) {
+      var t = x.text.trim();
+      if (t.charAt(0) === '"' && t.charAt(t.length - 1) === '"') t = t.slice(1, -1).replace(/""/g, '"');
+      x.text = t; x.id = String(i);
+    });
+    return out;
+  }
+  function keyOf(m) { var s = m.who + '|' + m.ts + '|' + m.text.slice(0, 40), h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return 'imp:' + m.ts + ':' + (h >>> 0).toString(36); }
+  function fmt(ts) { var d = new Date(ts + 8 * 3600000).toISOString(); return d.slice(5, 10).replace('-', '/') + ' ' + d.slice(11, 16); }
+
+  window.analyzeLine = function () {
+    var f = $('lineFile').files[0];
+    if (!f) { alert('請先選擇 LINE 匯出的 .txt 檔'); return; }
+    var from = $('impFrom').value ? new Date($('impFrom').value + 'T00:00:00+08:00').getTime() : 0;
+    var pat = new RegExp($('impWho').value.trim() || '會長|副會');
+    $('impList').innerHTML = '<p class=meta>分析中…</p>';
+    var rd = new FileReader();
+    rd.onload = function () {
+      var msgs = parseLine(rd.result).filter(function (m) { return m.ts >= from; });
+      if (!msgs.length) { $('impList').innerHTML = '<div class="msg err">讀不到對話。請確認是從 LINE 聊天室「其他設定 → 傳送聊天記錄」匯出的 .txt，以及開始日期沒有設太晚。</div>'; return; }
+      var byId = {}; msgs.forEach(function (m) { byId[m.id] = m; });
+      var groups = groupAnnouncements(msgs, { windowMin: 15, isOfficer: function (w) { return pat.test(w); } });
+      run('apiImportedKeys', [PIN], function (keys) {
+        var known = {}; keys.forEach(function (k) { known[k] = 1; });
+        cands = groups.map(function (g) {
+          var first = byId[g.ids.filter(function (id) { return !MEDIA_RE.test(byId[id].text); })[0] || g.ids[0]];
+          var media = g.ids.filter(function (id) { return MEDIA_RE.test(byId[id].text); }).length;
+          var key = keyOf(first);
+          return { key: key, ts: g.ts, who: g.who, text: g.text, score: g.score, media: media, dup: !!known[key] };
+        }).reverse();
+        drawCands(msgs.length);
+      });
+    };
+    rd.readAsText(f, 'utf-8');
+  };
+  function drawCands(n) {
+    if (!cands.length) { $('impList').innerHTML = '<div class="msg ok">看過 ' + n + ' 則訊息，這段期間沒有找到幹部的布達。</div>'; $('impBar').classList.add('hide'); return; }
+    $('impList').innerHTML = '<p class=meta>看過 ' + n + ' 則訊息，找到 ' + cands.length + ' 則可能的布達。預設已勾選把握高的，請檢查後匯入。</p>' + cands.map(function (c, i) {
+      var sure = c.score >= 4;
+      return '<div class="card cand' + (c.dup ? ' dup' : '') + '"><label class="cand-row"><input type="checkbox" data-i="' + i + '"' + (c.dup ? ' disabled' : sure ? ' checked' : '') + '>' +
+        '<span><span class="meta">' + esc(fmt(c.ts)) + '・' + esc(c.who) + '</span>' +
+        (c.dup ? '<span class="pill p隱藏">已匯入過</span>' : sure ? '<span class="pill p發佈">把握高</span>' : '<span class="pill p待審">請確認</span>') +
+        (c.media ? '<span class="pill p隱藏">原附 ' + c.media + ' 個圖片／影片</span>' : '') + '</span></label>' +
+        '<div class="excerpt">' + esc(c.text.replace(/@All/g, '').trim()) + '</div></div>';
+    }).join('');
+    $('impBar').classList.remove('hide');
+    countSel();
+    [].forEach.call(document.querySelectorAll('#impList input'), function (x) { x.onchange = countSel; });
+  }
+  function countSel() { $('impGo').textContent = '匯入勾選的 ' + document.querySelectorAll('#impList input:checked').length + ' 則'; }
+  window.doImport = function () {
+    var sel = [].map.call(document.querySelectorAll('#impList input:checked'), function (x) { return cands[Number(x.getAttribute('data-i'))]; });
+    if (!sel.length) { alert('還沒有勾選'); return; }
+    $('impGo').disabled = true;
+    run('apiImport', [PIN, sel.map(function (c) { return { key: c.key, ts: c.ts, who: c.who, text: c.text }; }), $('impStatus').value], function (r) {
+      $('impGo').disabled = false;
+      sel.forEach(function (c) { c.dup = true; });
+      drawCands(0);
+      $('impMsg').innerHTML = '<div class="msg ok">已匯入 ' + r.added + ' 則' + (r.skipped ? '（' + r.skipped + ' 則之前匯入過，已略過）' : '') + '。原本附的圖片影片請到「管理布達」編輯補上。</div>';
+      try { localStorage.setItem('dmImpFrom', new Date(Math.max.apply(null, sel.map(function (c) { return c.ts; })) + 8 * 3600000).toISOString().slice(0, 10)); } catch (e) {}
+    }, function (e) { $('impGo').disabled = false; alert(e); });
+  };
+  try { $('impFrom').value = localStorage.getItem('dmImpFrom') || new Date(Date.now() - 6 * 86400000 + 8 * 3600000).toISOString().slice(0, 10); } catch (e) {}
+}
+
 // ======================= LINE 小幫手（預留） =======================
 // 啟用方式見 README：在 LINE Developers 建立 Messaging API，Webhook 網址填「部署網址?key=你的密鑰」
 function setupLine() {
@@ -498,6 +620,7 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '.it{display:flex;gap:12px}.it .th{flex-shrink:0;width:64px;height:64px}.it h3{margin:2px 0;font-size:15px;line-height:1.45}.meta{font-size:12px;color:var(--muted)}' +
 '.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;font-weight:700;margin-right:6px}.p發佈{background:var(--soft);color:#0E5249}.p待審{background:#FFE9D9;color:var(--hot)}.p隱藏{background:#EDEFF2;color:#46505C}' +
 '.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.acts .btn{height:38px;padding:0 14px;font-size:14px}.filter{display:flex;gap:6px;margin-bottom:10px}.hide{display:none}' +
+'.cand-row{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:400}.cand-row input{width:22px;height:22px;flex-shrink:0;margin-top:2px;accent-color:var(--brand)}.cand .excerpt{margin-top:8px;-webkit-line-clamp:5}.cand.dup{opacity:.55}.tab{font-size:15px}' +
 '.excerpt{font-size:13px;color:var(--ink2);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
 '</style></head><body>' +
 '<header><h1>布達管理</h1><a id="siteLink" href="#" style="font-size:14px;color:var(--brand);font-weight:700;display:none">看網站 ›</a></header>' +
@@ -505,7 +628,7 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '<div id="init" class="card hide"><h2 style="margin:0 0 6px;font-size:18px">第一次使用：設定管理密碼</h2><p class="meta">設定後會自動在你的 Google 雲端硬碟建立「東門資訊站-布達管理」試算表和圖片資料夾。密碼請私下告訴需要管理的幹部。</p><label for="newPin">管理密碼 <small>至少 6 個字</small></label><input id="newPin" type="password" autocomplete="new-password"><label for="newPin2">再輸入一次</label><input id="newPin2" type="password" autocomplete="new-password"><p><button class="btn primary" onclick="init()">完成設定</button></p><div id="initMsg"></div></div>' +
 '<div id="login" class="card hide"><label for="pin">管理密碼</label><input id="pin" type="password" autocomplete="current-password"><label for="who">你的稱呼 <small>例如：公關組 Winnie</small></label><input id="who" type="text"><p><button class="btn primary" onclick="login()">登入</button></p><div id="loginMsg"></div></div>' +
 '<div id="app" class="hide">' +
-'<div class="tabs"><button class="tab on" id="tNew" onclick="tab(\'new\')">貼公告</button><button class="tab" id="tList" onclick="tab(\'list\')">管理布達</button></div>' +
+'<div class="tabs"><button class="tab on" id="tNew" onclick="tab(\'new\')">貼公告</button><button class="tab" id="tImp" onclick="tab(\'imp\')">匯入紀錄</button><button class="tab" id="tList" onclick="tab(\'list\')">管理布達</button></div>' +
 '<section id="pNew"><div class="card">' +
 '<div id="editing" class="msg ok hide"></div>' +
 '<label for="text">公告內容 <small>從 LINE 長按複製，整段貼上即可，連結會自動抓出來</small></label><textarea id="text" placeholder="把家代群的布達貼在這裡"></textarea>' +
@@ -521,6 +644,15 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '<label for="status">狀態</label><select id="status"><option>發佈</option><option>待審</option><option>隱藏</option></select>' +
 '<div id="saveMsg"></div><p class="row"><button class="btn primary" id="saveBtn" onclick="save()">儲存</button><button class="btn ghost" onclick="resetForm()">清空</button></p>' +
 '</div></section>' +
+'<section id="pImp" class="hide"><div class="card">' +
+'<p class="meta" style="margin-top:0">在 LINE 家代群：右上角「≡」→「其他設定」→「傳送聊天記錄」→ 存到「檔案」。再從這裡選那個 .txt。分析在你的手機上進行，只有你勾選匯入的布達會存到試算表。</p>' +
+'<label for="lineFile">LINE 對話紀錄（.txt）</label><input id="lineFile" type="file" accept=".txt,text/plain">' +
+'<label for="impFrom">從哪一天開始 <small>預設接續上次匯入</small></label><input id="impFrom" type="date">' +
+'<label for="impWho">幹部的顯示名稱包含 <small>用 | 隔開</small></label><input id="impWho" type="text" value="' + CONFIG.OFFICER_PATTERN + '">' +
+'<p><button class="btn primary" onclick="analyzeLine()">分析</button></p></div>' +
+'<div id="impList"></div><div id="impMsg"></div>' +
+'<div id="impBar" class="card hide" style="position:sticky;bottom:8px"><label for="impStatus" style="margin-top:0">匯入後的狀態</label><select id="impStatus"><option>待審</option><option>發佈</option></select><p class="row" style="margin-bottom:0"><button class="btn primary" id="impGo" onclick="doImport()">匯入</button></p></div>' +
+'</section>' +
 '<section id="pList" class="hide"><div class="filter"><button class="btn ghost" onclick="showList(\'\')">全部</button><button class="btn ghost" onclick="showList(\'待審\')">待審</button><button class="btn ghost" onclick="loadList()">重新整理</button></div><div id="list"></div></section>' +
 '</div></main>' +
 '<script>' +
@@ -532,7 +664,7 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 'try{$("pin").value=localStorage.getItem("dmPin")||"";$("who").value=localStorage.getItem("dmWho")||""}catch(e){}' +
 'function run(fn,args,ok,fail){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){(fail||alert)(e.message||e)});r[fn].apply(r,args)}' +
 'function login(){PIN=$("pin").value.trim();WHO=$("who").value.trim();run("apiLogin",[PIN],function(){try{localStorage.setItem("dmPin",PIN);localStorage.setItem("dmWho",WHO)}catch(e){};$("login").classList.add("hide");$("app").classList.remove("hide");run("apiSheetUrl",[PIN],function(u){var a=$("siteLink");a.href=u;a.target="_blank";a.textContent="打開試算表 ›";a.style.display="inline"})},function(m){$("loginMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
-'function tab(t){$("tNew").classList.toggle("on",t=="new");$("tList").classList.toggle("on",t=="list");$("pNew").classList.toggle("hide",t!="new");$("pList").classList.toggle("hide",t!="list");if(t=="list")loadList()}' +
+'function tab(t){["new","imp","list"].forEach(function(k){var T={new:"tNew",imp:"tImp",list:"tList"}[k],P={new:"pNew",imp:"pImp",list:"pList"}[k];$(T).classList.toggle("on",t==k);$(P).classList.toggle("hide",t!=k)});if(t=="list")loadList()}' +
 'function thumbHtml(m,i,removable){var inner=m.type=="image"?"<img src=\\"https://drive.google.com/thumbnail?id="+esc(m.id)+"&sz=w200\\" alt=\\"\\">":(m.type=="video"?"影片":"檔案")+"<br>"+esc((m.name||"").slice(0,12));return "<div class=th>"+inner+(removable?"<button aria-label=移除 onclick=\\"rmMedia("+i+")\\">×</button>":"")+"</div>"}' +
 'function drawThumbs(){$("thumbs").innerHTML=media.map(function(m,i){return thumbHtml(m,i,true)}).join("")}' +
 'function rmMedia(i){media.splice(i,1);drawThumbs()}' +
@@ -547,4 +679,4 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 'function del(id){if(!confirm("確定要刪除這則布達嗎？刪除後網站上也會拿掉，附的圖片影片會移到雲端硬碟垃圾桶。"))return;run("apiDelete",[PIN,id],function(){items=items.filter(function(i){return i.id!=id});showList(curFilter)})}' +
 'function init(){var a=$("newPin").value.trim(),b=$("newPin2").value.trim();if(a!==b){$("initMsg").innerHTML="<div class=\\"msg err\\">兩次輸入的密碼不一樣</div>";return}$("initMsg").innerHTML="<div class=\\"msg ok\\">設定中，第一次大約需要 10 秒…</div>";run("apiInit",[a],function(r){$("initMsg").innerHTML="<div class=\\"msg ok\\">設定完成！試算表已建立：<a href=\\""+esc(r.sheetUrl)+"\\" target=_blank>打開試算表</a></div>";$("pin").value=a;setTimeout(function(){$("init").classList.add("hide");$("login").classList.remove("hide")},1500)},function(m){$("initMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
 'run("apiStatus",[],function(st){if(!st.ready){$("init").classList.remove("hide")}else{$("login").classList.remove("hide");if($("pin").value)login()}});' +
-'</script></body></html>';
+'</script><script>var MEDIA_RE=/^\\[(照片|影片|檔案|相簿|記事本)\\]$/;' + detectAnnouncement.toString() + groupAnnouncements.toString() + '(' + importClient_.toString() + ')();</script></body></html>';
