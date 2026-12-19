@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-19T17:58:58.206Z",
+ "updatedAt": "2026-12-19T18:01:17.764Z",
  "today": "2026-12-20",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-19T17:58:55.205Z"
+   "at": "2026-12-19T18:01:14.689Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-19T17:58:55.730Z"
+   "at": "2026-12-19T18:01:15.251Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 3,
-   "at": "2026-12-19T17:58:58.197Z"
+   "at": "2026-12-19T18:01:17.668Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-19T17:58:58.197Z"
+   "at": "2026-12-19T18:01:17.668Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -67,7 +67,7 @@
     "category": "資訊",
     "audience": "parent",
     "grades": [],
-    "deadline": "2026-12-22",
+    "deadline": null,
     "urgent": false,
     "by": "board"
    }
@@ -77,7 +77,7 @@
    "source": "board",
    "unit": "家長會",
    "tag": "12/17～12/18 營養午餐事件追蹤 Checklist",
-   "title": "謝謝學校這幾日提供的相關資料及回覆，以下為目前尚待確認的事項，再麻煩校方協助追蹤。",
+   "title": "12/17～12/18 營養午餐事件追蹤 Checklist",
    "text": "【12/17～12/18 營養午餐事件追蹤 Checklist】\n\n謝謝學校這幾日提供的相關資料及回覆，以下為目前尚待確認的事項，再麻煩校方協助追蹤。\n\n1. 教育局完整解決方案\n- 12/18前提出完整解決方案，目前進度為何？\n- 預計何時可以提供正式方案及公告？\n\n2. 廠商補充資料（12/11已提出）\n以下四項資料是否已取得？預計何時提供？\n- 備料樓層\n- 乾貨批號\n- 素食食材相關資料\n- 11/27二樓鼠害問題的處理方式\n\n3. 病媒防治及巡檢紀錄\n- 廠商於說明會承諾提供事件前六個月的病媒防治及巡檢紀錄，目前是否已取得？\n- 後續每兩週提供病媒防治報告，預計何時開始？將透過何種方式提供？\n\n4. 廠商說明會完整紀錄\n- 督學指派新北食品提供的說明會完整紀錄，目前是否已提交學校？\n- 預計何時可以提供家長閱覽？\n\n5. 補償方案\n- 廠商於說明會表示將再考慮補償方案，目前是否已有進一步回覆？\n- 若尚未確認，是否可請廠商提供預計回覆日期？\n\n6. 素肉塊食材查證\n已收到營養師提供的3月、5月、10月及12月素食菜單，初步比對發現以下食材：\n\n- 3/2：南洋素咖哩（素肉）\n- 5/5、10/2：南洋素咕咾肉（素咕咾肉）\n- 5/19、10/19：照燒炒烏龍麵（素肉絲）\n- 5/26、10/30：佛跳牆（素排骨）\n- 各月份另有多次使用素絞肉的菜單紀錄。\n\n再麻煩營養師協助確認：\n- 上述食材，尤其是3/2的素肉，是否與說明會中提及的素肉塊為相同產品？\n- 是否可透過產品規格、進貨及實際使用紀錄進一步查證？\n\n以上事項再麻煩校方協助更新進度，以利家長會持續追蹤及更新家長資訊總表。\n\n辛苦大家了，謝謝！",
    "full": true,
    "url": "",
@@ -90,7 +90,7 @@
    "pinned": false,
    "reviewed": true,
    "ai": {
-    "summary": "1. 教育局完整解決方案 - 12/18前提出完整解決方案，目前進度為何？",
+    "summary": "- 12/18前提出完整解決方案，目前進度為何？",
     "category": "會議",
     "audience": "parent",
     "grades": [],
@@ -104,7 +104,7 @@
    "source": "board",
    "unit": "家長會",
    "tag": "",
-   "title": "轉知學校訊息如下",
+   "title": "本學期以來，本校營養午餐供應廠商第一餐盒累計缺失共21件（新北食品為8件），像是…",
    "text": "轉知學校訊息如下：\n\n    本學期以來，本校營養午餐供應廠商第一餐盒累計缺失共21件（新北食品為8件），像是湯桶蓋不起來、餐點中出現塑膠異物、素食及豆奶漏送等。為了加強監督，學校安排一次無預警訪廠，主要查看環境改善情形，邀請大家一起去。\n\n📅 日期：近期平日\n⏰ 時間：早上\n📍 地點：第一餐盒（台北市南港區重陽路263巷8號）\n\n🚗 由於是家校的無預警訪查，學校表示沒有交通經費，需要各自前往，有需要的可以互相約共乘。\n⚠️ 既然是無預警訪查，敬請不要事先告訴廠商。\n（新北食品的訪查，學校已另安排於12/29，會帶學生去，屬於食品安全教育。再次感謝之前報名參與的家代們🙏🏼）\n    還請有興趣參加的家長私訊各班家代了解詳細時間地點，謝謝~~",
    "full": true,
    "url": "",
@@ -117,7 +117,7 @@
    "pinned": false,
    "reviewed": true,
    "ai": {
-    "summary": "本學期以來，本校營養午餐供應廠商第一餐盒累計缺失共21件（新北食品為8件），像是湯桶蓋不起來、餐點中出現塑膠異物、素…",
+    "summary": "📅 日期：近期平日 ⏰ 時間：早上 📍 地點：第一餐盒（台北市南港區重陽路263巷8號） 🚗 由於是家校的無預…",
     "category": "報名",
     "audience": "parent",
     "grades": [],
@@ -152,7 +152,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -187,7 +187,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -222,7 +222,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -251,7 +251,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -275,7 +275,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -344,7 +344,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -393,7 +393,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -417,7 +417,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -441,7 +441,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -470,7 +470,7 @@
     "deadline": "2027-06-01",
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -499,7 +499,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -531,7 +531,7 @@
     "deadline": "2027-07-31",
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -560,7 +560,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -584,7 +584,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -610,10 +610,10 @@
     "category": "報名",
     "audience": "parent",
     "grades": [],
-    "deadline": "2027-02-12",
+    "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -637,7 +637,7 @@
     "deadline": "2027-07-31",
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -666,7 +666,7 @@
     "deadline": "2026-12-31",
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -699,7 +699,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -734,7 +734,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -768,7 +768,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -797,7 +797,7 @@
     "deadline": "2026-12-17",
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -842,7 +842,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -866,7 +866,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -890,7 +890,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -919,7 +919,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -954,7 +954,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -985,7 +985,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -1009,7 +1009,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -1042,7 +1042,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -1075,7 +1075,7 @@
     "deadline": null,
     "urgent": true,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -1102,7 +1102,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   },
   {
@@ -1129,7 +1129,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 4
+    "rv": 5
    }
   }
  ]
