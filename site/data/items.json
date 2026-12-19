@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-19T15:24:07.676Z",
+ "updatedAt": "2026-12-19T15:51:00.228Z",
  "today": "2026-12-19",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-19T15:24:06.981Z"
+   "at": "2026-12-19T15:50:59.546Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-19T15:24:07.664Z"
+   "at": "2026-12-19T15:51:00.171Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,7 +23,7 @@
    "name": "幹部轉傳",
    "state": "ok",
    "count": 1,
-   "at": "2026-12-19T15:24:07.665Z"
+   "at": "2026-12-19T15:51:00.172Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -188,7 +188,7 @@
   {
    "id": "school:6b238161506499c56d49f76b",
    "source": "school",
-   "unit": "學務處 李達鈞",
+   "unit": "學務處",
    "title": "115學年度第二學期校隊報名簡章",
    "text": "",
    "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b238161506499c56d49f76b?vector=private&static=false",
@@ -257,7 +257,7 @@
   {
    "id": "school:6b237e36506499c56d483d7c",
    "source": "school",
-   "unit": "學務處 李達鈞",
+   "unit": "學務處",
    "title": "115學年度寒訓校隊報名簡章",
    "text": "",
    "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b237e36506499c56d483d7c?vector=private&static=false",
