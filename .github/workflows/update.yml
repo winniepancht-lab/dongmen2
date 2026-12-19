@@ -2,9 +2,8 @@ name: 更新公告並發佈網站
 
 on:
   schedule:
-    # GitHub 用 UTC 時間：台北 07:05～22:05 每小時更新一次（UTC 23:05 與 00:05～14:05）
-    - cron: '5 23 * * *'
-    - cron: '5 0-14 * * *'
+    # 每小時的第 5 分鐘更新一次（全天，半夜發的布達也會上）
+    - cron: '5 * * * *'
   workflow_dispatch: # 可以在 Actions 頁面手動按「Run workflow」
   push:
     branches: [main]

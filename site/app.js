@@ -162,7 +162,13 @@
   function mediaEl(m, w) {
     if (!okId(m.id)) return null;
     const a = el('a', 'media ' + m.type); a.href = viewUrl(m.id); a.target = '_blank'; a.rel = 'noopener';
-    if (m.type === 'file') { a.append(el('span', 'file-label', '附件' + (m.name ? '：' + m.name : ''))); return a; }
+    if (m.type === 'file') {
+      const ext = ((m.name || '').match(/\.(\w{2,5})$/) || ['', ''])[1].toUpperCase();
+      a.className = 'file-chip';
+      a.append(el('span', 'file-ext', ext || '檔案'), el('span', 'file-name', (m.name || '附件').replace(/\.\w{2,5}$/, '')));
+      a.setAttribute('aria-label', '開啟附件 ' + (m.name || ''));
+      return a;
+    }
     const img = el('img'); img.loading = 'lazy'; img.alt = m.type === 'video' ? '布達影片' : '布達附圖'; img.src = thumbUrl(m.id, w);
     img.onerror = () => { img.remove(); a.classList.add('noimg'); a.append(el('span', 'file-label', m.type === 'video' ? '播放影片' : '看圖片')); };
     a.append(img);
@@ -178,11 +184,18 @@
     if (ms.length > 3) box.lastChild.append(el('span', 'more-n', '+' + (ms.length - 3)));
     return box;
   }
+  function fileChips(it) {
+    const fs = (it.media || []).filter((m) => okId(m.id) && m.type === 'file');
+    if (!fs.length) return null;
+    const box = el('div', 'file-row');
+    fs.forEach((m) => { const e = mediaEl(m); if (e) box.append(e); });
+    return box;
+  }
   function fullDetails(it) {
     const d = el('details', 'full');
     d.append(el('summary', '', '看完整內容'));
     const t = el('div', 'full-text'); t.append(linkify(it.text || '')); d.append(t);
-    const ms = (it.media || []).filter((m) => okId(m.id));
+    const ms = (it.media || []).filter((m) => okId(m.id) && m.type !== 'file');
     if (ms.length) { const g = el('div', 'media-grid'); ms.forEach((m) => { const e = mediaEl(m, 800); if (e) g.append(e); }); d.append(g); }
     return d;
   }
@@ -209,6 +222,7 @@
       body.append(meta, el('h3', 'todo-title', it.title));
       if (it.ai.summary) body.append(el('p', 'sum', it.ai.summary));
       const strip = mediaStrip(it); if (strip) body.append(strip);
+      const files = fileChips(it); if (files) body.append(files);
       body.append(el('p', 'deadline', '截止 ' + md(it.ai.deadline)));
       const act = el('div', 'actions');
       act.append(link(calendarUrl(it), 'act cal', '＋ 行事曆'), link(lineShareUrl(shareText(it)), 'act share', '分享 LINE'));
@@ -266,7 +280,7 @@
         top.append(el('span', 'news-date', Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
         body.append(top, el('div', 'news-title', it.title));
         if (it.ai.summary) body.append(el('div', 'news-sum', it.ai.summary));
-        if (it.full) { const strip = mediaStrip(it); if (strip) body.append(strip); body.append(fullDetails(it)); }
+        if (it.full) { const strip = mediaStrip(it); if (strip) body.append(strip); const files = fileChips(it); if (files) body.append(files); body.append(fullDetails(it)); }
         a.append(body);
         ul.append(a);
       });

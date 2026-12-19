@@ -190,7 +190,7 @@ function apiUpload(pin, name, mime, base64) {
   var blob = Utilities.newBlob(Utilities.base64Decode(base64), mime, name);
   var f = folder_().createFile(blob);
   f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  return { id: f.getId(), type: /^video\//.test(mime) ? 'video' : 'image', name: name };
+  return { id: f.getId(), type: /^image\//.test(mime) ? 'image' : /^video\//.test(mime) ? 'video' : 'file', name: name };
 }
 
 function apiSave(pin, item, author) {
@@ -632,8 +632,8 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '<section id="pNew"><div class="card">' +
 '<div id="editing" class="msg ok hide"></div>' +
 '<label for="text">公告內容 <small>從 LINE 長按複製，整段貼上即可，連結會自動抓出來</small></label><textarea id="text" placeholder="把家代群的布達貼在這裡"></textarea>' +
-'<label>圖片或影片 <small>可一次選多個；影片建議 50MB 以內，太大請改貼 YouTube 或雲端連結</small></label>' +
-'<input id="files" type="file" accept="image/*,video/*" multiple onchange="addFiles(this.files)"><div class="thumbs" id="thumbs"></div>' +
+'<label>圖片、影片或附件 <small>可一次選多個，PDF、Word、PPT、Excel 都可以；單一檔案 48MB 以內，影片太大請改貼 YouTube 或雲端連結</small></label>' +
+'<input id="files" type="file" accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.pps,.ppsx,.xls,.xlsx,.csv,.odt,.odp,.ods,.key,.pages,.numbers,.txt,.zip" multiple onchange="addFiles(this.files)"><div class="thumbs" id="thumbs"></div>' +
 '<details><summary style="margin-top:14px;font-weight:700;cursor:pointer">進階：標題、類別、年級、截止日（不填會自動判斷）</summary>' +
 '<label for="title">標題</label><input id="title" type="text" placeholder="留空會用內容第一行">' +
 '<label for="cat">類別</label><select id="cat"><option value="">自動判斷</option></select>' +
@@ -665,10 +665,10 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 'function run(fn,args,ok,fail){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){(fail||alert)(e.message||e)});r[fn].apply(r,args)}' +
 'function login(){PIN=$("pin").value.trim();WHO=$("who").value.trim();run("apiLogin",[PIN],function(){try{localStorage.setItem("dmPin",PIN);localStorage.setItem("dmWho",WHO)}catch(e){};$("login").classList.add("hide");$("app").classList.remove("hide");run("apiSheetUrl",[PIN],function(u){var a=$("siteLink");a.href=u;a.target="_blank";a.textContent="打開試算表 ›";a.style.display="inline"})},function(m){$("loginMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
 'function tab(t){["new","imp","list"].forEach(function(k){var T={new:"tNew",imp:"tImp",list:"tList"}[k],P={new:"pNew",imp:"pImp",list:"pList"}[k];$(T).classList.toggle("on",t==k);$(P).classList.toggle("hide",t!=k)});if(t=="list")loadList()}' +
-'function thumbHtml(m,i,removable){var inner=m.type=="image"?"<img src=\\"https://drive.google.com/thumbnail?id="+esc(m.id)+"&sz=w200\\" alt=\\"\\">":(m.type=="video"?"影片":"檔案")+"<br>"+esc((m.name||"").slice(0,12));return "<div class=th>"+inner+(removable?"<button aria-label=移除 onclick=\\"rmMedia("+i+")\\">×</button>":"")+"</div>"}' +
+'function thumbHtml(m,i,removable){var ext=((m.name||"").match(/\\.(\\w+)$/)||["",""])[1].toUpperCase();var inner=m.type=="image"&&m.id?"<img src=\\"https://drive.google.com/thumbnail?id="+esc(m.id)+"&sz=w200\\" alt=\\"\\">":"<span><b style=\\"font-size:14px;color:#136F63\\">"+(m.type=="video"?"影片":(ext||"附件"))+"</b><br>"+esc((m.name||"").replace(/\\.\\w+$/,"").slice(0,14))+"</span>";return "<div class=th>"+inner+(removable?"<button aria-label=移除 onclick=\\"rmMedia("+i+")\\">×</button>":"")+"</div>"}' +
 'function drawThumbs(){$("thumbs").innerHTML=media.map(function(m,i){return thumbHtml(m,i,true)}).join("")}' +
 'function rmMedia(i){media.splice(i,1);drawThumbs()}' +
-'function addFiles(fs){var list=[].slice.call(fs);$("files").value="";(function next(){var f=list.shift();if(!f)return;if(f.size>48*1024*1024){alert(f.name+" 超過 48MB，請改貼連結");return next()}var ph={id:"",type:/^video/.test(f.type)?"video":"image",name:"上傳中…"};media.push(ph);drawThumbs();var rd=new FileReader();rd.onload=function(){var b64=String(rd.result).split(",")[1];run("apiUpload",[PIN,f.name,f.type||"application/octet-stream",b64],function(m){var i=media.indexOf(ph);media[i]=m;drawThumbs();next()},function(e){media.splice(media.indexOf(ph),1);drawThumbs();alert("上傳失敗："+e);next()})};rd.readAsDataURL(f)})()}' +
+'function addFiles(fs){var list=[].slice.call(fs);$("files").value="";(function next(){var f=list.shift();if(!f)return;if(f.size>48*1024*1024){alert(f.name+" 超過 48MB，請改貼連結");return next()}var ph={id:"",type:/^image/.test(f.type)?"image":/^video/.test(f.type)?"video":"file",name:"上傳中…"};media.push(ph);drawThumbs();var rd=new FileReader();rd.onload=function(){var b64=String(rd.result).split(",")[1];run("apiUpload",[PIN,f.name,f.type||"application/octet-stream",b64],function(m){var i=media.indexOf(ph);media[i]=m;drawThumbs();next()},function(e){media.splice(media.indexOf(ph),1);drawThumbs();alert("上傳失敗："+e);next()})};rd.readAsDataURL(f)})()}' +
 'function form(){var gs=[].slice.call(document.querySelectorAll("#grades input:checked")).map(function(x){return x.value}).join(",");return{id:editId,text:$("text").value,title:$("title").value,category:$("cat").value,grades:gs,deadline:$("dl").value,urgent:$("urgent").checked,status:$("status").value,media:media.filter(function(m){return m.id})}}' +
 'function save(){if(media.some(function(m){return !m.id})){alert("檔案還在上傳，請稍等");return}$("saveBtn").disabled=true;run("apiSave",[PIN,form(),WHO],function(r){$("saveBtn").disabled=false;$("saveMsg").innerHTML="<div class=\\"msg ok\\">已儲存！"+(r.instant?"網站約 1～2 分鐘後更新。":"網站會在下一個整點更新。")+"</div>";resetForm(true)},function(e){$("saveBtn").disabled=false;$("saveMsg").innerHTML="<div class=\\"msg err\\">"+esc(e)+"</div>"})}' +
 'function resetForm(keepMsg){editId="";media=[];drawThumbs();["text","title","dl"].forEach(function(i){$(i).value=""});$("cat").value="";$("status").value="發佈";$("urgent").checked=false;[].forEach.call(document.querySelectorAll("#grades input"),function(x){x.checked=false});$("editing").classList.add("hide");if(!keepMsg)$("saveMsg").innerHTML=""}' +

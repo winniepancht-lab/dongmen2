@@ -1,7 +1,7 @@
 // 沒有 AI 金鑰、或 AI 失敗時的備案：用規則判斷。也用來檢查 AI 的輸出是否合理。
 import { daysBetween } from './util.js';
 
-export const RULE_VERSION = 4; // 改了規則就加 1，舊資料會用新規則重算
+export const RULE_VERSION = 5; // 改了規則就加 1，舊資料會用新規則重算
 export const CATEGORIES = ['繳費', '回條', '報名', '活動', '異動', '會議', '榮譽', '行政', '資訊'];
 const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
 
@@ -32,10 +32,11 @@ export function findDates(text, posted) {
 }
 
 export function guessDeadline(text, posted) {
-  const kw = /(截止|前|止|為止|期限|報名|繳交|繳費|交回)/;
+  const kw = /(截止|為止|期限|報名|繳交|繳費|交回|填寫|申請|前(完成|填寫|報名|繳|交|回覆|提出|申請|登記))|至.{0,12}止/;
   const dates = findDates(text, posted);
   for (const d of dates) {
     const around = text.slice(Math.max(0, d.idx - 12), d.idx + 22);
+    if (/^\s*\d{1,2}[:：]\d{2}\s*前/.test(text.slice(d.idx).replace(/^[^）)]*[）)]/, ''))) continue; // 「12/22（二）7:30前」是集合時間
     if (kw.test(around) && daysBetween(posted, d.date) >= 0) return d.date;
   }
   return null;

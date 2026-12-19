@@ -38,14 +38,17 @@ export function splitAnnouncement(raw, hasMedia = false) {
     /^(各位|親愛的)?(家代|家長|老師|同仁)(們|夥伴們)?[、，,]?.{0,16}(早安|午安|晚安|您好|你好|大家好|好)/.test(l) && l.length < 30 ||
     (l.length < 70 && /(協助|麻煩|請|煩請|還請|再請).{0,24}(轉達|轉發|轉傳|轉知|轉回|回傳|分享)/.test(l)) ||
     /^(以上|以下|上則|上述).{0,30}(轉發|轉傳|轉達|分享)/.test(l) || /^(打擾|抱歉打擾|謝謝大家|感謝大家)/.test(l) ||
-    /^(早安|午安|晚安|大家早|大家好)[～~，,！!\s]*(打擾了)?[～~，,！!。]*$/.test(l);
+    /^(早安|午安|晚安|大家早|大家好)[～~，,！!\s]*(打擾了)?[～~，,！!。]*$/.test(l) ||
+    /^(轉知|轉發|轉達|分享)?.{0,12}(如下|如附|如上)[:：。]?$/.test(l) || /^(謝謝|感謝).{0,20}(提供|協助|回覆).{0,30}以下/.test(l);
   const meaningful = body.filter((l) => l && !isFiller(l));
   // 只有「以上○○資訊請轉發」這類的話（內容在圖片裡）：用它提到的主題當標題
   const ref = text.match(/(以上|上述|上則|以下)\s*[的]?\s*(.{2,36}?)(資訊|訊息|公告|圖卡|檔案|名單|連結)/);
   const fallback = tag || (ref ? (ref[2] + ref[3]).replace(/^[\[［【]|[\]］】]$/g, '') : '') ||
     (hasMedia ? '家長會布達（詳見圖片）' : (body.find((l) => l && !/^https?:\/\//.test(l)) || '').slice(0, 40)) || '家長會布達';
   let title = (meaningful[0] || fallback).replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '').replace(/[：:]$/, '');
-  if (!meaningful.length && tag) title = tag;
+  // 標籤本身就是主題（例如【營養午餐事件追蹤 Checklist】），不是「轉知學務處」這類來源標示時，用標籤當標題
+  const topicTag = tag && !/^(轉知|轉發|轉達|代|協助)/.test(tag) && !/(處|室|資訊|訊息|公告|佈達|布達|提醒|分享)$/.test(tag);
+  if (topicTag || (!meaningful.length && tag)) title = tag.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, '');
   if (title.length > 42) title = title.slice(0, 40) + '…';
   const rest = meaningful.slice(1).join(' ').replace(/\s+/g, ' ');
   let summary = rest.split(/(?<=[。！？!?])/)[0] || '';
