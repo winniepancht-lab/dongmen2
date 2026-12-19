@@ -41,12 +41,23 @@ function onOpen() {
 
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var props = PropertiesService.getScriptProperties();
-  props.setProperty('SHEET_ID', ss.getId());
+  PropertiesService.getScriptProperties().setProperty('SHEET_ID', ss.getId());
+  setupSheet_(ss);
+  var ui = SpreadsheetApp.getUi();
+  if (!PropertiesService.getScriptProperties().getProperty('PIN')) setPin();
+  ui.alert('初始設定完成',
+    '下一步：右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」\n' +
+    '執行身分：我　／　誰可以存取：所有人\n\n' +
+    '部署後會拿到一個網址：\n・加到手機主畫面，就是「貼公告」管理頁\n・網址後面加上 ?api=items 就是網站讀取用的網址，請填到 GitHub 的 BOARD_URL',
+    ui.ButtonSet.OK);
+}
+
+// 建立或整理「布達」工作表（不需要畫面，手機上第一次登入時也會自動執行）
+function setupSheet_(ss) {
   var sh = ss.getSheetByName(CONFIG.SHEET) || ss.insertSheet(CONFIG.SHEET, 0);
   sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold').setBackground('#FFF2DC');
   sh.setFrozenRows(1);
-  var n = sh.getMaxRows() - 1;
+  var n = Math.max(sh.getMaxRows() - 1, 1);
   sh.getRange(2, col_('狀態'), n, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CONFIG.STATUS, true).build());
   sh.getRange(2, col_('類別'), n, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CONFIG.CATEGORIES, true).setAllowInvalid(true).build());
   sh.getRange(2, col_('緊急'), n, 1).insertCheckboxes();
@@ -57,14 +68,22 @@ function setup() {
   sh.getRange(1, col_('年級')).setNote('只限特定年級時填數字，例如 1 或 3,4；全校留空');
   sh.getRange(1, col_('狀態')).setNote('發佈＝顯示在網站；待審＝還沒確認；隱藏＝先不顯示。要刪除就整列刪掉');
   sh.getRange(1, col_('標題')).setNote('留空會自動抓內容的第一行');
+  var def = ss.getSheetByName('工作表1') || ss.getSheetByName('Sheet1');
+  if (def && def.getName() !== CONFIG.SHEET && ss.getSheets().length > 1 && def.getLastRow() === 0) ss.deleteSheet(def);
   folder_();
-  var ui = SpreadsheetApp.getUi();
-  if (!props.getProperty('PIN')) setPin();
-  ui.alert('初始設定完成',
-    '下一步：右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」\n' +
-    '執行身分：我　／　誰可以存取：所有人\n\n' +
-    '部署後會拿到一個網址：\n・加到手機主畫面，就是「貼公告」管理頁\n・網址後面加上 ?api=items 就是網站讀取用的網址，請填到 GitHub 的 BOARD_URL',
-    ui.ButtonSet.OK);
+  return sh;
+}
+
+// 試算表：已記錄就打開；沒有的話（獨立專案、在手機上建立）自動新建一份
+function spreadsheet_() {
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('SHEET_ID');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  var active = null;
+  try { active = SpreadsheetApp.getActiveSpreadsheet(); } catch (e) {}
+  var ss = active || SpreadsheetApp.create('東門資訊站-布達管理');
+  p.setProperty('SHEET_ID', ss.getId());
+  setupSheet_(ss);
+  return ss;
 }
 
 function setPin() {
@@ -135,6 +154,22 @@ function checkPin_(pin) {
 }
 
 function apiLogin(pin) { checkPin_(pin); return true; }
+
+// 第一次使用：還沒有密碼時，可以直接在管理頁設定，並自動建立試算表與圖片資料夾
+function apiStatus() { return { ready: !!PropertiesService.getScriptProperties().getProperty('PIN') }; }
+function apiInit(pin) {
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var p = PropertiesService.getScriptProperties();
+    if (p.getProperty('PIN')) throw new Error('已經設定過密碼了，請直接登入');
+    pin = String(pin || '').trim();
+    if (pin.length < 6) throw new Error('密碼至少要 6 個字');
+    var ss = spreadsheet_();
+    p.setProperty('PIN', pin);
+    return { sheetUrl: ss.getUrl() };
+  } finally { lock.releaseLock(); }
+}
+function apiSheetUrl(pin) { checkPin_(pin); return spreadsheet_().getUrl(); }
 
 function apiList(pin) {
   checkPin_(pin);
@@ -221,9 +256,7 @@ function setupLine() {
   var p = PropertiesService.getScriptProperties();
   p.setProperty('LINE_TOKEN', tok.getResponseText().trim());
   p.setProperty('LINE_KEY', key);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var b = ss.getSheetByName(CONFIG.BUFFER_SHEET) || ss.insertSheet(CONFIG.BUFFER_SHEET);
-  b.getRange(1, 1, 1, BUF_COLS.length).setValues([BUF_COLS]); b.hideSheet();
+  buffer_();
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'cleanupLine') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('cleanupLine').timeBased().everyDays(1).atHour(3).create();
   ui.alert('LINE 小幫手設定完成',
@@ -393,13 +426,14 @@ function groupAnnouncements(msgs, opts) {
 
 // ======================= 小工具 =======================
 function sheet_() {
-  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
-  var ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
-  return ss.getSheetByName(CONFIG.SHEET);
+  var ss = spreadsheet_();
+  return ss.getSheetByName(CONFIG.SHEET) || setupSheet_(ss);
 }
 function buffer_() {
-  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
-  return SpreadsheetApp.openById(id).getSheetByName(CONFIG.BUFFER_SHEET);
+  var ss = spreadsheet_();
+  var b = ss.getSheetByName(CONFIG.BUFFER_SHEET);
+  if (!b) { b = ss.insertSheet(CONFIG.BUFFER_SHEET); b.getRange(1, 1, 1, BUF_COLS.length).setValues([BUF_COLS]); b.hideSheet(); }
+  return b;
 }
 function folder_() {
   var p = PropertiesService.getScriptProperties(), id = p.getProperty('FOLDER_ID');
@@ -468,7 +502,8 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '</style></head><body>' +
 '<header><h1>布達管理</h1><a id="siteLink" href="#" style="font-size:14px;color:var(--brand);font-weight:700;display:none">看網站 ›</a></header>' +
 '<main>' +
-'<div id="login" class="card"><label for="pin">管理密碼</label><input id="pin" type="password" autocomplete="current-password"><label for="who">你的稱呼 <small>例如：公關組 Winnie</small></label><input id="who" type="text"><p><button class="btn primary" onclick="login()">登入</button></p><div id="loginMsg"></div></div>' +
+'<div id="init" class="card hide"><h2 style="margin:0 0 6px;font-size:18px">第一次使用：設定管理密碼</h2><p class="meta">設定後會自動在你的 Google 雲端硬碟建立「東門資訊站-布達管理」試算表和圖片資料夾。密碼請私下告訴需要管理的幹部。</p><label for="newPin">管理密碼 <small>至少 6 個字</small></label><input id="newPin" type="password" autocomplete="new-password"><label for="newPin2">再輸入一次</label><input id="newPin2" type="password" autocomplete="new-password"><p><button class="btn primary" onclick="init()">完成設定</button></p><div id="initMsg"></div></div>' +
+'<div id="login" class="card hide"><label for="pin">管理密碼</label><input id="pin" type="password" autocomplete="current-password"><label for="who">你的稱呼 <small>例如：公關組 Winnie</small></label><input id="who" type="text"><p><button class="btn primary" onclick="login()">登入</button></p><div id="loginMsg"></div></div>' +
 '<div id="app" class="hide">' +
 '<div class="tabs"><button class="tab on" id="tNew" onclick="tab(\'new\')">貼公告</button><button class="tab" id="tList" onclick="tab(\'list\')">管理布達</button></div>' +
 '<section id="pNew"><div class="card">' +
@@ -496,7 +531,7 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 'for(var g=1;g<=6;g++){$("grades").insertAdjacentHTML("beforeend","<label class=\\"chk\\"><input type=checkbox value="+g+"> "+"一二三四五六"[g-1]+"年級</label>")}' +
 'try{$("pin").value=localStorage.getItem("dmPin")||"";$("who").value=localStorage.getItem("dmWho")||""}catch(e){}' +
 'function run(fn,args,ok,fail){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){(fail||alert)(e.message||e)});r[fn].apply(r,args)}' +
-'function login(){PIN=$("pin").value.trim();WHO=$("who").value.trim();run("apiLogin",[PIN],function(){try{localStorage.setItem("dmPin",PIN);localStorage.setItem("dmWho",WHO)}catch(e){};$("login").classList.add("hide");$("app").classList.remove("hide")},function(m){$("loginMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
+'function login(){PIN=$("pin").value.trim();WHO=$("who").value.trim();run("apiLogin",[PIN],function(){try{localStorage.setItem("dmPin",PIN);localStorage.setItem("dmWho",WHO)}catch(e){};$("login").classList.add("hide");$("app").classList.remove("hide");run("apiSheetUrl",[PIN],function(u){var a=$("siteLink");a.href=u;a.target="_blank";a.textContent="打開試算表 ›";a.style.display="inline"})},function(m){$("loginMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
 'function tab(t){$("tNew").classList.toggle("on",t=="new");$("tList").classList.toggle("on",t=="list");$("pNew").classList.toggle("hide",t!="new");$("pList").classList.toggle("hide",t!="list");if(t=="list")loadList()}' +
 'function thumbHtml(m,i,removable){var inner=m.type=="image"?"<img src=\\"https://drive.google.com/thumbnail?id="+esc(m.id)+"&sz=w200\\" alt=\\"\\">":(m.type=="video"?"影片":"檔案")+"<br>"+esc((m.name||"").slice(0,12));return "<div class=th>"+inner+(removable?"<button aria-label=移除 onclick=\\"rmMedia("+i+")\\">×</button>":"")+"</div>"}' +
 'function drawThumbs(){$("thumbs").innerHTML=media.map(function(m,i){return thumbHtml(m,i,true)}).join("")}' +
@@ -510,5 +545,6 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 'function edit(id){var x=items.filter(function(i){return i.id==id})[0];if(!x)return;tab("new");editId=id;media=x.media.slice();drawThumbs();$("text").value=x.text;$("title").value=x.title;$("cat").value=x.category;$("dl").value=x.deadline;$("urgent").checked=x.urgent;$("status").value=x.status;var gs=String(x.grades).split(/[,，、\\s]+/);[].forEach.call(document.querySelectorAll("#grades input"),function(i){i.checked=gs.indexOf(i.value)>=0});$("editing").textContent="正在編輯："+(x.title||x.text.slice(0,20));$("editing").classList.remove("hide");scrollTo(0,0)}' +
 'function setS(id,s){run("apiSetStatus",[PIN,id,s],function(){items.forEach(function(i){if(i.id==id)i.status=s});showList(curFilter)})}' +
 'function del(id){if(!confirm("確定要刪除這則布達嗎？刪除後網站上也會拿掉，附的圖片影片會移到雲端硬碟垃圾桶。"))return;run("apiDelete",[PIN,id],function(){items=items.filter(function(i){return i.id!=id});showList(curFilter)})}' +
-'if($("pin").value)login();' +
+'function init(){var a=$("newPin").value.trim(),b=$("newPin2").value.trim();if(a!==b){$("initMsg").innerHTML="<div class=\\"msg err\\">兩次輸入的密碼不一樣</div>";return}$("initMsg").innerHTML="<div class=\\"msg ok\\">設定中，第一次大約需要 10 秒…</div>";run("apiInit",[a],function(r){$("initMsg").innerHTML="<div class=\\"msg ok\\">設定完成！試算表已建立：<a href=\\""+esc(r.sheetUrl)+"\\" target=_blank>打開試算表</a></div>";$("pin").value=a;setTimeout(function(){$("init").classList.add("hide");$("login").classList.remove("hide")},1500)},function(m){$("initMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
+'run("apiStatus",[],function(st){if(!st.ready){$("init").classList.remove("hide")}else{$("login").classList.remove("hide");if($("pin").value)login()}});' +
 '</script></body></html>';
