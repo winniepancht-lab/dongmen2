@@ -56,11 +56,15 @@
     return !grades.length || !g.length || g.some((x) => grades.includes(x));
   }
 
+  // 有截止日：建立當天的全天行程；沒有的話開啟空白日期，讓家長自己選
   function calendarUrl(it) {
-    const d = it.ai.deadline.replace(/-/g, '');
-    const next = new Date(toDate(it.ai.deadline).getTime() + 86400000);
-    const n = next.getFullYear() + String(next.getMonth() + 1).padStart(2, '0') + String(next.getDate()).padStart(2, '0');
-    const p = new URLSearchParams({ action: 'TEMPLATE', text: '【截止】' + it.title, dates: d + '/' + n, details: (it.ai.summary || '') + '\n' + (it.url || '') });
+    const p = new URLSearchParams({ action: 'TEMPLATE', text: (it.ai && it.ai.deadline ? '【截止】' : '') + it.title, details: ((it.ai && it.ai.summary) || '') + '\n' + (it.url || location.href.split('?')[0]) });
+    if (it.ai && it.ai.deadline) {
+      const d = it.ai.deadline.replace(/-/g, '');
+      const next = new Date(toDate(it.ai.deadline).getTime() + 86400000);
+      const n = next.getFullYear() + String(next.getMonth() + 1).padStart(2, '0') + String(next.getDate()).padStart(2, '0');
+      p.set('dates', d + '/' + n);
+    }
     return 'https://calendar.google.com/calendar/render?' + p.toString();
   }
 
@@ -68,7 +72,7 @@
     const lines = ['【東門資訊站】' + it.title];
     if (it.ai && it.ai.summary) lines.push(it.ai.summary);
     if (it.ai && it.ai.deadline) lines.push('截止：' + md(it.ai.deadline));
-    if (it.url) lines.push('原文：' + it.url);
+    lines.push((it.url ? '原文：' + it.url : '東門資訊站：' + location.href.split('?')[0]));
     return lines.join('\n');
   }
   const lineShareUrl = (text) => 'https://line.me/R/share?text=' + encodeURIComponent(text);
@@ -77,6 +81,9 @@
   const okId = (id) => /^[\w-]{10,}$/.test(String(id || ''));
   const thumbUrl = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 600);
   const viewUrl = (id) => 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view';
+  const previewUrl = (id) => 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/preview';
+  // 範圍：家長會（布達、家長會網站、粉專）或學校官網
+  const scopeOf = (it) => (it.source === 'school' ? 'school' : 'pa');
 
-  window.DM = { okId, thumbUrl, viewUrl, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl };
+  window.DM = { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl };
 })();

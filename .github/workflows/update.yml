@@ -32,6 +32,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: 安裝 PDF 文字工具
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+
       - name: 抓取並整理公告
         id: fetch
         continue-on-error: true
@@ -51,7 +54,7 @@ jobs:
         run: |
           git config user.name "dongmen-info-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data/items.json site/*.ics
+          git add site/data/items.json site/*.ics data/attach-cache.json
           git diff --cached --quiet || git commit -m "更新公告 $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
           git push || echo "沒有新的變更"
 

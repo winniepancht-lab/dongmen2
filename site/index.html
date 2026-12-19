@@ -51,6 +51,11 @@
   </div>
 </section>
 
+<nav class="wrap scope" aria-label="消息範圍">
+  <div class="scope-tabs" id="scopeTabs" role="tablist"></div>
+  <p class="scope-note" id="scopeNote"></p>
+</nav>
+
 <div class="wrap shell">
   <aside id="filters" class="filters" aria-label="篩選">
     <div class="sheet-head">
@@ -118,6 +123,17 @@
     </section>
   </main>
 </div>
+
+<dialog id="viewer" class="viewer" aria-labelledby="viewerTitle">
+  <div class="viewer-head">
+    <h2 id="viewerTitle">預覽</h2>
+    <a id="viewerOpen" class="viewer-open" target="_blank" rel="noopener">在新視窗開啟</a>
+    <button type="button" class="icon-btn" id="viewerClose" aria-label="關閉預覽">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="viewerBody" class="viewer-body"></div>
+</dialog>
 
 <footer class="wrap foot">
   <div class="foot-links">

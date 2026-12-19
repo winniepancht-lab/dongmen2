@@ -20,10 +20,12 @@ var CONFIG = {
   LINE_AUTO_PUBLISH: false,
   // 布達前後幾分鐘內，同一位幹部傳的照片／影片會併成同一則
   MEDIA_WINDOW_MIN: 15,
-  STATUS: ['發佈', '待審', '隱藏'],
+  STATUS: ['發佈', '待審', '下架'],
+  SITE_URL: 'https://winniepancht-lab.github.io/dongmen2/',
   CATEGORIES: ['繳費', '回條', '報名', '異動', '活動', '會議', '榮譽', '行政', '資訊'],
 };
-var COLS = ['ID', '建立時間', '來源', '發布者', '狀態', '標題', '內容', '圖片影片', '連結', '類別', '年級', '截止日', '緊急', '最後修改', 'LINE訊息'];
+var COLS = ['ID', '建立時間', '來源', '發布者', '狀態', '標題', '內容', '圖片影片', '連結', '類別', '年級', '截止日', '緊急', '最後修改', 'LINE訊息', '修改者'];
+var DEL_SHEET = '已刪除', LOG_SHEET = '操作紀錄';
 var BUF_COLS = ['訊息ID', '時間', '使用者ID', '名稱', '類型', '文字', '檔案ID'];
 
 // ======================= 試算表選單與初始設定 =======================
@@ -66,7 +68,7 @@ function setupSheet_(ss) {
   sh.getRange(2, col_('最後修改'), n, 1).setNumberFormat('yyyy-mm-dd hh:mm');
   sh.setColumnWidth(col_('內容'), 420);
   sh.getRange(1, col_('年級')).setNote('只限特定年級時填數字，例如 1 或 3,4；全校留空');
-  sh.getRange(1, col_('狀態')).setNote('發佈＝顯示在網站；待審＝還沒確認；隱藏＝先不顯示。要刪除就整列刪掉');
+  sh.getRange(1, col_('狀態')).setNote('發佈＝顯示在網站；待審＝還沒確認；下架＝從網站拿掉但保留紀錄。刪除請用管理頁，會移到「已刪除」工作表');
   sh.getRange(1, col_('標題')).setNote('留空會自動抓內容的第一行');
   var def = ss.getSheetByName('工作表1') || ss.getSheetByName('Sheet1');
   if (def && def.getName() !== CONFIG.SHEET && ss.getSheets().length > 1 && def.getLastRow() === 0) ss.deleteSheet(def);
@@ -173,15 +175,32 @@ function apiSheetUrl(pin) { checkPin_(pin); return spreadsheet_().getUrl(); }
 
 function apiList(pin) {
   checkPin_(pin);
-  return readAll_().sort(function (a, b) { return new Date(b['建立時間']) - new Date(a['建立時間']); }).slice(0, 80).map(function (r) {
+  ensureSchema_();
+  var pack = function (r, deleted) {
     return {
-      id: String(r['ID']), created: iso_(r['建立時間']), source: r['來源'], author: r['發布者'], status: r['狀態'],
+      id: String(r['ID']), created: iso_(r['建立時間']), modified: iso_(deleted ? r['刪除時間'] : r['最後修改']), modifiedBy: String((deleted ? r['刪除者'] : r['修改者']) || ''),
+      source: r['來源'], author: r['發布者'], status: deleted ? '已刪除' : normStatus_(r['狀態']),
       title: String(r['標題'] || ''), text: String(r['內容'] || ''), media: parseMedia_(r['圖片影片']),
       category: String(r['類別'] || ''), grades: String(r['年級'] || ''),
       deadline: r['截止日'] ? Utilities.formatDate(new Date(r['截止日']), 'Asia/Taipei', 'yyyy-MM-dd') : '',
       urgent: r['緊急'] === true,
     };
-  });
+  };
+  var rows = readAll_().map(function (r) { return pack(r, false); });
+  var del = spreadsheet_().getSheetByName(DEL_SHEET);
+  if (del && del.getLastRow() > 1) {
+    var v = del.getDataRange().getValues(), h = v[0];
+    v.slice(1).forEach(function (row) { var o = {}; h.forEach(function (k, i) { o[k] = row[i]; }); rows.push(pack(o, true)); });
+  }
+  return rows.sort(function (a, b) { return String(b.created).localeCompare(String(a.created)); }).slice(0, 600);
+}
+
+function apiLog(pin) {
+  checkPin_(pin);
+  var sh = spreadsheet_().getSheetByName(LOG_SHEET);
+  if (!sh || sh.getLastRow() < 2) return [];
+  var n = Math.min(100, sh.getLastRow() - 1);
+  return sh.getRange(sh.getLastRow() - n + 1, 1, n, 5).getValues().reverse().map(function (r) { return { at: iso_(r[0]), who: r[1], action: r[2], id: String(r[3]), title: r[4] }; });
 }
 
 // 一次上傳一個檔案（避免超過單次 50MB 的限制），回傳 {id,type,name}
@@ -214,6 +233,7 @@ function apiSave(pin, item, author) {
       '截止日': item.deadline ? new Date(item.deadline + 'T00:00:00+08:00') : '',
       '緊急': !!item.urgent,
       '最後修改': now,
+      '修改者': String(author || '').slice(0, 20),
     };
     var id = item.id;
     if (id) {
@@ -225,25 +245,54 @@ function apiSave(pin, item, author) {
       values['ID'] = id; values['建立時間'] = now;
       sh.appendRow(COLS.map(function (c) { return values[c] === undefined ? '' : values[c]; }));
     }
+    log_(author, item.id ? '修改（' + values['狀態'] + '）' : '新增（' + values['狀態'] + '）', id, values['標題'] || text.split('\n')[0]);
   } finally { lock.releaseLock(); }
   return { id: id, instant: triggerSite_() };
 }
 
-function apiSetStatus(pin, id, status) {
+function apiSetStatus(pin, id, status, who) {
   checkPin_(pin);
   if (CONFIG.STATUS.indexOf(status) < 0) throw new Error('狀態不對');
   var r = findRow_(id); if (!r) throw new Error('找不到這則布達');
-  writeRow_(sheet_(), r, { '狀態': status, '最後修改': new Date() });
+  var sh = sheet_();
+  writeRow_(sh, r, { '狀態': status, '最後修改': new Date(), '修改者': String(who || '').slice(0, 20) });
+  log_(who, status === '下架' ? '下架' : status === '發佈' ? '發佈' : '改為' + status, id, sh.getRange(r, col_('標題')).getValue() || String(sh.getRange(r, col_('內容')).getValue()).split('\n')[0]);
   return { instant: triggerSite_() };
 }
 
-function apiDelete(pin, id) {
+// 刪除：不真的刪掉，移到「已刪除」工作表（圖片影片保留），需要時可以還原
+function apiDelete(pin, id, who) {
   checkPin_(pin);
-  var r = findRow_(id); if (!r) return { instant: false };
-  var media = parseMedia_(sheet_().getRange(r, col_('圖片影片')).getValue());
-  sheet_().deleteRow(r);
-  media.forEach(function (m) { try { DriveApp.getFileById(m.id).setTrashed(true); } catch (e) {} });
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = sheet_(), r = findRow_(id); if (!r) return { instant: false };
+    var row = sh.getRange(r, 1, 1, COLS.length).getValues()[0];
+    var del = sideSheet_(DEL_SHEET, COLS.concat(['刪除時間', '刪除者']));
+    del.appendRow(row.concat([new Date(), String(who || '').slice(0, 20)]));
+    sh.deleteRow(r);
+    log_(who, '刪除', id, row[col_('標題') - 1] || String(row[col_('內容') - 1]).split('\n')[0]);
+  } finally { lock.releaseLock(); }
   return { instant: triggerSite_() };
+}
+
+function apiRestore(pin, id, who) {
+  checkPin_(pin);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var del = spreadsheet_().getSheetByName(DEL_SHEET); if (!del) throw new Error('找不到已刪除的紀錄');
+    var v = del.getDataRange().getValues();
+    for (var i = 1; i < v.length; i++) {
+      if (String(v[i][0]) === String(id)) {
+        var row = v[i].slice(0, COLS.length);
+        row[col_('狀態') - 1] = '下架'; row[col_('最後修改') - 1] = new Date(); row[col_('修改者') - 1] = String(who || '').slice(0, 20);
+        sheet_().appendRow(row);
+        del.deleteRow(i + 1);
+        log_(who, '還原（下架狀態）', id, row[col_('標題') - 1] || String(row[col_('內容') - 1]).split('\n')[0]);
+        return true;
+      }
+    }
+    throw new Error('找不到這則');
+  } finally { lock.releaseLock(); }
 }
 
 // ---------- 匯入 LINE 對話紀錄 ----------
@@ -255,7 +304,7 @@ function apiImportedKeys(pin) {
   return sh.getRange(2, col_('LINE訊息'), last - 1, 1).getValues().map(function (r) { return String(r[0]); }).filter(String);
 }
 
-function apiImport(pin, list, status) {
+function apiImport(pin, list, status, who) {
   checkPin_(pin);
   if (CONFIG.STATUS.indexOf(status) < 0) status = '待審';
   var lock = LockService.getScriptLock(); lock.waitLock(30000);
@@ -278,8 +327,62 @@ function apiImport(pin, list, status) {
       added++;
     });
     if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, COLS.length).setValues(rows);
+    if (added) log_(who, '匯入 LINE 紀錄 ' + added + ' 則（' + status + '）', '', '');
   } finally { lock.releaseLock(); }
   return { added: added, skipped: skipped, instant: added && status === '發佈' ? triggerSite_() : false };
+}
+
+// 在手機瀏覽器裡執行：管理清單（搜尋、依狀態與來源篩選、下架、刪除、還原、操作紀錄）
+function listClient_() {
+  var fStatus = '', fSource = '';
+  function fmt(t) { if (!t) return ''; var d = new Date(new Date(t).getTime() + 8 * 3600000).toISOString(); return d.slice(5, 10).replace('-', '/') + ' ' + d.slice(11, 16); }
+  function chips(boxId, values, cur, set) {
+    var counts = {}; items.forEach(function (x) { var k = boxId === 'lStatus' ? x.status : (x.source || '人工'); counts[k] = (counts[k] || 0) + 1; });
+    $(boxId).innerHTML = [''].concat(values).map(function (v) {
+      var n = v ? (counts[v] || 0) : items.length;
+      if (v && !n) return '';
+      return '<button class="chipb' + (cur === v ? ' on' : '') + '" data-v="' + esc(v) + '">' + esc(v || '全部') + ' <small>' + n + '</small></button>';
+    }).join('');
+    [].forEach.call($(boxId).querySelectorAll('button'), function (b) { b.onclick = function () { set(b.getAttribute('data-v')); showList(); }; });
+  }
+  window.loadList = function () {
+    $('list').innerHTML = '<p class=meta>讀取中…</p>';
+    run('apiList', [PIN], function (r) { items = r; showList(); });
+  };
+  window.showList = function () {
+    chips('lStatus', ['發佈', '待審', '下架', '已刪除'], fStatus, function (v) { fStatus = v; });
+    chips('lSource', ['人工', 'LINE匯入', 'LINE小幫手'], fSource, function (v) { fSource = v; });
+    var q = ($('lq').value || '').trim().toLowerCase();
+    var l = items.filter(function (x) {
+      if (fStatus ? x.status !== fStatus : x.status === '已刪除') return false;
+      if (fSource && (x.source || '人工') !== fSource) return false;
+      return !q || (x.title + ' ' + x.text + ' ' + (x.author || '') + ' ' + (x.modifiedBy || '')).toLowerCase().indexOf(q) >= 0;
+    });
+    $('lCount').textContent = '共 ' + l.length + ' 則' + (fStatus ? '' : '（不含已刪除）');
+    $('list').innerHTML = l.length ? l.slice(0, 200).map(function (x) {
+      var title = x.title || String(x.text).replace(/@All/g, '').trim().split('\n')[0].slice(0, 40);
+      var id = esc(x.id), b = function (cls, fn, label) { return '<button class="btn ' + cls + '" onclick="' + fn + '(\'' + id + '\')">' + label + '</button>'; };
+      var acts = x.status === '已刪除' ? b('ghost', 'restoreItem', '還原')
+        : b('ghost', 'edit', '編輯') + (x.status !== '發佈' ? b('primary', 'publishItem', x.status === '下架' ? '重新發佈' : '發佈') : '') + (x.status !== '下架' ? b('ghost', 'unpublishItem', '下架') : '') + b('danger', 'del', '刪除');
+      return '<div class="card"><div class="it">' + (x.media[0] && x.media[0].type === 'image' ? thumbHtml(x.media[0], 0, false) : '') + '<div style="min-width:0;flex:1"><div class=meta><span class="pill p' + esc(x.status) + '">' + esc(x.status) + '</span>' + esc(fmt(x.created)) + '・' + esc(x.source || '人工') + (x.author ? '・' + esc(x.author) : '') + '</div><h3>' + esc(title) + '</h3><div class=excerpt>' + esc(x.text) + '</div>' +
+        (x.media.length ? '<div class=meta style="margin-top:4px">附件 ' + x.media.length + ' 個</div>' : '') +
+        (x.modified ? '<div class=meta style="margin-top:4px">' + (x.status === '已刪除' ? '刪除' : '最後修改') + '：' + esc(fmt(x.modified)) + (x.modifiedBy ? '・' + esc(x.modifiedBy) : '') + '</div>' : '') +
+        '</div></div><div class=acts>' + acts + '</div></div>';
+    }).join('') : '<p class=meta>沒有符合的布達</p>';
+  };
+  function done(msg) { return function () { loadList(); if (msg) toast(msg); }; }
+  window.toast = function (m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 2600); };
+  window.publishItem = function (id) { run('apiSetStatus', [PIN, id, '發佈', WHO], done('已發佈，網站下次更新時會出現')); };
+  window.unpublishItem = function (id) { run('apiSetStatus', [PIN, id, '下架', WHO], done('已下架，紀錄保留在「下架」')); };
+  window.del = function (id) { if (!confirm('確定要刪除嗎？\n會從網站拿掉，並移到「已刪除」保存，之後還可以還原。')) return; run('apiDelete', [PIN, id, WHO], done('已刪除，可在「已刪除」還原')); };
+  window.restoreItem = function (id) { run('apiRestore', [PIN, id, WHO], done('已還原為「下架」，需要時再按發佈')); };
+  window.showLog = function () {
+    $('list').innerHTML = '<p class=meta>讀取中…</p>';
+    run('apiLog', [PIN], function (r) {
+      $('lCount').textContent = '最近 ' + r.length + ' 筆操作紀錄';
+      $('list').innerHTML = '<div class=card>' + (r.length ? r.map(function (x) { return '<div class=logrow><span class=meta>' + esc(fmt(x.at)) + '</span> <b>' + esc(x.who || '（未填稱呼）') + '</b> ' + esc(x.action) + (x.title ? '：' + esc(x.title) : '') + '</div>'; }).join('') : '<p class=meta>還沒有紀錄</p>') + '</div>';
+    });
+  };
 }
 
 // 在手機瀏覽器裡執行：讀 LINE 匯出的 .txt、找出布達、讓使用者勾選後匯入
@@ -357,7 +460,7 @@ function importClient_() {
     var sel = [].map.call(document.querySelectorAll('#impList input:checked'), function (x) { return cands[Number(x.getAttribute('data-i'))]; });
     if (!sel.length) { alert('還沒有勾選'); return; }
     $('impGo').disabled = true;
-    run('apiImport', [PIN, sel.map(function (c) { return { key: c.key, ts: c.ts, who: c.who, text: c.text }; }), $('impStatus').value], function (r) {
+    run('apiImport', [PIN, sel.map(function (c) { return { key: c.key, ts: c.ts, who: c.who, text: c.text }; }), $('impStatus').value, WHO], function (r) {
       $('impGo').disabled = false;
       sel.forEach(function (c) { c.dup = true; });
       drawCands(0);
@@ -547,6 +650,21 @@ function groupAnnouncements(msgs, opts) {
 }
 
 // ======================= 小工具 =======================
+function normStatus_(v) { v = String(v || ''); return v === '隱藏' ? '下架' : (CONFIG.STATUS.indexOf(v) >= 0 ? v : '待審'); }
+function sideSheet_(name, cols) {
+  var ss = spreadsheet_(), sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#EDEFF2'); sh.setFrozenRows(1); }
+  return sh;
+}
+function log_(who, action, id, title) {
+  try { sideSheet_(LOG_SHEET, ['時間', '操作者', '動作', 'ID', '標題']).appendRow([new Date(), String(who || '').slice(0, 20), action, String(id || ''), String(title || '').slice(0, 60)]); } catch (e) {}
+}
+function titleOf_(r) { return String(r['標題'] || String(r['內容'] || '').replace(/@All/g, '').trim().split('\n')[0]).slice(0, 60); }
+// 舊版試算表補上新欄位（例如「修改者」）
+function ensureSchema_() {
+  var sh = sheet_(), head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  if (head.length < COLS.length || head[COLS.length - 1] !== COLS[COLS.length - 1]) setupSheet_(spreadsheet_());
+}
 function sheet_() {
   var ss = spreadsheet_();
   return ss.getSheetByName(CONFIG.SHEET) || setupSheet_(ss);
@@ -610,7 +728,7 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{flex:1;height:44px;border-radius:22px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}' +
 '.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 2px #0000000f,0 6px 18px #5038200f;margin-bottom:12px}' +
 'label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}label small{font-weight:400;color:var(--muted)}' +
-'textarea,input[type=text],input[type=date],input[type=password],select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}' +
+'textarea,input[type=text],input[type=date],input[type=password],input[type=search],select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}' +
 'textarea{min-height:200px;line-height:1.6}textarea:focus,input:focus,select:focus{outline:3px solid var(--soft);border-color:var(--brand)}' +
 '.row{display:flex;flex-wrap:wrap;gap:8px}.chk{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1.5px solid var(--line);border-radius:18px;font-size:14px;background:#fff}' +
 '.btn{height:48px;padding:0 20px;border-radius:24px;border:0;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:#fff}.ghost{background:#F5EEE3;color:var(--ink2)}.danger{background:#FDE2DE;color:#A3261B}' +
@@ -621,9 +739,12 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;font-weight:700;margin-right:6px}.p發佈{background:var(--soft);color:#0E5249}.p待審{background:#FFE9D9;color:var(--hot)}.p隱藏{background:#EDEFF2;color:#46505C}' +
 '.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.acts .btn{height:38px;padding:0 14px;font-size:14px}.filter{display:flex;gap:6px;margin-bottom:10px}.hide{display:none}' +
 '.cand-row{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:400}.cand-row input{width:22px;height:22px;flex-shrink:0;margin-top:2px;accent-color:var(--brand)}.cand .excerpt{margin-top:8px;-webkit-line-clamp:5}.cand.dup{opacity:.55}.tab{font-size:15px}' +
+'.chipb{height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:13px;cursor:pointer}.chipb.on{background:var(--brand);border-color:var(--brand);color:#fff}.chipb small{opacity:.7}' +
+'.btn.small{height:36px;padding:0 14px;font-size:13px}.logrow{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.logrow:last-child{border:0}.p已刪除{background:#FDE2DE;color:#A3261B}.p下架{background:#EDEFF2;color:#46505C}' +
+'#toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#2B2622;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;transition:transform .25s;z-index:9;max-width:90vw}#toast.show{visibility:visible;transform:translateX(-50%)}' +
 '.excerpt{font-size:13px;color:var(--ink2);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
 '</style></head><body>' +
-'<header><h1>布達管理</h1><a id="siteLink" href="#" style="font-size:14px;color:var(--brand);font-weight:700;display:none">看網站 ›</a></header>' +
+'<header><h1>布達管理</h1><span class="row" style="gap:14px"><a href="' + CONFIG.SITE_URL + '" target="_blank" style="font-size:14px;color:var(--brand);font-weight:700">看網站 ›</a><a id="siteLink" href="#" style="font-size:14px;color:var(--brand);font-weight:700;display:none">試算表 ›</a></span></header>' +
 '<main>' +
 '<div id="init" class="card hide"><h2 style="margin:0 0 6px;font-size:18px">第一次使用：設定管理密碼</h2><p class="meta">設定後會自動在你的 Google 雲端硬碟建立「東門資訊站-布達管理」試算表和圖片資料夾。密碼請私下告訴需要管理的幹部。</p><label for="newPin">管理密碼 <small>至少 6 個字</small></label><input id="newPin" type="password" autocomplete="new-password"><label for="newPin2">再輸入一次</label><input id="newPin2" type="password" autocomplete="new-password"><p><button class="btn primary" onclick="init()">完成設定</button></p><div id="initMsg"></div></div>' +
 '<div id="login" class="card hide"><label for="pin">管理密碼</label><input id="pin" type="password" autocomplete="current-password"><label for="who">你的稱呼 <small>例如：公關組 Winnie</small></label><input id="who" type="text"><p><button class="btn primary" onclick="login()">登入</button></p><div id="loginMsg"></div></div>' +
@@ -641,7 +762,7 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '<label for="dl">截止日</label><input id="dl" type="date">' +
 '<label class="chk" style="margin-top:12px"><input id="urgent" type="checkbox"> 緊急（停課、食安等，會放在網站最上方）</label>' +
 '</details>' +
-'<label for="status">狀態</label><select id="status"><option>發佈</option><option>待審</option><option>隱藏</option></select>' +
+'<label for="status">狀態</label><select id="status"><option>發佈</option><option>待審</option><option>下架</option></select>' +
 '<div id="saveMsg"></div><p class="row"><button class="btn primary" id="saveBtn" onclick="save()">儲存</button><button class="btn ghost" onclick="resetForm()">清空</button></p>' +
 '</div></section>' +
 '<section id="pImp" class="hide"><div class="card">' +
@@ -653,8 +774,8 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 '<div id="impList"></div><div id="impMsg"></div>' +
 '<div id="impBar" class="card hide" style="position:sticky;bottom:8px"><label for="impStatus" style="margin-top:0">匯入後的狀態</label><select id="impStatus"><option>待審</option><option>發佈</option></select><p class="row" style="margin-bottom:0"><button class="btn primary" id="impGo" onclick="doImport()">匯入</button></p></div>' +
 '</section>' +
-'<section id="pList" class="hide"><div class="filter"><button class="btn ghost" onclick="showList(\'\')">全部</button><button class="btn ghost" onclick="showList(\'待審\')">待審</button><button class="btn ghost" onclick="loadList()">重新整理</button></div><div id="list"></div></section>' +
-'</div></main>' +
+'<section id="pList" class="hide"><div class="card" style="padding:12px"><input id="lq" type="search" placeholder="搜尋標題、內容、發布者…" oninput="showList()" aria-label="搜尋布達"><div class="row" id="lStatus" style="margin-top:10px"></div><div class="row" id="lSource" style="margin-top:8px"></div></div><div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 10px"><span class="meta" id="lCount"></span><span class="row"><button class="btn ghost small" onclick="loadList()">重新整理</button><button class="btn ghost small" onclick="showLog()">操作紀錄</button></span></div><div id="list"></div></section>' +
+'</div></main><div id="toast" role="status" aria-live="polite"></div>' +
 '<script>' +
 'var PIN="",WHO="",media=[],editId="",items=[],CATS=' + JSON.stringify(CONFIG.CATEGORIES) + ';' +
 'function $(i){return document.getElementById(i)}' +
@@ -663,7 +784,7 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 'for(var g=1;g<=6;g++){$("grades").insertAdjacentHTML("beforeend","<label class=\\"chk\\"><input type=checkbox value="+g+"> "+"一二三四五六"[g-1]+"年級</label>")}' +
 'try{$("pin").value=localStorage.getItem("dmPin")||"";$("who").value=localStorage.getItem("dmWho")||""}catch(e){}' +
 'function run(fn,args,ok,fail){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){(fail||alert)(e.message||e)});r[fn].apply(r,args)}' +
-'function login(){PIN=$("pin").value.trim();WHO=$("who").value.trim();run("apiLogin",[PIN],function(){try{localStorage.setItem("dmPin",PIN);localStorage.setItem("dmWho",WHO)}catch(e){};$("login").classList.add("hide");$("app").classList.remove("hide");run("apiSheetUrl",[PIN],function(u){var a=$("siteLink");a.href=u;a.target="_blank";a.textContent="打開試算表 ›";a.style.display="inline"})},function(m){$("loginMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
+'function login(){PIN=$("pin").value.trim();WHO=$("who").value.trim();run("apiLogin",[PIN],function(){try{localStorage.setItem("dmPin",PIN);localStorage.setItem("dmWho",WHO)}catch(e){};$("login").classList.add("hide");$("app").classList.remove("hide");run("apiSheetUrl",[PIN],function(u){var a=$("siteLink");a.href=u;a.target="_blank";a.textContent="試算表 ›";a.style.display="inline"})},function(m){$("loginMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
 'function tab(t){["new","imp","list"].forEach(function(k){var T={new:"tNew",imp:"tImp",list:"tList"}[k],P={new:"pNew",imp:"pImp",list:"pList"}[k];$(T).classList.toggle("on",t==k);$(P).classList.toggle("hide",t!=k)});if(t=="list")loadList()}' +
 'function thumbHtml(m,i,removable){var ext=((m.name||"").match(/\\.(\\w+)$/)||["",""])[1].toUpperCase();var inner=m.type=="image"&&m.id?"<img src=\\"https://drive.google.com/thumbnail?id="+esc(m.id)+"&sz=w200\\" alt=\\"\\">":"<span><b style=\\"font-size:14px;color:#136F63\\">"+(m.type=="video"?"影片":(ext||"附件"))+"</b><br>"+esc((m.name||"").replace(/\\.\\w+$/,"").slice(0,14))+"</span>";return "<div class=th>"+inner+(removable?"<button aria-label=移除 onclick=\\"rmMedia("+i+")\\">×</button>":"")+"</div>"}' +
 'function drawThumbs(){$("thumbs").innerHTML=media.map(function(m,i){return thumbHtml(m,i,true)}).join("")}' +
@@ -672,11 +793,7 @@ var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8
 'function form(){var gs=[].slice.call(document.querySelectorAll("#grades input:checked")).map(function(x){return x.value}).join(",");return{id:editId,text:$("text").value,title:$("title").value,category:$("cat").value,grades:gs,deadline:$("dl").value,urgent:$("urgent").checked,status:$("status").value,media:media.filter(function(m){return m.id})}}' +
 'function save(){if(media.some(function(m){return !m.id})){alert("檔案還在上傳，請稍等");return}$("saveBtn").disabled=true;run("apiSave",[PIN,form(),WHO],function(r){$("saveBtn").disabled=false;$("saveMsg").innerHTML="<div class=\\"msg ok\\">已儲存！"+(r.instant?"網站約 1～2 分鐘後更新。":"網站會在下一個整點更新。")+"</div>";resetForm(true)},function(e){$("saveBtn").disabled=false;$("saveMsg").innerHTML="<div class=\\"msg err\\">"+esc(e)+"</div>"})}' +
 'function resetForm(keepMsg){editId="";media=[];drawThumbs();["text","title","dl"].forEach(function(i){$(i).value=""});$("cat").value="";$("status").value="發佈";$("urgent").checked=false;[].forEach.call(document.querySelectorAll("#grades input"),function(x){x.checked=false});$("editing").classList.add("hide");if(!keepMsg)$("saveMsg").innerHTML=""}' +
-'function loadList(){$("list").innerHTML="<p class=meta>讀取中…</p>";run("apiList",[PIN],function(r){items=r;showList("")})}' +
-'var curFilter="";function showList(f){curFilter=f;var l=items.filter(function(x){return !f||x.status==f});$("list").innerHTML=l.length?l.map(function(x){var title=x.title||String(x.text).replace(/@All/g,"").trim().split("\\n")[0].slice(0,40);return "<div class=card><div class=it>"+(x.media[0]?thumbHtml(x.media[0],0,false):"")+"<div style=\\"min-width:0;flex:1\\"><div class=meta><span class=\\"pill p"+esc(x.status)+"\\">"+esc(x.status)+"</span>"+esc(String(x.created).slice(5,16).replace("T"," "))+"・"+esc(x.source)+(x.author?"・"+esc(x.author):"")+"</div><h3>"+esc(title)+"</h3><div class=excerpt>"+esc(x.text)+"</div></div></div><div class=acts><button class=\\"btn ghost\\" onclick=\\"edit(\'"+esc(x.id)+"\')\\">編輯</button>"+(x.status!="發佈"?"<button class=\\"btn primary\\" onclick=\\"setS(\'"+esc(x.id)+"\',\'發佈\')\\">發佈</button>":"<button class=\\"btn ghost\\" onclick=\\"setS(\'"+esc(x.id)+"\',\'隱藏\')\\">隱藏</button>")+"<button class=\\"btn danger\\" onclick=\\"del(\'"+esc(x.id)+"\')\\">刪除</button></div></div>"}).join(""):"<p class=meta>沒有資料</p>"}' +
 'function edit(id){var x=items.filter(function(i){return i.id==id})[0];if(!x)return;tab("new");editId=id;media=x.media.slice();drawThumbs();$("text").value=x.text;$("title").value=x.title;$("cat").value=x.category;$("dl").value=x.deadline;$("urgent").checked=x.urgent;$("status").value=x.status;var gs=String(x.grades).split(/[,，、\\s]+/);[].forEach.call(document.querySelectorAll("#grades input"),function(i){i.checked=gs.indexOf(i.value)>=0});$("editing").textContent="正在編輯："+(x.title||x.text.slice(0,20));$("editing").classList.remove("hide");scrollTo(0,0)}' +
-'function setS(id,s){run("apiSetStatus",[PIN,id,s],function(){items.forEach(function(i){if(i.id==id)i.status=s});showList(curFilter)})}' +
-'function del(id){if(!confirm("確定要刪除這則布達嗎？刪除後網站上也會拿掉，附的圖片影片會移到雲端硬碟垃圾桶。"))return;run("apiDelete",[PIN,id],function(){items=items.filter(function(i){return i.id!=id});showList(curFilter)})}' +
 'function init(){var a=$("newPin").value.trim(),b=$("newPin2").value.trim();if(a!==b){$("initMsg").innerHTML="<div class=\\"msg err\\">兩次輸入的密碼不一樣</div>";return}$("initMsg").innerHTML="<div class=\\"msg ok\\">設定中，第一次大約需要 10 秒…</div>";run("apiInit",[a],function(r){$("initMsg").innerHTML="<div class=\\"msg ok\\">設定完成！試算表已建立：<a href=\\""+esc(r.sheetUrl)+"\\" target=_blank>打開試算表</a></div>";$("pin").value=a;setTimeout(function(){$("init").classList.add("hide");$("login").classList.remove("hide")},1500)},function(m){$("initMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
 'run("apiStatus",[],function(st){if(!st.ready){$("init").classList.remove("hide")}else{$("login").classList.remove("hide");if($("pin").value)login()}});' +
-'</script><script>var MEDIA_RE=/^\\[(照片|影片|檔案|相簿|記事本)\\]$/;' + detectAnnouncement.toString() + groupAnnouncements.toString() + '(' + importClient_.toString() + ')();</script></body></html>';
+'</script><script>var MEDIA_RE=/^\\[(照片|影片|檔案|相簿|記事本)\\]$/;' + detectAnnouncement.toString() + groupAnnouncements.toString() + '(' + importClient_.toString() + ')();(' + listClient_.toString() + ')();</script></body></html>';

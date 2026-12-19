@@ -230,3 +230,41 @@ details.full[open] summary::after { content: '（收起）'; font-weight: 400; m
 .file-chip:hover { border-color: #DCCDB6; }
 .file-ext { flex-shrink: 0; min-width: 40px; height: 30px; padding: 0 6px; border-radius: 8px; background: #FDE2DE; color: #A3261B; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 範圍切換：全部／家長會／學校 ---------- */
+.scope { padding-top: 16px; }
+.scope-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 5px; background: #fff; border-radius: 22px; box-shadow: var(--shadow); max-width: 520px; }
+.scope-tab { height: 48px; border: 0; border-radius: 18px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 16px; font-weight: 700; color: var(--ink2); transition: background .15s, color .15s; }
+.scope-tab .scope-n { font-size: 12px; font-weight: 500; padding: 1px 7px; border-radius: 9px; background: var(--line2); color: var(--muted); }
+.scope-tab.on.scope-all { background: var(--ink); color: #fff; }
+.scope-tab.on.scope-pa { background: var(--tangerine); color: #fff; }
+.scope-tab.on.scope-school { background: var(--brand); color: #fff; }
+.scope-tab.on .scope-n { background: rgba(255,255,255,.25); color: #fff; }
+.scope-note { margin: 8px 4px 0; font-size: 13px; color: var(--muted); }
+
+/* 來源標籤：一眼分出家長會與學校 */
+.src-badge { flex-shrink: 0; padding: 1px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; margin-right: 4px; }
+.src-badge.pa { background: #FFE6D1; color: #9A4A0E; }
+.src-badge.school { background: var(--brand-soft); color: #0E5249; }
+.news.pa { box-shadow: inset 4px 0 0 #F4B27E; }
+.news.school { box-shadow: inset 4px 0 0 #9FD3C9; }
+.todo.pa .when { background: #FFEBDB; color: #9A4A0E; }
+.news { cursor: default; }
+a.news-title { display: block; color: var(--ink); text-decoration: none; }
+a.news-title:hover { text-decoration: underline; text-decoration-color: #C9BBA6; }
+.tag.due { background: var(--hot-bg); color: var(--hot); font-weight: 700; }
+.actions.small { margin-top: 8px; }
+.actions.small .act { height: 32px; padding: 0 10px; font-size: 12.5px; }
+button.media { border: 0; padding: 0; cursor: zoom-in; }
+button.file-chip { cursor: pointer; font: inherit; }
+
+/* ---------- 預覽視窗 ---------- */
+.viewer { width: min(960px, 96vw); max-height: 94vh; padding: 0; border: 0; border-radius: 20px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.viewer::backdrop { background: rgba(43,38,34,.7); }
+.viewer-head { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--line); }
+.viewer-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.viewer-open { font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.viewer-body { background: #1F1B18; display: flex; align-items: center; justify-content: center; }
+.viewer-img { display: block; max-width: 100%; max-height: calc(94vh - 66px); object-fit: contain; }
+.viewer-frame { display: block; width: 100%; height: calc(94vh - 66px); border: 0; background: #fff; }
+.viewer-frame.video { height: min(calc(94vh - 66px), 56.25vw); background: #000; }

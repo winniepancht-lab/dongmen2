@@ -12,6 +12,7 @@ import { fetchManual } from './sources/manual.js';
 import { fetchBoard } from './sources/board.js';
 import { analyze, aiEnabled } from './ai.js';
 import { writeCalendars } from './calendar.js';
+import { enrichFromAttachments, hasPdftotext } from './attachments.js';
 import { heuristic, RULE_VERSION } from './heuristics.js';
 
 const FIX = !!process.env.FIXTURES;
@@ -89,6 +90,14 @@ export async function main() {
     it.ai = heuristic(it); // 備案；下次執行會再試 AI
   }
   status.ai = { name: 'AI 整理', state: aiEnabled() ? (aiStopped && queue.length ? 'partial' : 'ok') : 'skipped', count: done, note: aiEnabled() ? config.ai.provider : '沒有可用的 AI，暫用規則判斷' };
+
+  // 學校公告沒寫截止日時，到 PDF 附件裡找
+  if (!FIX && (await hasPdftotext())) {
+    try {
+      const r = await enrichFromAttachments(items, today);
+      status.attach = { name: '附件截止日', state: 'ok', count: r.found, note: '這次讀了 ' + r.fetched + ' 個 PDF' };
+    } catch (e) { status.attach = { name: '附件截止日', state: 'partial', note: String(e.message || e).slice(0, 120) }; }
+  }
 
   // 清理：學校已下架的、太舊又沒有未來截止日的
   const kept = items.filter((it) => {

@@ -1,15 +1,17 @@
 // 首頁。外部來的文字一律用 textContent 放進畫面，不用 innerHTML。
 (function () {
-  const { okId, thumbUrl, viewUrl, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl } = window.DM;
+  const { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl } = window.DM;
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
   const icon = (cat) => { const s = el('span', 'cat-icon'); const c = CAT[cat] || CAT['資訊']; s.style.background = c.bg; s.style.color = c.fg; s.innerHTML = c.icon; return s; };
   const today = taipeiToday();
+  const SCOPES = { all: '全部', pa: '家長會', school: '學校' };
 
-  // ---------- 狀態（年級記在手機，其餘放在網址，方便分享篩選結果） ----------
+  // ---------- 狀態（年級與範圍記在手機，其餘放在網址，方便分享篩選結果） ----------
   const url = new URLSearchParams(location.search);
   const list = (k) => (url.get(k) ? url.get(k).split(',').filter(Boolean) : []);
   const state = {
+    scope: SCOPES[url.get('s')] ? url.get('s') : (store('scope') || 'all'),
     grades: url.get('g') ? list('g').map(Number).filter((n) => n >= 1 && n <= 6) : (store('grades') || []),
     cats: list('c'),
     orgs: list('o'),
@@ -23,6 +25,7 @@
   function syncUrl() {
     const p = new URLSearchParams();
     if (url.get('today')) p.set('today', url.get('today'));
+    if (state.scope !== 'all') p.set('s', state.scope);
     if (state.grades.length) p.set('g', state.grades.join(','));
     if (state.cats.length) p.set('c', state.cats.join(','));
     if (state.orgs.length) p.set('o', state.orgs.join(','));
@@ -31,15 +34,17 @@
     const s = p.toString();
     history.replaceState(null, '', s ? '?' + s : location.pathname);
     store('grades', state.grades);
+    store('scope', state.scope);
   }
 
   const toggle = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
   // ---------- 篩選 ----------
-  const base = () => state.data.items.filter((it) => it.ai && (state.showStaff || it.ai.audience !== 'staff'));
+  const inScope = (it) => state.scope === 'all' || scopeOf(it) === state.scope;
+  const base = () => state.data.items.filter((it) => it.ai && inScope(it) && (state.showStaff || it.ai.audience !== 'staff'));
   const matchQ = (it) => {
     if (!state.q) return true;
-    const hay = [it.title, it.ai.summary, it.unit, it.ai.category, SRC[it.source]].join(' ').toLowerCase();
+    const hay = [it.title, it.ai.summary, it.unit, it.ai.category, SRC[it.source], it.full ? it.text : ''].join(' ').toLowerCase();
     return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
   };
   const pass = (it, skip) =>
@@ -60,9 +65,22 @@
     return b;
   }
 
+  function renderScope() {
+    const box = $('scopeTabs'); box.replaceChildren();
+    const all = state.data.items.filter((it) => it.ai && (state.showStaff || it.ai.audience !== 'staff'));
+    Object.entries(SCOPES).forEach(([k, label]) => {
+      const n = k === 'all' ? all.length : all.filter((it) => scopeOf(it) === k).length;
+      const b = el('button', 'scope-tab scope-' + k + (state.scope === k ? ' on' : ''));
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(state.scope === k));
+      b.append(el('span', 'scope-label', label), el('span', 'scope-n', String(n)));
+      b.onclick = () => { state.scope = k; state.orgs = []; update(); };
+      box.append(b);
+    });
+    $('scopeNote').textContent = state.scope === 'pa' ? '家長會布達、家長會網站與粉專' : state.scope === 'school' ? '學校官網公告（原文請點「看原文」）' : '學校與家長會的消息，一站看完';
+  }
+
   function renderFacets() {
     const all = base();
-    // 年級
     const fg = $('fGrade'); fg.replaceChildren();
     const pool = all.filter((it) => pass(it, 'g'));
     GRADES.forEach((label, i) => {
@@ -70,7 +88,6 @@
       const n = pool.filter((it) => mine(it, [g])).length;
       fg.append(facetButton(label, n, state.grades.includes(g), () => { state.grades = toggle(state.grades, g).sort(); update(); }));
     });
-    // 類別
     const fc = $('fCat'); fc.replaceChildren();
     const poolC = all.filter((it) => pass(it, 'c'));
     CAT_ORDER.forEach((c) => {
@@ -80,7 +97,6 @@
       b.prepend(icon(c));
       fc.append(b);
     });
-    // 發布單位
     const fo = $('fOrg'); fo.replaceChildren();
     const poolO = all.filter((it) => pass(it, 'o'));
     const orgs = [...new Set(all.map(org))].sort((a, b) => poolO.filter((x) => org(x) === b).length - poolO.filter((x) => org(x) === a).length);
@@ -90,7 +106,6 @@
     });
     $('fStaff').checked = state.showStaff;
 
-    // 手機上方的快速年級
     const qg = $('quickGrades'); qg.replaceChildren();
     GRADES.forEach((label, i) => {
       const g = i + 1;
@@ -102,10 +117,9 @@
       qg.append(b);
     });
 
-    // 已選條件
     const n = state.grades.length + state.cats.length + state.orgs.length + (state.q ? 1 : 0);
-    const badge = $('filterBadge');
-    badge.hidden = !n; badge.textContent = n;
+    const badgeEl = $('filterBadge');
+    badgeEl.hidden = !n; badgeEl.textContent = n;
     const row = $('activeRow'); row.replaceChildren();
     row.hidden = !n;
     const chip = (text, rm) => { const b = el('button', 'active-chip'); b.type = 'button'; b.append(el('span', '', text), el('span', 'x', '×')); b.setAttribute('aria-label', '移除條件：' + text); b.onclick = rm; row.append(b); };
@@ -121,86 +135,106 @@
 
   // ---------- 問候區 ----------
   function renderHero(items) {
-    const d = new Date();
-    const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', hour: 'numeric', hour12: false }).format(d));
-    const greet = h < 11 ? '早安' : h < 14 ? '午安' : h < 18 ? '午後好' : '晚安';
-    const t = taipeiToday();
-    $('heroDate').textContent = (Number(t.slice(5, 7))) + ' 月 ' + Number(t.slice(8)) + ' 日・星期' + wd(t);
-    const todos = items.filter(isTodo);
-    const who = state.grades.length ? gradeText(state.grades) + '的家長' : '各位家長';
-    $('heroTitle').textContent = greet + '，' + who;
-    const next = todos.sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline))[0];
+    const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', hour: 'numeric', hour12: false }).format(new Date()));
+    const greet = h < 5 ? '夜深了' : h < 11 ? '早安' : h < 14 ? '午安' : h < 18 ? '午後好' : '晚安';
+    $('heroDate').textContent = Number(today.slice(5, 7)) + ' 月 ' + Number(today.slice(8)) + ' 日・星期' + wd(today);
+    const todos = items.filter(isTodo).sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
+    $('heroTitle').textContent = greet + '，' + (state.grades.length ? gradeText(state.grades) + '的家長' : '各位家長');
+    const next = todos[0];
     $('heroSub').textContent = next
       ? '最近的截止：' + next.title.slice(0, 28) + (next.title.length > 28 ? '…' : '') + '（' + (days(today, next.ai.deadline) === 0 ? '今天' : '還有 ' + days(today, next.ai.deadline) + ' 天') + '）'
       : '目前沒有要趕的截止日，喘口氣吧！';
     const box = $('heroStats'); box.replaceChildren();
-    const newN = items.filter(isNew).length;
-    const stat = (n, label, cls, target) => {
-      const a = el('a', 'stat ' + cls); a.href = target;
-      a.append(el('b', '', String(n)), el('span', '', label));
-      box.append(a);
-    };
+    const stat = (n, label, cls, target) => { const a = el('a', 'stat ' + cls); a.href = target; a.append(el('b', '', String(n)), el('span', '', label)); box.append(a); };
     stat(todos.length, '件要處理', 'warm', '#todoBlock');
-    stat(newN, '則新消息', 'cool', '#newsTitle');
+    stat(items.filter(isNew).length, '則新消息', 'cool', '#newsTitle');
     const honors = items.filter((it) => it.ai.category === '榮譽' && days(it.posted, today) <= 14).length;
     if (honors) stat(honors, '則賀報', 'gold', '#honorBlock');
   }
 
-  // ---------- 內容 ----------
+  // ---------- 預覽視窗：圖片、影片、PDF／PPT 直接在頁面裡看 ----------
+  const viewer = $('viewer');
+  function openViewer(m, title) {
+    const body = $('viewerBody'); body.replaceChildren();
+    $('viewerTitle').textContent = title || (m.type === 'video' ? '影片' : m.type === 'file' ? (m.name || '附件') : '圖片');
+    if (m.type === 'image') {
+      const img = el('img', 'viewer-img'); img.alt = title || '布達附圖'; img.src = thumbUrl(m.id, 1600); body.append(img);
+    } else {
+      const f = el('iframe', 'viewer-frame' + (m.type === 'video' ? ' video' : '')); f.src = previewUrl(m.id); f.title = title || '預覽'; f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); body.append(f);
+    }
+    $('viewerOpen').href = viewUrl(m.id);
+    if (viewer.showModal) viewer.showModal(); else window.open(viewUrl(m.id), '_blank');
+  }
+  $('viewerClose').onclick = () => viewer.close();
+  viewer.addEventListener('close', () => $('viewerBody').replaceChildren());
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+
+  // ---------- 卡片的組成 ----------
   const isTodo = (it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0;
   const isNew = (it) => (state.lastVisit ? (it.postedAt || '') > state.lastVisit : days(it.posted, today) <= 1);
+  function link(href, cls, text) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
-  // ---------- 家長會布達：圖片影片與全文 ----------
   function linkify(text) {
     const frag = document.createDocumentFragment();
     String(text).split(/(https?:\/\/[^\s"'<>）)】\]，。]+)/g).forEach((part, i) => {
-      if (i % 2 && /^https?:\/\//.test(part)) { const a = el('a', 'inline-link', part.length > 48 ? part.slice(0, 46) + '…' : part); a.href = part; a.target = '_blank'; a.rel = 'noopener'; frag.append(a); }
+      if (i % 2 && /^https?:\/\//.test(part)) frag.append(link(part, 'inline-link', part.length > 48 ? part.slice(0, 46) + '…' : part));
       else frag.append(document.createTextNode(part));
     });
     return frag;
   }
-  function mediaEl(m, w) {
-    if (!okId(m.id)) return null;
-    const a = el('a', 'media ' + m.type); a.href = viewUrl(m.id); a.target = '_blank'; a.rel = 'noopener';
-    if (m.type === 'file') {
-      const ext = ((m.name || '').match(/\.(\w{2,5})$/) || ['', ''])[1].toUpperCase();
-      a.className = 'file-chip';
-      a.append(el('span', 'file-ext', ext || '檔案'), el('span', 'file-name', (m.name || '附件').replace(/\.\w{2,5}$/, '')));
-      a.setAttribute('aria-label', '開啟附件 ' + (m.name || ''));
-      return a;
-    }
-    const img = el('img'); img.loading = 'lazy'; img.alt = m.type === 'video' ? '布達影片' : '布達附圖'; img.src = thumbUrl(m.id, w);
-    img.onerror = () => { img.remove(); a.classList.add('noimg'); a.append(el('span', 'file-label', m.type === 'video' ? '播放影片' : '看圖片')); };
-    a.append(img);
-    if (m.type === 'video') a.append(el('span', 'play', '▶'));
-    a.setAttribute('aria-label', m.type === 'video' ? '播放影片' : '看大圖');
+  function badge(it) {
+    const sc = scopeOf(it);
+    return el('span', 'src-badge ' + sc, sc === 'school' ? '學校' : '家長會');
+  }
+  function fileChip(name, onClick, href) {
+    const ext = ((name || '').match(/\.(\w{2,5})$/) || ['', ''])[1].toUpperCase();
+    const a = href ? link(href, 'file-chip') : el('button', 'file-chip');
+    if (!href) { a.type = 'button'; a.onclick = onClick; }
+    a.append(el('span', 'file-ext', ext || '檔案'), el('span', 'file-name', (name || '附件').replace(/\.\w{2,5}$/, '')));
+    a.setAttribute('aria-label', '開啟附件 ' + (name || ''));
     return a;
+  }
+  function mediaEl(m, w, title) {
+    if (!okId(m.id)) return null;
+    if (m.type === 'file') return fileChip(m.name, () => openViewer(m, m.name));
+    const b = el('button', 'media ' + m.type); b.type = 'button';
+    const img = el('img'); img.loading = 'lazy'; img.alt = ''; img.src = thumbUrl(m.id, w);
+    img.onerror = () => { img.remove(); b.classList.add('noimg'); b.append(el('span', 'file-label', m.type === 'video' ? '播放影片' : '看圖片')); };
+    b.append(img);
+    if (m.type === 'video') b.append(el('span', 'play', '▶'));
+    b.setAttribute('aria-label', m.type === 'video' ? '播放影片' : '看大圖');
+    b.onclick = () => openViewer(m, title);
+    return b;
   }
   function mediaStrip(it) {
     const ms = (it.media || []).filter((m) => okId(m.id) && m.type !== 'file');
     if (!ms.length) return null;
     const box = el('div', 'media-strip');
-    ms.slice(0, 3).forEach((m) => { const e = mediaEl(m, 400); if (e) box.append(e); });
+    ms.slice(0, 3).forEach((m) => { const e = mediaEl(m, 400, it.title); if (e) box.append(e); });
     if (ms.length > 3) box.lastChild.append(el('span', 'more-n', '+' + (ms.length - 3)));
     return box;
   }
-  function fileChips(it) {
-    const fs = (it.media || []).filter((m) => okId(m.id) && m.type === 'file');
-    if (!fs.length) return null;
+  function fileRow(it) {
     const box = el('div', 'file-row');
-    fs.forEach((m) => { const e = mediaEl(m); if (e) box.append(e); });
-    return box;
+    (it.media || []).filter((m) => okId(m.id) && m.type === 'file').forEach((m) => box.append(mediaEl(m)));
+    // 學校公告的附件（放在學校網站上）
+    (it.attachments || []).filter((a) => /^https?:\/\//.test(a.url || '')).slice(0, 6).forEach((a) => box.append(fileChip(a.name, null, a.url)));
+    return box.childNodes.length ? box : null;
   }
   function fullDetails(it) {
     const d = el('details', 'full');
     d.append(el('summary', '', '看完整內容'));
     const t = el('div', 'full-text'); t.append(linkify(it.text || '')); d.append(t);
     const ms = (it.media || []).filter((m) => okId(m.id) && m.type !== 'file');
-    if (ms.length) { const g = el('div', 'media-grid'); ms.forEach((m) => { const e = mediaEl(m, 800); if (e) g.append(e); }); d.append(g); }
+    if (ms.length) { const g = el('div', 'media-grid'); ms.forEach((m) => { const e = mediaEl(m, 800, it.title); if (e) g.append(e); }); d.append(g); }
     return d;
   }
-
-  function link(href, cls, text) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
+  function actions(it, big) {
+    const act = el('div', 'actions' + (big ? '' : ' small'));
+    act.append(link(calendarUrl(it), 'act cal', '＋ 行事曆'), link(lineShareUrl(shareText(it)), 'act share', '分享 LINE'));
+    if (it.url) act.append(link(it.url, 'act more', '看原文'));
+    return act;
+  }
 
   function renderTodos(items) {
     const box = $('todos'); box.replaceChildren();
@@ -213,21 +247,18 @@
     }
     list.forEach((it) => {
       const left = days(today, it.ai.deadline);
-      const card = el('article', 'todo' + (left <= 3 ? ' hot' : ''));
+      const card = el('article', 'todo ' + scopeOf(it) + (left <= 3 ? ' hot' : ''));
       const when = el('div', 'when');
       when.append(el('span', 'when-n', left === 0 ? '今天' : String(left)), el('span', 'when-l', left === 0 ? '截止' : '天後截止'));
       const body = el('div', 'todo-body');
       const meta = el('div', 'meta');
-      meta.append(icon(it.ai.category), el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', '', gradeText(it.ai.grades)), el('span', 'dot-sep', '・'), el('span', '', org(it)));
+      meta.append(badge(it), icon(it.ai.category), el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', '', gradeText(it.ai.grades)), el('span', 'dot-sep', '・'), el('span', '', it.unit || org(it)));
       body.append(meta, el('h3', 'todo-title', it.title));
       if (it.ai.summary) body.append(el('p', 'sum', it.ai.summary));
       const strip = mediaStrip(it); if (strip) body.append(strip);
-      const files = fileChips(it); if (files) body.append(files);
-      body.append(el('p', 'deadline', '截止 ' + md(it.ai.deadline)));
-      const act = el('div', 'actions');
-      act.append(link(calendarUrl(it), 'act cal', '＋ 行事曆'), link(lineShareUrl(shareText(it)), 'act share', '分享 LINE'));
-      if (it.url) act.append(link(it.url, 'act more', '看原文'));
-      body.append(act);
+      const files = fileRow(it); if (files) body.append(files);
+      body.append(el('p', 'deadline', '截止 ' + md(it.ai.deadline) + (it.ai.deadlineFrom ? '（取自附件，請以附件為準）' : '')));
+      body.append(actions(it, true));
       if (it.full) body.append(fullDetails(it));
       card.append(when, body);
       box.append(card);
@@ -246,7 +277,7 @@
       if (it.url) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; }
       a.append(el('span', 'honor-badge', '賀'));
       a.append(el('span', 'honor-title', it.title.replace(/^(狂賀|賀)[！!]*\s*/, '')));
-      a.append(el('span', 'honor-meta', org(it) + '・' + Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
+      a.append(el('span', 'honor-meta', (it.unit || org(it)) + '・' + Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
       box.append(a);
     });
   }
@@ -254,7 +285,8 @@
   function renderNews(items) {
     const box = $('news'); box.replaceChildren();
     const honorShown = !$('honorBlock').hidden;
-    const list = items.filter((it) => !isTodo(it) && !(honorShown && it.ai.category === '榮譽' && !state.cats.includes('榮譽')));
+    // 最新消息列出全部（有截止日的也在這裡，方便依發布時間找）
+    const list = items.filter((it) => !(honorShown && it.ai.category === '榮譽' && !state.cats.includes('榮譽')));
     $('newsCount').textContent = list.length ? list.length + ' 則' : '';
     const groups = [
       ['今天', (it) => days(it.posted, today) <= 0],
@@ -267,20 +299,25 @@
       box.append(el('h3', 'group-label', label));
       const ul = el('div', 'news-list');
       g.forEach((it) => {
-        const a = el(it.full ? 'article' : 'a', 'news' + (it.full ? ' board' : ''));
-        if (it.url && !it.full) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; }
+        const a = el('article', 'news ' + scopeOf(it));
         a.append(icon(it.ai.category));
         const body = el('div', 'news-body');
         const top = el('div', 'news-meta');
         if (isNew(it)) top.append(el('span', 'new-tag', '新'));
-        top.append(el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', '', it.unit && it.source === 'board' ? it.unit : org(it)));
+        top.append(badge(it), el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', 'unit', it.unit || org(it)));
         if (it.ai.audience === 'external') top.append(el('span', 'tag', '轉知'));
         if (it.ai.audience === 'staff') top.append(el('span', 'tag', '給老師'));
         if (it.ai.grades && it.ai.grades.length) top.append(el('span', 'tag grade', gradeText(it.ai.grades)));
+        if (isTodo(it)) top.append(el('span', 'tag due', md(it.ai.deadline).replace(/（.）/, '') + ' 截止'));
         top.append(el('span', 'news-date', Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
-        body.append(top, el('div', 'news-title', it.title));
+        const title = it.url && !it.full ? link(it.url, 'news-title') : el('div', 'news-title');
+        title.textContent = it.title;
+        body.append(top, title);
         if (it.ai.summary) body.append(el('div', 'news-sum', it.ai.summary));
-        if (it.full) { const strip = mediaStrip(it); if (strip) body.append(strip); const files = fileChips(it); if (files) body.append(files); body.append(fullDetails(it)); }
+        const strip = mediaStrip(it); if (strip) body.append(strip);
+        const files = fileRow(it); if (files) body.append(files);
+        body.append(actions(it, false));
+        if (it.full) body.append(fullDetails(it));
         a.append(body);
         ul.append(a);
       });
@@ -291,7 +328,7 @@
       e.append(el('span', 'empty-emoji', '?'), el('span', '', '找不到符合的公告，試試減少篩選條件'));
       box.append(e);
     }
-    const staffN = state.data.items.filter((it) => it.ai && it.ai.audience === 'staff').length;
+    const staffN = state.data.items.filter((it) => it.ai && it.ai.audience === 'staff' && inScope(it)).length;
     const t = $('staffToggle');
     t.hidden = !staffN;
     t.textContent = state.showStaff ? '收起給老師／行政的公告' : '另有 ' + staffN + ' 則給老師／行政的公告，點此顯示';
@@ -307,6 +344,8 @@
   function update() {
     if (!state.data) return;
     syncUrl();
+    document.body.dataset.scope = state.scope;
+    renderScope();
     renderFacets();
     const items = filtered();
     renderHero(base().filter((it) => mine(it, state.grades)));
