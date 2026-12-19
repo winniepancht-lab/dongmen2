@@ -1,6 +1,6 @@
 // 首頁、每週摘要、訂閱頁共用的工具
 (function () {
-  const SRC = { school: '學校官網', pa: '家長會網站', fb: '家長會粉專', manual: '家代群' };
+  const SRC = { school: '學校官網', pa: '家長會網站', fb: '家長會粉專', board: '家長會布達', manual: '家長會布達' };
   const WD = ['日', '一', '二', '三', '四', '五', '六'];
   const GRADES = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'];
 
@@ -23,7 +23,7 @@
   function org(it) {
     if (it.source === 'school') return (it.unit || '學校').split(/\s+/)[0];
     if (it.source === 'pa' || it.source === 'fb') return '家長會';
-    if (it.source === 'manual') return '家代群';
+    if (it.source === 'board' || it.source === 'manual') return '家長會';
     return '其他';
   }
 
@@ -73,5 +73,10 @@
   }
   const lineShareUrl = (text) => 'https://line.me/R/share?text=' + encodeURIComponent(text);
 
-  window.DM = { SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl };
+  // Google 雲端硬碟的圖片影片（檔案設為「知道連結的人可以檢視」）
+  const okId = (id) => /^[\w-]{10,}$/.test(String(id || ''));
+  const thumbUrl = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 600);
+  const viewUrl = (id) => 'https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view';
+
+  window.DM = { okId, thumbUrl, viewUrl, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl };
 })();

@@ -1,6 +1,6 @@
 // 首頁。外部來的文字一律用 textContent 放進畫面，不用 innerHTML。
 (function () {
-  const { SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl } = window.DM;
+  const { okId, thumbUrl, viewUrl, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl } = window.DM;
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
   const icon = (cat) => { const s = el('span', 'cat-icon'); const c = CAT[cat] || CAT['資訊']; s.style.background = c.bg; s.style.color = c.fg; s.innerHTML = c.icon; return s; };
@@ -150,6 +150,43 @@
   const isTodo = (it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0;
   const isNew = (it) => (state.lastVisit ? (it.postedAt || '') > state.lastVisit : days(it.posted, today) <= 1);
 
+  // ---------- 家長會布達：圖片影片與全文 ----------
+  function linkify(text) {
+    const frag = document.createDocumentFragment();
+    String(text).split(/(https?:\/\/[^\s"'<>）)】\]，。]+)/g).forEach((part, i) => {
+      if (i % 2 && /^https?:\/\//.test(part)) { const a = el('a', 'inline-link', part.length > 48 ? part.slice(0, 46) + '…' : part); a.href = part; a.target = '_blank'; a.rel = 'noopener'; frag.append(a); }
+      else frag.append(document.createTextNode(part));
+    });
+    return frag;
+  }
+  function mediaEl(m, w) {
+    if (!okId(m.id)) return null;
+    const a = el('a', 'media ' + m.type); a.href = viewUrl(m.id); a.target = '_blank'; a.rel = 'noopener';
+    if (m.type === 'file') { a.append(el('span', 'file-label', '附件' + (m.name ? '：' + m.name : ''))); return a; }
+    const img = el('img'); img.loading = 'lazy'; img.alt = m.type === 'video' ? '布達影片' : '布達附圖'; img.src = thumbUrl(m.id, w);
+    img.onerror = () => { img.remove(); a.classList.add('noimg'); a.append(el('span', 'file-label', m.type === 'video' ? '播放影片' : '看圖片')); };
+    a.append(img);
+    if (m.type === 'video') a.append(el('span', 'play', '▶'));
+    a.setAttribute('aria-label', m.type === 'video' ? '播放影片' : '看大圖');
+    return a;
+  }
+  function mediaStrip(it) {
+    const ms = (it.media || []).filter((m) => okId(m.id) && m.type !== 'file');
+    if (!ms.length) return null;
+    const box = el('div', 'media-strip');
+    ms.slice(0, 3).forEach((m) => { const e = mediaEl(m, 400); if (e) box.append(e); });
+    if (ms.length > 3) box.lastChild.append(el('span', 'more-n', '+' + (ms.length - 3)));
+    return box;
+  }
+  function fullDetails(it) {
+    const d = el('details', 'full');
+    d.append(el('summary', '', '看完整內容'));
+    const t = el('div', 'full-text'); t.append(linkify(it.text || '')); d.append(t);
+    const ms = (it.media || []).filter((m) => okId(m.id));
+    if (ms.length) { const g = el('div', 'media-grid'); ms.forEach((m) => { const e = mediaEl(m, 800); if (e) g.append(e); }); d.append(g); }
+    return d;
+  }
+
   function link(href, cls, text) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
   function renderTodos(items) {
@@ -171,11 +208,13 @@
       meta.append(icon(it.ai.category), el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', '', gradeText(it.ai.grades)), el('span', 'dot-sep', '・'), el('span', '', org(it)));
       body.append(meta, el('h3', 'todo-title', it.title));
       if (it.ai.summary) body.append(el('p', 'sum', it.ai.summary));
+      const strip = mediaStrip(it); if (strip) body.append(strip);
       body.append(el('p', 'deadline', '截止 ' + md(it.ai.deadline)));
       const act = el('div', 'actions');
       act.append(link(calendarUrl(it), 'act cal', '＋ 行事曆'), link(lineShareUrl(shareText(it)), 'act share', '分享 LINE'));
       if (it.url) act.append(link(it.url, 'act more', '看原文'));
       body.append(act);
+      if (it.full) body.append(fullDetails(it));
       card.append(when, body);
       box.append(card);
     });
@@ -214,19 +253,20 @@
       box.append(el('h3', 'group-label', label));
       const ul = el('div', 'news-list');
       g.forEach((it) => {
-        const a = el('a', 'news');
-        if (it.url) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; }
+        const a = el(it.full ? 'article' : 'a', 'news' + (it.full ? ' board' : ''));
+        if (it.url && !it.full) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; }
         a.append(icon(it.ai.category));
         const body = el('div', 'news-body');
         const top = el('div', 'news-meta');
         if (isNew(it)) top.append(el('span', 'new-tag', '新'));
-        top.append(el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', '', org(it)));
+        top.append(el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', '', it.unit && it.source === 'board' ? it.unit : org(it)));
         if (it.ai.audience === 'external') top.append(el('span', 'tag', '轉知'));
         if (it.ai.audience === 'staff') top.append(el('span', 'tag', '給老師'));
         if (it.ai.grades && it.ai.grades.length) top.append(el('span', 'tag grade', gradeText(it.ai.grades)));
         top.append(el('span', 'news-date', Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
         body.append(top, el('div', 'news-title', it.title));
         if (it.ai.summary) body.append(el('div', 'news-sum', it.ai.summary));
+        if (it.full) { const strip = mediaStrip(it); if (strip) body.append(strip); body.append(fullDetails(it)); }
         a.append(body);
         ul.append(a);
       });

@@ -21,6 +21,10 @@ export const config = {
     apiVersion: 'v21.0',
     limit: 15,
   },
+  // 家長會布達：Apps Script 網頁應用程式的網址（/exec 結尾）
+  board: {
+    url: process.env.BOARD_URL || '',
+  },
   // 幹部轉傳／手動新增：先用 data/manual.json；之後可改用 Google 試算表「發佈到網路」的 CSV 網址
   manual: {
     file: 'data/manual.json',

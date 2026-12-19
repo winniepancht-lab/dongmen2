@@ -45,7 +45,10 @@ https://<你的 GitHub 帳號>.github.io/dongmen-info/
 
 沒設定就自動跳過，不影響其他來源。
 
-### 幹部轉傳（LINE 群組裡的重要訊息）
+### 家長會布達（家代群的訊息、圖片、影片）
+請看 [`apps-script/README.md`](apps-script/README.md)：手機「貼公告」管理頁（可上傳圖片影片、幹部可修改刪除），以及之後可以開啟的 LINE 小幫手。
+
+### 幹部轉傳（舊方式，備用）
 **第一版：** 直接在 GitHub 網頁上編輯 [`data/manual.json`](data/manual.json)，照範例格式新增一筆，存檔後網站幾分鐘內就會更新。
 
 | 欄位 | 說明 |

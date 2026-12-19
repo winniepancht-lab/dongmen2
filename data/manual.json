@@ -1,15 +1,1 @@
-[
-  {
-    "id": "example-1",
-    "title": "（範例）一年級冬季戶外教學費用繳交",
-    "summary": "這是示範用的幹部轉傳公告，確認網站正常後請刪除這筆。",
-    "category": "繳費",
-    "grades": [1],
-    "deadline": "2026-12-11",
-    "url": "",
-    "urgent": false,
-    "posted": "2026-12-08",
-    "unit": "一年級家代",
-    "publish": true
-  }
-]
+[]

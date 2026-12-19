@@ -2,10 +2,9 @@ name: 更新公告並發佈網站
 
 on:
   schedule:
-    # GitHub 用 UTC 時間：23:05、04:05、10:05 UTC ＝ 台北 07:05、12:05、18:05
+    # GitHub 用 UTC 時間：台北 07:05～22:05 每小時更新一次（UTC 23:05 與 00:05～14:05）
     - cron: '5 23 * * *'
-    - cron: '5 4 * * *'
-    - cron: '5 10 * * *'
+    - cron: '5 0-14 * * *'
   workflow_dispatch: # 可以在 Actions 頁面手動按「Run workflow」
   push:
     branches: [main]
@@ -46,6 +45,7 @@ jobs:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+          BOARD_URL: ${{ vars.BOARD_URL }}
         run: node scripts/update.js
 
       - name: 儲存整理結果

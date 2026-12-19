@@ -9,6 +9,7 @@ import { fetchSchool } from './sources/school.js';
 import { fetchPA } from './sources/pa.js';
 import { fetchFB } from './sources/fb.js';
 import { fetchManual } from './sources/manual.js';
+import { fetchBoard } from './sources/board.js';
 import { analyze, aiEnabled } from './ai.js';
 import { writeCalendars } from './calendar.js';
 import { heuristic, RULE_VERSION } from './heuristics.js';
@@ -24,7 +25,8 @@ const SOURCES = [
   { key: 'school', name: '學校官網', run: fetchSchool },
   { key: 'pa', name: '家長會網站', run: fetchPA },
   { key: 'fb', name: '家長會粉專', run: fetchFB },
-  { key: 'manual', name: '幹部轉傳', run: fetchManual },
+  { key: 'board', name: '家長會布達', run: fetchBoard },
+  { key: 'manual', name: '手動補充', run: fetchManual },
 ];
 
 export async function main() {

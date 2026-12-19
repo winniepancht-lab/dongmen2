@@ -1,0 +1,514 @@
+/**
+ * 東門資訊站：布達管理（Google Apps Script）
+ *
+ * 這一份程式放在「東門資訊站-布達管理」試算表的 Apps Script 裡，負責：
+ *   1. 管理頁（手機可用）：幹部用密碼登入，新增、修改、隱藏、刪除布達，可上傳圖片與影片
+ *   2. 提供網站讀取的資料（只輸出「發佈」狀態的布達）
+ *   3. 預留：LINE 小幫手。加進家代群後，自動辨識幹部的布達訊息（不需要改發文習慣）
+ *
+ * 設定步驟請看 apps-script/README.md。這份檔案整份貼進 Apps Script 的 Code.gs 即可。
+ */
+
+// ======================= 可調整的設定 =======================
+var CONFIG = {
+  SHEET: '布達',
+  BUFFER_SHEET: '_LINE暫存',
+  FOLDER: '東門資訊站-布達圖片影片',
+  // 家代群裡，顯示名稱含這些字的人視為幹部（例如「606張瑜珊_115公關副會」「309/505 施維宜（115會長）」）
+  OFFICER_PATTERN: '會長|副會',
+  // LINE 小幫手抓到的布達：false＝先放「待審」，由真人確認；運作穩定後改成 true＝直接發佈
+  LINE_AUTO_PUBLISH: false,
+  // 布達前後幾分鐘內，同一位幹部傳的照片／影片會併成同一則
+  MEDIA_WINDOW_MIN: 15,
+  STATUS: ['發佈', '待審', '隱藏'],
+  CATEGORIES: ['繳費', '回條', '報名', '異動', '活動', '會議', '榮譽', '行政', '資訊'],
+};
+var COLS = ['ID', '建立時間', '來源', '發布者', '狀態', '標題', '內容', '圖片影片', '連結', '類別', '年級', '截止日', '緊急', '最後修改', 'LINE訊息'];
+var BUF_COLS = ['訊息ID', '時間', '使用者ID', '名稱', '類型', '文字', '檔案ID'];
+
+// ======================= 試算表選單與初始設定 =======================
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('東門資訊站')
+    .addItem('① 初始設定', 'setup')
+    .addItem('② 設定／更換管理密碼', 'setPin')
+    .addSeparator()
+    .addItem('網站立即更新', 'menuTriggerSite')
+    .addItem('設定網站立即更新（GitHub）', 'setupGitHub')
+    .addSeparator()
+    .addItem('設定 LINE 小幫手（之後再用）', 'setupLine')
+    .addToUi();
+}
+
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty('SHEET_ID', ss.getId());
+  var sh = ss.getSheetByName(CONFIG.SHEET) || ss.insertSheet(CONFIG.SHEET, 0);
+  sh.getRange(1, 1, 1, COLS.length).setValues([COLS]).setFontWeight('bold').setBackground('#FFF2DC');
+  sh.setFrozenRows(1);
+  var n = sh.getMaxRows() - 1;
+  sh.getRange(2, col_('狀態'), n, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CONFIG.STATUS, true).build());
+  sh.getRange(2, col_('類別'), n, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(CONFIG.CATEGORIES, true).setAllowInvalid(true).build());
+  sh.getRange(2, col_('緊急'), n, 1).insertCheckboxes();
+  sh.getRange(2, col_('截止日'), n, 1).setNumberFormat('yyyy-mm-dd');
+  sh.getRange(2, col_('建立時間'), n, 1).setNumberFormat('yyyy-mm-dd hh:mm');
+  sh.getRange(2, col_('最後修改'), n, 1).setNumberFormat('yyyy-mm-dd hh:mm');
+  sh.setColumnWidth(col_('內容'), 420);
+  sh.getRange(1, col_('年級')).setNote('只限特定年級時填數字，例如 1 或 3,4；全校留空');
+  sh.getRange(1, col_('狀態')).setNote('發佈＝顯示在網站；待審＝還沒確認；隱藏＝先不顯示。要刪除就整列刪掉');
+  sh.getRange(1, col_('標題')).setNote('留空會自動抓內容的第一行');
+  folder_();
+  var ui = SpreadsheetApp.getUi();
+  if (!props.getProperty('PIN')) setPin();
+  ui.alert('初始設定完成',
+    '下一步：右上角「部署」→「新增部署作業」→ 類型選「網頁應用程式」\n' +
+    '執行身分：我　／　誰可以存取：所有人\n\n' +
+    '部署後會拿到一個網址：\n・加到手機主畫面，就是「貼公告」管理頁\n・網址後面加上 ?api=items 就是網站讀取用的網址，請填到 GitHub 的 BOARD_URL',
+    ui.ButtonSet.OK);
+}
+
+function setPin() {
+  var ui = SpreadsheetApp.getUi();
+  var r = ui.prompt('設定管理密碼', '幹部登入管理頁用的密碼（至少 6 個字，請私下告訴幹部）：', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  var pin = r.getResponseText().trim();
+  if (pin.length < 6) { ui.alert('密碼至少要 6 個字'); return; }
+  PropertiesService.getScriptProperties().setProperty('PIN', pin);
+  ui.alert('已設定。換密碼後，大家需要重新登入。');
+}
+
+function setupGitHub() {
+  var ui = SpreadsheetApp.getUi();
+  var repo = ui.prompt('網站立即更新（選用）', 'GitHub repo，例如 winniepancht-lab/dongmen2：', ui.ButtonSet.OK_CANCEL);
+  if (repo.getSelectedButton() !== ui.Button.OK) return;
+  var tok = ui.prompt('網站立即更新（選用）', 'GitHub 權杖（Fine-grained token，只勾這個 repo 的 Actions：Read and write）：', ui.ButtonSet.OK_CANCEL);
+  if (tok.getSelectedButton() !== ui.Button.OK) return;
+  var p = PropertiesService.getScriptProperties();
+  p.setProperty('GITHUB_REPO', repo.getResponseText().trim());
+  p.setProperty('GITHUB_TOKEN', tok.getResponseText().trim());
+  var ok = triggerSite_();
+  ui.alert(ok ? '設定完成，之後每次儲存布達，網站約 1～2 分鐘內更新。' : '設定已存，但測試沒有成功，請檢查 repo 名稱和權杖權限。');
+}
+
+function menuTriggerSite() {
+  SpreadsheetApp.getUi().alert(triggerSite_() ? '已通知網站更新，約 1～2 分鐘後完成。' : '還沒設定 GitHub，網站會在下一個整點自動更新。');
+}
+
+// ======================= 網頁：管理頁與資料 =======================
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.api === 'items') {
+    return ContentService.createTextOutput(JSON.stringify(publicItems_())).setMimeType(ContentService.MimeType.JSON);
+  }
+  return HtmlService.createHtmlOutput(ADMIN_HTML)
+    .setTitle('東門資訊站｜布達管理')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
+}
+
+function publicItems_() {
+  var rows = readAll_();
+  return {
+    updatedAt: new Date().toISOString(),
+    items: rows.filter(function (r) { return r['狀態'] === '發佈'; }).map(function (r) {
+      return {
+        id: String(r['ID']),
+        created: iso_(r['建立時間']),
+        edited: iso_(r['最後修改']),
+        source: r['來源'] || '人工',
+        title: String(r['標題'] || ''),
+        text: String(r['內容'] || ''),
+        media: parseMedia_(r['圖片影片']),
+        links: splitList_(r['連結']),
+        category: String(r['類別'] || ''),
+        grades: String(r['年級'] || '').split(/[,，、\s]+/).map(Number).filter(function (n) { return n >= 1 && n <= 6; }),
+        deadline: r['截止日'] ? Utilities.formatDate(new Date(r['截止日']), 'Asia/Taipei', 'yyyy-MM-dd') : '',
+        urgent: r['緊急'] === true,
+      };
+    }),
+  };
+}
+
+// ---------- 給管理頁呼叫（都要密碼） ----------
+function checkPin_(pin) {
+  var real = PropertiesService.getScriptProperties().getProperty('PIN');
+  if (!real || String(pin) !== real) throw new Error('密碼不對');
+}
+
+function apiLogin(pin) { checkPin_(pin); return true; }
+
+function apiList(pin) {
+  checkPin_(pin);
+  return readAll_().sort(function (a, b) { return new Date(b['建立時間']) - new Date(a['建立時間']); }).slice(0, 80).map(function (r) {
+    return {
+      id: String(r['ID']), created: iso_(r['建立時間']), source: r['來源'], author: r['發布者'], status: r['狀態'],
+      title: String(r['標題'] || ''), text: String(r['內容'] || ''), media: parseMedia_(r['圖片影片']),
+      category: String(r['類別'] || ''), grades: String(r['年級'] || ''),
+      deadline: r['截止日'] ? Utilities.formatDate(new Date(r['截止日']), 'Asia/Taipei', 'yyyy-MM-dd') : '',
+      urgent: r['緊急'] === true,
+    };
+  });
+}
+
+// 一次上傳一個檔案（避免超過單次 50MB 的限制），回傳 {id,type,name}
+function apiUpload(pin, name, mime, base64) {
+  checkPin_(pin);
+  var blob = Utilities.newBlob(Utilities.base64Decode(base64), mime, name);
+  var f = folder_().createFile(blob);
+  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return { id: f.getId(), type: /^video\//.test(mime) ? 'video' : 'image', name: name };
+}
+
+function apiSave(pin, item, author) {
+  checkPin_(pin);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = sheet_();
+    var now = new Date();
+    var text = String(item.text || '').trim();
+    if (!text && !(item.media || []).length) throw new Error('內容是空的');
+    var values = {
+      '來源': item.id ? undefined : '人工',
+      '發布者': item.id ? undefined : String(author || '').slice(0, 20),
+      '狀態': CONFIG.STATUS.indexOf(item.status) >= 0 ? item.status : '發佈',
+      '標題': String(item.title || '').trim(),
+      '內容': text,
+      '圖片影片': JSON.stringify(item.media || []),
+      '連結': extractLinks_(text).join('\n'),
+      '類別': item.category || '',
+      '年級': item.grades || '',
+      '截止日': item.deadline ? new Date(item.deadline + 'T00:00:00+08:00') : '',
+      '緊急': !!item.urgent,
+      '最後修改': now,
+    };
+    var id = item.id;
+    if (id) {
+      var r = findRow_(id);
+      if (!r) throw new Error('找不到這則布達，可能已被刪除');
+      writeRow_(sh, r, values);
+    } else {
+      id = Utilities.formatDate(now, 'Asia/Taipei', 'yyMMddHHmmss') + Math.floor(Math.random() * 90 + 10);
+      values['ID'] = id; values['建立時間'] = now;
+      sh.appendRow(COLS.map(function (c) { return values[c] === undefined ? '' : values[c]; }));
+    }
+  } finally { lock.releaseLock(); }
+  return { id: id, instant: triggerSite_() };
+}
+
+function apiSetStatus(pin, id, status) {
+  checkPin_(pin);
+  if (CONFIG.STATUS.indexOf(status) < 0) throw new Error('狀態不對');
+  var r = findRow_(id); if (!r) throw new Error('找不到這則布達');
+  writeRow_(sheet_(), r, { '狀態': status, '最後修改': new Date() });
+  return { instant: triggerSite_() };
+}
+
+function apiDelete(pin, id) {
+  checkPin_(pin);
+  var r = findRow_(id); if (!r) return { instant: false };
+  var media = parseMedia_(sheet_().getRange(r, col_('圖片影片')).getValue());
+  sheet_().deleteRow(r);
+  media.forEach(function (m) { try { DriveApp.getFileById(m.id).setTrashed(true); } catch (e) {} });
+  return { instant: triggerSite_() };
+}
+
+// ======================= LINE 小幫手（預留） =======================
+// 啟用方式見 README：在 LINE Developers 建立 Messaging API，Webhook 網址填「部署網址?key=你的密鑰」
+function setupLine() {
+  var ui = SpreadsheetApp.getUi();
+  var tok = ui.prompt('LINE 小幫手', 'Channel access token（長期）：', ui.ButtonSet.OK_CANCEL);
+  if (tok.getSelectedButton() !== ui.Button.OK) return;
+  var key = Utilities.getUuid().replace(/-/g, '');
+  var p = PropertiesService.getScriptProperties();
+  p.setProperty('LINE_TOKEN', tok.getResponseText().trim());
+  p.setProperty('LINE_KEY', key);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var b = ss.getSheetByName(CONFIG.BUFFER_SHEET) || ss.insertSheet(CONFIG.BUFFER_SHEET);
+  b.getRange(1, 1, 1, BUF_COLS.length).setValues([BUF_COLS]); b.hideSheet();
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'cleanupLine') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('cleanupLine').timeBased().everyDays(1).atHour(3).create();
+  ui.alert('LINE 小幫手設定完成',
+    'Webhook 網址請填：\n（網頁應用程式網址）?key=' + key + '\n\n' +
+    '小幫手只會記錄顯示名稱含「' + CONFIG.OFFICER_PATTERN.replace(/\|/g, '、') + '」的人的訊息，其他人的訊息一收到就丟掉。\n' +
+    '目前設定：' + (CONFIG.LINE_AUTO_PUBLISH ? '直接發佈' : '先放「待審」，確認後再發佈'), ui.ButtonSet.OK);
+}
+
+function doPost(e) {
+  var p = PropertiesService.getScriptProperties();
+  // Apps Script 讀不到 LINE 的簽章標頭，所以用網址上的密鑰確認是 LINE 送來的
+  if (!p.getProperty('LINE_KEY') || !e || !e.parameter || e.parameter.key !== p.getProperty('LINE_KEY')) {
+    return ContentService.createTextOutput('forbidden');
+  }
+  try {
+    var body = JSON.parse(e.postData.contents || '{}');
+    var touched = false;
+    (body.events || []).forEach(function (ev) {
+      if (ev.type !== 'message' || !ev.source || ev.source.type !== 'group') return;
+      var name = lineName_(ev.source.groupId, ev.source.userId);
+      if (!new RegExp(CONFIG.OFFICER_PATTERN).test(name)) return; // 不是幹部：不記錄
+      var m = ev.message, text = '', fileId = '';
+      if (m.type === 'text') text = m.text;
+      else if (m.type === 'image' || m.type === 'video') {
+        text = m.type === 'image' ? '[照片]' : '[影片]';
+        fileId = saveLineContent_(m.id, m.type);
+      } else if (m.type === 'file') { text = '[檔案]'; fileId = saveLineContent_(m.id, 'file', m.fileName); }
+      else return;
+      buffer_().appendRow([m.id, new Date(ev.timestamp), ev.source.userId, name, m.type, text, fileId]);
+      touched = true;
+    });
+    if (touched) processLineBuffer_();
+  } catch (err) { console.error(err); }
+  return ContentService.createTextOutput('OK');
+}
+
+function lineName_(groupId, userId) {
+  var cache = CacheService.getScriptCache(), k = 'n:' + userId;
+  var hit = cache.get(k); if (hit) return hit;
+  var res = UrlFetchApp.fetch('https://api.line.me/v2/bot/group/' + groupId + '/member/' + userId, {
+    headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('LINE_TOKEN') }, muteHttpExceptions: true,
+  });
+  var name = res.getResponseCode() === 200 ? JSON.parse(res.getContentText()).displayName : '';
+  cache.put(k, name, 21600);
+  return name;
+}
+
+function saveLineContent_(messageId, type, fileName) {
+  var res = UrlFetchApp.fetch('https://api-data.line.me/v2/bot/message/' + messageId + '/content', {
+    headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('LINE_TOKEN') }, muteHttpExceptions: true,
+  });
+  if (res.getResponseCode() !== 200) return '';
+  var blob = res.getBlob().setName(fileName || ('line-' + messageId + (type === 'video' ? '.mp4' : '.jpg')));
+  var f = folder_().createFile(blob);
+  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return f.getId();
+}
+
+// 把最近 3 小時幹部的訊息重新組合，有新的布達就新增，已存在的就補上後來傳的照片或文字
+function processLineBuffer_() {
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var b = buffer_(), vals = b.getDataRange().getValues().slice(1), since = Date.now() - 3 * 3600000;
+    var msgs = vals.filter(function (r) { return new Date(r[1]).getTime() >= since; }).map(function (r) {
+      return { id: String(r[0]), ts: new Date(r[1]).getTime(), who: String(r[3]), text: String(r[5]), fileId: String(r[6] || ''), type: String(r[4]) };
+    }).sort(function (a, b) { return a.ts - b.ts; });
+    var byId = {}; msgs.forEach(function (m) { byId[m.id] = m; });
+    var groups = groupAnnouncements(msgs, { windowMin: CONFIG.MEDIA_WINDOW_MIN, isOfficer: function () { return true; } });
+    var sh = sheet_();
+    groups.forEach(function (g) {
+      var key = 'line:' + g.ids[0];
+      var media = g.ids.map(function (id) { return byId[id]; }).filter(function (m) { return m && m.fileId; })
+        .map(function (m) { return { id: m.fileId, type: m.type === 'video' ? 'video' : m.type === 'file' ? 'file' : 'image', name: '' }; });
+      var text = g.text.replace(/@All/gi, '').trim();
+      var row = findRowBy_('LINE訊息', key);
+      if (row) {
+        writeRow_(sh, row, { '內容': text, '圖片影片': JSON.stringify(media), '連結': extractLinks_(text).join('\n') });
+      } else {
+        var now = new Date();
+        var v = { 'ID': Utilities.formatDate(now, 'Asia/Taipei', 'yyMMddHHmmss') + Math.floor(Math.random() * 90 + 10), '建立時間': new Date(g.ts), '來源': 'LINE小幫手',
+          '發布者': g.who.slice(0, 30), '狀態': CONFIG.LINE_AUTO_PUBLISH && g.score >= 4 ? '發佈' : '待審', '標題': '', '內容': text,
+          '圖片影片': JSON.stringify(media), '連結': extractLinks_(text).join('\n'), '類別': '', '年級': '', '截止日': '', '緊急': false, '最後修改': now, 'LINE訊息': key };
+        sh.appendRow(COLS.map(function (c) { return v[c] === undefined ? '' : v[c]; }));
+      }
+    });
+  } finally { lock.releaseLock(); }
+  if (CONFIG.LINE_AUTO_PUBLISH) triggerSite_();
+}
+
+// 每天清掉 2 天前的暫存訊息，以及沒有被任何布達用到的檔案
+function cleanupLine() {
+  var b = buffer_(), vals = b.getDataRange().getValues(), cut = Date.now() - 2 * 86400000;
+  var used = {}; readAll_().forEach(function (r) { parseMedia_(r['圖片影片']).forEach(function (m) { used[m.id] = 1; }); });
+  for (var i = vals.length - 1; i >= 1; i--) {
+    if (new Date(vals[i][1]).getTime() < cut) {
+      var fid = String(vals[i][6] || '');
+      if (fid && !used[fid]) { try { DriveApp.getFileById(fid).setTrashed(true); } catch (e) {} }
+      b.deleteRow(i + 1);
+    }
+  }
+}
+
+// ======================= 布達辨識（和網站程式共用規則） =======================
+// 依會長、副會長過去半年在家代群的發文習慣整理：@All、【轉知○○處】開頭、「請各班家代協助轉發」、
+// 「以上○○資訊…請轉發」（內容在前幾則）、問候全體家代的長文等。分數 >=4 視為布達，2～3 待審。
+var MEDIA_RE = /^\[(照片|影片|檔案|相簿|記事本)\]$/;
+function detectAnnouncement(text) {
+  var t = String(text || '').trim();
+  var r = [], s = 0;
+  if (MEDIA_RE.test(t) || /^\[(貼圖|語音訊息|通話)\]/.test(t)) return { score: 0, reasons: ['media'], pointer: false, forward: false };
+  var head = t.replace(/@All/ig, '').replace(/^[\s\*]+/, '').trim();
+  var add = function (n, why) { s += n; r.push(why); };
+  if (/@All/i.test(t)) add(3, '@All');
+  if (/^[\[［【《].{2,30}?[\]］】》]/.test(head)) add(3, '標籤開頭');
+  if (/#全校家代/.test(t)) add(3, '#全校家代');
+  if (/(協助|麻煩|請|再).{0,12}(轉達|轉發|轉傳|轉知|佈達|布達|分享)/.test(t)) add(2, '請轉發');
+  if (/(分享|轉發|轉傳)(至|到|給)(各班)?(班群|班級|班上|家長)/.test(t)) add(2, '轉班群');
+  if (/^(各位|親愛的|全校)(的)?(家代|家長|家長代表)/.test(head) || /^家代們/.test(head)) add(t.length >= 80 ? 2 : 1, '問候全體');
+  if (/^(轉知|轉發|轉達|協助)?.{0,2}(教務處|學務處|總務處|輔導室|人事室|學校|家長會聯合會|營養師)/.test(head) || /(轉知|轉發|轉達).{0,3}(教務處|學務處|總務處|輔導室|人事室|家長會聯合會|營養師)/.test(t)) add(1, '轉知處室');
+  if (/(報名|開跑|截止|預購|講座|說明會|招募|招生|問卷|開放登記|溫馨提醒|徵件|繳費|放學|停課|活動)/.test(t)) add(1, '公告用語');
+  var first = head.split('\n')[0].trim();
+  if (t.length >= 150 && first.length > 0 && first.length <= 40 && /\n\s*\n/.test(head.slice(0, first.length + 4))) add(1, '有標題行');
+  if (t.length >= 120 && /(\d{1,2}\/\d{1,2}|\d+月\d+日|https?:\/\/|[📣📍📅🗓⏰✅①]|1️⃣)/.test(t)) add(2, '長文含日期或連結');
+  if (/^@(?!All)\S/.test(t)) add(-4, '回覆@個人');
+  if (/^[\u4e00-\u9fff]{2,3}(您好|你好|早安|午安|晚安|謝謝)/.test(head) && !/^(各位|家代|大家|親愛)/.test(head)) add(-4, '稱呼個人');
+  if (/(感謝|謝謝)(您的|大家的)?(詢問|提問|回饋|反映|討論)/.test(t.slice(0, 50)) || /^(針對|關於)(以上|上述|家長)?.{0,6}(討論|詢問|提問)/.test(head)) add(-2, '回覆提問');
+  if (t.length < 30 && !/https?:\/\//.test(t) && s < 3) add(-2, '短訊');
+  // explicit：「以上…」明確指前面的訊息（往前找 60 分鐘）；implicit：短短一句「請轉發」，內容多半是剛剛傳的（往前找 15 分鐘）
+  var pointer = (/^(以上|上則|上述|上面|如上|前則)/.test(head) || /(以上|上則|上述).{0,15}(資訊|訊息|公告|連結|圖卡|檔案).{0,15}(轉發|轉傳|轉達|分享)/.test(t)) ? 'explicit'
+    : (t.length < 60 && /(轉發|轉傳|轉達|轉知|轉回|回傳|分享)/.test(t)) ? 'implicit' : false;
+  return { score: s, reasons: r, pointer: pointer, forward: /^以下/.test(head) };
+}
+
+// msgs：[{id, ts, who, text}]，依時間排序。同一位幹部前後的照片影片、「以上…」指向的前幾則文字，組成一則
+function groupAnnouncements(msgs, opts) {
+  opts = opts || {};
+  var isOfficer = opts.isOfficer || function (who) { return new RegExp(CONFIG.OFFICER_PATTERN).test(who); };
+  var WIN = (opts.windowMin || 15) * 60000;
+  var out = [], used = {};
+  for (var i = 0; i < msgs.length; i++) {
+    var m = msgs[i];
+    if (!isOfficer(m.who) || MEDIA_RE.test(String(m.text).trim())) continue;
+    var d = detectAnnouncement(m.text);
+    if (d.score < 2) continue;
+    var parts = [m], media = [];
+    for (var j = i - 1; j >= 0 && m.ts - msgs[j].ts <= (d.pointer === 'explicit' ? 60 * 60000 : WIN); j--) {
+      var p = msgs[j];
+      if (p.who !== m.who) { if (d.pointer) continue; else break; }
+      if (used[j]) break;
+      if (MEDIA_RE.test(String(p.text).trim())) { media.unshift(p); used[j] = 1; continue; }
+      if (d.pointer && detectAnnouncement(p.text).score < 4) { parts.unshift(p); used[j] = 1; continue; }
+      break;
+    }
+    for (var k = i + 1; k < msgs.length && msgs[k].ts - m.ts <= WIN; k++) {
+      var q = msgs[k];
+      if (q.who !== m.who) break;
+      if (MEDIA_RE.test(String(q.text).trim())) { media.push(q); used[k] = 1; continue; }
+      if (d.forward && detectAnnouncement(q.text).score < 4) { parts.push(q); used[k] = 1; continue; }
+      break;
+    }
+    used[i] = 1;
+    out.push({ ts: m.ts, who: m.who, score: d.score, reasons: d.reasons, text: parts.map(function (x) { return x.text; }).join('\n\n'),
+      ids: parts.concat(media).sort(function (a, b) { return a.ts - b.ts; }).map(function (x) { return x.id; }) });
+  }
+  return out;
+}
+
+// ======================= 小工具 =======================
+function sheet_() {
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  var ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(CONFIG.SHEET);
+}
+function buffer_() {
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  return SpreadsheetApp.openById(id).getSheetByName(CONFIG.BUFFER_SHEET);
+}
+function folder_() {
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('FOLDER_ID');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  var f = DriveApp.createFolder(CONFIG.FOLDER);
+  p.setProperty('FOLDER_ID', f.getId());
+  return f;
+}
+function col_(name) { return COLS.indexOf(name) + 1; }
+function readAll_() {
+  var sh = sheet_(), v = sh.getDataRange().getValues(), head = v[0];
+  return v.slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) { var o = {}; head.forEach(function (h, i) { o[h] = r[i]; }); return o; });
+}
+function findRowBy_(colName, value) {
+  var sh = sheet_(), c = col_(colName), last = sh.getLastRow();
+  if (last < 2) return 0;
+  var v = sh.getRange(2, c, last - 1, 1).getValues();
+  for (var i = 0; i < v.length; i++) if (String(v[i][0]) === String(value)) return i + 2;
+  return 0;
+}
+function findRow_(id) { return findRowBy_('ID', id); }
+function writeRow_(sh, row, values) {
+  Object.keys(values).forEach(function (k) { if (values[k] !== undefined && col_(k) > 0) sh.getRange(row, col_(k)).setValue(values[k]); });
+}
+function parseMedia_(v) {
+  if (!v) return [];
+  try { var a = JSON.parse(v); return Array.isArray(a) ? a.filter(function (m) { return m && m.id; }) : []; } catch (e) { return []; }
+}
+function splitList_(v) { return String(v || '').split(/\n+/).map(function (s) { return s.trim(); }).filter(String); }
+function extractLinks_(text) {
+  var m = String(text || '').match(/https?:\/\/[^\s"'<>）)】\]，。]+/g) || [];
+  return m.filter(function (x, i) { return m.indexOf(x) === i; });
+}
+function iso_(d) { return d ? new Date(d).toISOString() : ''; }
+function triggerSite_() {
+  var p = PropertiesService.getScriptProperties(), repo = p.getProperty('GITHUB_REPO'), tok = p.getProperty('GITHUB_TOKEN');
+  if (!repo || !tok) return false;
+  var res = UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/actions/workflows/update.yml/dispatches', {
+    method: 'post', contentType: 'application/json', payload: JSON.stringify({ ref: 'main' }), muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' },
+  });
+  return res.getResponseCode() === 204;
+}
+
+// ======================= 管理頁畫面 =======================
+var ADMIN_HTML = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><base target="_top">' +
+'<style>' +
+':root{--bg:#FBF6EE;--ink:#2B2622;--ink2:#4A423B;--muted:#6E655C;--line:#EFE6D8;--brand:#136F63;--soft:#DDF0EC;--hot:#B4500C}' +
+'*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;font-size:16px}' +
+'header{position:sticky;top:0;z-index:5;background:#FBF6EEee;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}' +
+'h1{margin:0;font-size:19px}main{max-width:720px;margin:0 auto;padding:16px}' +
+'.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{flex:1;height:44px;border-radius:22px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}' +
+'.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 2px #0000000f,0 6px 18px #5038200f;margin-bottom:12px}' +
+'label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}label small{font-weight:400;color:var(--muted)}' +
+'textarea,input[type=text],input[type=date],input[type=password],select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}' +
+'textarea{min-height:200px;line-height:1.6}textarea:focus,input:focus,select:focus{outline:3px solid var(--soft);border-color:var(--brand)}' +
+'.row{display:flex;flex-wrap:wrap;gap:8px}.chk{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1.5px solid var(--line);border-radius:18px;font-size:14px;background:#fff}' +
+'.btn{height:48px;padding:0 20px;border-radius:24px;border:0;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:#fff}.ghost{background:#F5EEE3;color:var(--ink2)}.danger{background:#FDE2DE;color:#A3261B}' +
+'.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.th{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;background:#F5EEE3;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);text-align:center}' +
+'.th img{width:100%;height:100%;object-fit:cover}.th button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:13px;border:0;background:#000a;color:#fff;cursor:pointer}' +
+'.msg{padding:12px 14px;border-radius:12px;margin:12px 0;font-size:14px}.ok{background:var(--soft);color:#0E5249}.err{background:#FDE2DE;color:#A3261B}' +
+'.it{display:flex;gap:12px}.it .th{flex-shrink:0;width:64px;height:64px}.it h3{margin:2px 0;font-size:15px;line-height:1.45}.meta{font-size:12px;color:var(--muted)}' +
+'.pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:12px;font-weight:700;margin-right:6px}.p發佈{background:var(--soft);color:#0E5249}.p待審{background:#FFE9D9;color:var(--hot)}.p隱藏{background:#EDEFF2;color:#46505C}' +
+'.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.acts .btn{height:38px;padding:0 14px;font-size:14px}.filter{display:flex;gap:6px;margin-bottom:10px}.hide{display:none}' +
+'.excerpt{font-size:13px;color:var(--ink2);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
+'</style></head><body>' +
+'<header><h1>布達管理</h1><a id="siteLink" href="#" style="font-size:14px;color:var(--brand);font-weight:700;display:none">看網站 ›</a></header>' +
+'<main>' +
+'<div id="login" class="card"><label for="pin">管理密碼</label><input id="pin" type="password" autocomplete="current-password"><label for="who">你的稱呼 <small>例如：公關組 Winnie</small></label><input id="who" type="text"><p><button class="btn primary" onclick="login()">登入</button></p><div id="loginMsg"></div></div>' +
+'<div id="app" class="hide">' +
+'<div class="tabs"><button class="tab on" id="tNew" onclick="tab(\'new\')">貼公告</button><button class="tab" id="tList" onclick="tab(\'list\')">管理布達</button></div>' +
+'<section id="pNew"><div class="card">' +
+'<div id="editing" class="msg ok hide"></div>' +
+'<label for="text">公告內容 <small>從 LINE 長按複製，整段貼上即可，連結會自動抓出來</small></label><textarea id="text" placeholder="把家代群的布達貼在這裡"></textarea>' +
+'<label>圖片或影片 <small>可一次選多個；影片建議 50MB 以內，太大請改貼 YouTube 或雲端連結</small></label>' +
+'<input id="files" type="file" accept="image/*,video/*" multiple onchange="addFiles(this.files)"><div class="thumbs" id="thumbs"></div>' +
+'<details><summary style="margin-top:14px;font-weight:700;cursor:pointer">進階：標題、類別、年級、截止日（不填會自動判斷）</summary>' +
+'<label for="title">標題</label><input id="title" type="text" placeholder="留空會用內容第一行">' +
+'<label for="cat">類別</label><select id="cat"><option value="">自動判斷</option></select>' +
+'<label>年級 <small>不選＝全校</small></label><div class="row" id="grades"></div>' +
+'<label for="dl">截止日</label><input id="dl" type="date">' +
+'<label class="chk" style="margin-top:12px"><input id="urgent" type="checkbox"> 緊急（停課、食安等，會放在網站最上方）</label>' +
+'</details>' +
+'<label for="status">狀態</label><select id="status"><option>發佈</option><option>待審</option><option>隱藏</option></select>' +
+'<div id="saveMsg"></div><p class="row"><button class="btn primary" id="saveBtn" onclick="save()">儲存</button><button class="btn ghost" onclick="resetForm()">清空</button></p>' +
+'</div></section>' +
+'<section id="pList" class="hide"><div class="filter"><button class="btn ghost" onclick="showList(\'\')">全部</button><button class="btn ghost" onclick="showList(\'待審\')">待審</button><button class="btn ghost" onclick="loadList()">重新整理</button></div><div id="list"></div></section>' +
+'</div></main>' +
+'<script>' +
+'var PIN="",WHO="",media=[],editId="",items=[],CATS=' + JSON.stringify(CONFIG.CATEGORIES) + ';' +
+'function $(i){return document.getElementById(i)}' +
+'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})}' +
+'CATS.forEach(function(c){var o=document.createElement("option");o.textContent=c;$("cat").append(o)});' +
+'for(var g=1;g<=6;g++){$("grades").insertAdjacentHTML("beforeend","<label class=\\"chk\\"><input type=checkbox value="+g+"> "+"一二三四五六"[g-1]+"年級</label>")}' +
+'try{$("pin").value=localStorage.getItem("dmPin")||"";$("who").value=localStorage.getItem("dmWho")||""}catch(e){}' +
+'function run(fn,args,ok,fail){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){(fail||alert)(e.message||e)});r[fn].apply(r,args)}' +
+'function login(){PIN=$("pin").value.trim();WHO=$("who").value.trim();run("apiLogin",[PIN],function(){try{localStorage.setItem("dmPin",PIN);localStorage.setItem("dmWho",WHO)}catch(e){};$("login").classList.add("hide");$("app").classList.remove("hide")},function(m){$("loginMsg").innerHTML="<div class=\\"msg err\\">"+esc(m)+"</div>"})}' +
+'function tab(t){$("tNew").classList.toggle("on",t=="new");$("tList").classList.toggle("on",t=="list");$("pNew").classList.toggle("hide",t!="new");$("pList").classList.toggle("hide",t!="list");if(t=="list")loadList()}' +
+'function thumbHtml(m,i,removable){var inner=m.type=="image"?"<img src=\\"https://drive.google.com/thumbnail?id="+esc(m.id)+"&sz=w200\\" alt=\\"\\">":(m.type=="video"?"影片":"檔案")+"<br>"+esc((m.name||"").slice(0,12));return "<div class=th>"+inner+(removable?"<button aria-label=移除 onclick=\\"rmMedia("+i+")\\">×</button>":"")+"</div>"}' +
+'function drawThumbs(){$("thumbs").innerHTML=media.map(function(m,i){return thumbHtml(m,i,true)}).join("")}' +
+'function rmMedia(i){media.splice(i,1);drawThumbs()}' +
+'function addFiles(fs){var list=[].slice.call(fs);$("files").value="";(function next(){var f=list.shift();if(!f)return;if(f.size>48*1024*1024){alert(f.name+" 超過 48MB，請改貼連結");return next()}var ph={id:"",type:/^video/.test(f.type)?"video":"image",name:"上傳中…"};media.push(ph);drawThumbs();var rd=new FileReader();rd.onload=function(){var b64=String(rd.result).split(",")[1];run("apiUpload",[PIN,f.name,f.type||"application/octet-stream",b64],function(m){var i=media.indexOf(ph);media[i]=m;drawThumbs();next()},function(e){media.splice(media.indexOf(ph),1);drawThumbs();alert("上傳失敗："+e);next()})};rd.readAsDataURL(f)})()}' +
+'function form(){var gs=[].slice.call(document.querySelectorAll("#grades input:checked")).map(function(x){return x.value}).join(",");return{id:editId,text:$("text").value,title:$("title").value,category:$("cat").value,grades:gs,deadline:$("dl").value,urgent:$("urgent").checked,status:$("status").value,media:media.filter(function(m){return m.id})}}' +
+'function save(){if(media.some(function(m){return !m.id})){alert("檔案還在上傳，請稍等");return}$("saveBtn").disabled=true;run("apiSave",[PIN,form(),WHO],function(r){$("saveBtn").disabled=false;$("saveMsg").innerHTML="<div class=\\"msg ok\\">已儲存！"+(r.instant?"網站約 1～2 分鐘後更新。":"網站會在下一個整點更新。")+"</div>";resetForm(true)},function(e){$("saveBtn").disabled=false;$("saveMsg").innerHTML="<div class=\\"msg err\\">"+esc(e)+"</div>"})}' +
+'function resetForm(keepMsg){editId="";media=[];drawThumbs();["text","title","dl"].forEach(function(i){$(i).value=""});$("cat").value="";$("status").value="發佈";$("urgent").checked=false;[].forEach.call(document.querySelectorAll("#grades input"),function(x){x.checked=false});$("editing").classList.add("hide");if(!keepMsg)$("saveMsg").innerHTML=""}' +
+'function loadList(){$("list").innerHTML="<p class=meta>讀取中…</p>";run("apiList",[PIN],function(r){items=r;showList("")})}' +
+'var curFilter="";function showList(f){curFilter=f;var l=items.filter(function(x){return !f||x.status==f});$("list").innerHTML=l.length?l.map(function(x){var title=x.title||String(x.text).replace(/@All/g,"").trim().split("\\n")[0].slice(0,40);return "<div class=card><div class=it>"+(x.media[0]?thumbHtml(x.media[0],0,false):"")+"<div style=\\"min-width:0;flex:1\\"><div class=meta><span class=\\"pill p"+esc(x.status)+"\\">"+esc(x.status)+"</span>"+esc(String(x.created).slice(5,16).replace("T"," "))+"・"+esc(x.source)+(x.author?"・"+esc(x.author):"")+"</div><h3>"+esc(title)+"</h3><div class=excerpt>"+esc(x.text)+"</div></div></div><div class=acts><button class=\\"btn ghost\\" onclick=\\"edit(\'"+esc(x.id)+"\')\\">編輯</button>"+(x.status!="發佈"?"<button class=\\"btn primary\\" onclick=\\"setS(\'"+esc(x.id)+"\',\'發佈\')\\">發佈</button>":"<button class=\\"btn ghost\\" onclick=\\"setS(\'"+esc(x.id)+"\',\'隱藏\')\\">隱藏</button>")+"<button class=\\"btn danger\\" onclick=\\"del(\'"+esc(x.id)+"\')\\">刪除</button></div></div>"}).join(""):"<p class=meta>沒有資料</p>"}' +
+'function edit(id){var x=items.filter(function(i){return i.id==id})[0];if(!x)return;tab("new");editId=id;media=x.media.slice();drawThumbs();$("text").value=x.text;$("title").value=x.title;$("cat").value=x.category;$("dl").value=x.deadline;$("urgent").checked=x.urgent;$("status").value=x.status;var gs=String(x.grades).split(/[,，、\\s]+/);[].forEach.call(document.querySelectorAll("#grades input"),function(i){i.checked=gs.indexOf(i.value)>=0});$("editing").textContent="正在編輯："+(x.title||x.text.slice(0,20));$("editing").classList.remove("hide");scrollTo(0,0)}' +
+'function setS(id,s){run("apiSetStatus",[PIN,id,s],function(){items.forEach(function(i){if(i.id==id)i.status=s});showList(curFilter)})}' +
+'function del(id){if(!confirm("確定要刪除這則布達嗎？刪除後網站上也會拿掉，附的圖片影片會移到雲端硬碟垃圾桶。"))return;run("apiDelete",[PIN,id],function(){items=items.filter(function(i){return i.id!=id});showList(curFilter)})}' +
+'if($("pin").value)login();' +
+'</script></body></html>';
