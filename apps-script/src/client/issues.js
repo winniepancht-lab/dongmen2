@@ -1,0 +1,392 @@
+// 家長提問議題（後台）：待審核、議題清單與編輯、LINE 匯入、統計
+(function () {
+  var I = [];             // 全部議題（含已刪除）
+  var f = { st: '', cat: '', misc: '' };
+  var cur = null;         // 編輯中的議題
+  var posts = null;       // 網站上的公告（關聯用）
+  var CATS = CFG.issueCats, ST = CFG.issueStatus;
+  var catColor = function (m) { var c = CATS.filter(function (x) { return x.name === m; })[0]; return c ? c.color : '#46505C'; };
+  var catPill = function (x) { return '<span class="catp" style="color:' + catColor(x.main) + '">' + esc(x.main) + (x.sub ? '・' + esc(x.sub) : '') + '</span>'; };
+  var stPill = function (s) { return '<span class="st st' + esc(s) + '">' + esc(s) + '</span>'; };
+  var live = function () { return I.filter(function (x) { return !x.deleted; }); };
+  var byId = function (id) { return I.filter(function (x) { return x.id === id; })[0]; };
+  var childrenOf = function (id) { return live().filter(function (x) { return x.mergedTo === id; }); };
+  var titleOf = function (x) { return x.title || String(x.question || '').replace(/\s+/g, ' ').slice(0, 40) || '（未命名）'; };
+
+  window.issuesInit = function () {
+    onTab['i-pend'] = function () { loadIssues(renderPending); };
+    onTab['i-list'] = function () { loadIssues(renderList); };
+    onTab['i-stat'] = function () { loadIssues(renderStats); };
+    onTab['i-imp'] = function () { if (!I.length) loadIssues(); };
+    $('iq').oninput = renderList;
+    $('qWho').value = CFG.officer;
+    $('qFrom').value = new Date(Date.now() - 30 * 86400000 + 8 * 3600000).toISOString().slice(0, 10);
+  };
+
+  window.loadIssues = function (then) {
+    run('apiIssueList', [PIN], function (r) {
+      I = r.issues; window.ISSUES = I;
+      var n = I.filter(function (x) { return x.status === '待審核' && !x.deleted; }).length;
+      ['pendN', 'pendN2'].forEach(function (id) { $(id).textContent = n; $(id).classList.toggle('hide', !n); });
+      (then || function () {})();
+    });
+  };
+
+  function mediaThumbs(list) { return (list || []).length ? '<div class="thumbs">' + list.map(function (m, i) { return thumbHtml(m, i, false); }).join('') + '</div>' : ''; }
+  function relHtml(list) { return (list || []).length ? '<div class="meta" style="margin-top:6px">相關公告：' + list.map(function (r) { return esc(r.title); }).join('、') + '</div>' : ''; }
+  function lastReply(x) { var r = (x.replies || [])[x.replies.length - 1]; return r ? '<div class="rbox"><b>' + esc(r.by) + '回覆</b>（' + esc(r.at) + '）\n' + esc(String(r.text).slice(0, 160)) + (r.text.length > 160 ? '…' : '') + '</div>' : ''; }
+
+  // ---------- 待審核 ----------
+  function renderPending() {
+    var l = live().filter(function (x) { return x.status === '待審核'; });
+    $('pendList').innerHTML = l.length ? l.map(function (x) {
+      var id = esc(x.id);
+      return '<div class="card"><div class="meta">' + stPill('待審核') + esc(fmt(x.created)) + '・' + esc(x.source) + '・<b>' + esc(x.cls) + ' ' + esc(x.asker) + '</b></div>' +
+        '<div style="margin-top:6px">' + catPill(x) + '</div><h3 style="margin:6px 0 0;font-size:16px">' + esc(x.title || '（沒有填標題）') + '</h3>' +
+        '<div class="qbox">' + esc(x.question) + '</div>' + mediaThumbs(x.media) + relHtml(x.related) +
+        '<div class="acts">' +
+        '<button class="btn primary" onclick="openIssue(\'' + id + '\',{pub:true})">整理後公開</button>' +
+        '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'status\',{status:\'處理中\'},\'已收進議題（不公開）\')">收進議題（先不公開）</button>' +
+        '<button class="btn ghost" onclick="pickMerge(\'' + id + '\')">併入既有議題</button>' +
+        '<button class="btn ghost" onclick="rejectIssue(\'' + id + '\')">不處理</button>' +
+        '<button class="btn danger" onclick="delIssue(\'' + id + '\')">刪除</button></div></div>';
+    }).join('') : '<div class="card"><p class="meta" style="margin:0">目前沒有待審核的提問。</p></div>';
+  }
+
+  // ---------- 議題清單 ----------
+  function renderList() {
+    var all = I;
+    chips('iStatus', ST.concat(['已刪除']), f.st, function (v) { f.st = v; }, function (x) { return x.status; }, all, renderList);
+    chips('iCat', CATS.map(function (c) { return c.name; }), f.cat, function (v) { f.cat = v; }, function (x) { return x.main; }, live(), renderList);
+    chips('iMisc', ['公開', '不公開', '已併入', '家代提問', 'LINE匯入', '幹部新增', '試菜網匯入'], f.misc, function (v) { f.misc = v; }, miscKey, live(), renderList);
+    var q = ($('iq').value || '').trim().toLowerCase();
+    var l = all.filter(function (x) {
+      if (f.st ? x.status !== f.st : x.deleted) return false;
+      if (f.cat && x.main !== f.cat) return false;
+      if (f.misc && !miscMatch(x, f.misc)) return false;
+      if (!q) return true;
+      return [x.title, x.question, x.summary, x.asker, x.cls, x.main, x.sub, (x.replies || []).map(function (r) { return r.text; }).join(' ')].join(' ').toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) { return (b.pinned - a.pinned) || String(b.created).localeCompare(String(a.created)); });
+    $('iCount').textContent = '共 ' + l.length + ' 則' + (f.st ? '' : '（不含已刪除）');
+    $('issueList').innerHTML = l.length ? l.slice(0, 200).map(card).join('') : '<p class="meta">沒有符合的議題</p>';
+  }
+  function miscKey(x) { return x.mergedTo ? '已併入' : x.pub ? '公開' : '不公開'; }
+  function miscMatch(x, v) {
+    if (v === '公開') return x.pub && !x.mergedTo; if (v === '不公開') return !x.pub && !x.mergedTo; if (v === '已併入') return !!x.mergedTo;
+    return x.source === v;
+  }
+  function card(x) {
+    var id = esc(x.id), kids = childrenOf(x.id), parent = x.mergedTo ? byId(x.mergedTo) : null;
+    var acts = x.deleted ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'restore\',{},\'已還原（不公開）\')">還原</button>'
+      : '<button class="btn ghost" onclick="openIssue(\'' + id + '\')">編輯</button>' +
+        (x.mergedTo ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unmerge\',{},\'已取消合併\')">取消合併</button>'
+          : (x.pub ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unpublish\',{},\'已取消公開\')">取消公開</button>' : '<button class="btn primary" onclick="issueAct(\'' + id + '\',\'publish\',{},\'已公開\')">公開</button>') +
+            '<button class="btn ghost" onclick="pickMerge(\'' + id + '\')">併入…</button>') +
+        '<button class="btn danger" onclick="delIssue(\'' + id + '\')">刪除</button>';
+    return '<div class="card"><div class="meta">' + stPill(x.status) + (x.mergedTo ? '<span class="privp">已併入</span>' : x.pub ? '<span class="pubp">公開</span>' : '<span class="privp">不公開</span>') +
+      (x.pinned ? '<span class="pill" style="background:#FFF3C4;color:#7A5600">置頂</span>' : '') + esc(fmt(x.created)) + '・' + esc(x.source) + (x.asker ? '・' + esc(x.cls) + ' ' + esc(x.asker) : '') + '</div>' +
+      '<div style="margin-top:6px">' + catPill(x) + '</div><h3 style="margin:6px 0 0;font-size:16px">' + esc(titleOf(x)) + '</h3>' +
+      (x.summary ? '<div class="excerpt" style="margin-top:4px">' + esc(x.summary) + '</div>' : '<div class="excerpt" style="margin-top:4px">' + esc(x.question) + '</div>') +
+      lastReply(x) + relHtml(x.related) +
+      (kids.length ? '<div class="meta" style="margin-top:6px">已併入 ' + kids.length + ' 則提問（共 ' + (kids.length + 1) + ' 人次）</div>' : '') +
+      (parent ? '<div class="meta" style="margin-top:6px">併入：' + esc(titleOf(parent)) + '</div>' : '') +
+      (x.modified ? '<div class="meta" style="margin-top:4px">' + (x.deleted ? '刪除' : '最後修改') + '：' + esc(fmt(x.modified)) + (x.modifiedBy ? '・' + esc(x.modifiedBy) : '') + '</div>' : '') +
+      '<div class="acts">' + acts + '</div></div>';
+  }
+
+  window.issueAct = function (id, action, extra, okMsg) {
+    run('apiIssueAction', [PIN, id, action, WHO, extra || {}], function () { toast(okMsg || '已更新'); loadIssues(refreshCurrent); });
+  };
+  function refreshCurrent() {
+    var t = document.querySelector('#mod-issue .tab.on'); if (!t) return;
+    var tab = t.getAttribute('data-tab');
+    if (tab === 'i-pend') renderPending(); else if (tab === 'i-list') renderList(); else if (tab === 'i-stat') renderStats();
+  }
+  window.rejectIssue = function (id) {
+    var note = prompt('不處理（結案、不公開）。\n要給提問的家代一句說明嗎？（只有他看得到，可以留空）', '謝謝提問，這個問題已在其他公告說明。');
+    if (note === null) return;
+    issueAct(id, 'reject', { note: note }, '已標記不處理');
+  };
+  window.delIssue = function (id) {
+    if (!confirm('確定刪除嗎？\n刪除後家代那邊也看不到這則；想讓家代知道結果，請改用「不處理」。\n刪除的議題會保存在「已刪除議題」，可以還原。')) return;
+    issueAct(id, 'delete', {}, '已刪除，可在「已刪除」還原');
+  };
+  window.pickMerge = function (id) {
+    var me = byId(id);
+    var cands = live().filter(function (x) { return x.id !== id && !x.mergedTo && x.status !== '待審核'; })
+      .map(function (x) { return { x: x, s: sim(titleOf(me) + me.question + me.summary, titleOf(x) + x.summary + x.question) + (x.main === me.main ? 0.05 : 0) }; })
+      .sort(function (a, b) { return b.s - a.s; }).slice(0, 30);
+    openSheet('併入哪一則議題？', '<p class="meta">相似度高的排在前面。併入後這則提問不再單獨顯示，統計仍會算一次提問。</p><div class="pick">' +
+      cands.map(function (c) { return '<button onclick="issueAct(\'' + esc(id) + '\',\'merge\',{into:\'' + esc(c.x.id) + '\'},\'已併入\');closeIssue()">' + stPill(c.x.status) + esc(titleOf(c.x)) + ' <span class="meta">' + esc(c.x.main) + '・相似 ' + Math.round(c.s * 100) + '%</span></button>'; }).join('') + '</div>');
+  };
+
+  // ---------- 編輯視窗 ----------
+  function openSheet(title, html) { $('isTitle').textContent = title; $('isBody').innerHTML = html; $('issueSheet').classList.remove('hide'); $('isBody').scrollTop = 0; }
+  window.closeIssue = function () { $('issueSheet').classList.add('hide'); cur = null; };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('issueSheet').classList.contains('hide')) closeIssue(); });
+
+  window.openIssue = function (id, opt) {
+    opt = opt || {};
+    var x = id ? JSON.parse(JSON.stringify(byId(id))) : { id: '', main: CATS[0].name, sub: '', title: '', question: '', summary: '', status: '處理中', pub: false, replies: [], related: [], media: [], pinned: false, note: '', source: '幹部新增', asker: '', cls: '', date: todayYmd() };
+    if (opt.pub) { x.pub = true; if (x.status === '待審核') x.status = '處理中'; }
+    cur = x;
+    var catOpts = CATS.map(function (c) { return '<option' + (c.name === x.main ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
+    var fromRep = x.source === '家代提問';
+    openSheet(id ? '編輯議題' : '新增議題',
+      '<div class="grid2"><div><label for="eMain">主分類</label><select id="eMain">' + catOpts + '</select></div><div><label for="eSub">子分類</label><select id="eSub"></select></div></div>' +
+      '<label for="eTitle">標題 <small>前台顯示，簡短說明是什麼問題</small></label><input id="eTitle" type="text" value="' + esc(x.title) + '">' +
+      '<label for="eQ">提問原文 <small>' + (fromRep ? '家代送出的內容（不能修改，不會公開）' : '不會公開') + '</small></label><textarea id="eQ" style="min-height:110px"' + (fromRep ? ' readonly' : '') + '>' + esc(x.question) + '</textarea>' +
+      (fromRep ? '<p class="meta">提問人：' + esc(x.cls) + ' ' + esc(x.asker) + '（不會公開）</p>' : '<div class="grid2"><div><label for="eAsker">提問人 <small>不公開，統計用</small></label><input id="eAsker" type="text" value="' + esc(x.asker) + '"></div><div><label for="eCls">班級</label><input id="eCls" type="text" value="' + esc(x.cls) + '" placeholder="例如 102"></div></div>') +
+      '<label for="eSum">公開摘要 <small>前台顯示。請改寫成大家看得懂的一段話，不要放提問人姓名、班級</small></label><textarea id="eSum" style="min-height:110px">' + esc(x.summary) + '</textarea>' +
+      '<p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="fillSummary()">用原文帶入（自動遮蔽姓名）</button></p>' +
+      '<label>回覆 <small>可以有多則：學校、家長會、營養師…</small></label><div id="eReplies"></div><p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="addReply()">＋ 新增回覆</button></p>' +
+      '<label>相關公告 <small>學校公告或家長會布達，前台會互相連結</small></label><div id="eRel"></div>' +
+      '<input id="eRelQ" type="search" placeholder="搜尋公告標題，點選加入…" style="margin-top:6px"><div class="pick hide" id="eRelPick"></div>' +
+      '<label>附件與照片 <small>勾選「公開」才會出現在前台，公開前請確認沒有個資</small></label><div id="eMedia"></div>' +
+      '<input id="eFiles" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx" style="margin-top:6px">' +
+      '<div class="grid2"><div><label for="eDate">事件日期</label><input id="eDate" type="date" value="' + esc(x.date || '') + '"></div><div><label for="eSt">處理進度</label><select id="eSt">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="row" style="margin-top:12px"><label class="chk"><input id="ePub" type="checkbox"' + (x.pub ? ' checked' : '') + '> 公開到網站</label><label class="chk"><input id="ePin" type="checkbox"' + (x.pinned ? ' checked' : '') + '> 置頂</label></div>' +
+      (fromRep || childrenOf(x.id).some(function (c) { return c.source === '家代提問'; }) ? '<label for="eNote">給提問家代的說明 <small>只有提問的家代看得到</small></label><textarea id="eNote" style="min-height:70px">' + esc(x.note) + '</textarea>' : '') +
+      kidsHtml(x) +
+      '<div id="eMsg"></div><p class="row" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin:0"><button class="btn primary" onclick="saveIssue()">儲存</button><button class="btn ghost" onclick="closeIssue()">不修改，關閉</button></p>');
+    $('eMain').onchange = fillSubs; fillSubs(); $('eSub').value = x.sub;
+    drawReplies(); drawRel(); drawMedia();
+    $('eRelQ').oninput = searchPosts; $('eRelQ').onfocus = searchPosts;
+    $('eFiles').onchange = function () { var fs = this.files; this.value = ''; uploadFiles(fs, 'apiUpload', [PIN], function (st, ph, m) { if (st === 'done') { m.pub = false; cur.media.push(m); drawMedia(); } }, 48); };
+  };
+  function kidsHtml(x) {
+    var kids = childrenOf(x.id);
+    return kids.length ? '<label>已併入的提問（' + kids.length + '）</label>' + kids.map(function (k) { return '<div class="qbox"><span class="meta">' + esc(fmt(k.created)) + '・' + esc(k.cls) + ' ' + esc(k.asker) + '</span>\n' + esc(k.question) + '</div>'; }).join('') : '';
+  }
+  function fillSubs() { var c = CATS.filter(function (x) { return x.name === $('eMain').value; })[0]; $('eSub').innerHTML = '<option value="">（未分）</option>' + c.subs.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join(''); }
+  window.fillSummary = function () { $('eSum').value = maskText($('eQ').value, (cur.asker ? [cur.asker] : [])).trim(); };
+  function drawReplies() {
+    $('eReplies').innerHTML = cur.replies.map(function (r, i) {
+      return '<div class="reply-row"><div class="grid2"><select onchange="cur_r(' + i + ',\'by\',this.value)">' + CFG.replyBy.map(function (b) { return '<option' + (b === r.by ? ' selected' : '') + '>' + b + '</option>'; }).join('') + '</select><input type="date" value="' + esc(r.at || '') + '" onchange="cur_r(' + i + ',\'at\',this.value)"></div>' +
+        '<textarea style="min-height:90px;margin-top:6px" oninput="cur_r(' + i + ',\'text\',this.value)">' + esc(r.text) + '</textarea>' +
+        '<div class="row" style="margin-top:6px;align-items:center"><label class="chk" style="margin:0"><input type="checkbox"' + (r.pub !== false ? ' checked' : '') + ' onchange="cur_r(' + i + ',\'pub\',this.checked)"> 公開</label><span class="meta">' + esc(r.src || '') + '</span><button class="btn danger small" onclick="issueRm(\'replies\',' + i + ')">移除</button></div></div>';
+    }).join('') || '<p class="meta">還沒有回覆（＝追蹤中）</p>';
+  }
+  window.drawRepliesG = drawReplies;
+  window.cur_r = function (i, k, v) { cur.replies[i][k] = v; };
+  window.cur_m = function (i, v) { cur.media[i].pub = v; };
+  window.issueRm = function (k, i) { cur[k].splice(i, 1); ({ replies: drawReplies, related: drawRel, media: drawMedia })[k](); };
+  window.addReply = function () { cur.replies.push({ by: '家長會', text: '', at: todayYmd(), src: '後台', pub: true }); drawReplies(); };
+  function drawRel() {
+    $('eRel').innerHTML = cur.related.map(function (r, i) { return '<div class="rel-row"><span>' + esc(r.src ? '【' + r.src + '】' : '') + esc(r.title) + '</span><button class="btn danger small" onclick="issueRm(\'related\',' + i + ')">移除</button></div>'; }).join('') || '<p class="meta">還沒有關聯公告</p>';
+  }
+  window.drawRelG = drawRel;
+  function searchPosts() {
+    var go = function () {
+      var q = $('eRelQ').value.trim().toLowerCase();
+      var l = posts.filter(function (p) { return !q || p.title.toLowerCase().indexOf(q) >= 0; }).slice(0, 30);
+      $('eRelPick').classList.remove('hide');
+      $('eRelPick').innerHTML = l.map(function (p, i) { return '<button data-i="' + posts.indexOf(p) + '">【' + esc(p.src) + '】' + esc(p.title) + ' <span class="meta">' + esc(p.date) + '</span></button>'; }).join('') || '<p class="meta" style="padding:10px">找不到</p>';
+      [].forEach.call($('eRelPick').querySelectorAll('button'), function (b) { b.onclick = function () { var p = posts[Number(b.getAttribute('data-i'))]; if (!cur.related.some(function (r) { return r.id === p.id; })) cur.related.push({ id: p.id, title: p.title, src: p.src, url: p.url }); drawRel(); $('eRelPick').classList.add('hide'); $('eRelQ').value = ''; }; });
+    };
+    if (posts) return go();
+    run('apiPosts', [PIN], function (l) { posts = l; go(); });
+  }
+  function drawMedia() {
+    $('eMedia').innerHTML = cur.media.map(function (m, i) {
+      return '<div class="rel-row"><span style="display:flex;gap:8px;align-items:center">' + thumbHtml(m, i, false).replace('class="th"', 'class="th" style="width:56px;height:56px"') + esc(m.name || (m.type === 'image' ? '照片' : '檔案')) + '</span>' +
+        '<span class="row" style="flex-wrap:nowrap"><label class="chk" style="margin:0"><input type="checkbox"' + (m.pub ? ' checked' : '') + ' onchange="cur_m(' + i + ',this.checked)"> 公開</label><button class="btn danger small" onclick="issueRm(\'media\',' + i + ')">移除</button></span></div>';
+    }).join('') || '<p class="meta">沒有附件</p>';
+  }
+  window.drawMediaG = drawMedia;
+  window.saveIssue = function () {
+    var d = {
+      id: cur.id, main: $('eMain').value, sub: $('eSub').value, title: $('eTitle').value, question: $('eQ').value, summary: $('eSum').value,
+      status: $('eSt').value, pub: $('ePub').checked, pinned: $('ePin').checked, date: $('eDate').value, replies: cur.replies, related: cur.related, media: cur.media,
+      note: $('eNote') ? $('eNote').value : cur.note, source: cur.source,
+    };
+    if ($('eAsker')) { d.asker = $('eAsker').value; d.cls = $('eCls').value; }
+    if (d.pub && cur.media.some(function (m) { return m.pub; }) && !confirm('有附件設為公開。確認照片和檔案裡沒有學生正臉、姓名等個資？')) return;
+    msg('eMsg', '儲存中…');
+    run('apiIssueSave', [PIN, d, WHO], function (r) {
+      toast(d.pub ? '已儲存並公開' + (r.instant ? '，網站約 1～2 分鐘後更新' : '') : '已儲存');
+      closeIssue(); loadIssues(refreshCurrent);
+    }, function (e) { msg('eMsg', esc(e), false); });
+  };
+
+  // ---------- 匯出 ----------
+  window.exportIssues = function () {
+    var head = ['ID', '建立時間', '來源', '提問人', '班級', '主分類', '子分類', '標題', '提問原文', '公開摘要', '進度', '公開', '回覆', '相關公告', '合併至', '最後修改', '修改者'];
+    var rows = live().map(function (x) { return [x.id, fmt(x.created), x.source, x.asker, x.cls, x.main, x.sub, x.title, x.question, x.summary, x.status, x.pub ? '是' : '否', (x.replies || []).map(function (r) { return r.by + '：' + r.text; }).join(' / '), (x.related || []).map(function (r) { return r.title; }).join(' / '), x.mergedTo, fmt(x.modified), x.modifiedBy]; });
+    downloadCsv('家長提問議題_' + todayYmd() + '.csv', [head].concat(rows));
+  };
+
+  // ---------- 統計 ----------
+  var period = 'sem';
+  function inPeriod(x) {
+    var d = ymd(x.created), t = todayYmd();
+    if (period === 'sem') return d >= CFG.semester;
+    if (period === '30') return d >= ymd(Date.now() - 30 * 86400000);
+    if (period === '90') return d >= ymd(Date.now() - 90 * 86400000);
+    if (period === 'custom') return (!$('sFrom').value || d >= $('sFrom').value) && (!$('sTo').value || d <= $('sTo').value);
+    return true;
+  }
+  function bars(title, map, total, color) {
+    var keys = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
+    if (!keys.length) return '';
+    var max = Math.max.apply(null, keys.map(function (k) { return map[k]; }));
+    return '<div class="card"><h2 class="h">' + esc(title) + '</h2><div class="bars">' + keys.map(function (k) {
+      return '<div class="bar"><span>' + esc(k) + '</span><span class="track"><span class="fill" style="width:' + Math.round(map[k] / max * 100) + '%;background:' + (typeof color === 'function' ? color(k) : (color || 'var(--brand)')) + '"></span></span><span>' + map[k] + (total ? ' <small class="meta">' + Math.round(map[k] / total * 100) + '%</small>' : '') + '</span></div>';
+    }).join('') + '</div></div>';
+  }
+  function count(list, fn) { var m = {}; list.forEach(function (x) { var k = fn(x); if (k === '' || k == null) return; m[k] = (m[k] || 0) + 1; }); return m; }
+  function renderStats() {
+    $('sPeriod').innerHTML = [['sem', '本學期'], ['30', '近 30 天'], ['90', '近 3 個月'], ['all', '全部'], ['custom', '自訂']].map(function (p) { return '<button class="chipb' + (period === p[0] ? ' on' : '') + '" data-p="' + p[0] + '">' + p[1] + '</button>'; }).join('');
+    [].forEach.call($('sPeriod').querySelectorAll('button'), function (b) { b.onclick = function () { period = b.getAttribute('data-p'); renderStats(); }; });
+    $('sCustom').classList.toggle('hide', period !== 'custom');
+    $('sFrom').onchange = $('sTo').onchange = renderStats;
+    var asks = live().filter(inPeriod), topics = asks.filter(function (x) { return !x.mergedTo; });
+    var askers = {}; asks.forEach(function (x) { if (x.asker) { var k = x.asker; askers[k] = askers[k] || { name: x.asker, cls: x.cls, n: 0, last: '' }; askers[k].n++; if (x.created > askers[k].last) askers[k].last = x.created; } });
+    var answered = topics.filter(function (x) { return (x.replies || []).length || x.status === '已回覆' || x.status === '結案'; });
+    var withFirst = topics.filter(function (x) { return x.firstReply && x.created; });
+    var avg = withFirst.length ? (withFirst.reduce(function (s, x) { return s + (new Date(x.firstReply) - new Date(x.created)) / 86400000; }, 0) / withFirst.length) : null;
+    var kpi = function (n, l) { return '<div class="kpi"><b>' + n + '</b><span>' + l + '</span></div>'; };
+    var rel = {}; topics.forEach(function (x) { (x.related || []).forEach(function (r) { rel[r.title] = (rel[r.title] || 0) + 1 + childrenOf(x.id).length; }); });
+    var people = Object.keys(askers).map(function (k) { return askers[k]; }).sort(function (a, b) { return b.n - a.n; });
+    var topCat = Object.keys(count(asks, function (x) { return x.main; })).sort(function (a, b) { return count(asks, function (x) { return x.main; })[b] - count(asks, function (x) { return x.main; })[a]; })[0];
+    $('statBody').innerHTML =
+      '<div class="kpis">' + kpi(asks.length, '提問數（人次）') + kpi(topics.length, '議題數（合併後）') + kpi(people.length, '提問人數') +
+      kpi(topics.length ? Math.round(answered.length / topics.length * 100) + '%' : '–', '已回覆比例') + kpi(avg == null ? '–' : avg < 1 ? (avg * 24).toFixed(1) + ' 小時' : avg.toFixed(1) + ' 天', '平均首次回覆') +
+      kpi(asks.filter(function (x) { return x.status === '待審核'; }).length, '待審核') + kpi(topics.filter(function (x) { return x.pub; }).length, '已公開議題') + '</div>' +
+      bars('主分類（提問人次）', count(asks, function (x) { return x.main; }), asks.length, catColor) +
+      (topCat ? bars('「' + topCat + '」的子分類', count(asks.filter(function (x) { return x.main === topCat; }), function (x) { return x.sub || '（未分）'; }), 0, catColor(topCat)) : '') +
+      bars('處理進度（議題）', count(topics, function (x) { return x.status; }), topics.length, '#1F4E8C') +
+      bars('提問年級', count(asks, function (x) { return x.grade ? x.grade + ' 年級' : ''; }), 0, '#9A2659') +
+      bars('來源', count(asks, function (x) { return x.source; }), asks.length, '#553C9A') +
+      bars('月份（提問人次）', count(asks, function (x) { return ymd(x.created).slice(0, 7); }), 0, '#E8833A') +
+      bars('最常被問到的公告', rel, 0, '#17663F') +
+      '<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 class="h" style="margin:0">提問者（不公開）</h2><button class="btn ghost small" onclick="exportAskers()">匯出 CSV</button></div>' +
+      '<div class="tblwrap"><table class="tbl"><thead><tr><th>班級</th><th>姓名</th><th>提問數</th><th>最近一次</th></tr></thead><tbody>' +
+      people.slice(0, 100).map(function (p) { return '<tr><td>' + esc(p.cls) + '</td><td>' + esc(p.name) + '</td><td>' + p.n + '</td><td>' + esc(fmt(p.last)) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    window._askers = people;
+  }
+  window.exportAskers = function () { downloadCsv('提問者統計_' + todayYmd() + '.csv', [['班級', '姓名', '提問數', '最近一次']].concat((window._askers || []).map(function (p) { return [p.cls, p.name, p.n, fmt(p.last)]; }))); };
+
+  // ---------- LINE 匯入提問 ----------
+  var qc = [];
+  var Q_RE = /請問|想問|想請教|請教|是否|能否|可否|可以.{0,8}嗎|會不會|有沒有|為什麼|為何|怎麼|如何|建議|反映|反應|疑問|擔心|[？?]/;
+  var CAT_KW = [
+    ['午餐與食安', '廠商與合約', /廠商|合約|換廠|招標|新北食品|罰|違約|契約/], ['午餐與食安', '食安與衛生', /衛生|蟲|異物|頭髮|食安|中毒|快篩|稽查|病媒|腹瀉|嘔吐|拉肚子/],
+    ['午餐與食安', '溫度與供餐', /溫度|保溫|冷掉|涼|送餐|晚到|供餐時間/], ['午餐與食安', '特殊飲食／過敏', /過敏|素食|特殊飲食/], ['午餐與食安', '菜色與份量', /菜色|份量|吃不飽|不夠吃|口味|剩食|菜單/],
+    ['午餐與食安', '', /午餐|營養|餐盒|便當|餐點|食物|食品|吃/],
+    ['家長會事務', '捐款與募款', /捐款|募款|收據|匯款|贊助/], ['家長會事務', '會務與經費', /經費|會費|預算|帳|團購|預購/], ['家長會事務', '家代與會議', /家代|委員|會議|選舉|開會/],
+    ['活動與志工', '志工', /志工/], ['活動與志工', '講座與親職', /講座|親職|讀書會/], ['活動與志工', '校外教學與營隊', /校外教學|營隊|戶外|畢旅/], ['活動與志工', '校慶與節慶', /校慶|運動會|體表|聖誕|園遊會|表演|典禮|畢業|活動/],
+    ['課程與課後', '課後照顧與社團', /課後|社團|課照|安親|才藝/], ['課程與課後', '幼兒園', /幼兒園|附幼|幼稚園/], ['課程與課後', '課程與評量', /課程|作業|考試|評量|上課|英語|游泳/],
+    ['校園安全與設施', '上下學與交通', /接送|放學|上學|交通|導護|停車|校門|路隊/], ['校園安全與設施', '安全與防災', /安全|防災|空襲|地震|避難|霸凌|受傷/], ['校園安全與設施', '設施與環境', /廁所|冷氣|設施|環境|教室|操場|維修|飲水機|電梯|施工/],
+    ['健康衛生', '傳染病與防疫', /流感|腸病毒|疫苗|傳染|確診|口罩/], ['健康衛生', '身體健康與保健', /健康|視力|身高|體重|牙齒/],
+  ];
+  function guessCat(t) { for (var i = 0; i < CAT_KW.length; i++) if (CAT_KW[i][2].test(t)) return { main: CAT_KW[i][0], sub: CAT_KW[i][1] }; return { main: '其他', sub: '' }; }
+  function bigrams(s) { s = String(s).replace(/[^\u4e00-\u9fffA-Za-z0-9]/g, ''); var o = {}; for (var i = 0; i < s.length - 1; i++) o[s.slice(i, i + 2)] = 1; return o; }
+  function sim(a, b) { var A = bigrams(a), B = bigrams(b), n = 0, ka = Object.keys(A), kb = Object.keys(B); ka.forEach(function (k) { if (B[k]) n++; }); return ka.length && kb.length ? n / Math.min(ka.length, kb.length) * (2 * n / (ka.length + kb.length) + 0.5) / 1.5 : 0; }
+  window.issueSim = sim;
+  function nameParts(who) {
+    var core = String(who).replace(/[\d\/_\-（）()【】\[\]\s]+/g, ' ').replace(/(家代|家長|會長|副會|公關|委員|媽媽|爸爸|媽咪|班|年)/g, ' ');
+    var out = [];
+    core.split(/\s+/).forEach(function (w) { if (/^[\u4e00-\u9fff]{2,4}$/.test(w)) { out.push(w); if (w.length >= 3) out.push(w.slice(-2)); } });
+    return out;
+  }
+  function maskText(t, names) {
+    var s = String(t || '');
+    (names || []).forEach(function (n) { nameParts(n).forEach(function (p) { if (p.length >= 2) s = s.split(p).join('○○'); }); });
+    return s.replace(/@\S+\s?/g, '').replace(/\((emoji|hands together|smile|bow|moon grin|ok|emotional)\)/gi, '')
+      .replace(/[\u4e00-\u9fff]{1,3}(營養師)/g, '營養師').replace(/[\u4e00-\u9fff○]{1,3}(媽媽|爸爸|媽咪|把拔)/g, '家長')
+      .replace(/[\u4e00-\u9fff]{1,2}(老師)(?=[，,。\s！!？?]|$)/g, '老師').replace(/^○○?[，,、\s]*(早安|午安|晚安|您好|你好)?[，,、!！~～\s]*/, '').trim();
+  }
+  window.maskText = maskText;
+  function clsOf(who) { var m = String(who).match(/^\s*([1-6]\d{2})/); return m ? m[1] : ''; }
+  function shortTitle(t) {
+    var s = t, prev;
+    do { prev = s; s = s.replace(/^((大家|各位|老師們|家代們)?(早安|午安|晚安|您好|你好)|(大家|各位)好)[!！~～，,、。\s]*/, '').replace(/^(不好意思|打擾了|想請問一下|想請問|請問一下|請問|想問一下|想問|再請教|請教一下|請教)[，,、\s]*/, ''); } while (s !== prev);
+    s = (s.split(/[。！？!?\n]/)[0] || s).trim();
+    return s.length > 32 ? s.slice(0, 30) + '…' : s;
+  }
+
+  window.analyzeQuestions = function () {
+    var file = $('qFile').files[0];
+    if (!file) { toast('請先選擇 LINE 匯出的 .txt 檔'); return; }
+    var from = $('qFrom').value ? new Date($('qFrom').value + 'T00:00:00+08:00').getTime() : 0;
+    var off = new RegExp($('qWho').value.trim() || CFG.officer);
+    $('qList').innerHTML = '<p class="meta">分析中…</p>';
+    var rd = new FileReader();
+    rd.onload = function () {
+      var all = window.parseLineChat(rd.result);
+      var names = {}; all.forEach(function (m) { names[m.who] = 1; }); names = Object.keys(names);
+      var msgs = all.filter(function (m) { return m.ts >= from; });
+      var groups = [];
+      msgs.forEach(function (m, i) {
+        if (off.test(m.who) || /^\[(照片|影片|檔案|貼圖|語音訊息|相簿|記事本)\]/.test(m.text)) return;
+        var t = m.text.trim();
+        if (t.length < 10 || !Q_RE.test(t) || /^(謝謝|感謝|收到|好的|了解|OK|ok)/.test(t)) return;
+        var last = groups[groups.length - 1];
+        if (last && last.who === m.who && m.ts - last.tsEnd < 10 * 60000) { last.text += '\n' + t; last.tsEnd = m.ts; return; }
+        groups.push({ who: m.who, ts: m.ts, tsEnd: m.ts, text: t, idx: i });
+      });
+      var live0 = live();
+      qc = groups.map(function (g) {
+        var q = maskText(g.text, names);
+        // 找回覆：之後 72 小時內幹部的訊息，內容最相關的那則
+        var best = null, bs = 0;
+        msgs.forEach(function (m) {
+          if (!off.test(m.who) || m.ts < g.ts || m.ts - g.ts > 72 * 3600000 || m.text.length < 15) return;
+          var dt = m.ts - g.ts, near = dt < 3 * 3600000 ? 0.12 * (1 - dt / (3 * 3600000)) : 0;
+          var s = sim(g.text, m.text) + near + (/回覆|經詢問|學校表示|營養師表示|已轉達|轉達|說明如下|答覆|謝謝反映|謝謝提問/.test(m.text) ? 0.08 : 0) - dt / (72 * 3600000) * 0.05;
+          if (s > bs) { bs = s; best = m; }
+        });
+        var reply = best && bs >= 0.12 ? maskText(best.text, names) : '';
+        var cat = guessCat(g.text);
+        var key = 'line:' + g.ts + ':' + g.text.length;
+        var dup = live0.some(function (x) { return x.key === key; });
+        var similar = live0.filter(function (x) { return !x.mergedTo; }).map(function (x) { return { x: x, s: sim(q, titleOf(x) + x.summary + x.question) }; }).sort(function (a, b) { return b.s - a.s; })[0];
+        return { key: key, ts: g.ts, asker: g.who, cls: clsOf(g.who), question: q, raw: g.text, title: shortTitle(q), summary: q.replace(/\s+/g, ' ').slice(0, 200), main: cat.main, sub: cat.sub,
+          reply: reply, replyRaw: best && bs >= 0.12 ? best.text : '', replyTs: best ? best.ts : 0, replyBy: /營養師/.test(reply) ? '營養師' : /學校|學務|校方|教務|總務/.test(reply) ? '學校' : '家長會',
+          dup: dup, similar: similar && similar.s >= 0.3 ? similar : null, on: !dup, mergeInto: '' };
+      }).reverse();
+      drawQ(msgs.length);
+    };
+    rd.readAsText(file, 'utf-8');
+  };
+  function drawQ(n) {
+    if (!qc.length) { $('qList').innerHTML = '<div class="msg ok">看過 ' + n + ' 則訊息，沒有找到提問。</div>'; $('qBar').classList.add('hide'); return; }
+    var catOpts = function (sel) { return CATS.map(function (c) { return '<option' + (c.name === sel ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join(''); };
+    $('qList').innerHTML = '<p class="meta">看過 ' + n + ' 則訊息，找到 ' + qc.length + ' 則可能的提問（名字已遮蔽）。請檢查標題、分類、回覆後匯入；相似的可以選擇併入既有議題。</p>' + qc.map(function (c, i) {
+      return '<div class="card cand' + (c.dup ? ' dup' : '') + '"><label class="cand-row"><input type="checkbox" data-q="' + i + '"' + (c.dup ? ' disabled' : c.on ? ' checked' : '') + '><span><span class="meta">' + esc(fmt(c.ts)) + '・' + esc(c.cls || '') + ' 家代' + (c.dup ? '・已匯入過' : '') + '</span></span></label>' +
+        '<div class="grid2" style="margin-top:6px"><select data-k="main" data-q="' + i + '">' + catOpts(c.main) + '</select><input type="text" data-k="title" data-q="' + i + '" value="' + esc(c.title) + '" aria-label="標題"></div>' +
+        '<div class="qbox">' + esc(c.question) + '</div>' +
+        (c.reply ? '<label style="margin-top:8px">可能的回覆 <small>不對可以清空</small></label><textarea data-k="reply" data-q="' + i + '" style="min-height:80px">' + esc(c.reply) + '</textarea>' : '<p class="meta">沒有找到回覆（匯入後為「處理中」）</p>') +
+        (c.similar ? '<label class="chk" style="margin-top:8px"><input type="checkbox" data-k="merge" data-q="' + i + '"> 併入相似議題：' + esc(titleOf(c.similar.x)) + '（' + Math.round(c.similar.s * 100) + '%）</label>' : '') + '</div>';
+    }).join('');
+    [].forEach.call($('qList').querySelectorAll('[data-q]'), function (el) {
+      var c = qc[Number(el.getAttribute('data-q'))], k = el.getAttribute('data-k');
+      var upd = function () { if (!k) c.on = el.checked; else if (k === 'merge') c.mergeInto = el.checked ? c.similar.x.id : ''; else c[k] = el.value; countQ(); };
+      el.onchange = upd; el.oninput = upd;
+    });
+    $('qBar').classList.remove('hide'); countQ();
+  }
+  function countQ() { $('qGo').textContent = '匯入勾選的 ' + qc.filter(function (c) { return c.on && !c.dup; }).length + ' 則'; }
+  window.importQuestions = function () {
+    var sel = qc.filter(function (c) { return c.on && !c.dup; });
+    if (!sel.length) { toast('還沒有勾選'); return; }
+    $('qGo').disabled = true;
+    run('apiIssueImport', [PIN, sel.map(function (c) {
+      var cat = guessCat(c.question + c.title); if (cat.main !== c.main) cat = { main: c.main, sub: '' };
+      return { key: c.key, ts: c.ts, asker: c.asker, cls: c.cls, title: c.title, question: c.question, summary: c.summary, main: cat.main, sub: cat.sub,
+        replies: c.reply ? [{ by: c.replyBy, text: c.reply, at: ymd(c.replyTs) }] : [], replyTs: c.replyTs, mergeInto: c.mergeInto };
+    }), WHO], function (r) {
+      $('qGo').disabled = false;
+      sel.forEach(function (c) { c.dup = true; c.on = false; });
+      drawQ(0);
+      msg('qMsg', '已匯入 ' + r.added + ' 則新議題' + (r.merged ? '、' + r.merged + ' 則併入既有議題' : '') + (r.skipped ? '（' + r.skipped + ' 則之前匯入過）' : '') + '。都還沒公開，請到「議題」整理後公開。');
+      loadIssues();
+    }, function (e) { $('qGo').disabled = false; toast(e, true); });
+  };
+})();
+
+function downloadCsv(name, rows) {
+  var csv = '\ufeff' + rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}

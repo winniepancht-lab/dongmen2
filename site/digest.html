@@ -17,6 +17,7 @@
         <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></span>
         <span><span class="brand-name">每週摘要</span><span class="updated">給家代轉貼到班群用</span></span>
       </a>
+      <nav class="site-nav" id="siteNav" aria-label="網站導覽"></nav>
     </div>
     <div class="chips" role="group" aria-label="班級年級">
       <span class="chips-label">班級年級</span>
@@ -25,7 +26,7 @@
   </div>
 </header>
 <main class="wrap digest">
-  <p class="muted">下面的文字會依年級自動產生，可以先修改再複製。內容包含：兩週內要處理的事、這週的新消息。</p>
+  <p class="muted">下面的文字會依年級自動產生，可以先修改再複製。內容依「要處理的事」「家長會」「學校」分段，每則前面標示類型（例如【報名】【繳費】），方便家長一眼看懂。</p>
   <label for="out" class="sr-only">摘要文字</label>
   <textarea id="out"></textarea>
   <div class="btn-row">
@@ -34,6 +35,7 @@
   </div>
   <p class="muted" id="msg" role="status"></p>
 </main>
+<section class="wrap site-links" id="siteLinks" aria-label="相關網站"></section>
 <script src="shared.js"></script>
 <script src="digest.js"></script>
 </body>

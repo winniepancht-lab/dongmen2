@@ -109,12 +109,19 @@ scripts/
     pa.js            家長會網站（uSchoolNet 公開 API）
     fb.js            家長會 FB 粉專（Graph API）
     manual.js        幹部轉傳（manual.json 或 Google 試算表）
+    board.js         家長會布達、家長提問議題、網站連結（布達管理的 API）
 site/                網站（純 HTML／CSS／JS，GitHub Pages 直接發佈）
-  index.html         首頁
+  index.html         首頁（公告）
+  issues.html        家長提問專區
   digest.html        每週摘要
   subscribe.html     訂閱行事曆說明
   calendar*.ics      行事曆檔（Actions 自動更新）
   data/items.json    整理好的資料（Actions 自動更新）
+  data/issues.json   公開的家長提問議題（Actions 自動更新）
+  data/site.json     相關網站連結（Actions 自動更新）
+apps-script/         布達管理、家代提問頁（Google Apps Script）
+  src/               原始檔；node apps-script/build.mjs 合併成 Code.gs
+  dev/fake-gas.mjs   在自己電腦上模擬 Apps Script，測試管理頁
 data/manual.json     幹部手動新增的公告
 test/                測試與範例資料
 ```

@@ -2,14 +2,14 @@
 // 用法：node scripts/update.js       （正式抓取）
 //       FIXTURES=1 node scripts/update.js （用 test/fixtures 的範例資料，不連網）
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { config } from './config.js';
 import { fingerprint, sleep, taipeiDate, daysBetween } from './util.js';
 import { fetchSchool } from './sources/school.js';
 import { fetchPA } from './sources/pa.js';
 import { fetchFB } from './sources/fb.js';
 import { fetchManual } from './sources/manual.js';
-import { fetchBoard } from './sources/board.js';
+import { fetchBoard, fetchBoardApi, cleanIssues, cleanSite } from './sources/board.js';
 import { analyze, aiEnabled } from './ai.js';
 import { writeCalendars } from './calendar.js';
 import { enrichFromAttachments, hasPdftotext } from './attachments.js';
@@ -115,6 +115,21 @@ export async function main() {
   await writeFile(config.output, JSON.stringify({ updatedAt: new Date().toISOString(), today, sources: status, items: final }, null, 1));
 
   await writeCalendars(final, today);
+
+  // 家長提問專區與相關網站連結：讀不到時保留上一版檔案
+  for (const [kind, file, clean, name] of [['issues', 'issues.json', cleanIssues, '家長提問'], ['site', 'site.json', cleanSite, '網站連結']]) {
+    try {
+      const fixture = FIX ? await readJson(`test/fixtures/${kind}.json`, null) : null;
+      const raw = FIX && !fixture ? null : await fetchBoardApi(kind, fixture);
+      if (!raw) { status[kind] = { name, state: 'skipped', note: '尚未設定' }; continue; }
+      const d = clean(raw);
+      await writeFile(join(dirname(config.output), file), JSON.stringify(d, null, 1));
+      status[kind] = { name, state: 'ok', count: d.issues ? d.issues.length : d.links.length };
+    } catch (e) {
+      status[kind] = { name, state: 'error', note: String(e.message || e).slice(0, 120) + '（保留上一版；布達管理需要更新到新版）' };
+    }
+  }
+  await writeFile(config.output, JSON.stringify({ updatedAt: new Date().toISOString(), today, sources: status, items: final }, null, 1));
 
   console.log(`完成：共 ${final.length} 則，AI 整理 ${done} 則`);
   for (const s of Object.values(status)) console.log(`  ${s.name}：${s.state}${s.count !== undefined ? ' ' + s.count : ''}${s.note ? '（' + s.note + '）' : ''}`);

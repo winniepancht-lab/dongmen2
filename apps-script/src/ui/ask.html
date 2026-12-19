@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<!--CSS-->
+</head>
+<body>
+<header>
+  <h1>東門資訊站・家代提問</h1>
+  <a id="siteHome" href="#" target="_blank" style="font-size:14px;color:var(--brand);font-weight:700">看網站 ›</a>
+</header>
+<main>
+  <div id="loading" class="card"><p class="meta" style="margin:0">讀取中…</p></div>
+  <div id="bad" class="card hide"><h2 class="h">這個連結已經失效</h2><p class="meta" id="badMsg">請向家長會索取新的提問連結（QR Code）。</p></div>
+
+  <div id="app" class="hide">
+    <div class="card" style="background:#FFF2DC">
+      <h2 class="h" id="hello"></h2>
+      <p class="meta" style="margin:0">有學校或家長會相關的問題，可以從這裡提問。家長會整理後會回覆您，常見的問題也會整理公開在網站的「家長提問」專區（不會出現您的姓名和班級）。</p>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="a-new">我要提問</button>
+      <button class="tab" data-tab="a-mine">我的提問<span class="n hide" id="mineN"></span></button>
+    </div>
+
+    <section id="a-new">
+      <div class="card">
+        <div id="editing" class="msg ok hide"></div>
+        <label>問題類別</label>
+        <div class="row" id="mainCats"></div>
+        <div id="subWrap" class="hide"><label>細項 <small>選最接近的，不確定可以不選</small></label><div class="row" id="subCats"></div></div>
+        <label for="qTitle">標題 <small>選填，一句話說明</small></label>
+        <input id="qTitle" type="text" maxlength="60" placeholder="例如：午餐湯品送到教室時溫度不夠">
+        <label for="qText">想問或想反映的內容</label>
+        <textarea id="qText" placeholder="請描述發生什麼事、什麼時候、哪個年級，以及您想知道或建議的事。&#10;請不要寫其他學生的姓名。"></textarea>
+        <label for="qDate">相關日期 <small>選填</small></label>
+        <input id="qDate" type="date">
+        <label>跟哪一則公告有關 <small>選填</small></label>
+        <div id="relSel"></div>
+        <input id="relQ" type="search" placeholder="搜尋學校公告或家長會布達…"><div class="pick hide" id="relPick"></div>
+        <label>照片或檔案 <small>選填，最多 6 個；每個 20MB 以內。請避免拍到學生正臉</small></label>
+        <input id="qFiles" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx">
+        <div class="thumbs" id="qThumbs"></div>
+        <p class="meta" style="margin-top:14px">您的提問原文只有家長會幹部看得到。每天最多提問 <span id="limitN"></span> 則。</p>
+        <div id="qMsg"></div>
+        <p class="row"><button class="btn primary" id="sendBtn">送出提問</button><button class="btn ghost" id="clearBtn">清空</button></p>
+      </div>
+    </section>
+
+    <section id="a-mine" class="hide">
+      <div id="mineList"></div>
+    </section>
+  </div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>/*CFG*/</script>
+<!--JS:ask.js-->
+</body>
+</html>

@@ -16,6 +16,7 @@
         <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
         <span><span class="brand-name">訂閱截止日行事曆</span><span class="updated">訂一次，之後自動更新</span></span>
       </a>
+      <nav class="site-nav" id="siteNav" aria-label="網站導覽"></nav>
     </div>
     <div class="chips" role="group" aria-label="孩子年級">
       <span class="chips-label">孩子年級</span>
@@ -50,6 +51,7 @@
   </div></div>
   <p class="muted" style="margin-top:20px"><a href="./">回首頁</a></p>
 </main>
+<section class="wrap site-links" id="siteLinks" aria-label="相關網站"></section>
 <script src="shared.js"></script>
 <script>
 (function () {
@@ -82,5 +84,6 @@
   chips(); update();
 })();
 </script>
+<script>DM.renderNav(document.getElementById("siteNav"), "subscribe"); DM.renderLinks(document.getElementById("siteLinks"));</script>
 </body>
 </html>

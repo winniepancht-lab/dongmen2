@@ -1,6 +1,6 @@
 // 首頁。外部來的文字一律用 textContent 放進畫面，不用 innerHTML。
 (function () {
-  const { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl } = window.DM;
+  const { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, renderLinks, renderNav } = window.DM;
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
   const icon = (cat) => { const s = el('span', 'cat-icon'); const c = CAT[cat] || CAT['資訊']; s.style.background = c.bg; s.style.color = c.fg; s.innerHTML = c.icon; return s; };
@@ -19,7 +19,17 @@
     showStaff: url.get('staff') === '1',
     lastVisit: store('lastVisit'),
     data: null,
+    asks: {},
   };
+  renderNav($('siteNav'), 'home');
+  renderLinks($('siteLinks'));
+  document.addEventListener('click', (e) => { document.querySelectorAll('details.share-menu[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
+  // 家長提問專區：算出每則公告有幾則相關提問
+  fetch('data/issues.json?t=' + Date.now()).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d || !d.issues) return;
+    d.issues.forEach((x) => (x.related || []).forEach((r) => { (state.asks[r.id] = state.asks[r.id] || []).push(x.id); }));
+    if (state.data) update();
+  }).catch(() => {});
   $('q').value = state.q;
 
   function syncUrl() {
@@ -231,9 +241,23 @@
   }
   function actions(it, big) {
     const act = el('div', 'actions' + (big ? '' : ' small'));
-    act.append(link(calendarUrl(it), 'act cal', '＋ 行事曆'), link(lineShareUrl(shareText(it)), 'act share', '分享 LINE'));
+    act.append(link(calendarUrl(it), 'act cal', '＋ 行事曆'), shareBtn(it));
     if (it.url) act.append(link(it.url, 'act more', '看原文'));
+    const n = (state.asks[it.id] || []).length;
+    if (n) { const a = el('a', 'act ask', '相關提問 ' + n); a.href = 'issues.html?rel=' + encodeURIComponent(it.id); act.append(a); }
     return act;
+  }
+
+  // 分享 LINE：有完整內文的布達可以選「濃縮摘要」或「完整全文」
+  function shareBtn(it) {
+    if (!hasFull(it)) return link(lineShareUrl(shareText(it, 'short')), 'act share', '分享 LINE');
+    const wrap = el('details', 'share-menu');
+    const sum = el('summary', 'act share', '分享 LINE ▾');
+    const pop = el('div', 'share-pop');
+    const opt = (mode, title, sub) => { const a = link(lineShareUrl(shareText(it, mode)), 'share-opt', null); a.append(el('b', '', title), el('small', '', sub)); a.addEventListener('click', () => { wrap.open = false; }); return a; };
+    pop.append(opt('short', '濃縮摘要', '標題、重點、截止日與連結'), opt('full', '完整全文', '布達原文約 ' + it.text.trim().length + ' 字'));
+    wrap.append(sum, pop);
+    return wrap;
   }
 
   function renderTodos(items) {

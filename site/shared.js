@@ -68,12 +68,62 @@
     return 'https://calendar.google.com/calendar/render?' + p.toString();
   }
 
-  function shareText(it) {
+  // 分享到 LINE：mode = 'short'（濃縮摘要）或 'full'（全文，只有家長會布達有完整內文）
+  const homeUrl = () => location.href.replace(/[^/]*([?#].*)?$/, '');
+  const hasFull = (it) => !!(it.full && it.text && it.text.replace(/\s/g, '').length > ((it.ai && it.ai.summary) || '').replace(/\s/g, '').length + 20);
+  function shareText(it, mode) {
+    const tail = it.url ? '原文：' + it.url : '東門資訊站：' + homeUrl() + '?q=' + encodeURIComponent(it.title);
+    if (mode === 'full' && hasFull(it)) {
+      let body = it.text.trim().split('\n').filter((ln, i) => !(i < 4 && ln.trim() && it.title.includes(ln.replace(/^\[[^\]]*\]\s*/, '').trim()))).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (body.length > 2500) body = body.slice(0, 2500) + '…（全文太長，請看網站）';
+      const files = (it.media || []).length + (it.attachments || []).length;
+      return ['【東門資訊站】' + it.title, '', body, files ? '\n（附件 ' + files + ' 個，請到網站查看）' : '', tail].filter((x, i) => x !== '' || i === 1).join('\n');
+    }
     const lines = ['【東門資訊站】' + it.title];
     if (it.ai && it.ai.summary) lines.push(it.ai.summary);
     if (it.ai && it.ai.deadline) lines.push('截止：' + md(it.ai.deadline));
-    lines.push((it.url ? '原文：' + it.url : '東門資訊站：' + location.href.split('?')[0]));
+    lines.push(tail);
     return lines.join('\n');
+  }
+
+  // 相關網站：後台「網站連結」設定，讀不到時用預設
+  const DEFAULT_LINKS = [
+    { name: '學校官網', url: 'https://www.tmps.tp.edu.tw/nss/p/index', note: '東門國小校園資訊網' },
+    { name: '家長會官網', url: 'https://uschoolnet.ai/pa/3', note: '家長會公告、募款、檔案' },
+    { name: '試菜網', url: 'https://winniepancht-lab.github.io/115dmpaslunch/', note: '營養午餐試菜紀錄' },
+  ];
+  let sitePromise = null;
+  function loadSite() {
+    if (!sitePromise) sitePromise = fetch('data/site.json?t=' + Date.now()).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      .then((d) => ({ links: d.links && d.links.length ? d.links : DEFAULT_LINKS }));
+    return sitePromise;
+  }
+  const LINK_ICON = { 學校官網: '🏫', 家長會官網: '🤝', 學校粉絲頁: '📘', 家長會粉絲頁: '📘', 試菜網: '🍱' };
+  function renderLinks(box) {
+    if (!box) return;
+    loadSite().then(({ links }) => {
+      box.replaceChildren();
+      const h = document.createElement('h2'); h.className = 'links-h'; h.textContent = '相關網站'; box.append(h);
+      const grid = document.createElement('div'); grid.className = 'links-grid';
+      links.filter((l) => /^https?:\/\//.test(l.url)).forEach((l) => {
+        const a = document.createElement('a'); a.className = 'site-link'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
+        const ic = document.createElement('span'); ic.className = 'site-link-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = LINK_ICON[l.name] || (/facebook|fb\.com/.test(l.url) ? '📘' : '🔗');
+        const t = document.createElement('span'); t.className = 'site-link-t';
+        const b = document.createElement('b'); b.textContent = l.name; t.append(b);
+        if (l.note) { const n = document.createElement('small'); n.textContent = l.note; t.append(n); }
+        a.append(ic, t); grid.append(a);
+      });
+      box.append(grid);
+    });
+  }
+  // 各頁共用的上方導覽
+  function renderNav(box, cur) {
+    if (!box) return;
+    [['./', 'home', '公告'], ['issues.html', 'issues', '家長提問'], ['digest.html', 'digest', '每週摘要'], ['subscribe.html', 'subscribe', '行事曆訂閱']].forEach(([href, k, label]) => {
+      const a = document.createElement('a'); a.href = href; a.textContent = label; a.className = 'nav-a';
+      if (k === cur) a.setAttribute('aria-current', 'page');
+      box.append(a);
+    });
   }
   const lineShareUrl = (text) => 'https://line.me/R/share?text=' + encodeURIComponent(text);
 
@@ -85,5 +135,5 @@
   // 範圍：家長會（布達、家長會網站、粉專）或學校官網
   const scopeOf = (it) => (it.source === 'school' ? 'school' : 'pa');
 
-  window.DM = { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl };
+  window.DM = { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, loadSite, renderLinks, renderNav, homeUrl };
 })();
