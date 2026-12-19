@@ -28,7 +28,8 @@ export function normalize(raw) {
     return {
       id: 'school:' + r._id,
       source: 'school',
-      unit: [d.annoName, d.person].filter(Boolean).join(' ').trim() || '學校',
+      // 只保留處室和組別，不放承辦人姓名
+      unit: [d.annoName, /組$/.test(d.person || '') ? d.person : ''].filter(Boolean).join(' ').trim() || '學校',
       title: (d.name || '').trim(),
       text: htmlToText(d.content).slice(0, 3000),
       url: c.base + c.detailPath + r._id + '?vector=private&static=false',

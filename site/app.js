@@ -1,157 +1,285 @@
-// 首頁：所有外部內容一律用 textContent 放進畫面，不用 innerHTML，避免被注入
+// 首頁。外部來的文字一律用 textContent 放進畫面，不用 innerHTML。
 (function () {
-  const { SRC, taipeiToday, days, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl } = window.DM;
+  const { SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl } = window.DM;
   const $ = (id) => document.getElementById(id);
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
+  const icon = (cat) => { const s = el('span', 'cat-icon'); const c = CAT[cat] || CAT['資訊']; s.style.background = c.bg; s.style.color = c.fg; s.innerHTML = c.icon; return s; };
   const today = taipeiToday();
+
+  // ---------- 狀態（年級記在手機，其餘放在網址，方便分享篩選結果） ----------
+  const url = new URLSearchParams(location.search);
+  const list = (k) => (url.get(k) ? url.get(k).split(',').filter(Boolean) : []);
   const state = {
-    grades: store('grades') || [],
-    showStaff: false,
-    q: '',
+    grades: url.get('g') ? list('g').map(Number).filter((n) => n >= 1 && n <= 6) : (store('grades') || []),
+    cats: list('c'),
+    orgs: list('o'),
+    q: url.get('q') || '',
+    showStaff: url.get('staff') === '1',
     lastVisit: store('lastVisit'),
     data: null,
   };
+  $('q').value = state.q;
 
-  function renderChips() {
-    const box = $('gradeChips');
-    box.replaceChildren();
-    ['全部', '一年級', '二年級', '三年級', '四年級', '五年級', '六年級'].forEach((label, v) => {
-      const b = el('button', 'chip', label);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(v === 0 ? state.grades.length === 0 : state.grades.includes(v)));
-      b.onclick = () => {
-        state.grades = v === 0 ? [] : state.grades.includes(v) ? state.grades.filter((x) => x !== v) : [...state.grades, v].sort();
-        store('grades', state.grades);
-        render();
-      };
-      box.append(b);
-    });
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (url.get('today')) p.set('today', url.get('today'));
+    if (state.grades.length) p.set('g', state.grades.join(','));
+    if (state.cats.length) p.set('c', state.cats.join(','));
+    if (state.orgs.length) p.set('o', state.orgs.join(','));
+    if (state.q) p.set('q', state.q);
+    if (state.showStaff) p.set('staff', '1');
+    const s = p.toString();
+    history.replaceState(null, '', s ? '?' + s : location.pathname);
+    store('grades', state.grades);
   }
 
-  function isNew(it) {
-    if (state.lastVisit) return (it.postedAt || '') > state.lastVisit;
-    return days(it.posted, today) <= 1;
-  }
+  const toggle = (arr, v) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
-  function matches(it) {
+  // ---------- 篩選 ----------
+  const base = () => state.data.items.filter((it) => it.ai && (state.showStaff || it.ai.audience !== 'staff'));
+  const matchQ = (it) => {
     if (!state.q) return true;
-    const hay = (it.title + ' ' + (it.ai.summary || '') + ' ' + (it.unit || '')).toLowerCase();
+    const hay = [it.title, it.ai.summary, it.unit, it.ai.category, SRC[it.source]].join(' ').toLowerCase();
     return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+  };
+  const pass = (it, skip) =>
+    (skip === 'g' || mine(it, state.grades)) &&
+    (skip === 'c' || !state.cats.length || state.cats.includes(it.ai.category)) &&
+    (skip === 'o' || !state.orgs.length || state.orgs.includes(org(it))) &&
+    matchQ(it);
+  const filtered = () => base().filter((it) => pass(it));
+
+  function facetButton(label, count, on, onClick, extra) {
+    const b = el('button', 'opt' + (on ? ' on' : '') + (extra ? ' ' + extra : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(on));
+    b.append(el('span', '', label));
+    if (count !== null) b.append(el('span', 'opt-n', String(count)));
+    if (!count && !on) b.classList.add('zero');
+    b.onclick = onClick;
+    return b;
   }
 
-  function renderAlerts(items) {
-    const box = $('alerts');
-    box.replaceChildren();
-    items.filter((it) => it.ai.urgent && days(it.posted, today) <= 3).forEach((it) => {
-      const wrap = el('div', 'alert');
-      const inner = el('div', 'wrap');
-      const txt = el('div');
-      txt.append(el('strong', '', '緊急：' + it.title + '　'));
-      if (it.ai.summary) txt.append(document.createTextNode(it.ai.summary + ' '));
-      if (it.url) { const a = el('a', '', '看原文'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; txt.append(a); }
-      inner.append(txt);
-      wrap.append(inner);
-      box.append(wrap);
+  function renderFacets() {
+    const all = base();
+    // 年級
+    const fg = $('fGrade'); fg.replaceChildren();
+    const pool = all.filter((it) => pass(it, 'g'));
+    GRADES.forEach((label, i) => {
+      const g = i + 1;
+      const n = pool.filter((it) => mine(it, [g])).length;
+      fg.append(facetButton(label, n, state.grades.includes(g), () => { state.grades = toggle(state.grades, g).sort(); update(); }));
     });
+    // 類別
+    const fc = $('fCat'); fc.replaceChildren();
+    const poolC = all.filter((it) => pass(it, 'c'));
+    CAT_ORDER.forEach((c) => {
+      const n = poolC.filter((it) => it.ai.category === c).length;
+      if (!n && !state.cats.includes(c)) return;
+      const b = facetButton(c, n, state.cats.includes(c), () => { state.cats = toggle(state.cats, c); update(); }, 'cat');
+      b.prepend(icon(c));
+      fc.append(b);
+    });
+    // 發布單位
+    const fo = $('fOrg'); fo.replaceChildren();
+    const poolO = all.filter((it) => pass(it, 'o'));
+    const orgs = [...new Set(all.map(org))].sort((a, b) => poolO.filter((x) => org(x) === b).length - poolO.filter((x) => org(x) === a).length);
+    orgs.forEach((o) => {
+      const n = poolO.filter((it) => org(it) === o).length;
+      fo.append(facetButton(o, n, state.orgs.includes(o), () => { state.orgs = toggle(state.orgs, o); update(); }));
+    });
+    $('fStaff').checked = state.showStaff;
+
+    // 手機上方的快速年級
+    const qg = $('quickGrades'); qg.replaceChildren();
+    GRADES.forEach((label, i) => {
+      const g = i + 1;
+      const b = el('button', 'quick-chip' + (state.grades.includes(g) ? ' on' : ''), label.replace('年級', '年'));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.grades.includes(g)));
+      b.setAttribute('aria-label', label);
+      b.onclick = () => { state.grades = toggle(state.grades, g).sort(); update(); };
+      qg.append(b);
+    });
+
+    // 已選條件
+    const n = state.grades.length + state.cats.length + state.orgs.length + (state.q ? 1 : 0);
+    const badge = $('filterBadge');
+    badge.hidden = !n; badge.textContent = n;
+    const row = $('activeRow'); row.replaceChildren();
+    row.hidden = !n;
+    const chip = (text, rm) => { const b = el('button', 'active-chip'); b.type = 'button'; b.append(el('span', '', text), el('span', 'x', '×')); b.setAttribute('aria-label', '移除條件：' + text); b.onclick = rm; row.append(b); };
+    state.grades.forEach((g) => chip(GRADES[g - 1], () => { state.grades = toggle(state.grades, g); update(); }));
+    state.cats.forEach((c) => chip(c, () => { state.cats = toggle(state.cats, c); update(); }));
+    state.orgs.forEach((o) => chip(o, () => { state.orgs = toggle(state.orgs, o); update(); }));
+    if (state.q) chip('「' + state.q + '」', () => { state.q = ''; $('q').value = ''; update(); });
+    if (n > 1) { const c = el('button', 'clear-link', '全部清除'); c.type = 'button'; c.onclick = clearAll; row.append(c); }
+    $('applyFilters').textContent = '看 ' + filtered().length + ' 則結果';
   }
+
+  function clearAll() { state.grades = []; state.cats = []; state.orgs = []; state.q = ''; $('q').value = ''; update(); }
+
+  // ---------- 問候區 ----------
+  function renderHero(items) {
+    const d = new Date();
+    const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', hour: 'numeric', hour12: false }).format(d));
+    const greet = h < 11 ? '早安' : h < 14 ? '午安' : h < 18 ? '午後好' : '晚安';
+    const t = taipeiToday();
+    $('heroDate').textContent = (Number(t.slice(5, 7))) + ' 月 ' + Number(t.slice(8)) + ' 日・星期' + wd(t);
+    const todos = items.filter(isTodo);
+    const who = state.grades.length ? gradeText(state.grades) + '的家長' : '各位家長';
+    $('heroTitle').textContent = greet + '，' + who;
+    const next = todos.sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline))[0];
+    $('heroSub').textContent = next
+      ? '最近的截止：' + next.title.slice(0, 28) + (next.title.length > 28 ? '…' : '') + '（' + (days(today, next.ai.deadline) === 0 ? '今天' : '還有 ' + days(today, next.ai.deadline) + ' 天') + '）'
+      : '目前沒有要趕的截止日，喘口氣吧！';
+    const box = $('heroStats'); box.replaceChildren();
+    const newN = items.filter(isNew).length;
+    const stat = (n, label, cls, target) => {
+      const a = el('a', 'stat ' + cls); a.href = target;
+      a.append(el('b', '', String(n)), el('span', '', label));
+      box.append(a);
+    };
+    stat(todos.length, '件要處理', 'warm', '#todoBlock');
+    stat(newN, '則新消息', 'cool', '#newsTitle');
+    const honors = items.filter((it) => it.ai.category === '榮譽' && days(it.posted, today) <= 14).length;
+    if (honors) stat(honors, '則賀報', 'gold', '#honorBlock');
+  }
+
+  // ---------- 內容 ----------
+  const isTodo = (it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0;
+  const isNew = (it) => (state.lastVisit ? (it.postedAt || '') > state.lastVisit : days(it.posted, today) <= 1);
+
+  function link(href, cls, text) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
   function renderTodos(items) {
-    const box = $('todos');
-    box.replaceChildren();
-    const list = items
-      .filter((it) => it.ai.deadline && days(today, it.ai.deadline) >= 0 && it.ai.audience === 'parent')
-      .sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
-    $('todoCount').textContent = list.length + ' 件';
-    if (!list.length) { box.append(el('div', 'empty', state.q ? '沒有符合的待辦' : '目前沒有要處理的事')); return; }
-    const tpl = $('tplTodo');
+    const box = $('todos'); box.replaceChildren();
+    const list = items.filter(isTodo).sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
+    if (!list.length) {
+      const e = el('div', 'empty');
+      e.append(el('span', 'empty-emoji', '✓'), el('span', '', state.q || state.cats.length || state.orgs.length ? '這個條件下沒有要處理的事' : '目前沒有要處理的事，太好了！'));
+      box.append(e);
+      return;
+    }
     list.forEach((it) => {
-      const n = tpl.content.firstElementChild.cloneNode(true);
       const left = days(today, it.ai.deadline);
-      if (left <= 3) n.classList.add('hot');
-      n.querySelector('.count b').textContent = left === 0 ? '今天' : left;
-      n.querySelector('.count small').textContent = left === 0 ? '截止' : '天後截止';
-      n.querySelector('.meta').textContent = [it.ai.category, gradeText(it.ai.grades), md(it.ai.deadline) + ' 截止', SRC[it.source]].join('・');
-      n.querySelector('h3').textContent = it.title;
-      n.querySelector('.sum').textContent = it.ai.summary || '';
-      n.querySelector('.cal').href = calendarUrl(it);
-      n.querySelector('.share').href = lineShareUrl(shareText(it));
-      const link = n.querySelector('.link');
-      if (it.url) link.href = it.url; else link.remove();
-      box.append(n);
+      const card = el('article', 'todo' + (left <= 3 ? ' hot' : ''));
+      const when = el('div', 'when');
+      when.append(el('span', 'when-n', left === 0 ? '今天' : String(left)), el('span', 'when-l', left === 0 ? '截止' : '天後截止'));
+      const body = el('div', 'todo-body');
+      const meta = el('div', 'meta');
+      meta.append(icon(it.ai.category), el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', '', gradeText(it.ai.grades)), el('span', 'dot-sep', '・'), el('span', '', org(it)));
+      body.append(meta, el('h3', 'todo-title', it.title));
+      if (it.ai.summary) body.append(el('p', 'sum', it.ai.summary));
+      body.append(el('p', 'deadline', '截止 ' + md(it.ai.deadline)));
+      const act = el('div', 'actions');
+      act.append(link(calendarUrl(it), 'act cal', '＋ 行事曆'), link(lineShareUrl(shareText(it)), 'act share', '分享 LINE'));
+      if (it.url) act.append(link(it.url, 'act more', '看原文'));
+      body.append(act);
+      card.append(when, body);
+      box.append(card);
+    });
+  }
+
+  function renderHonors(items) {
+    const list = items.filter((it) => it.ai.category === '榮譽' && !isTodo(it)).slice(0, 12);
+    const show = list.length && !(state.cats.length && !state.cats.includes('榮譽'));
+    $('honorBlock').hidden = !show;
+    if (!show) return;
+    $('honorCount').textContent = list.length + ' 則';
+    const box = $('honors'); box.replaceChildren();
+    list.forEach((it, i) => {
+      const a = el('a', 'honor h' + (i % 4));
+      if (it.url) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; }
+      a.append(el('span', 'honor-badge', '賀'));
+      a.append(el('span', 'honor-title', it.title.replace(/^(狂賀|賀)[！!]*\s*/, '')));
+      a.append(el('span', 'honor-meta', org(it) + '・' + Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
+      box.append(a);
     });
   }
 
   function renderNews(items) {
-    const box = $('news');
-    box.replaceChildren();
-    const pool = items.filter((it) => !(it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0));
-    const staffN = pool.filter((it) => it.ai.audience === 'staff').length;
-    const list = pool.filter((it) => state.showStaff || state.q || it.ai.audience !== 'staff');
+    const box = $('news'); box.replaceChildren();
+    const honorShown = !$('honorBlock').hidden;
+    const list = items.filter((it) => !isTodo(it) && !(honorShown && it.ai.category === '榮譽' && !state.cats.includes('榮譽')));
+    $('newsCount').textContent = list.length ? list.length + ' 則' : '';
     const groups = [
       ['今天', (it) => days(it.posted, today) <= 0],
       ['這週', (it) => { const d = days(it.posted, today); return d > 0 && d <= 7; }],
       ['更早', (it) => days(it.posted, today) > 7],
     ];
-    let newN = 0;
     groups.forEach(([label, f]) => {
       const g = list.filter(f);
       if (!g.length) return;
       box.append(el('h3', 'group-label', label));
-      const ul = el('div', 'list');
+      const ul = el('div', 'news-list');
       g.forEach((it) => {
-        const a = el('a', 'item');
+        const a = el('a', 'news');
         if (it.url) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; }
-        const meta = el('div', 'item-meta');
-        if (isNew(it)) { meta.append(el('span', 'dot')); newN++; }
-        meta.append(el('span', 'src src-' + it.source, SRC[it.source]));
-        meta.append(el('span', '', '・' + (it.unit || '') + (it.ai.audience === 'staff' ? '・給老師／行政' : it.ai.audience === 'external' ? '・轉知校外資訊' : '')));
-        a.append(meta, el('div', 'item-title', it.title));
-        if (it.ai.summary) a.append(el('div', 'item-sum', it.ai.summary));
+        a.append(icon(it.ai.category));
+        const body = el('div', 'news-body');
+        const top = el('div', 'news-meta');
+        if (isNew(it)) top.append(el('span', 'new-tag', '新'));
+        top.append(el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', '', org(it)));
+        if (it.ai.audience === 'external') top.append(el('span', 'tag', '轉知'));
+        if (it.ai.audience === 'staff') top.append(el('span', 'tag', '給老師'));
+        if (it.ai.grades && it.ai.grades.length) top.append(el('span', 'tag grade', gradeText(it.ai.grades)));
+        top.append(el('span', 'news-date', Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
+        body.append(top, el('div', 'news-title', it.title));
+        if (it.ai.summary) body.append(el('div', 'news-sum', it.ai.summary));
+        a.append(body);
         ul.append(a);
       });
       box.append(ul);
     });
-    if (!list.length) box.append(el('div', 'empty', state.q ? '找不到符合的公告' : '目前沒有消息'));
-    $('newCount').textContent = newN ? newN + ' 則是新的' : '';
+    if (!list.length) {
+      const e = el('div', 'empty');
+      e.append(el('span', 'empty-emoji', '?'), el('span', '', '找不到符合的公告，試試減少篩選條件'));
+      box.append(e);
+    }
+    const staffN = state.data.items.filter((it) => it.ai && it.ai.audience === 'staff').length;
     const t = $('staffToggle');
-    t.hidden = !staffN || !!state.q;
-    t.textContent = state.showStaff ? '收起給老師／行政的公告' : '另有 ' + staffN + ' 則給老師／行政的公告，點此展開';
+    t.hidden = !staffN;
+    t.textContent = state.showStaff ? '收起給老師／行政的公告' : '另有 ' + staffN + ' 則給老師／行政的公告，點此顯示';
   }
 
   function renderStatus(d) {
     const up = new Date(d.updatedAt);
-    $('updated').textContent = (up.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })) + ' 更新';
-    const box = $('sourceStatus');
-    box.replaceChildren();
+    $('updated').textContent = up.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' 更新';
     const bad = Object.values(d.sources || {}).filter((s) => s.state === 'error');
-    if (bad.length) box.append(el('span', 'warn', bad.map((s) => s.name).join('、') + ' 暫時抓不到，先顯示上次的資料'));
+    $('sourceStatus').textContent = bad.length ? bad.map((s) => s.name).join('、') + ' 暫時抓不到，先顯示上次的資料' : '';
   }
 
-  function render() {
+  function update() {
     if (!state.data) return;
-    renderChips();
-    const items = state.data.items.filter((it) => it.ai && mine(it, state.grades) && matches(it));
-    renderAlerts(state.data.items.filter((it) => it.ai));
+    syncUrl();
+    renderFacets();
+    const items = filtered();
+    renderHero(base().filter((it) => mine(it, state.grades)));
     renderTodos(items);
+    renderHonors(items);
     renderNews(items);
   }
 
-  $('staffToggle').onclick = () => { state.showStaff = !state.showStaff; render(); };
-  $('searchToggle').onclick = () => {
-    const row = $('searchRow');
-    row.hidden = !row.hidden;
-    $('searchToggle').setAttribute('aria-expanded', String(!row.hidden));
-    if (!row.hidden) $('q').focus(); else { $('q').value = ''; state.q = ''; render(); }
-  };
-  $('q').addEventListener('input', (e) => { state.q = e.target.value.trim(); render(); });
+  // ---------- 手機的篩選面板 ----------
+  const sheet = $('filters'), scrim = $('scrim');
+  function openSheet() { sheet.classList.add('open'); scrim.hidden = false; document.body.classList.add('lock'); $('closeFilters').focus(); }
+  function closeSheet() { sheet.classList.remove('open'); scrim.hidden = true; document.body.classList.remove('lock'); $('openFilters').focus(); }
+  $('openFilters').onclick = openSheet;
+  $('closeFilters').onclick = closeSheet;
+  $('applyFilters').onclick = closeSheet;
+  scrim.onclick = closeSheet;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+  $('clearAll').onclick = clearAll;
+  $('fStaff').onchange = (e) => { state.showStaff = e.target.checked; update(); };
+  $('staffToggle').onclick = () => { state.showStaff = !state.showStaff; update(); };
+  let timer;
+  $('q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 200); });
 
-  renderChips();
   load().then((d) => {
     state.data = d;
     renderStatus(d);
-    render();
-    // 記下這次來訪時間，下次用來標「新」
+    update();
     store('lastVisit', new Date().toISOString());
   }).catch(() => {
     $('todos').replaceChildren(el('div', 'empty', '資料讀取失敗，請稍後再試'));

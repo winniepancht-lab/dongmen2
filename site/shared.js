@@ -1,7 +1,31 @@
-// 首頁與每週摘要頁共用的工具
+// 首頁、每週摘要、訂閱頁共用的工具
 (function () {
-  const SRC = { school: '學校官網', pa: '家長會網站', fb: '家長會粉專', manual: '幹部轉傳' };
+  const SRC = { school: '學校官網', pa: '家長會網站', fb: '家長會粉專', manual: '家代群' };
   const WD = ['日', '一', '二', '三', '四', '五', '六'];
+  const GRADES = ['一年級', '二年級', '三年級', '四年級', '五年級', '六年級'];
+
+  // 類別：顏色與圖示（圖示是固定的 SVG，不含外部資料）
+  const P = (d) => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const CAT = {
+    繳費: { bg: '#FFF0D2', fg: '#8A5200', icon: P('<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/>') },
+    回條: { bg: '#E6EFFF', fg: '#1F4E8C', icon: P('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13l2 2 3-4"/>') },
+    報名: { bg: '#E2F5EA', fg: '#17663F', icon: P('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>') },
+    活動: { bg: '#FCE6EF', fg: '#9A2659', icon: P('<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>') },
+    異動: { bg: '#FDE2DE', fg: '#A3261B', icon: P('<path d="M12 4 21 20H3z"/><path d="M12 10v4M12 17v.5"/>') },
+    會議: { bg: '#ECE7FB', fg: '#553C9A', icon: P('<path d="M4 6h16v10H9l-5 4z"/>') },
+    榮譽: { bg: '#FFF3C4', fg: '#7A5600', icon: P('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>') },
+    行政: { bg: '#EDEFF2', fg: '#46505C', icon: P('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 10h8M8 14h5"/>') },
+    資訊: { bg: '#E3F3F6', fg: '#1E5F6E', icon: P('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.5"/>') },
+  };
+  const CAT_ORDER = ['繳費', '回條', '報名', '異動', '活動', '會議', '榮譽', '行政', '資訊'];
+
+  // 發布單位：學校看處室，其他看來源
+  function org(it) {
+    if (it.source === 'school') return (it.unit || '學校').split(/\s+/)[0];
+    if (it.source === 'pa' || it.source === 'fb') return '家長會';
+    if (it.source === 'manual') return '家代群';
+    return '其他';
+  }
 
   function taipeiToday() {
     const q = new URLSearchParams(location.search).get('today'); // 測試用：?today=2026-12-09
@@ -10,8 +34,9 @@
   }
   const toDate = (s) => new Date(s + 'T00:00:00+08:00');
   const days = (a, b) => Math.round((toDate(b) - toDate(a)) / 86400000);
-  const md = (s) => { const d = toDate(s); return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; };
-  const gradeText = (g) => (!g || !g.length ? '全校' : g.length === 1 ? '一二三四五六'[g[0] - 1] + '年級' : g.map((x) => '一二三四五六'[x - 1]).join('、') + '年級');
+  const wd = (s) => WD[toDate(s).getDay()];
+  const md = (s) => { const d = toDate(s); return (d.getMonth() + 1) + '/' + d.getDate() + '（' + wd(s) + '）'; };
+  const gradeText = (g) => (!g || !g.length ? '全校' : g.map((x) => '一二三四五六'[x - 1]).join('、') + '年級');
 
   function store(key, val) {
     try {
@@ -48,5 +73,5 @@
   }
   const lineShareUrl = (text) => 'https://line.me/R/share?text=' + encodeURIComponent(text);
 
-  window.DM = { SRC, taipeiToday, days, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl };
+  window.DM = { SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, lineShareUrl };
 })();
