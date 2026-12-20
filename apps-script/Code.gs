@@ -16,7 +16,7 @@
  */
 
 // 版本：網站與後端要一致，後台上方會檢查（改版時兩邊一起改：這裡、site/js/version.js）
-var APP_VERSION = '2.1.0';
+var APP_VERSION = '2.1.1';
 
 // ======================= 可調整的設定 =======================
 var CONFIG = {
@@ -69,7 +69,7 @@ var BUF_COLS = ['訊息ID', '時間', '使用者ID', '名稱', '類型', '文字
 var ISS_SHEET = '議題', ISS_DEL_SHEET = '已刪除議題', ROSTER_SHEET = '家代名冊', LINKS_SHEET = '網站連結';
 var ISS_COLS = ['ID', '建立時間', '事件日期', '來源', '提問人', '班級', '年級', '主分類', '子分類', '標題', '提問原文', '公開摘要',
   '狀態', '公開', '回覆', '關聯公告', '附件', '合併至', '置頂', '給提問人說明', '首次回覆時間', '最後修改', '修改者', '匯入鍵',
-  '時間軸', '問答', '重大'];
+  '時間軸', '問答', '重大', '反映人數'];
 // 時間軸的種類（重大事件用前四段：通報 → 查核 → 說明 → 改善）
 var TL_KINDS = ['通報', '查核', '說明', '改善', '進度', '提問'];
 var ROSTER_COLS = ['姓名', '班級', '年級', 'Token', '啟用', '建立時間', '最後使用'];
@@ -450,7 +450,7 @@ function publicIssues_() {
         related: jsonOf_(r['關聯公告'], []),
         media: jsonOf_(r['附件'], []).filter(function (m) { return m && m.id && m.pub; }).map(function (m) { return { id: m.id, type: m.type, name: m.name || '', cap: m.cap || '' }; }),
         tl: cleanTl_(jsonOf_(r['時間軸'], [])), qa: cleanQa_(jsonOf_(r['問答'], [])), major: r['重大'] === '是',
-        pinned: r['置頂'] === '是' || r['重大'] === '是', asks: 1 + (askCount[r['ID']] || 0),
+        pinned: r['置頂'] === '是' || r['重大'] === '是', asks: Math.max(1, Number(r['反映人數']) || 1) + (askCount[r['ID']] || 0),
       };
     }),
   };
@@ -686,29 +686,44 @@ function restoreIssue_(id, who) {
 }
 
 // LINE 對話匯入的提問（分析在手機上完成，只送來勾選的；姓名已遮蔽）
+// 家代群對話匯入：新增議題（可直接上架），或補充到既有議題（加回覆與時間軸）
 function apiIssueImport(pin, list, who) {
   checkPin_(pin);
   var lock = LockService.getScriptLock(); lock.waitLock(30000);
-  var added = 0, merged = 0, skipped = 0;
+  var added = 0, merged = 0, updated = 0, skipped = 0;
   try {
-    var it = tbl_(ISS_SHEET, ISS_COLS), all = trows_(it), keys = {};
-    all.forEach(function (r) { if (r['匯入鍵']) keys[r['匯入鍵']] = 1; });
+    var it = tbl_(ISS_SHEET, ISS_COLS), all = trows_(it), keys = {}, byId = {};
+    all.forEach(function (r) { if (r['匯入鍵']) keys[r['匯入鍵']] = 1; byId[r['ID']] = r; });
+    var st = function (s) { return CONFIG.ISSUE_STATUS.indexOf(s) >= 0 && s !== '待審核' ? s : ''; };
     (list || []).slice(0, 200).forEach(function (a) {
       if (!a.key || keys[a.key]) { skipped++; return; }
       keys[a.key] = 1;
-      var c = catOk_(a.main, a.sub);
-      var replies = (a.replies || []).filter(function (x) { return x && x.text; }).map(function (x) { return { by: CONFIG.REPLY_BY.indexOf(x.by) >= 0 ? x.by : '家長會', text: String(x.text).slice(0, 4000), at: x.at, src: 'LINE匯入', pub: true }; });
-      var v = { 'ID': issueId_() + added, '建立時間': new Date(a.ts), '事件日期': new Date(a.ts), '來源': 'LINE匯入', '提問人': String(a.asker || '').slice(0, 30),
+      var day = new Date(a.ts), ds = ymd_(day);
+      var replies = (a.replies || []).filter(function (x) { return x && String(x.text || '').trim(); }).map(function (x) { return { by: CONFIG.REPLY_BY.indexOf(x.by) >= 0 ? x.by : '家長會', text: String(x.text).slice(0, 4000), at: x.at || ds, src: 'LINE匯入', pub: true }; });
+      var old = a.into ? byId[a.into] : null;
+      if (old) {   // 補充到既有議題
+        var tl = jsonOf_(old['時間軸'], []);
+        if (String(a.summary || '').trim()) tl.push({ d: ds, k: '提問', t: String(a.summary).slice(0, 3000) });
+        replies.forEach(function (r) { tl.push({ d: r.at, k: '說明', t: r.by + '：' + r.text.slice(0, 3000) }); });
+        var v = { '時間軸': JSON.stringify(cleanTl_(tl)), '回覆': JSON.stringify(jsonOf_(old['回覆'], []).concat(replies)), '反映人數': Number(old['反映人數'] || 1) + Number(a.asks || 1),
+          '最後修改': new Date(), '修改者': String(who || '').slice(0, 20) };
+        if (st(a.status)) v['狀態'] = st(a.status);
+        if (replies.length && !old['首次回覆時間']) v['首次回覆時間'] = day;
+        tset_(it, old._r, v); updated++;
+        return;
+      }
+      var c = catOk_(a.main, a.sub), pub = !!a.pub && String(a.title || '').trim() && String(a.summary || '').trim();
+      var v2 = { 'ID': issueId_() + added, '建立時間': day, '事件日期': day, '來源': 'LINE匯入', '提問人': String(a.asker || '').slice(0, 30),
         '班級': String(a.cls || ''), '年級': gradeOf_(a.cls), '主分類': c.main, '子分類': c.sub, '標題': String(a.title || '').slice(0, 80),
-        '提問原文': String(a.question || '').slice(0, 4000), '公開摘要': String(a.summary || '').slice(0, 2000), '狀態': replies.length ? '已回覆' : '處理中',
-        '公開': '否', '回覆': JSON.stringify(replies), '關聯公告': '[]', '附件': '[]', '合併至': a.mergeInto || '',
+        '提問原文': String(a.question || '').slice(0, 4000), '公開摘要': String(a.summary || '').slice(0, 2000), '狀態': st(a.status) || (replies.length ? '已回覆' : '處理中'),
+        '公開': pub ? '是' : '否', '回覆': JSON.stringify(replies), '關聯公告': '[]', '附件': '[]', '合併至': a.mergeInto || '', '反映人數': Math.max(1, Number(a.asks) || 1),
         '首次回覆時間': replies.length ? new Date(a.replyTs || a.ts) : '', '最後修改': new Date(), '修改者': String(who || '').slice(0, 20), '匯入鍵': a.key };
-      tadd_(it, v);
+      tadd_(it, v2);
       if (a.mergeInto) merged++; else added++;
     });
-    if (added + merged) log_(who, 'LINE 匯入提問 ' + added + ' 則新議題、' + merged + ' 則併入', '', '');
+    if (added + merged + updated) log_(who, '家代群對話匯入：新增 ' + added + ' 則、補充 ' + updated + ' 則', '', '');
   } finally { lock.releaseLock(); }
-  return { added: added, merged: merged, skipped: skipped };
+  return { added: added, merged: merged, updated: updated, skipped: skipped };
 }
 
 // 家代改名時，提問人一起改（試菜後台改名會呼叫）

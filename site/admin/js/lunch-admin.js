@@ -40,7 +40,7 @@ const weekdays = (from, to) => { const o = []; for (let d = from; d && to && d <
 let tt; const toast = (t, er) => { const e = $("ltoast"); e.textContent = t; e.className = er ? "er" : ""; e.style.display = "block"; clearTimeout(tt); tt = setTimeout(() => e.style.display = "none", 3800); };
 const run = async (fn, ok, btn) => { if (btn) btn.disabled = true; try { const r = await fn(); if (ok) toast(typeof ok == "function" ? ok(r) : ok); return r === undefined ? true : r; }
   catch (e) { toast("⚠️ " + (e.message == "Failed to fetch" ? "連線失敗，請先確認是否已送出，避免重複" : e.message), 1); return null; } finally { if (btn) btn.disabled = false; } };
-const FRONT = (window.CONFIG || {}).VERSION || "2.1.0", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
+const FRONT = (window.CONFIG || {}).VERSION || "2.1.1", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
 const reload = async () => { S = await api("state"); if (!S.records) throw new Error("Apps Script 還不是 2.0 版：請貼上新的 Code.gs 並部署為「新版本」"); render(); };
 const gradeOf = c => (String(c || "").match(/[1-6]/) || [""])[0], GN = { 1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六" };
 const ck = c => { const m = String(c || "").split("/")[0].match(/(\d)(\d{2})([A-Za-z]?)/); return m ? [+m[1], +m[2], m[3]] : [9, 99, ""]; };

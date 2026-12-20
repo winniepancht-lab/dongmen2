@@ -17,10 +17,10 @@
     onTab['i-pend'] = function () { loadIssues(renderPending); };
     onTab['i-list'] = function () { loadIssues(renderList); };
     onTab['i-stat'] = function () { loadIssues(renderStats); };
-    onTab['i-imp'] = function () { if (!I.length) loadIssues(); };
+
     $('iq').oninput = renderList;
     $('qWho').value = CFG.officer;
-    $('qFrom').value = new Date(Date.now() - 30 * 86400000 + 8 * 3600000).toISOString().slice(0, 10);
+    $('qFrom').value = CFG.semester;
   };
 
   window.loadIssues = function (then) {
@@ -345,9 +345,10 @@
   var qc = [];
   var Q_RE = /請問|想問|想請教|請教|是否|能否|可否|可以.{0,8}嗎|會不會|有沒有|為什麼|為何|怎麼|如何|建議|反映|反應|疑問|擔心|[？?]/;
   var CAT_KW = [
-    ['午餐與食安', '廠商與合約', /廠商|合約|換廠|招標|新北食品|罰|違約|契約/], ['午餐與食安', '食安與衛生', /衛生|蟲|異物|頭髮|食安|中毒|快篩|稽查|病媒|腹瀉|嘔吐|拉肚子/],
+    ['校園安全與設施', '設施與環境', /蚊|消毒|病媒蚊|登革熱|廁所|冷氣|飲水機|電梯|施工|整修|操場/],
+    ['午餐與食安', '廠商與合約', /午餐.{0,10}(?:廠商|合約|招標)|團膳|換廠|新北食品|第一餐盒|午餐供應委員會|違約|(?:午餐|餐盒).{0,6}契約/], ['午餐與食安', '食安與衛生', /衛生|(?<!蚊)蟲|異物|頭髮|食安|中毒|快篩|稽查|腹瀉|嘔吐|拉肚子|腸胃|油品/],
     ['午餐與食安', '溫度與供餐', /溫度|保溫|冷掉|涼|送餐|晚到|供餐時間/], ['午餐與食安', '特殊飲食／過敏', /過敏|素食|特殊飲食/], ['午餐與食安', '菜色與份量', /菜色|份量|吃不飽|不夠吃|口味|剩食|菜單/],
-    ['午餐與食安', '', /午餐|營養|餐盒|便當|餐點|食物|食品|吃/],
+    ['午餐與食安', '', /午餐|營養|餐盒|便當|餐點|蒸飯|合作社|食材/],
     ['家長會事務', '捐款與募款', /捐款|募款|收據|匯款|贊助/], ['家長會事務', '會務與經費', /經費|會費|預算|帳|團購|預購/], ['家長會事務', '家代與會議', /家代|委員|會議|選舉|開會/],
     ['活動與志工', '志工', /志工/], ['活動與志工', '講座與親職', /講座|親職|讀書會/], ['活動與志工', '校外教學與營隊', /校外教學|營隊|戶外|畢旅/], ['活動與志工', '校慶與節慶', /校慶|運動會|體表|聖誕|園遊會|表演|典禮|畢業|活動/],
     ['課程與課後', '課後照顧與社團', /課後|社團|課照|安親|才藝/], ['課程與課後', '幼兒園', /幼兒園|附幼|幼稚園/], ['課程與課後', '課程與評量', /課程|作業|考試|評量|上課|英語|游泳/],
@@ -380,84 +381,115 @@
     return s.length > 32 ? s.slice(0, 30) + '…' : s;
   }
 
+  // 候選清單（沿用試菜網「LINE 對話議題萃取」的做法）：分析 → 逐則審查修正 → 勾選匯入並上架。
+  // 清單存在這台裝置，可以分好幾次審；內容已遮蔽姓名。
+  var ib = [];
+  try { ib = JSON.parse(localStorage.getItem('dm_ib') || '[]'); } catch (e) { ib = []; }
+  var ibf = { cat: '', reply: false };
+  function saveIb() { try { localStorage.setItem('dm_ib', JSON.stringify(ib)); } catch (e) { toast('候選清單太大，存不進這台裝置，請先匯入一部分', true); } }
+  function catSel(x, i) {
+    var c = CATS.filter(function (k) { return k.name === x.main; })[0] || CATS[CATS.length - 1];
+    return '<select data-k="main" data-q="' + i + '">' + CATS.map(function (k) { return '<option' + (k.name === x.main ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') + '</select>' +
+      '<select data-k="sub" data-q="' + i + '"><option value="">（細項未分）</option>' + c.subs.map(function (k) { return '<option' + (k === x.sub ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select>';
+  }
   window.analyzeQuestions = function () {
     var file = $('qFile').files[0];
     if (!file) { toast('請先選擇 LINE 匯出的 .txt 檔'); return; }
-    var from = $('qFrom').value ? new Date($('qFrom').value + 'T00:00:00+08:00').getTime() : 0;
-    var off = new RegExp($('qWho').value.trim() || CFG.officer);
-    $('qList').innerHTML = '<p class="meta">分析中…</p>';
+    var from = $('qFrom').value || CFG.semester, to = $('qTo').value || '9999';
+    var off; try { off = new RegExp($('qWho').value.trim() || CFG.officer); } catch (e) { off = new RegExp(CFG.officer); }
+    $('qList').innerHTML = '<p class="meta">分析中…（整學期的對話約需幾秒）</p>';
     var rd = new FileReader();
     rd.onload = function () {
-      var all = window.parseLineChat(rd.result);
-      var names = {}; all.forEach(function (m) { names[m.who] = 1; }); names = Object.keys(names);
-      var msgs = all.filter(function (m) { return m.ts >= from; });
-      var groups = [];
-      msgs.forEach(function (m, i) {
-        if (off.test(m.who) || /^\[(照片|影片|檔案|貼圖|語音訊息|相簿|記事本)\]/.test(m.text)) return;
-        var t = m.text.trim();
-        if (t.length < 10 || !Q_RE.test(t) || /^(謝謝|感謝|收到|好的|了解|OK|ok)/.test(t)) return;
-        var last = groups[groups.length - 1];
-        if (last && last.who === m.who && m.ts - last.tsEnd < 10 * 60000) { last.text += '\n' + t; last.tsEnd = m.ts; return; }
-        groups.push({ who: m.who, ts: m.ts, tsEnd: m.ts, text: t, idx: i });
-      });
-      var live0 = live();
-      qc = groups.map(function (g) {
-        var q = maskText(g.text, names);
-        // 找回覆：之後 72 小時內幹部的訊息，內容最相關的那則
-        var best = null, bs = 0;
-        msgs.forEach(function (m) {
-          if (!off.test(m.who) || m.ts < g.ts || m.ts - g.ts > 72 * 3600000 || m.text.length < 15) return;
-          var dt = m.ts - g.ts, near = dt < 3 * 3600000 ? 0.12 * (1 - dt / (3 * 3600000)) : 0;
-          var s = sim(g.text, m.text) + near + (/回覆|經詢問|學校表示|營養師表示|已轉達|轉達|說明如下|答覆|謝謝反映|謝謝提問/.test(m.text) ? 0.08 : 0) - dt / (72 * 3600000) * 0.05;
-          if (s > bs) { bs = s; best = m; }
-        });
-        var reply = best && bs >= 0.12 ? maskText(best.text, names) : '';
-        var cat = guessCat(g.text);
-        var key = 'line:' + g.ts + ':' + g.text.length;
-        var dup = live0.some(function (x) { return x.key === key; });
-        var similar = live0.filter(function (x) { return !x.mergedTo; }).map(function (x) { return { x: x, s: sim(q, titleOf(x) + x.summary + x.question) }; }).sort(function (a, b) { return b.s - a.s; })[0];
-        return { key: key, ts: g.ts, asker: g.who, cls: clsOf(g.who), question: q, raw: g.text, title: shortTitle(q), summary: q.replace(/\s+/g, ' ').slice(0, 200), main: cat.main, sub: cat.sub,
-          reply: reply, replyRaw: best && bs >= 0.12 ? best.text : '', replyTs: best ? best.ts : 0, replyBy: /營養師/.test(reply) ? '營養師' : /學校|學務|校方|教務|總務/.test(reply) ? '學校' : '家長會',
-          dup: dup, similar: similar && similar.s >= 0.3 ? similar : null, on: !dup, mergeInto: '' };
-      }).reverse();
-      drawQ(msgs.length);
+      var msgs = LC.parse(rd.result).filter(function (m) { return m.d >= from && m.d <= to; });
+      var have = {}; ib.forEach(function (x) { have[x.key] = 1; }); live().forEach(function (x) { if (x.key) have[x.key] = 1; });
+      var exist = live().filter(function (x) { return !x.mergedTo; }).map(function (x) { return { ID: x.id, '日期': ymd(x.created), '標題': titleOf(x), '摘要': x.summary || x.question, '回覆': (x.replies || []).map(function (r) { return r.text; }).join(' ') }; });
+      var add = LC.discuss(msgs, { officer: off, cat: function (t) { return guessCat(t); }, issues: exist, byDay: $('qDay').checked })
+        .filter(function (x) { return !have[x.key]; })
+        .map(function (x) { x.on = true; x.pub = true; x.by = /營養師/.test(x.reply) ? '營養師' : /學校|處|主任|校方|老師/.test(x.reply) ? '學校' : '家長會'; x.status = x.reply ? '已回覆' : '處理中'; return x; });
+      ib = ib.concat(add).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+      saveIb();
+      toast('看過 ' + msgs.length + ' 則訊息，新增 ' + add.length + ' 則候選議題', true);
+      drawQ();
     };
     rd.readAsText(file, 'utf-8');
   };
-  function drawQ(n) {
-    if (!qc.length) { $('qList').innerHTML = '<div class="msg ok">看過 ' + n + ' 則訊息，沒有找到提問。</div>'; $('qBar').classList.add('hide'); return; }
-    var catOpts = function (sel) { return CATS.map(function (c) { return '<option' + (c.name === sel ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join(''); };
-    $('qList').innerHTML = '<p class="meta">看過 ' + n + ' 則訊息，找到 ' + qc.length + ' 則可能的提問（名字已遮蔽）。請檢查標題、分類、回覆後匯入；相似的可以選擇併入既有議題。</p>' + qc.map(function (c, i) {
-      return '<div class="card cand' + (c.dup ? ' dup' : '') + '"><label class="cand-row"><input type="checkbox" data-q="' + i + '"' + (c.dup ? ' disabled' : c.on ? ' checked' : '') + '><span><span class="meta">' + esc(fmt(c.ts)) + '・' + esc(c.cls || '') + ' 家代' + (c.dup ? '・已匯入過' : '') + '</span></span></label>' +
-        '<div class="grid2" style="margin-top:6px"><select data-k="main" data-q="' + i + '">' + catOpts(c.main) + '</select><input type="text" data-k="title" data-q="' + i + '" value="' + esc(c.title) + '" aria-label="標題"></div>' +
-        '<div class="qbox">' + esc(c.question) + '</div>' +
-        (c.reply ? '<label style="margin-top:8px">可能的回覆 <small>不對可以清空</small></label><textarea data-k="reply" data-q="' + i + '" style="min-height:80px">' + esc(c.reply) + '</textarea>' : '<p class="meta">沒有找到回覆（匯入後為「處理中」）</p>') +
-        (c.similar ? '<label class="chk" style="margin-top:8px"><input type="checkbox" data-k="merge" data-q="' + i + '"> 併入相似議題：' + esc(titleOf(c.similar.x)) + '（' + Math.round(c.similar.s * 100) + '%）</label>' : '') + '</div>';
+  function ibShown() { return ib.map(function (x, i) { return [x, i]; }).filter(function (p) { return (!ibf.cat || p[0].main === ibf.cat) && (!ibf.reply || p[0].reply); }); }
+  function drawQ() {
+    if (!ib.length) { $('qList').innerHTML = '<div class="card"><p class="meta" style="margin:0">候選清單是空的。選好對話紀錄後按「分析」。</p></div>'; $('qBar').classList.add('hide'); return; }
+    var cnt = {}; ib.forEach(function (x) { cnt[x.main] = (cnt[x.main] || 0) + 1; });
+    var l = ibShown(), on = ib.filter(function (x) { return x.on; }).length;
+    var head = '<div class="card"><p class="meta" style="margin:0 0 8px">候選 <b>' + ib.length + '</b> 則（' + ib[0].d.slice(5) + '～' + ib[ib.length - 1].d.slice(5) + '），已勾選 <b>' + on + '</b> 則。請逐則確認標題、描述、回覆是否正確、沒有可辨識身分的內容；可以改分類、合併、或取消勾選。</p>' +
+      '<div class="chipbox">' + ['全部'].concat(CATS.map(function (c) { return c.name; })).filter(function (k) { return k === '全部' || cnt[k]; }).map(function (k) { var v = k === '全部' ? '' : k; return '<button class="chipb' + (ibf.cat === v ? ' on' : '') + '" data-ibcat="' + esc(v) + '">' + esc(k) + ' ' + (v ? cnt[k] : ib.length) + '</button>'; }).join('') + '</div>' +
+      '<div class="row" style="margin-top:8px"><label class="chk" style="margin:0"><input type="checkbox" id="ibReply"' + (ibf.reply ? ' checked' : '') + '> 只看有回覆的</label>' +
+      '<button class="btn small ghost" data-iba="all">全選（目前顯示的）</button><button class="btn small ghost" data-iba="none">全不選</button><button class="btn small ghost" data-iba="merge">合併勾選的</button><button class="btn small danger" data-iba="clear">清空清單</button></div></div>';
+    $('qList').innerHTML = head + l.map(function (p) {
+      var x = p[0], i = p[1];
+      return '<div class="card cand' + (x.on ? '' : ' off') + '"><div class="row" style="align-items:center"><label class="chk" style="margin:0"><input type="checkbox" data-k="on" data-q="' + i + '"' + (x.on ? ' checked' : '') + '> 匯入</label>' +
+        '<input type="date" data-k="d" data-q="' + i + '" value="' + esc(x.d) + '" style="width:auto">' +
+        '<span class="meta">' + x.raw.length + ' 則訊息' + (x.asks > 1 ? '・' + x.asks + ' 位家代提到' : '') + '</span></div>' +
+        '<select data-k="act" data-q="' + i + '" style="margin-top:8px"><option value="new">➕ 新增為議題</option>' + x.match.map(function (m) { return '<option value="' + esc(m.id) + '"' + (x.act === m.id ? ' selected' : '') + '>🔄 補充到既有議題：' + esc(m.title) + '（相似 ' + Math.round(m.s * 100) + '%）</option>'; }).join('') + '</select>' +
+        (x.act === 'new' ? '<div class="grid2" style="margin-top:8px">' + catSel(x, i) + '</div><label>標題</label><input type="text" data-k="title" data-q="' + i + '" value="' + esc(x.title) + '">' : '<p class="meta">會加到既有議題的時間軸與回覆。</p>') +
+        '<label>問題描述（公開）</label><textarea data-k="summary" data-q="' + i + '" style="min-height:80px">' + esc(x.summary) + '</textarea>' +
+        '<label>回覆（公開）</label><div class="grid2"><select data-k="by" data-q="' + i + '">' + CFG.replyBy.map(function (b) { return '<option' + (b === x.by ? ' selected' : '') + '>' + b + '</option>'; }).join('') + '</select>' +
+        '<select data-k="status" data-q="' + i + '">' + ST.filter(function (s2) { return s2 !== '待審核'; }).map(function (s2) { return '<option' + (s2 === x.status ? ' selected' : '') + '>' + s2 + '</option>'; }).join('') + '</select></div>' +
+        '<textarea data-k="reply" data-q="' + i + '" style="min-height:70px;margin-top:6px" placeholder="沒有回覆就留空">' + esc(x.reply) + '</textarea>' +
+        (x.act === 'new' ? '<label class="chk"><input type="checkbox" data-k="pub" data-q="' + i + '"' + (x.pub ? ' checked' : '') + '> 匯入後直接上架（公開）</label>' : '') +
+        '<details style="margin-top:6px"><summary class="meta" style="cursor:pointer">看原始對話（已遮蔽姓名，只在這台裝置）</summary>' + x.raw.map(function (m) { return '<div class="qbox" style="' + (m.off ? 'background:#e8f1ff' : '') + '"><span class="meta">' + esc(m.d.slice(5) + ' ' + (m.t || '')) + (m.off ? '・幹部' : '・家代') + '</span>\n' + esc(m.text) + '</div>'; }).join('') + '</details></div>';
     }).join('');
+    $('qBar').classList.remove('hide');
+    $('qGo').textContent = '匯入勾選的 ' + on + ' 則';
     [].forEach.call($('qList').querySelectorAll('[data-q]'), function (el) {
-      var c = qc[Number(el.getAttribute('data-q'))], k = el.getAttribute('data-k');
-      var upd = function () { if (!k) c.on = el.checked; else if (k === 'merge') c.mergeInto = el.checked ? c.similar.x.id : ''; else c[k] = el.value; countQ(); };
-      el.onchange = upd; el.oninput = upd;
+      el.onchange = el.oninput = function (e) {
+        var x = ib[Number(el.getAttribute('data-q'))], k = el.getAttribute('data-k');
+        x[k] = el.type === 'checkbox' ? el.checked : el.value;
+        if (k === 'main') x.sub = '';
+        saveIb();
+        if (e.type === 'change' && (k === 'on' || k === 'act' || k === 'main')) drawQ();
+      };
     });
-    $('qBar').classList.remove('hide'); countQ();
+    [].forEach.call($('qList').querySelectorAll('[data-ibcat]'), function (b) { b.onclick = function () { ibf.cat = b.getAttribute('data-ibcat'); drawQ(); }; });
+    $('ibReply').onchange = function () { ibf.reply = this.checked; drawQ(); };
+    [].forEach.call($('qList').querySelectorAll('[data-iba]'), function (b) {
+      b.onclick = function () {
+        var a = b.getAttribute('data-iba');
+        if (a === 'all' || a === 'none') ibShown().forEach(function (p) { p[0].on = a === 'all'; });
+        if (a === 'clear') { if (!confirm('清空候選清單？（已經匯入的不受影響）')) return; ib = []; }
+        if (a === 'merge') {
+          var sel = ib.filter(function (x) { return x.on; }); if (sel.length < 2) { toast('請至少勾選兩則'); return; }
+          var m = sel[0];
+          sel.slice(1).forEach(function (x) { m.summary = LC.merge(m.summary, x.summary); m.reply = LC.merge(m.reply, x.reply); m.raw = m.raw.concat(x.raw); m.asks += x.asks; if (x.reply && m.status !== '已回覆') m.status = '已回覆'; });
+          ib = ib.filter(function (x) { return !x.on || x === m; }); toast('已合併成 1 則，請再確認描述');
+        }
+        saveIb(); drawQ();
+      };
+    });
   }
-  function countQ() { $('qGo').textContent = '匯入勾選的 ' + qc.filter(function (c) { return c.on && !c.dup; }).length + ' 則'; }
   window.importQuestions = function () {
-    var sel = qc.filter(function (c) { return c.on && !c.dup; });
+    var sel = ib.filter(function (x) { return x.on; });
     if (!sel.length) { toast('還沒有勾選'); return; }
+    var empty = sel.filter(function (x) { return x.act === 'new' && (!String(x.title).trim() || !String(x.summary).trim()); });
+    if (empty.length) { toast('有 ' + empty.length + ' 則沒有標題或描述', true); return; }
+    var pubN = sel.filter(function (x) { return x.act === 'new' && x.pub; }).length;
+    if (!confirm('匯入 ' + sel.length + ' 則' + (pubN ? '，其中 ' + pubN + ' 則會直接公開在網站' : '') + '？\n公開前請確認內容沒有可辨識身分的資訊。')) return;
     $('qGo').disabled = true;
-    run('apiIssueImport', [PIN, sel.map(function (c) {
-      var cat = guessCat(c.question + c.title); if (cat.main !== c.main) cat = { main: c.main, sub: '' };
-      return { key: c.key, ts: c.ts, asker: c.asker, cls: c.cls, title: c.title, question: c.question, summary: c.summary, main: cat.main, sub: cat.sub,
-        replies: c.reply ? [{ by: c.replyBy, text: c.reply, at: ymd(c.replyTs) }] : [], replyTs: c.replyTs, mergeInto: c.mergeInto };
-    }), WHO], function (r) {
-      $('qGo').disabled = false;
-      sel.forEach(function (c) { c.dup = true; c.on = false; });
-      drawQ(0);
-      msg('qMsg', '已匯入 ' + r.added + ' 則新議題' + (r.merged ? '、' + r.merged + ' 則併入既有議題' : '') + (r.skipped ? '（' + r.skipped + ' 則之前匯入過）' : '') + '。都還沒公開，請到「議題」整理後公開。');
-      loadIssues();
-    }, function (e) { $('qGo').disabled = false; toast(e, true); });
+    var batch = sel.slice(), done = { added: 0, updated: 0, skipped: 0 };
+    (function next() {
+      var part = batch.splice(0, 40);
+      if (!part.length) {
+        $('qGo').disabled = false;
+        var keys = {}; sel.forEach(function (x) { keys[x.key] = 1; });
+        ib = ib.filter(function (x) { return !keys[x.key]; }); saveIb(); drawQ();
+        msg('qMsg', '已匯入：新增 ' + done.added + ' 則、補充既有 ' + done.updated + ' 則' + (done.skipped ? '（' + done.skipped + ' 則之前匯入過）' : '') + '。可到「議題」再修改。');
+        loadIssues(); return;
+      }
+      call('apiIssueImport', PIN, part.map(function (x) {
+        return { key: x.key, ts: x.d + 'T12:00:00+08:00', into: x.act !== 'new' ? x.act : '', title: x.title, summary: x.summary, question: x.raw.filter(function (m) { return !m.off; }).map(function (m) { return m.text; }).join('\n---\n').slice(0, 4000),
+          main: x.main, sub: x.sub, pub: !!x.pub, status: x.status, asks: x.asks, replies: String(x.reply).trim() ? [{ by: x.by, text: x.reply, at: x.d }] : [] };
+      }), WHO).then(function (r) { done.added += r.added; done.updated += r.updated || 0; done.skipped += r.skipped; toast('匯入中…已完成 ' + (sel.length - batch.length) + ' / ' + sel.length); next(); })
+        .catch(function (e) { $('qGo').disabled = false; toast(e.message || e, true); });
+    })();
   };
+  onTab['i-imp'] = function () { if (!I.length) loadIssues(drawQ); else drawQ(); };
 })();
 
 function downloadCsv(name, rows) {

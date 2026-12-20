@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>管理後台｜東門資訊站</title>
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="css/lunch.css?v=2.1.0">
-<link rel="stylesheet" href="admin/lunch-admin.css?v=2.1.0">
-<link rel="stylesheet" href="admin/admin.css?v=2.1.0">
+<link rel="stylesheet" href="css/lunch.css?v=2.1.1">
+<link rel="stylesheet" href="admin/lunch-admin.css?v=2.1.1">
+<link rel="stylesheet" href="admin/admin.css?v=2.1.1">
 </head>
 <body class="adm">
 <div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
@@ -113,7 +113,7 @@
       <div class="tabs">
         <button class="tab on" data-tab="i-pend">待審核<span class="n hide" id="pendN2"></span></button>
         <button class="tab" data-tab="i-list">議題</button>
-        <button class="tab" data-tab="i-imp">LINE 匯入</button>
+        <button class="tab" data-tab="i-imp">家代群對話匯入</button>
         <button class="tab" data-tab="i-stat">統計</button>
       </div>
 
@@ -139,17 +139,20 @@
 
       <section id="i-imp" class="hide">
         <div class="card">
-          <p class="meta" style="margin-top:0">從 LINE 家代群的對話紀錄找出家代的提問，以及幹部後來的回覆。名字會自動遮蔽，原始訊息只在畫面上核對、不會存檔。匯入的議題預設「不公開」，整理好再公開。</p>
-          <label for="qFile">LINE 對話紀錄（.txt）</label><input id="qFile" type="file" accept=".txt,text/plain">
+          <h2 class="h">從家代群對話整理議題</h2>
+          <p class="meta" style="margin-top:0">一次匯入整學期的 LINE 家代群對話：系統只挑出<b>具體的問題、建議與幹部轉達的回覆</b>，相近的討論併成一則；會去掉口語、客套與署名，姓名自動遮蔽（規則和試菜網的議題萃取一樣，不限午餐）。<br>結果先放在「候選清單」（存在這台裝置，可以分好幾次審），逐則修正後勾選匯入，可直接上架。</p>
+          <label for="qFile">LINE 對話紀錄（家代群「傳送聊天記錄」的 .txt）</label><input id="qFile" type="file" accept=".txt,text/plain">
           <div class="grid2">
-            <div><label for="qFrom">從哪一天開始</label><input id="qFrom" type="date"></div>
-            <div><label for="qWho">回覆者（幹部）名稱包含</label><input id="qWho" type="text"></div>
+            <div><label for="qFrom">從</label><input id="qFrom" type="date"></div>
+            <div><label for="qTo">到 <small>（不填＝到最後）</small></label><input id="qTo" type="date"></div>
           </div>
-          <p><button class="btn primary" onclick="analyzeQuestions()">分析提問</button></p>
+          <label for="qWho">幹部（回覆者）的 LINE 名稱包含</label><input id="qWho" type="text">
+          <label class="chk"><input id="qDay" type="checkbox"> 同一天的討論都當成同一件事（重大事件時用）</label>
+          <p><button class="btn primary" onclick="analyzeQuestions()">分析並加入候選清單</button></p>
         </div>
         <div id="qList"></div><div id="qMsg"></div>
-        <div id="qBar" class="card hide" style="position:sticky;bottom:8px">
-          <p class="row" style="margin:0;align-items:center"><button class="btn primary" id="qGo" onclick="importQuestions()">匯入</button><span class="meta">匯入後到「議題」編輯、公開</span></p>
+        <div id="qBar" class="card hide" style="position:sticky;bottom:8px;z-index:5">
+          <p class="row" style="margin:0;align-items:center"><button class="btn primary" id="qGo" onclick="importQuestions()">匯入</button><span class="meta">匯入後也可以到「議題」再修改、下架</span></p>
         </div>
       </section>
 
@@ -269,19 +272,19 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="ltoast"></div><button id="top" aria-label="回到最上方">↑</button>
 
-<script src="js/config.js?v=2.1.0"></script>
-<script src="js/gas.js?v=2.1.0"></script>
-<script src="admin/js/cfg.js?v=2.1.0"></script>
-<script src="js/common.js?v=2.1.0"></script>
-<script src="js/qr.js?v=2.1.0"></script>
-<script src="js/linechat.js?v=2.1.0"></script>
-<script src="admin/js/common.js?v=2.1.0"></script>
-<script src="admin/js/detector.js?v=2.1.0"></script>
-<script src="admin/js/board.js?v=2.1.0"></script>
-<script src="admin/js/import.js?v=2.1.0"></script>
-<script src="admin/js/issues.js?v=2.1.0"></script>
-<script src="admin/js/settings.js?v=2.1.0"></script>
-<script src="admin/js/lunch-admin.js?v=2.1.0"></script>
+<script src="js/config.js?v=2.1.1"></script>
+<script src="js/gas.js?v=2.1.1"></script>
+<script src="admin/js/cfg.js?v=2.1.1"></script>
+<script src="js/common.js?v=2.1.1"></script>
+<script src="js/qr.js?v=2.1.1"></script>
+<script src="js/linechat.js?v=2.1.1"></script>
+<script src="admin/js/common.js?v=2.1.1"></script>
+<script src="admin/js/detector.js?v=2.1.1"></script>
+<script src="admin/js/board.js?v=2.1.1"></script>
+<script src="admin/js/import.js?v=2.1.1"></script>
+<script src="admin/js/issues.js?v=2.1.1"></script>
+<script src="admin/js/settings.js?v=2.1.1"></script>
+<script src="admin/js/lunch-admin.js?v=2.1.1"></script>
 <script>start();</script>
 </body>
 </html>

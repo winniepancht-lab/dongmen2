@@ -141,7 +141,7 @@
     ['./', 'home', '📢', '公告整理', '學校＋家長會'],
     ['issues.html', 'issues', '🙋', '家代提問', '問題與回覆'],
     ['lunch.html', 'lunch', '🍱', '午餐試菜', '試菜紀錄'],
-    ['digest.html', 'weekly', '📅', '每週摘要', '公告・試菜週報'],
+    ['digest.html', 'weekly', '📅', '每週摘要', '公告・試菜・提問'],
     ['subscribe.html', 'subscribe', '🔔', '訂閱', '行事曆・通知'],
   ];
   function renderNav(box, cur) {
@@ -153,7 +153,7 @@
       const t = document.createElement('span'); t.className = 'nav-t'; t.textContent = label;
       const s2 = document.createElement('span'); s2.className = 'nav-s'; s2.textContent = sub;
       a.append(i, t, s2);
-      if (k === cur || (cur === 'digest' || cur === 'week') && k === 'weekly') a.setAttribute('aria-current', 'page');
+      if (k === cur || (cur === 'digest' || cur === 'week' || cur === 'askweek') && k === 'weekly') a.setAttribute('aria-current', 'page');
       box.append(a);
     });
   }
@@ -161,7 +161,7 @@
   function weekSwitch(box, cur) {
     if (!box) return;
     box.className = 'week-switch'; box.setAttribute('role', 'tablist');
-    [['digest.html', 'digest', '📢 公告摘要', '給家代轉貼到班群'], ['week.html', 'week', '🍱 試菜週報', '這週的菜色、照片、反映']].forEach(([href, k, label, sub]) => {
+    [['digest.html', 'digest', '📢 公告摘要', '轉貼到班群'], ['week.html', 'week', '🍱 試菜週報', '菜色與照片'], ['ask-week.html', 'askweek', '🙋 提問週報', '提問與回覆']].forEach(([href, k, label, sub]) => {
       const a = document.createElement('a'); a.href = href; a.setAttribute('role', 'tab');
       if (k === cur) a.setAttribute('aria-selected', 'true');
       const b = document.createElement('b'); b.textContent = label; const sm = document.createElement('small'); sm.textContent = sub;

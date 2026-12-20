@@ -166,7 +166,7 @@ LC.issues = (msgs, opts) => { const o = opts || {}, hide = new Set([...(o.names 
     const summary = LC.brief(c.ask.map(m => m.text), hide, 160), reply = LC.brief(c.reply.map(m => m.text), hide, 160), base = c.ask.find(m => !AGREE.test(m.text.trim())) || c.ask[0] || c.reply[0];
     const match = iss.map(x => ({ id: x.i.ID, title: x.i["標題"], s: LC.sim(c.g, x.g) - (c.d && x.i["日期"] && days(c.d, x.i["日期"]) > 30 ? .15 : 0) })).filter(x => x.s >= .12).sort((a, b) => b.s - a.s).slice(0, 5);
     const top = match[0] && match[0].s >= .18 ? match[0] : null;
-    return { d: c.d, title: title((LC.brief([base.text], hide) || LC.unname(base.text, hide)).replace(/^(?:當日|前一日)的?/, "")), summary, reply, tags: LC.cats(c.msgs.map(m => m.text).join("\n")), status: reply ? "已回覆" : "追蹤中", match, act: top ? top.id : "new", raw: c.msgs.map(m => ({ d: m.d, t: m.t, who: m.who, text: m.text, reply: LC.isReply(m.text) || REPLY_WHO.test(m.who || "") })) }; });
+    return { d: c.d, title: title2(summary), summary, reply, tags: LC.cats(c.msgs.map(m => m.text).join("\n")), status: reply ? "已回覆" : "追蹤中", match, act: top ? top.id : "new", raw: c.msgs.map(m => ({ d: m.d, t: m.t, who: m.who, text: m.text, reply: LC.isReply(m.text) || REPLY_WHO.test(m.who || "") })) }; });
 };
 // 更新既有議題：把新的內容接在後面（已有的句子不重複）
 LC.merge = (old, add) => { old = String(old || "").trim(); add = String(add || "").trim(); if (!add) return old; if (!old) return add;
@@ -194,6 +194,59 @@ LC.assign = (photos, targets) => photos.map(p => { const same = targets.filter(x
   if (same.length == 1 || !p.ts || p.ts.length < 16) return same[0].key; const tm = p.ts.slice(11, 16), mins = s => +s.slice(0, 2) * 60 + +s.slice(3, 5);
   let best = same[0], bd = 1e9; same.forEach(x => { const ts = [...(x.pics || []).map(y => y.t), x.t].filter(Boolean); ts.forEach(s => { const dd = Math.abs(mins(s) - mins(tm)); if (dd < bd) { bd = dd; best = x; } }); });
   return best.key; });
+
+// ---------- 5. 家代群討論 → 家代提問議題（2.1：不限午餐） ----------
+// 規則沿用上面的試菜網議題萃取：只挑具體的問題、建議與回覆；去掉口語、客套、人名；相近的訊息併成一則。
+// opts：{ issues:[{ID,日期,標題,摘要,回覆}], names:[要遮蔽的姓名], officer:/會長|副會/, cat:(text)=>({main,sub}), byDay }
+const ASK2 = /請問|想問|想請教|請教|反映|建議|希望|疑問|擔心|改善|可否|能不能|能否|是否|為什麼|為何|怎麼會|怎麼辦|有沒有|會不會|要不要|可不可以|[？?]/;
+const TOPIC = /學校|校方|老師|導師|班上|班級|年級|課|作業|考試|評量|活動|校慶|運動會|園遊會|表演|典禮|畢業|講座|志工|午餐|營養|廚房|餐|便當|蒸飯|接送|放學|上學|交通|校門|側門|導護|停車|安全|霸凌|受傷|廁所|冷氣|飲水機|設施|施工|操場|捐款|募款|收據|家長會|家代|會議|會費|經費|社團|課後|課照|才藝|安親|幼兒園|附幼|流感|腸病毒|疫苗|生病|請假|制服|運動服|書包|繳費|費用|報名|表單|回條|校外教學|戶外|營隊|游泳|英語|電腦|平板|\d{3}班|\d+\s*[\/／]\s*\d+/;
+const REPLY2 = /經詢問|詢問(?:過|了)?學校|學校(?:回覆|表示|說明|回應)|學務處(?:回覆|表示|說明)|教務處|總務處|校方(?:回覆|表示|說明)|已(?:轉達|轉知|反映|請|協調|聯繫|確認)|說明如下|回覆如下|答覆|會再(?:確認|詢問|追蹤)|將(?:改善|調整|檢討|處理)|謝謝(?:提問|反映|詢問)/;
+LC.discuss = (msgs, opts) => {
+  const o = opts || {}, off = o.officer || /會長|副會/, hide = new Set([...(o.names || []), ...msgs.map(m => m.who).filter(Boolean)]);
+  const isOff = m => off.test(m.who || "");
+  // 幹部的布達（【轉知…】、長篇公告）不是回覆
+  const isAnn = t => /^\s*(?:@All\s*)?[【\[［]|^\s*@All\b|#全校家代|請(?:各班)?家代協助轉發/i.test(t) && !/經詢問|回覆如下|說明如下/.test(t) || t.length > 260 && !REPLY2.test(t.slice(0, 80));
+  const asky = t => { const s = String(t).trim(); return s.length >= 10 && !LC.isChat(s) && (NEG.test(s) && FOOD.test(s) || ASK2.test(s) && TOPIC.test(s)); };
+  const cand = msgs.filter(m => m.text && !(LC.isTrial(m.text) && !REPLY2.test(m.text)) && (isOff(m) ? !isAnn(m.text) && (REPLY2.test(m.text) || REPLY_KW.test(m.text)) : !isAnn(m.text) && asky(m.text)));
+  const cl = [];
+  cand.forEach(m => { const g = grams(m.text), rep = isOff(m) || REPLY2.test(m.text); let best = null, bs = 0;
+    if (o.byDay) { best = cl.find(c => c.d == m.d) || null; bs = best ? 1 : 0; }
+    // 比對對象：問題用「第一則提問」和「最後一則」（避免越併越大、什麼都吸進來）；回覆用整串
+    else cl.forEach(c => { if (m.d && c.d && days(m.d, c.last) > (rep ? 7 : 5)) return; let s = rep ? LC.sim(g, c.ga) : Math.max(LC.sim(g, c.g0), LC.sim(g, c.gl));
+      const near = c.last == m.d && c.lastI >= m.i - 6;
+      if (rep) { let k = 0; g.forEach(x => { if (x.length == 2 && c.g.has(x)) k++; }); if (k) s += Math.min(k, 4) * .05; if (!c.reply.length && c.last == m.d && c.lastI >= m.i - 15) s += .08;
+        if (o.cat && !c.reply.length && days(m.d, c.last) <= 2) { const k1 = c.cat || (c.cat = o.cat(c.ask.map(x => x.text).join(' ')).main); if (k1 && k1 != '其他' && o.cat(m.text).main == k1) s += .12; } }
+      else if (near && AGREE.test(m.text.trim())) s += .35;
+      else if (near && /^.{0,14}(?:也有|也是|也一樣|一樣|同樣|相同)/.test(m.text.trim())) s += .25;   // 「我們班也有家長反映…」
+      if (s > bs) { bs = s; best = c; } });
+    if (rep && (!best || bs < .2)) return;   // 對不到問題的幹部訊息（多半是公告、閒聊）不算
+    if (best && bs >= (rep ? .2 : .38)) { best.msgs.push(m); (rep ? best.reply : best.ask).push(m); g.forEach(x => best.g.add(x)); if (!rep) { best.gl = g; g.forEach(x => best.ga.add(x)); } best.last = m.d || best.last; best.lastI = m.i; if (m.who && !rep) best.who.add(m.who); }
+    else if (!rep) cl.push({ d: m.d, last: m.d, lastI: m.i, g: new Set(g), ga: new Set(g), g0: g, gl: g, msgs: [m], ask: [m], reply: [], who: new Set(m.who ? [m.who] : []) }); });
+  const iss = (o.issues || []).map(i => ({ i, g: grams(i["標題"] + " " + i["標題"] + " " + (i["摘要"] || "") + " " + (i["回覆"] || "")) }));
+  return cl.filter(c => c.ask.length).map(c => {
+    const summary = tidyQ(LC.brief(c.ask.map(m => m.text), hide, 200)), reply = tidyA(LC.brief(c.reply.map(m => m.text), hide, 400));
+    const all = c.ask.map(m => m.text).join("\n");
+    const match = iss.map(x => ({ id: x.i.ID, title: x.i["標題"], s: LC.sim(c.g, x.g) - (c.d && x.i["日期"] && days(c.d, x.i["日期"]) > 30 ? .15 : 0) })).filter(x => x.s >= .15).sort((a, b) => b.s - a.s).slice(0, 5);
+    const cat = o.cat ? o.cat(all) : { main: "其他", sub: "" };
+    return { d: c.d, title: title2(summary), summary, reply,
+      main: cat.main, sub: cat.sub, asks: c.who.size || 1, status: reply ? "已回覆" : "處理中", match, act: match[0] && match[0].s >= .3 ? match[0].id : "new",
+      raw: c.msgs.map(m => ({ d: m.d, t: m.t, off: isOff(m), text: unperson(LC.strip(m.text, hide)) })), key: "line:" + c.d + ":" + (c.ask[0].t || "") + ":" + String(c.ask[0].text).length };
+  }).filter(x => x.summary.replace(/[。；\s]/g, "").length >= 10);
+};
+// 「施○○先生」「王小姐」這類署名、稱呼 → 角色
+const unperson = t => String(t).replace(new RegExp(`[${SURN}][\u4e00-\u9fff]{0,2}(先生|小姐|女士|太太)`, "g"), "家長").replace(/[\u4e00-\u9fff]{1,3}(?=會長好|副會長?好)/g, "");
+// 提問：去掉開場白、轉述語、客套，留下事實與問題
+const Q_LEAD = /^(?:(?:各位)?(?:會長|副會長?|家長會)?(?:的)?(?:前輩們?|夥伴們?)?(?:大家)?(?:好|午安|早安|晚安)|題外話|另外?|再追加一個問題|(?:剛)?(?:接到)?班上(?:有)?家長(?:在)?(?:詢問|反應|反映|說)|有家長(?:說|在詢問|詢問|反應|反映)?|(?:想|再)?(?:請問|想問)(?:一下)?|反[應映]一下|這邊確認|不好意思|您們辛苦了|辛苦了)[，,：:\s]*/;
+const Q_DROP = /^(?:謝謝您?們?|感謝|再?麻煩您?們?(?:協助)?(?:了)?|拜託|包括我自己也是這樣|不知道大家(?:是否|有沒有)[^；]{0,16}|以便讓關心的家長們安心)[，,。]?$/;
+const tidyQ = t => { const parts = String(t).replace(/。$/, "").split("；").map(x => { let y = x.trim(), z; do { z = y; y = y.replace(Q_LEAD, ""); } while (y !== z); return unperson(y.replace(/反應/g, "反映")); }).filter(x => x.length >= 4 && !Q_DROP.test(x));
+  return parts.length ? parts.join("；") + "。" : ""; };
+// 回覆：去掉「稍晚回覆」「先跟學校確認」「謝謝大家」這類過程與客套
+const A_DROP = /稍晚回覆|明早.{0,12}轉知|先(?:跟|與|向).{0,10}確認|再更新給大家|還請再?協助轉知|謝謝大家|感謝(?:詢問|回饋|大家)|再次感謝|歡迎隨時|還請家長們安心$|^謝謝|^以上.{0,10}(?:資訊|說明)/;
+const tidyA = t => { const parts = String(t).replace(/。$/, "").split("；").map(x => unperson(x.trim().replace(/^(?:根據|經過?)(?=.{0,8}(?:回覆|說明|確認))/, ""))).filter(x => x.length >= 6 && !A_DROP.test(x));
+  return parts.length ? parts.join("；") + "。" : ""; };
+// 標題：第一個有內容的句子，去掉轉述開頭，28 字內
+const title2 = sum => { const f = String(sum).replace(/。$/, "").replace(/^(?:當日|前一日)的?/, "").split(/[；，,]/).map(x => x.trim()).find(x => x.length >= 6) || String(sum);
+  const t = f.replace(/^(?:是否|請問|想請問|可否|能否)/, "").replace(/[嗎呢]$/, ""); return (t.length > 28 ? t.slice(0, 27) + "…" : t) || "（請填標題）"; };
 
 root.LC = LC; if (typeof module != "undefined") module.exports = LC;
 })(typeof window != "undefined" ? window : globalThis);

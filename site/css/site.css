@@ -73,7 +73,8 @@ body.lock{overflow:hidden}
 }
 @media (max-width:340px){ .site-nav2 .nav-t{font-size:.72rem} }
 /* 每週摘要／試菜週報切換 */
-.week-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}
+.week-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 6px}
+@media (max-width:480px){.week-switch a{padding:8px 4px}.week-switch a b{font-size:.86rem;white-space:nowrap}.week-switch a small{font-size:.7rem}}
 .week-switch a{display:block;padding:10px 12px;border-radius:18px;border:2px solid #f0e3d2;background:#fff;text-decoration:none;color:#3a3748;text-align:center;line-height:1.35}
 .week-switch a b{display:block;font-size:1rem}
 .week-switch a small{display:block;font-size:.78rem;color:#8a869a}

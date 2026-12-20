@@ -21,7 +21,7 @@ function weekBlock(k, days, Q, open) {
 <span class="sm">${days.length}天　✏️${days.reduce((a, x) => a + x.reps.length, 0)}　📷${days.reduce((a, x) => a + x.ph.length, 0)}</span>${track ? `<span class="chip wait">⏳ 追蹤 ${track}</span>` : ""}<span class="dots">${dots}</span></summary>
 <div class="body">${open ? bodyHtml(k) : ""}</div></details>`;
 }
-const bodyHtml = k => `<a class="wlink" href="week.html?w=${k}">📄 查看本週週報（可列印）</a>` + [...WKS[k]].reverse().map(H.dayCard).join("");
+const bodyHtml = k => [...WKS[k]].reverse().map(H.dayCard).join("");
 
 function render() {
   const s = S(); WKS = {};

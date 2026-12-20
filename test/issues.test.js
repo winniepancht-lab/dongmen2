@@ -33,7 +33,7 @@ test('Code.gs 是由 src 產生的最新版，且能載入', () => {
 });
 
 test('網站與管理頁的程式都能解析', () => {
-  const files = ['js/gas.js', 'js/rep.js', 'js/push.js', 'shared.js', 'app.js', 'issues.js', 'digest.js', 'sw.js',
+  const files = ['js/gas.js', 'js/rep.js', 'js/push.js', 'js/ask-week.js', 'js/linechat.js', 'shared.js', 'app.js', 'issues.js', 'digest.js', 'sw.js',
     'admin/js/common.js', 'admin/js/board.js', 'admin/js/import.js', 'admin/js/issues.js', 'admin/js/settings.js', 'admin/js/lunch-admin.js', 'admin/js/detector.js', 'admin/js/cfg.js'];
   for (const f of files) new vm.Script(readFileSync(new URL('../site/' + f, import.meta.url), 'utf8'), { filename: f });
 });

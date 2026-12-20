@@ -145,3 +145,6 @@
 body.adm > .w { padding-bottom: 4px; }
 #ltoast { border-radius: 16px !important; text-align: center; line-height: 1.5; }
 #mod-lunch { padding-top: 0; }
+.dm .cand.off{opacity:.55}
+.dm .chipbox{display:flex;flex-wrap:wrap;gap:6px}
+.dm .cand select{margin-top:0}
