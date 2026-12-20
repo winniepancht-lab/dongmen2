@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-20T16:27:25.911Z",
+ "updatedAt": "2026-12-20T16:30:57.318Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-20T16:27:19.170Z"
+   "at": "2026-12-20T16:30:49.394Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-20T16:27:20.040Z"
+   "at": "2026-12-20T16:30:50.137Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 14,
-   "at": "2026-12-20T16:27:22.581Z"
+   "at": "2026-12-20T16:30:53.033Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-20T16:27:22.581Z"
+   "at": "2026-12-20T16:30:53.034Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -1459,7 +1459,28 @@
    "full": true,
    "url": "",
    "attachments": [],
-   "media": [],
+   "media": [
+    {
+     "id": "1N5KbVqW1XmVzgPISK9CKT41X6fp02c23",
+     "type": "image",
+     "name": "IMG_3175.png"
+    },
+    {
+     "id": "16vMCF8UO8j1HhO_0vHWgItm6cZ8pHMZ8",
+     "type": "image",
+     "name": "IMG_3174.png"
+    },
+    {
+     "id": "1EC76FV9evvlsLRUILhRJ_rpQjuH6K8ZY",
+     "type": "image",
+     "name": "IMG_3173.png"
+    },
+    {
+     "id": "11rjDQcyegChhoyEEq5Os5qRiEVOxJo6Z",
+     "type": "image",
+     "name": "IMG_3172.png"
+    }
+   ],
    "links": [],
    "posted": "2026-12-02",
    "postedAt": "2026-12-02T03:25:00.000Z",
