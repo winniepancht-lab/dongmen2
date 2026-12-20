@@ -1,8 +1,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
-  const { taipeiToday, days, md, gradeText, store, load, mine, scopeOf, CAT_ORDER, renderNav, renderLinks } = window.DM;
-  renderNav($('siteNav'), 'digest');
-  renderLinks($('siteLinks'));
+  const { taipeiToday, days, md, gradeText, store, load, mine, scopeOf, CAT_ORDER } = window.DM;
+  window.DM.chrome('digest');
     const today = taipeiToday();
   let grade = store('digestGrade') || 0;
   let data = null;
@@ -62,5 +61,5 @@
     catch (e) { $('out').select(); $('msg').textContent = '請長按文字框選取後複製'; }
   };
   chips();
-  load().then((d) => { data = d; build(); }).catch(() => { $('msg').textContent = '資料讀取失敗'; });
+  load().then((d) => { data = d; build(); return window.DM.live(d); }).then((d2) => { if (d2 && d2 !== data) { data = d2; build(); } }).catch(() => { $('msg').textContent = '資料讀取失敗'; });
 })();

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>管理後台｜東門資訊站</title>
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/lunch.css?v=2.0.0">
+<link rel="stylesheet" href="admin/lunch-admin.css?v=2.0.0">
+<link rel="stylesheet" href="admin/admin.css?v=2.0.0">
+</head>
+<body class="adm">
+<div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
+<div class="w">
+  <h1>🛠️ 東門資訊站 管理後台 <small>布達・家長提問・試菜・網站設定</small></h1>
+  <div class="adm-links"><a id="siteHome" href="./" target="_blank">🏠 看網站</a><a id="siteLink" href="#" target="_blank" style="display:none">📊 試算表</a><button class="linkbtn" id="logoutBtn" type="button">登出</button></div>
+  <div id="verWarn" class="warn hide"></div>
+
+  <section class="f hide" id="init">
+    <h2>第一次使用：設定管理密碼</h2>
+    <p class="mini">設定後會自動在你的 Google 雲端硬碟建立試算表和照片資料夾。密碼請私下告訴需要管理的幹部。</p>
+    <label for="newPin">管理密碼 <small>至少 6 個字</small></label><input id="newPin" type="password" autocomplete="new-password">
+    <label for="newPin2">再輸入一次</label><input id="newPin2" type="password" autocomplete="new-password">
+    <button id="initBtn">完成設定</button>
+    <div id="initMsg"></div>
+  </section>
+
+  <section class="f hide" id="login">
+    <h2>幹部登入</h2>
+    <label for="pin">管理密碼</label><input id="pin" type="password" autocomplete="current-password">
+    <label for="who">你的稱呼 <small>例如：公關組 Winnie（會記在操作紀錄）</small></label><input id="who" type="text">
+    <button id="loginBtn">登入</button>
+    <div id="loginMsg"></div>
+  </section>
+
+  <nav class="mods tabs hide" id="mods" aria-label="管理項目">
+    <button class="mod on" data-mod="board">📢 布達</button>
+    <button class="mod" data-mod="issue">💬 家長提問<span class="badge2 hide" id="pendN"></span></button>
+    <button class="mod" data-mod="lunch">🍱 試菜<span class="badge2 hide" id="lunchN"></span></button>
+    <button class="mod" data-mod="set">⚙️ 網站設定</button>
+  </nav>
+</div>
+
+<div id="app" class="hide">
+    <!-- ===================== 布達 ===================== -->
+    <div id="mod-board" class="dm">
+      <div class="tabs">
+        <button class="tab on" data-tab="b-new">貼公告</button>
+        <button class="tab" data-tab="b-imp">匯入紀錄</button>
+        <button class="tab" data-tab="b-list">管理布達</button>
+      </div>
+
+      <section id="b-new">
+        <div class="card">
+          <div id="editing" class="msg ok hide"></div>
+          <label for="text">公告內容 <small>從 LINE 長按複製，整段貼上即可，連結會自動抓出來</small></label>
+          <textarea id="text" placeholder="把家代群的布達貼在這裡"></textarea>
+          <label>圖片、影片或附件 <small>可一次選多個，PDF、Word、PPT、Excel 都可以；單一檔案 48MB 以內，影片太大請改貼 YouTube 或雲端連結</small></label>
+          <input id="files" type="file" accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.pps,.ppsx,.xls,.xlsx,.csv,.odt,.odp,.ods,.key,.pages,.numbers,.txt,.zip" multiple>
+          <div class="thumbs" id="thumbs"></div>
+          <details>
+            <summary style="margin-top:14px;font-weight:700;cursor:pointer">進階：標題、類別、年級、截止日（不填會自動判斷）</summary>
+            <label for="title">標題</label><input id="title" type="text" placeholder="留空會用內容第一行">
+            <label for="cat">類別</label><select id="cat"><option value="">自動判斷</option></select>
+            <label>年級 <small>不選＝全校</small></label><div class="row" id="grades"></div>
+            <label for="dl">截止日</label><input id="dl" type="date">
+            <label class="chk" style="margin-top:12px"><input id="urgent" type="checkbox"> 緊急（停課、食安等，會放在網站最上方）</label>
+          </details>
+          <label for="status">狀態</label>
+          <select id="status"><option>發佈</option><option>待審</option><option>下架</option></select>
+          <div id="saveMsg"></div>
+          <p class="row">
+            <button class="btn primary" id="saveBtn">儲存</button>
+            <button class="btn ghost" id="cancelBtn">清空</button>
+          </p>
+        </div>
+      </section>
+
+      <section id="b-imp" class="hide">
+        <div class="card">
+          <p class="meta" style="margin-top:0">在 LINE 家代群：右上角「≡」→「其他設定」→「傳送聊天記錄」→ 存到「檔案」。再從這裡選那個 .txt。分析在你的手機上進行，只有你勾選匯入的布達會存到試算表。</p>
+          <label for="lineFile">LINE 對話紀錄（.txt）</label><input id="lineFile" type="file" accept=".txt,text/plain">
+          <label for="impFrom">從哪一天開始 <small>預設接續上次匯入</small></label><input id="impFrom" type="date">
+          <label for="impWho">幹部的顯示名稱包含 <small>用 | 隔開</small></label><input id="impWho" type="text">
+          <p><button class="btn primary" onclick="analyzeLine()">分析</button></p>
+        </div>
+        <div id="impList"></div><div id="impMsg"></div>
+        <div id="impBar" class="card hide" style="position:sticky;bottom:8px">
+          <label for="impStatus" style="margin-top:0">匯入後的狀態</label>
+          <select id="impStatus"><option>待審</option><option>發佈</option></select>
+          <p class="row" style="margin-bottom:0"><button class="btn primary" id="impGo" onclick="doImport()">匯入</button></p>
+        </div>
+      </section>
+
+      <section id="b-list" class="hide">
+        <div class="card" style="padding:12px">
+          <input id="lq" type="search" placeholder="搜尋標題、內容、發布者…" aria-label="搜尋布達">
+          <div class="row" id="lStatus" style="margin-top:10px"></div>
+          <div class="row" id="lSource" style="margin-top:8px"></div>
+        </div>
+        <div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 10px">
+          <span class="meta" id="lCount"></span>
+          <span class="row"><button class="btn ghost small" onclick="loadList()">重新整理</button><button class="btn ghost small" onclick="showLog('list')">操作紀錄</button></span>
+        </div>
+        <div id="list"></div>
+      </section>
+    </div>
+
+
+    <!-- ===================== 家長提問 ===================== -->
+    <div id="mod-issue" class="dm hide">
+      <div class="tabs">
+        <button class="tab on" data-tab="i-pend">待審核<span class="n hide" id="pendN2"></span></button>
+        <button class="tab" data-tab="i-list">議題</button>
+        <button class="tab" data-tab="i-imp">LINE 匯入</button>
+        <button class="tab" data-tab="i-stat">統計</button>
+      </div>
+
+      <section id="i-pend">
+        <p class="sec-note">家代送來的提問先出現在這裡。可以整理後公開、收進議題（先不公開）、併入既有議題，或不處理（只有提問的家代看得到說明）。</p>
+        <div id="pendList"></div>
+      </section>
+
+      <section id="i-list" class="hide">
+        <div class="card" style="padding:12px">
+          <div class="row" style="flex-wrap:nowrap"><input id="iq" type="search" placeholder="搜尋標題、內容、回覆、提問人…" aria-label="搜尋議題"><button class="btn primary small" style="flex-shrink:0;height:46px" onclick="openIssue()">＋ 新增</button></div>
+          <div class="row" id="iStatus" style="margin-top:10px"></div>
+          <div class="row" id="iCat" style="margin-top:8px"></div>
+          <div class="row" id="iMisc" style="margin-top:8px"></div>
+        </div>
+        <div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 10px">
+          <span class="meta" id="iCount"></span>
+          <span class="row"><button class="btn ghost small" onclick="loadIssues()">重新整理</button><button class="btn ghost small" onclick="exportIssues()">匯出 CSV</button></span>
+        </div>
+        <div class="bulk-bar hide" id="iBulk"></div>
+        <div id="issueList"></div>
+      </section>
+
+      <section id="i-imp" class="hide">
+        <div class="card">
+          <p class="meta" style="margin-top:0">從 LINE 家代群的對話紀錄找出家代的提問，以及幹部後來的回覆。名字會自動遮蔽，原始訊息只在畫面上核對、不會存檔。匯入的議題預設「不公開」，整理好再公開。</p>
+          <label for="qFile">LINE 對話紀錄（.txt）</label><input id="qFile" type="file" accept=".txt,text/plain">
+          <div class="grid2">
+            <div><label for="qFrom">從哪一天開始</label><input id="qFrom" type="date"></div>
+            <div><label for="qWho">回覆者（幹部）名稱包含</label><input id="qWho" type="text"></div>
+          </div>
+          <p><button class="btn primary" onclick="analyzeQuestions()">分析提問</button></p>
+        </div>
+        <div id="qList"></div><div id="qMsg"></div>
+        <div id="qBar" class="card hide" style="position:sticky;bottom:8px">
+          <p class="row" style="margin:0;align-items:center"><button class="btn primary" id="qGo" onclick="importQuestions()">匯入</button><span class="meta">匯入後到「議題」編輯、公開</span></p>
+        </div>
+      </section>
+
+      <section id="i-stat" class="hide">
+        <div class="card" style="padding:12px">
+          <div class="row" id="sPeriod"></div>
+          <div class="grid2 hide" id="sCustom" style="margin-top:8px"><input id="sFrom" type="date" aria-label="開始日期"><input id="sTo" type="date" aria-label="結束日期"></div>
+        </div>
+        <div id="statBody"></div>
+      </section>
+    </div>
+
+
+  <!-- ===================== 試菜（舊試菜網後台） ===================== -->
+  <div id="mod-lunch" class="w hide">
+    <p id="lunchErr" class="mini"></p>
+    <div style="text-align:right"><button class="g" id="rl" style="margin:0">🔄 重新整理試菜資料</button></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="pane"><div class="empty">🍚 試菜資料載入中…</div></div>
+  </div>
+
+  <!-- ===================== 網站設定 ===================== -->
+  <div id="mod-set" class="dm hide">
+    <div class="tabs">
+      <button class="tab on" data-tab="s-links">連結與製作資訊</button>
+      <button class="tab" data-tab="s-update">更新與版本</button>
+      <button class="tab" data-tab="s-push">手機推播</button>
+      <button class="tab" data-tab="s-more">操作紀錄</button>
+    </div>
+
+    <section id="s-links">
+      <p class="sec-note">家代名冊與 QR Code 在「🍱 試菜 → ⚙️ QR 與設定」：試菜填寫和家長提問用同一個個人連結。</p>
+      <div class="card">
+        <h2 class="h">網站底部的製作資訊</h2>
+        <label for="credit">製作單位</label><input id="credit" type="text" placeholder="115 學年度 東門國小家長會 製作">
+        <label for="contact">聯絡方式 <small>例如 家長會信箱、粉絲頁私訊；網址會自動變成連結</small></label><input id="contact" type="text" placeholder="聯絡家長會：dongmenpa@example.com">
+        <p class="row"><button class="btn primary" onclick="saveCredit()">儲存</button></p>
+      </div>
+      <h2 class="h" style="margin:18px 4px 8px">相關網站</h2>
+      <p class="sec-note">網站下方「相關網站」的連結。沒填網址或取消勾選的不會顯示。</p>
+      <div id="linksList"></div>
+      <p class="row"><button class="btn ghost" onclick="addLink()">＋ 新增一個連結</button><button class="btn primary" onclick="saveLinks()">儲存連結</button></p>
+    </section>
+
+    <section id="s-update" class="hide">
+      <div class="card">
+        <h2 class="h">哪些內容會即時更新？</h2>
+        <p class="meta">布達、家長提問、試菜紀錄、相關連結：<b>存檔後網站重新整理就看得到</b>（網站直接讀這裡的資料）。<br>
+        學校官網、家長會網站的公告：由 GitHub 定時抓取整理，可在下方設定頻率，或按「立即更新」。</p>
+        <p class="meta">最後一次整理：<span id="lastBuild">讀取中…</span></p>
+        <p class="row"><button class="btn primary" id="updNowBtn" onclick="updateNow()">立即更新學校公告</button></p>
+      </div>
+      <div class="card">
+        <h2 class="h">自動更新頻率</h2>
+        <label for="updHours">每隔多久整理一次學校、家長會網站的公告</label>
+        <select id="updHours"><option value="0">不另外設定（只靠 GitHub 每小時排程，常會延遲）</option><option value="1">每 1 小時</option><option value="2">每 2 小時</option><option value="4">每 4 小時</option><option value="6">每 6 小時</option><option value="12">每 12 小時</option><option value="24">每天早上 6 點</option></select>
+        <p class="row"><button class="btn primary" onclick="saveUpdate()">儲存</button></p>
+        <p class="meta">由 Apps Script 準時通知 GitHub 整理，需要先設定下方的 GitHub 權杖。</p>
+      </div>
+      <div class="card">
+        <h2 class="h">GitHub 權杖（立即更新、自動更新、推播都需要）</h2>
+        <p class="meta">狀態：<span id="ghState"></span></p>
+        <details><summary style="font-weight:700;cursor:pointer">怎麼申請權杖？</summary>
+          <ol class="meta"><li>登入 GitHub → 右上頭像 → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token。</li>
+          <li>Repository access 選 <b>Only select repositories</b>，只選網站的 repo。</li>
+          <li>Permissions → Repository permissions → <b>Actions：Read and write</b>，其他不用開。</li>
+          <li>有效期限可選 1 年，到期前再換一組。產生後複製貼到下方。</li></ol></details>
+        <label for="ghRepo">網站的 repo</label><input id="ghRepo" type="text" placeholder="winniepancht-lab/dongmen2">
+        <label for="ghToken">權杖 <small>只存在 Apps Script，不會顯示出來；不換就留空</small></label><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
+        <p class="row"><button class="btn primary" onclick="saveGitHub()">儲存並測試</button></p>
+        <div id="ghMsg"></div>
+      </div>
+      <div class="card">
+        <h2 class="h">版本</h2>
+        <p class="meta"><span id="verInfo"></span>　<a id="sheetLink" href="#" target="_blank">打開試算表</a></p>
+        <p class="meta">網站與 Apps Script 版本要一致。更新網站後，記得把新的 Code.gs 貼進 Apps Script，部署 → 管理部署作業 → 鉛筆 → 版本「新版本」→ 部署。</p>
+      </div>
+    </section>
+
+    <section id="s-push" class="hide">
+      <div class="card">
+        <h2 class="h">手機推播</h2>
+        <p class="meta">家長在網站「訂閱通知」頁按「開啟通知」，有新的家長會布達、學校公告（可選年級），或截止日前一天，手機會跳出通知。完全免費，不用加 LINE。</p>
+        <p class="meta">狀態：<span id="pushState">讀取中…</span></p>
+        <p class="row"><button class="btn primary" id="pushSetupBtn" onclick="pushSetup()">啟用手機推播</button></p>
+        <div id="pushKeyBox" class="hide">
+          <label for="pushKey">推播通行碼（PUSH_KEY）</label>
+          <div class="row" style="flex-wrap:nowrap"><input id="pushKey" type="text" readonly><button class="btn ghost small" style="flex-shrink:0" onclick="copyPushKey()">複製</button></div>
+          <p class="meta">第一次啟用後，請到 GitHub 的 repo → Settings → Secrets and variables → Actions → <b>New repository secret</b>，名稱填 <code>PUSH_KEY</code>，內容貼上這串。之後每次整理公告時就會發送通知。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-more" class="hide">
+      <div class="card">
+        <h2 class="h">操作紀錄</h2>
+        <p><button class="btn ghost" onclick="showLog('logBox')">顯示最近 100 筆</button></p>
+        <div id="logBox"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="dm"><div id="issueSheet" class="sheet hide" role="dialog" aria-modal="true" aria-labelledby="isTitle">
+  <div class="sheet-box">
+    <div class="sheet-head"><h2 id="isTitle">編輯議題</h2><button class="xbtn" aria-label="關閉" onclick="closeIssue()">×</button></div>
+    <div class="sheet-body" id="isBody"></div>
+  </div>
+</div>
+<div id="qrSheetBox" class="sheet hide" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="sheet-box">
+    <div class="sheet-head"><h2 id="qrTitle">QR Code 圖卡</h2><button class="xbtn" aria-label="關閉" onclick="$('qrSheetBox').classList.add('hide')">×</button></div>
+    <div class="sheet-body" id="qrBody"></div>
+  </div>
+</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="ltoast"></div><button id="top" aria-label="回到最上方">↑</button>
+
+<script src="js/config.js?v=2.0.0"></script>
+<script src="js/gas.js?v=2.0.0"></script>
+<script src="admin/js/cfg.js?v=2.0.0"></script>
+<script src="js/common.js?v=2.0.0"></script>
+<script src="js/qr.js?v=2.0.0"></script>
+<script src="js/linechat.js?v=2.0.0"></script>
+<script src="admin/js/common.js?v=2.0.0"></script>
+<script src="admin/js/detector.js?v=2.0.0"></script>
+<script src="admin/js/board.js?v=2.0.0"></script>
+<script src="admin/js/import.js?v=2.0.0"></script>
+<script src="admin/js/issues.js?v=2.0.0"></script>
+<script src="admin/js/settings.js?v=2.0.0"></script>
+<script src="admin/js/lunch-admin.js?v=2.0.0"></script>
+<script>start();</script>
+</body>
+</html>

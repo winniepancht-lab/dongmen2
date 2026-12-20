@@ -64,6 +64,9 @@ function triggerSite_() {
     method: 'post', contentType: 'application/json', payload: JSON.stringify({ ref: 'main' }), muteHttpExceptions: true,
     headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' },
   });
-  return res.getResponseCode() === 204;
+  var code = res.getResponseCode();
+  p.setProperty('LAST_TRIGGER', new Date().toISOString());
+  p.setProperty('LAST_TRIGGER_RESULT', code === 204 ? 'ok' : 'GitHub 回應 ' + code + (code === 401 || code === 403 ? '（權杖錯誤或權限不足）' : code === 404 ? '（repo 名稱錯誤或權杖沒有這個 repo 的權限）' : ''));
+  return code === 204;
 }
 

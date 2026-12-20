@@ -34,6 +34,16 @@ function catOk_(main, sub) {
   if (!c) return { main: '其他', sub: '其他' };
   return { main: main, sub: c.subs.indexOf(sub) >= 0 ? sub : '' };
 }
+function cleanTl_(a) {
+  return (a || []).slice(0, 60).map(function (x) { return { d: String(x.d || '').slice(0, 10), k: TL_KINDS.indexOf(x.k) >= 0 ? x.k : '進度', t: String(x.t || '').slice(0, 3000) }; })
+    .filter(function (x) { return x.t.trim(); }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+}
+function cleanQa_(a) { return (a || []).slice(0, 40).map(function (x) { return { q: String(x.q || '').slice(0, 500), a: String(x.a || '').slice(0, 3000) }; }).filter(function (x) { return x.q.trim(); }); }
+function cleanMedia_(a) {
+  return (a || []).filter(function (m) { return m && m.id; }).slice(0, 30).map(function (m) {
+    return { id: String(m.id), type: ['image', 'video', 'file'].indexOf(m.type) >= 0 ? m.type : 'file', name: String(m.name || '').slice(0, 80), cap: String(m.cap || '').slice(0, 100), pub: !!m.pub, from: m.from || '' };
+  });
+}
 // 公開的進度名稱：家長在前台看到的
 function pubStatus_(st) { return st === '已回覆' ? '已回覆' : st === '結案' ? '已結案' : '追蹤中'; }
 function isPublic_(r) { return r['公開'] === '是' && !r['合併至'] && r['狀態'] !== '待審核' && r['狀態'] !== '不處理'; }
@@ -48,6 +58,7 @@ function issueOut_(r) {
     replies: jsonOf_(r['回覆'], []), related: jsonOf_(r['關聯公告'], []), media: jsonOf_(r['附件'], []),
     mergedTo: String(r['合併至'] || ''), pinned: r['置頂'] === '是', note: String(r['給提問人說明'] || ''),
     firstReply: iso_(r['首次回覆時間']), modified: iso_(r['最後修改']), modifiedBy: String(r['修改者'] || ''), key: String(r['匯入鍵'] || ''),
+    tl: jsonOf_(r['時間軸'], []), qa: jsonOf_(r['問答'], []), major: r['重大'] === '是',
   };
 }
 
@@ -65,11 +76,27 @@ function publicIssues_() {
         main: r['主分類'] || '其他', sub: r['子分類'] || '', title: String(r['標題'] || ''), summary: String(r['公開摘要'] || ''),
         status: pubStatus_(r['狀態']),
         replies: jsonOf_(r['回覆'], []).filter(function (x) { return x && x.text && x.pub !== false; }).map(function (x) { return { by: x.by, text: x.text, at: x.at }; }),
-        related: jsonOf_(r['關聯公告'], []), media: jsonOf_(r['附件'], []).filter(function (m) { return m && m.id && m.pub; }),
-        pinned: r['置頂'] === '是', asks: 1 + (askCount[r['ID']] || 0),
+        related: jsonOf_(r['關聯公告'], []),
+        media: jsonOf_(r['附件'], []).filter(function (m) { return m && m.id && m.pub; }).map(function (m) { return { id: m.id, type: m.type, name: m.name || '', cap: m.cap || '' }; }),
+        tl: cleanTl_(jsonOf_(r['時間軸'], [])), qa: cleanQa_(jsonOf_(r['問答'], [])), major: r['重大'] === '是',
+        pinned: r['置頂'] === '是' || r['重大'] === '是', asks: 1 + (askCount[r['ID']] || 0),
       };
     }),
   };
+}
+
+// 試菜紀錄頁、週報要顯示的「家長反映與校方回覆」：公開的午餐與食安議題，轉成舊試菜網的格式
+function lunchQa_() {
+  var back = { '溫度與供餐': '溫度與供餐時間', '廠商與合約': '制度與流程' };
+  return publicIssues_().issues.filter(function (x) { return x.main === '午餐與食安'; }).map(function (x) {
+    var last = x.replies[x.replies.length - 1];
+    return { 'ID': x.id, '日期': x.date, '標題': x.title, '反映摘要': x.summary,
+      '營養師回覆': last ? (last.by && last.by !== '營養師' ? last.by + '：' : '') + last.text : '',
+      '狀態': x.status, '照片連結': '', '分類': back[x.sub] || x.sub || '其他',
+      '時間軸': JSON.stringify(x.tl.map(function (t) { return { d: t.d, k: t.k === '提問' ? '提報' : t.k, t: t.t }; })), '問答': JSON.stringify(x.qa),
+      '佐證': JSON.stringify(x.media.filter(function (m) { return m.type === 'image'; }).map(function (m) { return { u: 'https://drive.google.com/thumbnail?id=' + m.id + '&sz=w800', c: m.cap || '' }; })),
+      '置頂': x.pinned ? '是' : '', '重大': x.major ? '是' : '', '更新時間': x.updated };
+  });
 }
 
 // ======================= 中台：家代個人連結 =======================
@@ -203,7 +230,8 @@ function apiIssueSave(pin, d, who) {
       '事件日期': d.date ? new Date(d.date + 'T00:00:00+08:00') : '', '主分類': c.main, '子分類': c.sub,
       '標題': String(d.title || '').trim().slice(0, 80), '公開摘要': String(d.summary || '').trim().slice(0, 2000), '狀態': status,
       '公開': d.pub ? '是' : '否', '回覆': JSON.stringify(replies), '關聯公告': JSON.stringify((d.related || []).slice(0, 8)),
-      '附件': JSON.stringify(d.media || []), '置頂': d.pinned ? '是' : '', '給提問人說明': String(d.note || '').slice(0, 1000),
+      '附件': JSON.stringify(cleanMedia_(d.media)), '置頂': d.pinned ? '是' : '', '給提問人說明': String(d.note || '').slice(0, 1000),
+      '時間軸': JSON.stringify(cleanTl_(d.tl)), '問答': JSON.stringify(cleanQa_(d.qa)), '重大': d.major ? '是' : '',
       '最後修改': new Date(), '修改者': String(who || '').slice(0, 20),
     };
     if (d.pub && !v['標題']) throw new Error('公開前請填標題');
@@ -312,7 +340,53 @@ function apiIssueImport(pin, list, who) {
   return { added: added, merged: merged, skipped: skipped };
 }
 
-// 試菜網的公開議題一次搬過來（午餐與食安）
+// 家代改名時，提問人一起改（試菜後台改名會呼叫）
+function renameAsker_(oldName, name, cls) {
+  var it = tbl_(ISS_SHEET, ISS_COLS);
+  trows_(it).forEach(function (x) { if (x['提問人'] === oldName) tset_(it, x._r, { '提問人': name, '班級': cls, '年級': gradeOf_(cls) }); });
+}
+
+// 舊試菜網備份裡的議題 → 家長提問（午餐與食安）。照片、圖說、隱藏、時間軸、Q&A、重大事件、合併、家代提報都保留
+function importLunchIssues_(list, who) {
+  var it = tbl_(ISS_SHEET, ISS_COLS), keys = {}, n = 0;
+  trows_(it).forEach(function (r) { if (r['匯入鍵']) keys[r['匯入鍵']] = 1; });
+  var sub = { '食安與衛生': '食安與衛生', '菜色與份量': '菜色與份量', '溫度與供餐時間': '溫度與供餐', '特殊飲食／過敏': '特殊飲食／過敏', '制度與流程': '廠商與合約' };
+  var prog = function (r) {
+    var p = r['進度']; if (['待查證', '已轉達', '已回覆', '持續追蹤', '結案'].indexOf(p) < 0) p = r['狀態'] === '追蹤中' ? '已轉達' : r['狀態'] === '已結案' ? '結案' : r['狀態'] ? '已回覆' : '待查證';
+    return p;
+  };
+  var idOf = function (x) { return 'L' + String(x).replace(/[^\w]/g, ''); };
+  var day = function (v) { var m = String(v || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? new Date(m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) + 'T12:00:00+08:00') : ''; };
+  var fileId = function (u) { var m = String(u || '').match(/[?&]id=([\w-]{20,})|\/d\/([\w-]{20,})/); return m ? (m[1] || m[2]) : ''; };
+  list.forEach(function (r) {
+    if (!r || !r['ID']) return;
+    var key = 'lunch:' + r['ID'];
+    if (keys[key]) return; keys[key] = 1;
+    var p = prog(r), rep = r['來源'] === '家代提報', orig = jsonOf_(r['原始提報'], null);
+    var st = p === '待查證' ? (rep ? '待審核' : '處理中') : p === '持續追蹤' ? '處理中' : p;
+    var pub = r['公開'] !== '否' && !r['合併至'] && p !== '待查證';
+    var cats = String(r['分類'] || '').split(',').filter(Boolean);
+    var ev = String(r['照片連結'] || '').split(',').filter(Boolean).map(function (u) { return { u: u, c: '' }; }).concat(jsonOf_(r['佐證'], []));
+    var media = ev.map(function (e) { var id = fileId(e.u); return id ? { id: id, type: 'image', name: '', cap: String(e.c || ''), pub: !e.h, from: e.f === '家代' ? 'rep' : '' } : null; }).filter(Boolean);
+    var reply = String(r['回覆'] || '').trim(), upd = day(r['更新時間']) || day(r['日期']);
+    tadd_(it, {
+      'ID': idOf(r['ID']), '建立時間': day(r['建立時間']) || day(r['日期']) || new Date(), '事件日期': day(r['日期']),
+      '來源': rep ? '家代提問' : '試菜網' + (r['來源'] && r['來源'] !== '幹部' ? '・' + r['來源'] : ''), '提問人': String(r['提報人'] || ''), '班級': String(r['班級'] || ''), '年級': gradeOf_(r['班級']),
+      '主分類': '午餐與食安', '子分類': sub[cats[0]] || '', '標題': String(r['標題'] || ''), '提問原文': orig ? String(orig.text || '') : String(r['摘要'] || ''),
+      '公開摘要': String(r['摘要'] || ''), '狀態': st, '公開': pub ? '是' : '否',
+      '回覆': JSON.stringify(reply ? [{ by: '營養師', text: reply, at: upd ? ymd_(upd) : '', src: '試菜網', pub: true }] : []),
+      '關聯公告': '[]', '附件': JSON.stringify(media), '合併至': r['合併至'] ? idOf(r['合併至']) : '', '置頂': r['置頂'] === '是' ? '是' : '',
+      '給提問人說明': String(r['處理說明'] || ''), '首次回覆時間': reply ? upd : '', '最後修改': new Date(), '修改者': String(who || '').slice(0, 20), '匯入鍵': key,
+      '時間軸': JSON.stringify(cleanTl_(jsonOf_(r['時間軸'], []).map(function (x) { return { d: x.d, k: x.k === '提報' ? '提問' : x.k, t: x.t }; }))),
+      '問答': JSON.stringify(cleanQa_(jsonOf_(r['問答'], []))), '重大': r['重大'] === '是' ? '是' : '',
+    });
+    n++;
+  });
+  if (n) log_(who, '從試菜網備份搬入議題 ' + n + ' 則', '', '');
+  return n;
+}
+
+// （舊版）試菜網的公開議題一次搬過來。2.0 起改用「試菜 → 設定 → 從舊試菜網搬資料」整份搬，這裡保留給還沒搬的人
 function apiLunchImport(pin, who) {
   checkPin_(pin);
   var res = UrlFetchApp.fetch(CONFIG.LUNCH_GAS_URL + '?action=public', { muteHttpExceptions: true });
@@ -431,5 +505,7 @@ function apiLinksSave(pin, list, who) {
   return { instant: triggerSite_() };
 }
 function publicSite_() {
-  return { updatedAt: new Date().toISOString(), links: linksAll_().filter(function (l) { return l.on && l.url; }).map(function (l) { return { name: l.name, url: l.url, note: l.note }; }), issueCats: CONFIG.ISSUE_CATS };
+  var st = settings_();
+  return { updatedAt: new Date().toISOString(), version: APP_VERSION, credit: st.credit, contact: st.contact, vapidPublic: pushCfg_().pub,
+    links: linksAll_().filter(function (l) { return l.on && l.url; }).map(function (l) { return { name: l.name, url: l.url, note: l.note }; }), issueCats: CONFIG.ISSUE_CATS };
 }

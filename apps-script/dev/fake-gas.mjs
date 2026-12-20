@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.argv[2] || 8768);
-const SITE = process.argv[3] || 'http://localhost:8766/';
+const SITE = process.argv[3] || 'http://localhost:' + PORT + '/';
 const SITE_DIR = process.argv[4] || join(dir, '../../site');
 
 // ---------- 試算表 ----------
@@ -41,7 +41,7 @@ class SS {
   getId() { return this.id; } getUrl() { return 'https://docs.google.com/spreadsheets/d/' + this.id; }
   getSheetByName(n) { return this.sheets.find((s) => s.name === n) || null; }
   insertSheet(n, i) { const s = new Sheet(n); if (i === 0) this.sheets.unshift(s); else this.sheets.push(s); return s; }
-  getSheets() { return this.sheets; } deleteSheet(s) { this.sheets = this.sheets.filter((x) => x !== s); }
+  getSheets() { return this.sheets; } getNumSheets() { return this.sheets.length; } getName() { return this.name; } deleteSheet(s) { this.sheets = this.sheets.filter((x) => x !== s); }
 }
 const books = {};
 const validation = () => { const o = { requireValueInList: () => o, setAllowInvalid: () => o, build: () => ({}) }; return o; };
@@ -64,6 +64,7 @@ const ctx = {
   PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); } }) },
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
   CacheService: { getScriptCache: () => ({ get: () => null, put() {} }) },
+  Logger: { log() {} },
   Utilities: {
     formatDate, getUuid: () => crypto.randomUUID(),
     base64Decode: (b) => Array.from(Buffer.from(b, 'base64')),
@@ -71,6 +72,8 @@ const ctx = {
   },
   DriveApp: {
     Access: { ANYONE_WITH_LINK: 1 }, Permission: { VIEW: 1 },
+    getFoldersByName: () => { let n = 0; return { hasNext: () => n++ === 0, next: () => ctx.DriveApp.createFolder() }; },
+    getRootFolder: () => ({}),
     createFolder: (n) => ({ getId: () => 'folder1', createFile: (b) => { const id = 'f' + crypto.randomUUID().replace(/-/g, '').slice(0, 24); files[id] = b; return { getId: () => id, setSharing() {}, setTrashed() {} }; } }),
     getFolderById: () => ctx.DriveApp.createFolder(),
     getFileById: () => ({ setTrashed() {} }),
@@ -79,13 +82,15 @@ const ctx = {
     fetch: (url) => {
       let body = '', code = 200;
       if (url.includes('data/items.json')) body = readFileSync(join(SITE_DIR, 'data/items.json'), 'utf8');
+      else if (url.includes('fatraceschool')) { body = JSON.stringify({ data: [] }); }
       else if (url.includes('action=public')) body = JSON.stringify({ q: [{ ID: 'L1', 日期: '2026-11-10', 標題: '湯品溫度不足', 反映摘要: '家代反映湯送到教室時已經不熱', 營養師回覆: '已請廠商改用保溫桶', 狀態: '已回覆', 分類: '溫度與供餐時間', 佐證: '[]', 置頂: '', 更新時間: '2026-11-12' }] });
       else if (url.includes('api.github.com')) code = 204;
       else code = 404;
       return { getResponseCode: () => code, getContentText: () => body };
     },
   },
-  ScriptApp: { getService: () => ({ getUrl: () => `http://localhost:${PORT}/exec` }), getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyDays: () => ({ atHour: () => ({ create() {} }) }) }) }) },
+  ScriptApp: { getService: () => ({ getUrl: () => `http://localhost:${PORT}/exec` }), getProjectTriggers: () => [], deleteTrigger() {},
+    newTrigger: () => ({ timeBased: () => ({ everyHours: () => ({ create() {} }), everyDays: () => ({ atHour: () => ({ create() {} }) }) }) }) },
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ t, setMimeType() { return this; } }) },
   HtmlService: { createHtmlOutput: (h) => ({ h, setTitle() { return this; }, addMetaTag() { return this; } }) },
 };
@@ -93,25 +98,18 @@ vm.createContext(ctx);
 vm.runInContext(readFileSync(join(dir, '../Code.gs'), 'utf8'), ctx);
 vm.runInContext(`CONFIG.SITE_URL = ${JSON.stringify(SITE)};`, ctx);
 
-const BRIDGE = `<script>window.google={script:{run:(function(){function mk(ok,fail){return new Proxy({},{get:function(_,k){if(k==='withSuccessHandler')return function(f){return mk(f,fail)};if(k==='withFailureHandler')return function(f){return mk(ok,f)};return function(){var a=[].slice.call(arguments);fetch('/rpc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({fn:k,args:a})}).then(function(r){return r.json()}).then(function(j){if(j.error){fail&&fail({message:j.error})}else{ok&&ok(j.result)}})}}})}return mk(null,null)})()}};</script>`;
-
+const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript', css: 'text/css', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', ics: 'text/calendar', webmanifest: 'application/manifest+json' };
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
-  if (req.method === 'POST' && u.pathname === '/rpc') {
-    let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => {
-      const { fn, args } = JSON.parse(b);
-      let out;
-      try { out = { result: JSON.parse(JSON.stringify(ctx[fn](...args) ?? null)) }; } catch (e) { out = { error: e.message }; }
-      res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(out));
-    });
-    return;
-  }
   if (u.pathname === '/exec') {
     const p = Object.fromEntries(u.searchParams);
-    const o = ctx.doGet({ parameter: p });
-    if (o.t !== undefined) { res.setHeader('content-type', 'application/json'); res.end(o.t); return; }
-    res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(o.h.replace('<base target="_top">', '<base target="_top">' + BRIDGE));
-    return;
+    const done = (o) => { if (o.t !== undefined) { res.setHeader('content-type', 'application/json'); res.setHeader('access-control-allow-origin', '*'); res.end(o.t); } else { res.setHeader('content-type', 'text/html; charset=utf-8'); res.end(o.h); } };
+    if (req.method === 'POST') { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => done(ctx.doPost({ parameter: p, postData: { contents: b } }))); return; }
+    return done(ctx.doGet({ parameter: p }));
   }
-  res.statusCode = 404; res.end('not found');
-}).listen(PORT, () => console.log('fake GAS on http://localhost:' + PORT + '/exec'));
+  // 網站檔案；js/config.js 改指向這個假的 Apps Script
+  let f = decodeURIComponent(u.pathname); if (f.endsWith('/')) f += 'index.html';
+  if (f === '/js/config.js') { res.setHeader('content-type', MIME.js); res.end(`window.CONFIG = { VERSION: ${JSON.stringify(ctx.APP_VERSION || '2.0.0')}, GAS_URL: 'http://localhost:${PORT}/exec', SCHOOL_ID: '353606' };`); return; }
+  try { const buf = readFileSync(join(SITE_DIR, f)); res.setHeader('content-type', MIME[f.split('.').pop()] || 'application/octet-stream'); res.end(buf); }
+  catch (e) { res.statusCode = 404; res.end('not found'); }
+}).listen(PORT, () => console.log('fake GAS + site on http://localhost:' + PORT + '/'));

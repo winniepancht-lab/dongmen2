@@ -1,4 +1,5 @@
 // 管理頁共用：登入、切換分頁、呼叫伺服器、提示訊息、上傳檔案
+// （2.0 起管理頁放在網站上，google.script.run 由 js/gas.js 轉成呼叫 Apps Script 網址）
 var PIN = '', WHO = '';
 function $(i) { return document.getElementById(i); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -17,7 +18,8 @@ function msg(id, text, ok) { $(id).innerHTML = text ? '<div class="msg ' + (ok =
 var onTab = {};
 function showMod(m) {
   [].forEach.call(document.querySelectorAll('.mod'), function (b) { b.classList.toggle('on', b.getAttribute('data-mod') === m); });
-  ['board', 'issue', 'set'].forEach(function (k) { $('mod-' + k).classList.toggle('hide', k !== m); });
+  ['board', 'issue', 'lunch', 'set'].forEach(function (k) { $('mod-' + k).classList.toggle('hide', k !== m); });
+  if (m === 'lunch') { if (window.LUNCH_ADMIN) LUNCH_ADMIN.show(); try { localStorage.setItem('dmMod', m); } catch (e) {} return; }
   var cur = document.querySelector('#mod-' + m + ' .tab.on');
   if (cur) showTab(cur.getAttribute('data-tab'));
   try { localStorage.setItem('dmMod', m); } catch (e) {}
@@ -30,6 +32,7 @@ function showTab(id) {
   if (onTab[id]) onTab[id]();
 }
 document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-go-issue]')) { showMod('issue'); scrollTo(0, 0); return; }
   var b = e.target.closest('[data-mod]'); if (b) { showMod(b.getAttribute('data-mod')); return; }
   var t = e.target.closest('[data-tab]'); if (t) showTab(t.getAttribute('data-tab'));
 });
@@ -38,10 +41,14 @@ document.addEventListener('click', function (e) {
 function login() {
   PIN = $('pin').value.trim(); WHO = $('who').value.trim();
   if (!WHO) { msg('loginMsg', '請填你的稱呼，操作紀錄會記下是誰改的', false); return; }
+  msg('loginMsg', '登入中…');
   run('apiLogin', [PIN], function () {
     try { localStorage.setItem('dmPin', PIN); localStorage.setItem('dmWho', WHO); } catch (e) {}
-    $('login').classList.add('hide'); $('app').classList.remove('hide');
-    run('apiSheetUrl', [PIN], function (u) { var a = $('siteLink'); a.href = u; a.style.display = 'inline'; });
+    window.WHO = WHO; msg('loginMsg', '');
+    $('login').classList.add('hide'); $('app').classList.remove('hide'); $('mods').classList.remove('hide');
+    run('apiSheetUrl', [PIN], function (u) { var a = $('siteLink'); a.href = u; a.style.display = 'inline-block'; });
+    if (window.LUNCH_ADMIN) LUNCH_ADMIN.start(PIN).then(function () { if (localStorage.getItem('dmMod') === 'lunch') LUNCH_ADMIN.show(); })
+      .catch(function (e) { $('lunchErr').textContent = '⚠️ 試菜資料讀取失敗：' + e.message; });
     var m = 'board'; try { m = localStorage.getItem('dmMod') || 'board'; } catch (e) {}
     showMod(m);
     refreshPending();
@@ -57,6 +64,8 @@ function initPin() {
     setTimeout(function () { $('init').classList.add('hide'); $('login').classList.remove('hide'); }, 1500);
   }, function (m) { msg('initMsg', esc(m), false); });
 }
+// 試菜待審數（由試菜後台算好後呼叫）
+window.setLunchBadge = function (n) { var b = $('lunchN'); if (b) { b.textContent = n; b.classList.toggle('hide', !n); } };
 function refreshPending() {
   run('apiIssueList', [PIN], function (r) {
     window.ISSUES = r.issues;
@@ -89,12 +98,22 @@ function uploadFiles(files, fnName, extraArgs, onEach, maxMb) {
 function thumbHtml(m, i, removable, rmFn) {
   var ext = ((m.name || '').match(/\.(\w+)$/) || ['', ''])[1].toUpperCase();
   var inner = m.type === 'image' && m.id ? '<img src="https://drive.google.com/thumbnail?id=' + esc(m.id) + '&sz=w200" alt="">'
-    : '<span><b style="font-size:14px;color:#136F63">' + (m.type === 'video' ? '影片' : (ext || '附件')) + '</b><br>' + esc((m.name || '').replace(/\.\w+$/, '').slice(0, 14)) + '</span>';
+    : '<span><b style="font-size:14px;color:#3f7ddb">' + (m.type === 'video' ? '影片' : (ext || '附件')) + '</b><br>' + esc((m.name || '').replace(/\.\w+$/, '').slice(0, 14)) + '</span>';
   return '<div class="th">' + inner + (removable ? '<button aria-label="移除" onclick="' + (rmFn || 'rmMedia') + '(' + i + ')">×</button>' : '') + '</div>';
 }
 
+function logout() {
+  try { localStorage.removeItem('dmPin'); } catch (e) {}
+  location.reload();
+}
 function start() {
-  $('siteHome').href = CFG.siteUrl;
+  $('siteHome').href = CFG.siteUrl || './';
+  $('logoutBtn').onclick = logout;
+  run('apiConfig', [], function (c) {
+    Object.assign(CFG, c);
+    var front = (window.CONFIG || {}).VERSION;
+    if (c.version !== front) { var w = $('verWarn'); w.textContent = '⚠️ Apps Script 是 ' + c.version + ' 版、網站是 ' + front + ' 版，部分功能可能不正常。請把最新的 Code.gs 貼進 Apps Script 並部署為「新版本」。'; w.classList.remove('hide'); }
+  }, function () {});
   $('loginBtn').onclick = login;
   $('initBtn').onclick = initPin;
   $('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
@@ -106,5 +125,5 @@ function start() {
   run('apiStatus', [], function (st) {
     if (!st.ready) $('init').classList.remove('hide');
     else { $('login').classList.remove('hide'); if ($('pin').value && $('who').value) login(); }
-  });
+  }, function (m) { $('login').classList.remove('hide'); msg('loginMsg', '連不到 Apps Script：' + esc(m) + '。請確認 js/config.js 的網址，以及 Apps Script 已部署為「所有人」可存取。', false); });
 }

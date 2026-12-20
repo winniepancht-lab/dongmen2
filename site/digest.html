@@ -5,27 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>每週摘要｜東門資訊站</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#fff8ef">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://drive.google.com">
+<link rel="stylesheet" href="style.css?v=2.0.0">
+<link rel="stylesheet" href="css/site.css?v=2.0.0">
+<link rel="stylesheet" href="css/theme.css?v=2.0.0">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand-row">
-      <a class="brand" href="./">
-        <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg></span>
-        <span><span class="brand-name">每週摘要</span><span class="updated">給家代轉貼到班群用</span></span>
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="網站導覽"></nav>
-    </div>
-    <div class="chips" role="group" aria-label="班級年級">
-      <span class="chips-label">班級年級</span>
-      <div id="gradeChips" class="chips-scroll"></div>
-    </div>
-  </div>
-</header>
+<div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
+<header class="top"><div class="wrap top-row"><nav class="site-nav" id="siteNav" aria-label="網站導覽"></nav></div></header>
 <main class="wrap digest">
+  <h1 class="page-h">📝 每週摘要 <small>給家代轉貼到班群用</small></h1>
+  <div class="chips" role="group" aria-label="班級年級">
+    <span class="chips-label">班級年級</span>
+    <div id="gradeChips" class="chips-scroll"></div>
+  </div>
   <p class="muted">下面的文字會依年級自動產生，可以先修改再複製。內容依「要處理的事」「家長會」「學校」分段，每則前面標示類型（例如【報名】【繳費】），方便家長一眼看懂。</p>
   <label for="out" class="sr-only">摘要文字</label>
   <textarea id="out"></textarea>
@@ -36,7 +33,9 @@
   <p class="muted" id="msg" role="status"></p>
 </main>
 <section class="wrap site-links" id="siteLinks" aria-label="相關網站"></section>
-<script src="shared.js"></script>
-<script src="digest.js"></script>
+<footer class="wrap site-foot" id="siteFoot"></footer>
+<script src="js/config.js?v=2.0.0"></script>
+<script src="shared.js?v=2.0.0"></script>
+<script src="digest.js?v=2.0.0"></script>
 </body>
 </html>

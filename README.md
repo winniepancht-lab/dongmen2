@@ -95,35 +95,27 @@ https://<你的 GitHub 帳號>.github.io/dongmen-info/
 
 ---
 
-## 程式結構
+## 程式結構（2.0）
 
 ```
+site/                     網站（GitHub Pages 直接發佈）
+  index.html  app.js      公告首頁
+  issues.html issues.js   家長提問專區
+  lunch.html  week.html   營養午餐試菜紀錄、週報（由試菜網搬來）
+  digest.html subscribe.html  每週摘要、訂閱通知（行事曆＋手機推播）
+  rep.html                家代專屬頁（試菜填寫＋提問）
+  admin.html  admin/      幹部後台（布達、家長提問、試菜、網站設定）
+  js/config.js            Apps Script 網址與版本（只有這裡要改）
+  js/gas.js               呼叫 Apps Script
+  lib/                    網站與整理程式共用的規則（布達整理、類別判斷）
+  sw.js manifest.webmanifest  手機推播、加入主畫面
+  css/theme.css           2.0 版型（試菜網風格）；style.css 是 1.0 的元件
+apps-script/              後台程式（src/ 合併成 Code.gs，見 apps-script/README.md）
 scripts/
-  update.js          主程式：抓取 → AI 整理 → 寫出 site/data/items.json
-  config.js          所有設定
-  ai.js              AI 整理（GitHub Models 或 Gemini）
-  calendar.js        產生可訂閱的 .ics 行事曆
-  heuristics.js      沒有 AI 時的規則判斷，也用來檢查 AI 輸出
-  sources/
-    school.js        學校官網（呼叫網站自己的公告 API）
-    pa.js            家長會網站（uSchoolNet 公開 API）
-    fb.js            家長會 FB 粉專（Graph API）
-    manual.js        幹部轉傳（manual.json 或 Google 試算表）
-    board.js         家長會布達、家長提問議題、網站連結（布達管理的 API）
-site/                網站（純 HTML／CSS／JS，GitHub Pages 直接發佈）
-  index.html         首頁（公告）
-  issues.html        家長提問專區
-  digest.html        每週摘要
-  subscribe.html     訂閱行事曆說明
-  calendar*.ics      行事曆檔（Actions 自動更新）
-  data/items.json    整理好的資料（Actions 自動更新）
-  data/issues.json   公開的家長提問議題（Actions 自動更新）
-  data/site.json     相關網站連結（Actions 自動更新）
-apps-script/         布達管理、家代提問頁（Google Apps Script）
-  src/               原始檔；node apps-script/build.mjs 合併成 Code.gs
-  dev/fake-gas.mjs   在自己電腦上模擬 Apps Script，測試管理頁
-data/manual.json     幹部手動新增的公告
-test/                測試與範例資料
+  update.js               抓學校官網、家長會網站 → site/data/items.json、行事曆
+  push.js                 手機推播（新消息、截止前一天）
+test/                     測試與範例資料（都是編造的，沒有真實個資）
+CHANGELOG.md              版本紀錄
 ```
 
 ### 在自己電腦上試

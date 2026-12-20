@@ -17,7 +17,8 @@ function setupLine() {
     '目前設定：' + (CONFIG.LINE_AUTO_PUBLISH ? '直接發佈' : '先放「待審」，確認後再發佈'), ui.ButtonSet.OK);
 }
 
-function doPost(e) {
+// 由 95-pages.js 的 doPost 轉過來（網址上有 ?key= 的才是 LINE）
+function lineWebhook_(e) {
   var p = PropertiesService.getScriptProperties();
   // Apps Script 讀不到 LINE 的簽章標頭，所以用網址上的密鑰確認是 LINE 送來的
   if (!p.getProperty('LINE_KEY') || !e || !e.parameter || e.parameter.key !== p.getProperty('LINE_KEY')) {

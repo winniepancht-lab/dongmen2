@@ -3,28 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>訂閱截止日行事曆｜東門資訊站</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<title>訂閱通知｜東門資訊站</title>
+<meta name="theme-color" content="#fff8ef">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://drive.google.com">
+<link rel="stylesheet" href="style.css?v=2.0.0">
+<link rel="stylesheet" href="css/site.css?v=2.0.0">
+<link rel="stylesheet" href="css/theme.css?v=2.0.0">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand-row">
-      <a class="brand" href="./">
-        <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
-        <span><span class="brand-name">訂閱截止日行事曆</span><span class="updated">訂一次，之後自動更新</span></span>
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="網站導覽"></nav>
-    </div>
-    <div class="chips" role="group" aria-label="孩子年級">
-      <span class="chips-label">孩子年級</span>
-      <div id="gradeChips" class="chips-scroll"></div>
-    </div>
-  </div>
-</header>
+<div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
+<header class="top"><div class="wrap top-row"><nav class="site-nav" id="siteNav" aria-label="網站導覽"></nav></div></header>
 <main class="wrap digest">
+  <h1 class="page-h">🔔 訂閱通知 <small>新消息與截止日自動提醒</small></h1>
+  <div class="chips" role="group" aria-label="孩子年級">
+    <span class="chips-label">孩子年級</span>
+    <div id="gradeChips" class="chips-scroll"></div>
+  </div>
+
+  <section class="push-card" id="pushCard">
+    <h2>📱 手機推播通知 <small>免費・不用加 LINE</small></h2>
+    <p>有新的家長會布達、學校公告，或繳費、回條、報名截止的前一天，手機會跳出通知。</p>
+    <div class="push-opts">
+      <label><input type="checkbox" id="pScopePa" checked> 家長會消息</label>
+      <label><input type="checkbox" id="pScopeSchool" checked> 學校公告（依上方年級）</label>
+      <label><input type="checkbox" id="pDeadline" checked> 截止日前一天提醒</label>
+    </div>
+    <div class="btn-row"><button type="button" class="btn primary" id="pushOn">開啟通知</button><button type="button" class="btn ghost" id="pushOff" hidden>關閉通知</button><button type="button" class="btn ghost" id="pushTest" hidden>傳一則測試通知</button></div>
+    <p class="muted" id="pushMsg" role="status"></p>
+    <details class="push-help"><summary>iPhone 怎麼開？</summary>
+      <ol><li>用 <b>Safari</b> 開這個網頁（iOS 16.4 以上）。</li><li>按下方「分享」→「加入主畫面」。</li><li>從主畫面的「東門資訊站」圖示打開，回到這一頁按「開啟通知」→「允許」。</li></ol>
+      <p class="muted">Android、電腦版 Chrome／Edge 直接按「開啟通知」即可。</p></details>
+  </section>
+
+  <h2 class="group-label" style="margin-top:26px">📅 截止日行事曆</h2>
   <p>繳費、回條、報名的截止日會自動出現在你手機的行事曆裡，新公告出現時也會自動加上去，不用再一則一則記。</p>
   <p class="muted">有兩個孩子在不同年級：兩個年級各訂閱一次。</p>
 
@@ -51,8 +65,12 @@
   </div></div>
   <p class="muted" style="margin-top:20px"><a href="./">回首頁</a></p>
 </main>
+
+
 <section class="wrap site-links" id="siteLinks" aria-label="相關網站"></section>
-<script src="shared.js"></script>
+<footer class="wrap site-foot" id="siteFoot"></footer>
+<script src="js/config.js?v=2.0.0"></script>
+<script src="shared.js?v=2.0.0"></script>
 <script>
 (function () {
   const { store } = window.DM;
@@ -73,7 +91,7 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.textContent = label;
       b.setAttribute('aria-pressed', String(v === grade));
-      b.onclick = () => { grade = v; chips(); update(); };
+      b.onclick = () => { grade = v; store('grades', v ? [v] : []); chips(); update(); if (window.PUSH) window.PUSH.changed(); };
       box.append(b);
     });
   }
@@ -84,6 +102,8 @@
   chips(); update();
 })();
 </script>
-<script>DM.renderNav(document.getElementById("siteNav"), "subscribe"); DM.renderLinks(document.getElementById("siteLinks"));</script>
+<script>DM.chrome("subscribe");</script>
+<script src="js/gas.js?v=2.0.0"></script>
+<script src="js/push.js?v=2.0.0"></script>
 </body>
 </html>

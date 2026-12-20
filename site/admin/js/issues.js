@@ -58,7 +58,7 @@
     var all = I;
     chips('iStatus', ST.concat(['已刪除']), f.st, function (v) { f.st = v; }, function (x) { return x.status; }, all, renderList);
     chips('iCat', CATS.map(function (c) { return c.name; }), f.cat, function (v) { f.cat = v; }, function (x) { return x.main; }, live(), renderList);
-    chips('iMisc', ['公開', '不公開', '已併入', '家代提問', 'LINE匯入', '幹部新增', '試菜網匯入'], f.misc, function (v) { f.misc = v; }, miscKey, live(), renderList);
+    chips('iMisc', ['公開', '不公開', '已併入', '家代提問', 'LINE匯入', '幹部新增', '試菜網'], f.misc, function (v) { f.misc = v; }, miscKey, live(), renderList);
     var q = ($('iq').value || '').trim().toLowerCase();
     var l = all.filter(function (x) {
       if (f.st ? x.status !== f.st : x.deleted) return false;
@@ -68,12 +68,48 @@
       return [x.title, x.question, x.summary, x.asker, x.cls, x.main, x.sub, (x.replies || []).map(function (r) { return r.text; }).join(' ')].join(' ').toLowerCase().indexOf(q) >= 0;
     }).sort(function (a, b) { return (b.pinned - a.pinned) || String(b.created).localeCompare(String(a.created)); });
     $('iCount').textContent = '共 ' + l.length + ' 則' + (f.st ? '' : '（不含已刪除）');
-    $('issueList').innerHTML = l.length ? l.slice(0, 200).map(card).join('') : '<p class="meta">沒有符合的議題</p>';
+    shown = l.slice(0, 200);
+    $('issueList').innerHTML = l.length ? shown.map(card).join('') : '<p class="meta">沒有符合的議題</p>';
+    drawBulk();
   }
+  // 多選：一起公開、取消公開、改進度、併入
+  var sel = {}, shown = [];
+  function drawBulk() {
+    var ids = Object.keys(sel).filter(function (k) { return sel[k]; }), box = $('iBulk');
+    if (!box) return;
+    box.classList.toggle('hide', !shown.length);
+    box.innerHTML = '<label class="chk" style="margin:0"><input type="checkbox" id="selAll"' + (ids.length && ids.length === shown.filter(function (x) { return !x.deleted; }).length ? ' checked' : '') + '> 全選</label>' +
+      '<span class="meta">已選 ' + ids.length + ' 則</span>' + (ids.length ? '<button class="btn small primary" onclick="bulkAct(\'publish\')">公開</button><button class="btn small ghost" onclick="bulkAct(\'unpublish\')">取消公開</button>' +
+      '<select id="bulkSt" style="width:auto"><option value="">改進度…</option>' + ST.filter(function (s) { return s !== '待審核'; }).map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select>' +
+      '<button class="btn small ghost" onclick="bulkMerge()">併入同一則</button><button class="btn small ghost" onclick="bulkClear()">取消選取</button>' : '');
+    $('selAll').onchange = function () { var v = this.checked; shown.forEach(function (x) { if (!x.deleted) sel[x.id] = v; }); renderList(); };
+    if ($('bulkSt')) $('bulkSt').onchange = function () { if (this.value) bulkAct('status', { status: this.value }); };
+  }
+  window.selIssue = function (id, v) { sel[id] = v; drawBulk(); };
+  window.bulkClear = function () { sel = {}; renderList(); };
+  window.bulkAct = function (action, extra) {
+    var ids = Object.keys(sel).filter(function (k) { return sel[k]; });
+    if (!ids.length) return;
+    toast('處理中…');
+    var errs = [];
+    (function next() {
+      var id = ids.shift();
+      if (!id) { sel = {}; toast(errs.length ? '有 ' + errs.length + ' 則沒成功：' + errs[0] : '完成', !!errs.length); loadIssues(refreshCurrent); return; }
+      call('apiIssueAction', PIN, id, action, WHO, extra || {}).catch(function (e) { errs.push(e.message || e); }).then(next);
+    })();
+  };
+  window.bulkMerge = function () {
+    var ids = Object.keys(sel).filter(function (k) { return sel[k]; });
+    if (ids.length < 2) { toast('請至少選兩則'); return; }
+    openSheet('要以哪一則為主議題？', '<p class="meta">其他 ' + (ids.length - 1) + ' 則會併入主議題，不再單獨顯示。</p><div class="pick">' + ids.map(function (id) { var x = byId(id); return '<button data-main="' + esc(id) + '">' + stPill(x.status) + esc(titleOf(x)) + '</button>'; }).join('') + '</div>');
+    [].forEach.call($('isBody').querySelectorAll('[data-main]'), function (b) {
+      b.onclick = function () { var main = b.getAttribute('data-main'); sel[main] = false; closeIssue(); bulkAct('merge', { into: main }); };
+    });
+  };
   function miscKey(x) { return x.mergedTo ? '已併入' : x.pub ? '公開' : '不公開'; }
   function miscMatch(x, v) {
     if (v === '公開') return x.pub && !x.mergedTo; if (v === '不公開') return !x.pub && !x.mergedTo; if (v === '已併入') return !!x.mergedTo;
-    return x.source === v;
+    return String(x.source).indexOf(v) === 0;
   }
   function card(x) {
     var id = esc(x.id), kids = childrenOf(x.id), parent = x.mergedTo ? byId(x.mergedTo) : null;
@@ -83,7 +119,7 @@
           : (x.pub ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unpublish\',{},\'已取消公開\')">取消公開</button>' : '<button class="btn primary" onclick="issueAct(\'' + id + '\',\'publish\',{},\'已公開\')">公開</button>') +
             '<button class="btn ghost" onclick="pickMerge(\'' + id + '\')">併入…</button>') +
         '<button class="btn danger" onclick="delIssue(\'' + id + '\')">刪除</button>';
-    return '<div class="card"><div class="meta">' + stPill(x.status) + (x.mergedTo ? '<span class="privp">已併入</span>' : x.pub ? '<span class="pubp">公開</span>' : '<span class="privp">不公開</span>') +
+    return '<div class="card"><div class="meta">' + (x.deleted ? '' : '<input type="checkbox" class="isel" aria-label="選取" onchange="selIssue(\'' + id + '\',this.checked)"' + (sel[x.id] ? ' checked' : '') + '>') + stPill(x.status) + (x.major ? '<span class="pill" style="background:#FDE2DE;color:#A3261B">重大</span>' : '') + (x.mergedTo ? '<span class="privp">已併入</span>' : x.pub ? '<span class="pubp">公開</span>' : '<span class="privp">不公開</span>') +
       (x.pinned ? '<span class="pill" style="background:#FFF3C4;color:#7A5600">置頂</span>' : '') + esc(fmt(x.created)) + '・' + esc(x.source) + (x.asker ? '・' + esc(x.cls) + ' ' + esc(x.asker) : '') + '</div>' +
       '<div style="margin-top:6px">' + catPill(x) + '</div><h3 style="margin:6px 0 0;font-size:16px">' + esc(titleOf(x)) + '</h3>' +
       (x.summary ? '<div class="excerpt" style="margin-top:4px">' + esc(x.summary) + '</div>' : '<div class="excerpt" style="margin-top:4px">' + esc(x.question) + '</div>') +
@@ -127,7 +163,8 @@
 
   window.openIssue = function (id, opt) {
     opt = opt || {};
-    var x = id ? JSON.parse(JSON.stringify(byId(id))) : { id: '', main: CATS[0].name, sub: '', title: '', question: '', summary: '', status: '處理中', pub: false, replies: [], related: [], media: [], pinned: false, note: '', source: '幹部新增', asker: '', cls: '', date: todayYmd() };
+    var x = id ? JSON.parse(JSON.stringify(byId(id))) : { id: '', main: CATS[0].name, sub: '', title: '', question: '', summary: '', status: '處理中', pub: false, replies: [], related: [], media: [], pinned: false, note: '', source: '幹部新增', asker: '', cls: '', date: todayYmd(), tl: [], qa: [], major: false };
+    x.tl = x.tl || []; x.qa = x.qa || [];
     if (opt.pub) { x.pub = true; if (x.status === '待審核') x.status = '處理中'; }
     cur = x;
     var catOpts = CATS.map(function (c) { return '<option' + (c.name === x.main ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
@@ -143,14 +180,19 @@
       '<label>相關公告 <small>學校公告或家長會布達，前台會互相連結</small></label><div id="eRel"></div>' +
       '<input id="eRelQ" type="search" placeholder="搜尋公告標題，點選加入…" style="margin-top:6px"><div class="pick hide" id="eRelPick"></div>' +
       '<label>附件與照片 <small>勾選「公開」才會出現在前台，公開前請確認沒有個資</small></label><div id="eMedia"></div>' +
-      '<input id="eFiles" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx" style="margin-top:6px">' +
+      '<input id="eFiles" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.pps,.ppsx,.xls,.xlsx,.csv,.odt,.odp,.ods,.txt,.zip" style="margin-top:6px">' +
+      '<details class="adv"' + (x.major || x.tl.length || x.qa.length ? ' open' : '') + '><summary>進階：重大事件、時間軸、Q&amp;A</summary>' +
+      '<div class="row" style="margin-top:10px;align-items:center"><label class="chk"><input id="eMajor" type="checkbox"' + (x.major ? ' checked' : '') + '> 重大事件（置頂，時間軸分四階段顯示）</label><button class="btn ghost small" onclick="majorTemplate()">套用重大事件範本</button></div>' +
+      '<label>時間軸 <small>事件經過、查核、校方說明、改善進度；前台依日期排列</small></label><div id="eTl"></div><p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="addTl()">＋ 新增一段</button></p>' +
+      '<label>Q&amp;A <small>家長常問的問題與回答</small></label><div id="eQa"></div><p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="addQa()">＋ 新增一題</button></p>' +
+      '</details>' +
       '<div class="grid2"><div><label for="eDate">事件日期</label><input id="eDate" type="date" value="' + esc(x.date || '') + '"></div><div><label for="eSt">處理進度</label><select id="eSt">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
       '<div class="row" style="margin-top:12px"><label class="chk"><input id="ePub" type="checkbox"' + (x.pub ? ' checked' : '') + '> 公開到網站</label><label class="chk"><input id="ePin" type="checkbox"' + (x.pinned ? ' checked' : '') + '> 置頂</label></div>' +
       (fromRep || childrenOf(x.id).some(function (c) { return c.source === '家代提問'; }) ? '<label for="eNote">給提問家代的說明 <small>只有提問的家代看得到</small></label><textarea id="eNote" style="min-height:70px">' + esc(x.note) + '</textarea>' : '') +
       kidsHtml(x) +
       '<div id="eMsg"></div><p class="row" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin:0"><button class="btn primary" onclick="saveIssue()">儲存</button><button class="btn ghost" onclick="closeIssue()">不修改，關閉</button></p>');
     $('eMain').onchange = fillSubs; fillSubs(); $('eSub').value = x.sub;
-    drawReplies(); drawRel(); drawMedia();
+    drawReplies(); drawRel(); drawMedia(); drawTl(); drawQa();
     $('eRelQ').oninput = searchPosts; $('eRelQ').onfocus = searchPosts;
     $('eFiles').onchange = function () { var fs = this.files; this.value = ''; uploadFiles(fs, 'apiUpload', [PIN], function (st, ph, m) { if (st === 'done') { m.pub = false; cur.media.push(m); drawMedia(); } }, 48); };
   };
@@ -170,7 +212,36 @@
   window.drawRepliesG = drawReplies;
   window.cur_r = function (i, k, v) { cur.replies[i][k] = v; };
   window.cur_m = function (i, v) { cur.media[i].pub = v; };
-  window.issueRm = function (k, i) { cur[k].splice(i, 1); ({ replies: drawReplies, related: drawRel, media: drawMedia })[k](); };
+  window.cur_cap = function (i, v) { cur.media[i].cap = v; };
+  window.issueRm = function (k, i) { cur[k].splice(i, 1); ({ replies: drawReplies, related: drawRel, media: drawMedia, tl: drawTl, qa: drawQa })[k](); };
+  // 時間軸、Q&A（沿用試菜網的重大事件格式）
+  var TLN = { 通報: '事件發生與通報經過', 查核: '當日與後續查核', 說明: '校方與營養師正式說明', 改善: '後續預防與改善措施', 進度: '進度更新', 提問: '家長提問' };
+  function drawTl() {
+    $('eTl').innerHTML = cur.tl.map(function (t, i) {
+      return '<div class="reply-row"><div class="grid2"><select onchange="cur_t(' + i + ',\'k\',this.value)">' + (CFG.tlKinds || Object.keys(TLN)).map(function (k) { return '<option value="' + k + '"' + (k === t.k ? ' selected' : '') + '>' + k + '：' + TLN[k] + '</option>'; }).join('') + '</select>' +
+        '<input type="date" value="' + esc(t.d || '') + '" onchange="cur_t(' + i + ',\'d\',this.value)"></div>' +
+        '<textarea style="min-height:70px;margin-top:6px" oninput="cur_t(' + i + ',\'t\',this.value)">' + esc(t.t) + '</textarea>' +
+        '<div class="row" style="margin-top:6px"><button class="btn danger small" onclick="issueRm(\'tl\',' + i + ')">移除</button></div></div>';
+    }).join('') || '<p class="meta">沒有時間軸</p>';
+  }
+  function drawQa() {
+    $('eQa').innerHTML = cur.qa.map(function (t, i) {
+      return '<div class="reply-row"><input type="text" placeholder="問題" value="' + esc(t.q) + '" oninput="cur_q(' + i + ',\'q\',this.value)">' +
+        '<textarea style="min-height:60px;margin-top:6px" placeholder="回答（還不知道可以先留空）" oninput="cur_q(' + i + ',\'a\',this.value)">' + esc(t.a) + '</textarea>' +
+        '<div class="row" style="margin-top:6px"><button class="btn danger small" onclick="issueRm(\'qa\',' + i + ')">移除</button></div></div>';
+    }).join('') || '<p class="meta">沒有 Q&amp;A</p>';
+  }
+  window.cur_t = function (i, k, v) { cur.tl[i][k] = v; };
+  window.cur_q = function (i, k, v) { cur.qa[i][k] = v; };
+  window.addTl = function () { cur.tl.push({ d: todayYmd(), k: '進度', t: '' }); drawTl(); };
+  window.addQa = function () { cur.qa.push({ q: '', a: '' }); drawQa(); };
+  window.majorTemplate = function () {
+    $('eMajor').checked = true; $('ePin').checked = true;
+    var d = $('eDate').value || todayYmd();
+    ['通報', '查核', '說明', '改善'].forEach(function (k) { if (!cur.tl.some(function (t) { return t.k === k; })) cur.tl.push({ d: d, k: k, t: '（尚待更新）' }); });
+    ['孩子吃了會不會有影響？需要注意什麼？', '學校和廠商後續怎麼處理？', '之後要怎麼避免再發生？'].forEach(function (q) { if (!cur.qa.some(function (t) { return t.q === q; })) cur.qa.push({ q: q, a: '' }); });
+    drawTl(); drawQa(); toast('已加入四段時間軸與常見問題，請把「尚待更新」改成實際內容');
+  };
   window.addReply = function () { cur.replies.push({ by: '家長會', text: '', at: todayYmd(), src: '後台', pub: true }); drawReplies(); };
   function drawRel() {
     $('eRel').innerHTML = cur.related.map(function (r, i) { return '<div class="rel-row"><span>' + esc(r.src ? '【' + r.src + '】' : '') + esc(r.title) + '</span><button class="btn danger small" onclick="issueRm(\'related\',' + i + ')">移除</button></div>'; }).join('') || '<p class="meta">還沒有關聯公告</p>';
@@ -190,7 +261,8 @@
   function drawMedia() {
     $('eMedia').innerHTML = cur.media.map(function (m, i) {
       return '<div class="rel-row"><span style="display:flex;gap:8px;align-items:center">' + thumbHtml(m, i, false).replace('class="th"', 'class="th" style="width:56px;height:56px"') + esc(m.name || (m.type === 'image' ? '照片' : '檔案')) + '</span>' +
-        '<span class="row" style="flex-wrap:nowrap"><label class="chk" style="margin:0"><input type="checkbox"' + (m.pub ? ' checked' : '') + ' onchange="cur_m(' + i + ',this.checked)"> 公開</label><button class="btn danger small" onclick="issueRm(\'media\',' + i + ')">移除</button></span></div>';
+        '<span class="row" style="flex-wrap:nowrap"><label class="chk" style="margin:0"><input type="checkbox"' + (m.pub ? ' checked' : '') + ' onchange="cur_m(' + i + ',this.checked)"> 公開</label><button class="btn danger small" onclick="issueRm(\'media\',' + i + ')">移除</button></span>' +
+        '<input type="text" class="cap" placeholder="圖說（選填，前台顯示在照片下方）" value="' + esc(m.cap || '') + '" oninput="cur_cap(' + i + ',this.value)">' + (m.from === 'rep' ? '<span class="meta">家代提供</span>' : '') + '</div>';
     }).join('') || '<p class="meta">沒有附件</p>';
   }
   window.drawMediaG = drawMedia;
@@ -199,7 +271,9 @@
       id: cur.id, main: $('eMain').value, sub: $('eSub').value, title: $('eTitle').value, question: $('eQ').value, summary: $('eSum').value,
       status: $('eSt').value, pub: $('ePub').checked, pinned: $('ePin').checked, date: $('eDate').value, replies: cur.replies, related: cur.related, media: cur.media,
       note: $('eNote') ? $('eNote').value : cur.note, source: cur.source,
+      major: $('eMajor').checked, tl: cur.tl.filter(function (t) { return String(t.t).trim() && t.t !== '（尚待更新）'; }), qa: cur.qa.filter(function (t) { return String(t.q).trim(); }),
     };
+    if (d.major) d.pinned = true;
     if ($('eAsker')) { d.asker = $('eAsker').value; d.cls = $('eCls').value; }
     if (d.pub && cur.media.some(function (m) { return m.pub; }) && !confirm('有附件設為公開。確認照片和檔案裡沒有學生正臉、姓名等個資？')) return;
     msg('eMsg', '儲存中…');

@@ -1,18 +1,18 @@
 // 家長提問專區。外部來的文字一律用 textContent，不用 innerHTML。
 (function () {
-  const { okId, thumbUrl, viewUrl, md, store, lineShareUrl, renderNav, renderLinks, homeUrl } = window.DM;
+  const { okId, thumbUrl, md, store, lineShareUrl, homeUrl, openViewer } = window.DM;
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
   const ST = { 追蹤中: 'track', 已回覆: 'replied', 已結案: 'closed' };
   const url = new URLSearchParams(location.search);
   const state = { q: url.get('q') || '', cat: url.get('c') || '', sub: url.get('sub') || '', st: url.get('st') || '', rel: url.get('rel') || '', sort: store('issSort') || 'new', data: null, open: location.hash.replace('#i-', '') };
-  renderNav($('siteNav'), 'issues');
-  renderLinks($('siteLinks'));
+  window.DM.chrome('issues');
   $('q').value = state.q; $('sort').value = state.sort;
 
   const color = (main) => { const c = (state.data.cats || []).find((x) => x.name === main); return c ? c.color : '#46505C'; };
   const lastReply = (x) => x.replies[x.replies.length - 1];
-  const text = (x) => [x.title, x.summary, x.main, x.sub, x.replies.map((r) => r.by + r.text).join(' '), x.related.map((r) => r.title).join(' ')].join(' ').toLowerCase();
+  const text = (x) => [x.title, x.summary, x.main, x.sub, x.replies.map((r) => r.by + r.text).join(' '), x.related.map((r) => r.title).join(' '), x.tl.map((t) => t.t).join(' '), x.qa.map((t) => t.q + t.a).join(' ')].join(' ').toLowerCase();
+  const TLN = { 通報: '① 事件發生與通報經過', 查核: '② 當日與後續查核', 說明: '③ 校方與營養師正式說明', 改善: '④ 後續預防與改善措施', 進度: '進度更新', 提問: '家長提問' };
 
   function syncUrl() {
     const p = new URLSearchParams();
@@ -87,11 +87,12 @@
   }
   function card(x) {
     const open = state.open === x.id;
-    const c = el('article', 'iss ' + (ST[x.status] || 'track') + (x.pinned ? ' pinned' : '') + (open ? ' hl' : '')); c.id = 'i-' + x.id;
+    const c = el('article', 'iss ' + (ST[x.status] || 'track') + (x.pinned ? ' pinned' : '') + (x.major ? ' major' : '') + (open ? ' hl' : '')); c.id = 'i-' + x.id;
     const meta = el('div', 'iss-meta');
     const cat = el('span', 'iss-cat', x.main + (x.sub ? '・' + x.sub : '')); cat.style.color = color(x.main); cat.style.background = color(x.main) + '14';
     meta.append(el('span', 'iss-st', x.status), cat);
-    if (x.pinned) meta.append(el('span', 'iss-pin', '置頂'));
+    if (x.major) meta.append(el('span', 'iss-major', '📣 重大事件'));
+    else if (x.pinned) meta.append(el('span', 'iss-pin', '置頂'));
     meta.append(el('span', 'muted', md(x.created)));
     c.append(meta, el('h3', 'iss-title', x.title));
     if (x.summary) c.append(el('p', 'iss-sum', x.summary));
@@ -101,17 +102,41 @@
       const box = el('div', 'iss-reply'); box.append(el('b', '', r.by + '回覆' + (r.at ? '（' + md(r.at) + '）' : '')), el('p', '', r.text));
       c.append(box);
     } else c.append(el('p', 'iss-wait', '家長會追蹤中，有回覆會更新在這裡。'));
-    const sum = el('summary', 'iss-more-s', x.replies.length > 1 || x.related.length || x.media.length ? '完整內容' + (x.replies.length > 1 ? '（' + x.replies.length + ' 則回覆）' : '') : '分享與連結');
+    const more = x.replies.length > 1 || x.related.length || x.media.length || x.tl.length || x.qa.length;
+    const sum = el('summary', 'iss-more-s', more ? '看完整內容' + (x.tl.length ? '（時間軸 ' + x.tl.length + ' 段）' : x.replies.length > 1 ? '（' + x.replies.length + ' 則回覆）' : '') + ' ▾' : '分享與連結 ▾');
     det.append(sum);
+    // 時間軸：重大事件固定四階段，還沒有內容的顯示「尚待更新」
+    if (x.tl.length || x.major) {
+      const tl = el('div', 'iss-tl');
+      const kinds = x.major ? ['通報', '查核', '說明', '改善'] : [];
+      kinds.forEach((k) => { if (!x.tl.some((t) => t.k === k)) x.tl.push({ k, d: '', t: '', todo: true }); });
+      const order = (t) => { const i = kinds.indexOf(t.k); return x.major && i >= 0 ? i : 9; };
+      x.tl.slice().sort((a, b) => order(a) - order(b) || String(a.d).localeCompare(String(b.d))).forEach((t) => {
+        const r = el('div', 'tl-row k-' + t.k + (t.todo ? ' tbd' : ''));
+        r.append(el('b', '', (TLN[t.k] || t.k) + (t.d ? '　' + md(t.d) : '')), el('p', '', t.todo ? '尚待更新' : t.t));
+        tl.append(r);
+      });
+      det.append(tl);
+    }
+    if (x.qa.length) {
+      const qa = el('div', 'iss-qa');
+      qa.append(el('b', 'iss-qa-h', '常見問題'));
+      x.qa.forEach((t) => { const d = el('details', 'qa-i'); d.append(el('summary', '', 'Q：' + t.q), el('p', '', t.a ? 'A：' + t.a : 'A：尚待回覆')); qa.append(d); });
+      det.append(qa);
+    }
     x.replies.slice(0, -1).reverse().forEach((y) => { const b = el('div', 'iss-reply old'); b.append(el('b', '', y.by + '回覆' + (y.at ? '（' + md(y.at) + '）' : '')), el('p', '', y.text)); det.append(b); });
     if (x.related.length) { const rl = el('div', 'iss-rel'); rl.append(el('span', 'muted', '相關公告')); x.related.forEach((y) => rl.append(relLink(y))); det.append(rl); }
     if (x.media.length) {
       const ms = el('div', 'iss-media');
       x.media.filter((m) => okId(m.id)).forEach((m) => {
-        const a = el('a', 'iss-th'); a.href = viewUrl(m.id); a.target = '_blank'; a.rel = 'noopener';
-        if (m.type === 'image') { const img = el('img'); img.src = thumbUrl(m.id, 400); img.alt = m.name || '照片'; img.loading = 'lazy'; a.append(img); }
-        else a.append(el('span', '', (m.type === 'video' ? '影片' : '檔案') + '\n' + (m.name || '')));
-        ms.append(a);
+        const fig = el('figure', 'iss-fig');
+        const a = el('button', 'iss-th'); a.type = 'button'; a.setAttribute('aria-label', m.type === 'video' ? '播放影片' : m.type === 'file' ? '看附件' : '看大圖');
+        if (m.type !== 'file') { const img = el('img'); img.src = thumbUrl(m.id, 400); img.alt = m.cap || m.name || '照片'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.onerror = () => { img.remove(); a.append(el('span', '', m.type === 'video' ? '▶ 影片' : '照片')); }; a.append(img); if (m.type === 'video') a.append(el('span', 'play', '▶')); }
+        else a.append(el('span', '', '📄 ' + ((m.name || '附件').match(/\.(\w+)$/) || ['', '檔案'])[1].toUpperCase() + '\n' + (m.name || '').replace(/\.\w+$/, '').slice(0, 16)));
+        a.onclick = () => openViewer(m, m.cap || m.name || x.title);
+        fig.append(a);
+        if (m.cap) fig.append(el('figcaption', '', m.cap));
+        ms.append(fig);
       });
       det.append(ms);
     }
@@ -157,8 +182,8 @@
   $('sort').onchange = () => { state.sort = $('sort').value; store('issSort', state.sort); update(); };
   window.addEventListener('hashchange', () => { state.open = location.hash.replace('#i-', ''); update(); });
 
-  fetch('data/issues.json?t=' + Date.now()).then((r) => (r.ok ? r.json() : { cats: [], issues: [] })).catch(() => ({ cats: [], issues: [] })).then((d) => {
-    state.data = { cats: d.cats || [], issues: (d.issues || []).map((x) => ({ replies: [], related: [], media: [], asks: 1, sub: '', summary: '', ...x })) };
+  window.DM.liveJson('issues', 'issues.json').catch(() => ({ cats: [], issues: [] })).then((d) => {
+    state.data = { cats: d.cats || [], issues: (d.issues || []).map((x) => ({ replies: [], related: [], media: [], tl: [], qa: [], asks: 1, sub: '', summary: '', ...x })) };
     if (d.updatedAt) $('updated').textContent = '家長提問・' + md(d.updatedAt.slice(0, 10)) + ' 更新';
     renderStats();
     update();

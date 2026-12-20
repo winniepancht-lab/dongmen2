@@ -1,6 +1,6 @@
 // 首頁。外部來的文字一律用 textContent 放進畫面，不用 innerHTML。
 (function () {
-  const { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, renderLinks, renderNav } = window.DM;
+  const { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl } = window.DM;
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
   const icon = (cat) => { const s = el('span', 'cat-icon'); const c = CAT[cat] || CAT['資訊']; s.style.background = c.bg; s.style.color = c.fg; s.innerHTML = c.icon; return s; };
@@ -21,11 +21,10 @@
     data: null,
     asks: {},
   };
-  renderNav($('siteNav'), 'home');
-  renderLinks($('siteLinks'));
+  window.DM.chrome('home');
   document.addEventListener('click', (e) => { document.querySelectorAll('details.share-menu[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
   // 家長提問專區：算出每則公告有幾則相關提問
-  fetch('data/issues.json?t=' + Date.now()).then((r) => (r.ok ? r.json() : null)).then((d) => {
+  window.DM.liveJson('issues', 'issues.json').then((d) => {
     if (!d || !d.issues) return;
     d.issues.forEach((x) => (x.related || []).forEach((r) => { (state.asks[r.id] = state.asks[r.id] || []).push(x.id); }));
     if (state.data) update();
@@ -162,22 +161,7 @@
     if (honors) stat(honors, '則賀報', 'gold', '#honorBlock');
   }
 
-  // ---------- 預覽視窗：圖片、影片、PDF／PPT 直接在頁面裡看 ----------
-  const viewer = $('viewer');
-  function openViewer(m, title) {
-    const body = $('viewerBody'); body.replaceChildren();
-    $('viewerTitle').textContent = title || (m.type === 'video' ? '影片' : m.type === 'file' ? (m.name || '附件') : '圖片');
-    if (m.type === 'image') {
-      const img = el('img', 'viewer-img'); img.alt = title || '布達附圖'; img.src = thumbUrl(m.id, 1600); body.append(img);
-    } else {
-      const f = el('iframe', 'viewer-frame' + (m.type === 'video' ? ' video' : '')); f.src = previewUrl(m.id); f.title = title || '預覽'; f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); body.append(f);
-    }
-    $('viewerOpen').href = viewUrl(m.id);
-    if (viewer.showModal) viewer.showModal(); else window.open(viewUrl(m.id), '_blank');
-  }
-  $('viewerClose').onclick = () => viewer.close();
-  viewer.addEventListener('close', () => $('viewerBody').replaceChildren());
-  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+  const openViewer = window.DM.openViewer;
 
   // ---------- 卡片的組成 ----------
   const isTodo = (it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0;
@@ -397,7 +381,8 @@
     state.data = d;
     renderStatus(d);
     update();
-    store('lastVisit', new Date().toISOString());
+    // 再即時讀一次家長會布達（剛存檔的布達馬上看得到）
+    window.DM.live(d).then((d2) => { if (d2 !== d) { state.data = d2; update(); } store('lastVisit', new Date().toISOString()); });
   }).catch(() => {
     $('todos').replaceChildren(el('div', 'empty', '資料讀取失敗，請稍後再試'));
     $('updated').textContent = '';
