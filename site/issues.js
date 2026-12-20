@@ -1,6 +1,6 @@
-// 家長提問專區。外部來的文字一律用 textContent，不用 innerHTML。
+// 家代提問專區。外部來的文字一律用 textContent，不用 innerHTML。
 (function () {
-  const { okId, thumbUrl, md, store, lineShareUrl, homeUrl, openViewer } = window.DM;
+  const { okId, thumbUrl, md, store, lineShareUrl, homeUrl, openViewer, linkify } = window.DM;
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; };
   const ST = { 追蹤中: 'track', 已回覆: 'replied', 已結案: 'closed' };
@@ -12,7 +12,7 @@
   const color = (main) => { const c = (state.data.cats || []).find((x) => x.name === main); return c ? c.color : '#46505C'; };
   const lastReply = (x) => x.replies[x.replies.length - 1];
   const text = (x) => [x.title, x.summary, x.main, x.sub, x.replies.map((r) => r.by + r.text).join(' '), x.related.map((r) => r.title).join(' '), x.tl.map((t) => t.t).join(' '), x.qa.map((t) => t.q + t.a).join(' ')].join(' ').toLowerCase();
-  const TLN = { 通報: '① 事件發生與通報經過', 查核: '② 當日與後續查核', 說明: '③ 校方與營養師正式說明', 改善: '④ 後續預防與改善措施', 進度: '進度更新', 提問: '家長提問' };
+  const TLN = { 通報: '① 事件發生與通報經過', 查核: '② 當日與後續查核', 說明: '③ 校方與營養師正式說明', 改善: '④ 後續預防與改善措施', 進度: '進度更新', 提問: '家代提問' };
 
   function syncUrl() {
     const p = new URLSearchParams();
@@ -77,7 +77,7 @@
 
   function shareText(x) {
     const r = lastReply(x);
-    return ['【東門資訊站・家長提問】' + x.title, x.summary, r ? '▶ ' + r.by + '回覆：' + (r.text.length > 300 ? r.text.slice(0, 300) + '…' : r.text) : '▶ 家長會追蹤中', homeUrl() + 'issues.html#i-' + x.id].filter(Boolean).join('\n');
+    return ['【東門資訊站・家代提問】' + x.title, x.summary, r ? '▶ ' + r.by + '回覆：' + (r.text.length > 300 ? r.text.slice(0, 300) + '…' : r.text) : '▶ 家長會追蹤中', homeUrl() + 'issues.html#i-' + x.id].filter(Boolean).join('\n');
   }
   function relLink(r) {
     const a = el('a', 'rel-link', (r.src ? '【' + r.src + '】' : '') + r.title);
@@ -95,13 +95,13 @@
     else if (x.pinned) meta.append(el('span', 'iss-pin', '置頂'));
     meta.append(el('span', 'muted', md(x.created)));
     c.append(meta, el('h3', 'iss-title', x.title));
-    if (x.summary) c.append(el('p', 'iss-sum', x.summary));
+    if (x.summary) c.append(linkify(el('p', 'iss-sum'), x.summary));
     const r = lastReply(x);
     const det = el('details', 'iss-more'); det.open = open;
     if (r) {
-      const box = el('div', 'iss-reply'); box.append(el('b', '', r.by + '回覆' + (r.at ? '（' + md(r.at) + '）' : '')), el('p', '', r.text));
+      const box = el('div', 'iss-reply'); box.append(el('b', '', r.by + '回覆' + (r.at ? '（' + md(r.at) + '）' : '')), linkify(el('p'), r.text));
       c.append(box);
-    } else c.append(el('p', 'iss-wait', '家長會追蹤中，有回覆會更新在這裡。'));
+    } else if (x.status === '追蹤中') c.append(el('p', 'iss-wait', '家長會追蹤中，有回覆會更新在這裡。'));
     const more = x.replies.length > 1 || x.related.length || x.media.length || x.tl.length || x.qa.length;
     const sum = el('summary', 'iss-more-s', more ? '看完整內容' + (x.tl.length ? '（時間軸 ' + x.tl.length + ' 段）' : x.replies.length > 1 ? '（' + x.replies.length + ' 則回覆）' : '') + ' ▾' : '分享與連結 ▾');
     det.append(sum);
@@ -113,7 +113,7 @@
       const order = (t) => { const i = kinds.indexOf(t.k); return x.major && i >= 0 ? i : 9; };
       x.tl.slice().sort((a, b) => order(a) - order(b) || String(a.d).localeCompare(String(b.d))).forEach((t) => {
         const r = el('div', 'tl-row k-' + t.k + (t.todo ? ' tbd' : ''));
-        r.append(el('b', '', (TLN[t.k] || t.k) + (t.d ? '　' + md(t.d) : '')), el('p', '', t.todo ? '尚待更新' : t.t));
+        r.append(el('b', '', (TLN[t.k] || t.k) + (t.d ? '　' + md(t.d) : '')), t.todo ? el('p', '', '尚待更新') : linkify(el('p'), t.t));
         tl.append(r);
       });
       det.append(tl);
@@ -121,10 +121,10 @@
     if (x.qa.length) {
       const qa = el('div', 'iss-qa');
       qa.append(el('b', 'iss-qa-h', '常見問題'));
-      x.qa.forEach((t) => { const d = el('details', 'qa-i'); d.append(el('summary', '', 'Q：' + t.q), el('p', '', t.a ? 'A：' + t.a : 'A：尚待回覆')); qa.append(d); });
+      x.qa.forEach((t) => { const d = el('details', 'qa-i'); d.append(el('summary', '', 'Q：' + t.q), linkify(el('p'), t.a ? 'A：' + t.a : 'A：尚待回覆')); qa.append(d); });
       det.append(qa);
     }
-    x.replies.slice(0, -1).reverse().forEach((y) => { const b = el('div', 'iss-reply old'); b.append(el('b', '', y.by + '回覆' + (y.at ? '（' + md(y.at) + '）' : '')), el('p', '', y.text)); det.append(b); });
+    x.replies.slice(0, -1).reverse().forEach((y) => { const b = el('div', 'iss-reply old'); b.append(el('b', '', y.by + '回覆' + (y.at ? '（' + md(y.at) + '）' : '')), linkify(el('p'), y.text)); det.append(b); });
     if (x.related.length) { const rl = el('div', 'iss-rel'); rl.append(el('span', 'muted', '相關公告')); x.related.forEach((y) => rl.append(relLink(y))); det.append(rl); }
     if (x.media.length) {
       const ms = el('div', 'iss-media');
@@ -184,7 +184,7 @@
 
   window.DM.liveJson('issues', 'issues.json').catch(() => ({ cats: [], issues: [] })).then((d) => {
     state.data = { cats: d.cats || [], issues: (d.issues || []).map((x) => ({ replies: [], related: [], media: [], tl: [], qa: [], asks: 1, sub: '', summary: '', ...x })) };
-    if (d.updatedAt) $('updated').textContent = '家長提問・' + md(d.updatedAt.slice(0, 10)) + ' 更新';
+    if (d.updatedAt) $('updated').textContent = '家代提問・' + md(d.updatedAt.slice(0, 10)) + ' 更新';
     renderStats();
     update();
   });

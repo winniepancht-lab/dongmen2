@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex,nofollow">
 <title>管理後台｜東門資訊站</title>
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="css/lunch.css?v=2.0.0">
-<link rel="stylesheet" href="admin/lunch-admin.css?v=2.0.0">
-<link rel="stylesheet" href="admin/admin.css?v=2.0.0">
+<link rel="stylesheet" href="css/lunch.css?v=2.1.0">
+<link rel="stylesheet" href="admin/lunch-admin.css?v=2.1.0">
+<link rel="stylesheet" href="admin/admin.css?v=2.1.0">
 </head>
 <body class="adm">
 <div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
 <div class="w">
-  <h1>🛠️ 東門資訊站 管理後台 <small>布達・家長提問・試菜・網站設定</small></h1>
+  <h1>🛠️ 東門資訊站 管理後台 <small>布達・家代提問・試菜・網站設定</small></h1>
   <div class="adm-links"><a id="siteHome" href="./" target="_blank">🏠 看網站</a><a id="siteLink" href="#" target="_blank" style="display:none">📊 試算表</a><button class="linkbtn" id="logoutBtn" type="button">登出</button></div>
   <div id="verWarn" class="warn hide"></div>
 
@@ -36,7 +36,7 @@
 
   <nav class="mods tabs hide" id="mods" aria-label="管理項目">
     <button class="mod on" data-mod="board">📢 布達</button>
-    <button class="mod" data-mod="issue">💬 家長提問<span class="badge2 hide" id="pendN"></span></button>
+    <button class="mod" data-mod="issue">💬 家代提問<span class="badge2 hide" id="pendN"></span></button>
     <button class="mod" data-mod="lunch">🍱 試菜<span class="badge2 hide" id="lunchN"></span></button>
     <button class="mod" data-mod="set">⚙️ 網站設定</button>
   </nav>
@@ -108,7 +108,7 @@
     </div>
 
 
-    <!-- ===================== 家長提問 ===================== -->
+    <!-- ===================== 家代提問 ===================== -->
     <div id="mod-issue" class="dm hide">
       <div class="tabs">
         <button class="tab on" data-tab="i-pend">待審核<span class="n hide" id="pendN2"></span></button>
@@ -181,7 +181,7 @@
     </div>
 
     <section id="s-links">
-      <p class="sec-note">家代名冊與 QR Code 在「🍱 試菜 → ⚙️ QR 與設定」：試菜填寫和家長提問用同一個個人連結。</p>
+      <p class="sec-note">家代名冊與 QR Code 在「🍱 試菜 → ⚙️ QR 與設定」：試菜填寫和家代提問用同一個個人連結。</p>
       <div class="card">
         <h2 class="h">網站底部的製作資訊</h2>
         <label for="credit">製作單位</label><input id="credit" type="text" placeholder="115 學年度 東門國小家長會 製作">
@@ -197,7 +197,7 @@
     <section id="s-update" class="hide">
       <div class="card">
         <h2 class="h">哪些內容會即時更新？</h2>
-        <p class="meta">布達、家長提問、試菜紀錄、相關連結：<b>存檔後網站重新整理就看得到</b>（網站直接讀這裡的資料）。<br>
+        <p class="meta">布達、家代提問、試菜紀錄、相關連結：<b>存檔後網站重新整理就看得到</b>（網站直接讀這裡的資料）。<br>
         學校官網、家長會網站的公告：由 GitHub 定時抓取整理，可在下方設定頻率，或按「立即更新」。</p>
         <p class="meta">最後一次整理：<span id="lastBuild">讀取中…</span></p>
         <p class="row"><button class="btn primary" id="updNowBtn" onclick="updateNow()">立即更新學校公告</button></p>
@@ -269,19 +269,19 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="ltoast"></div><button id="top" aria-label="回到最上方">↑</button>
 
-<script src="js/config.js?v=2.0.0"></script>
-<script src="js/gas.js?v=2.0.0"></script>
-<script src="admin/js/cfg.js?v=2.0.0"></script>
-<script src="js/common.js?v=2.0.0"></script>
-<script src="js/qr.js?v=2.0.0"></script>
-<script src="js/linechat.js?v=2.0.0"></script>
-<script src="admin/js/common.js?v=2.0.0"></script>
-<script src="admin/js/detector.js?v=2.0.0"></script>
-<script src="admin/js/board.js?v=2.0.0"></script>
-<script src="admin/js/import.js?v=2.0.0"></script>
-<script src="admin/js/issues.js?v=2.0.0"></script>
-<script src="admin/js/settings.js?v=2.0.0"></script>
-<script src="admin/js/lunch-admin.js?v=2.0.0"></script>
+<script src="js/config.js?v=2.1.0"></script>
+<script src="js/gas.js?v=2.1.0"></script>
+<script src="admin/js/cfg.js?v=2.1.0"></script>
+<script src="js/common.js?v=2.1.0"></script>
+<script src="js/qr.js?v=2.1.0"></script>
+<script src="js/linechat.js?v=2.1.0"></script>
+<script src="admin/js/common.js?v=2.1.0"></script>
+<script src="admin/js/detector.js?v=2.1.0"></script>
+<script src="admin/js/board.js?v=2.1.0"></script>
+<script src="admin/js/import.js?v=2.1.0"></script>
+<script src="admin/js/issues.js?v=2.1.0"></script>
+<script src="admin/js/settings.js?v=2.1.0"></script>
+<script src="admin/js/lunch-admin.js?v=2.1.0"></script>
 <script>start();</script>
 </body>
 </html>

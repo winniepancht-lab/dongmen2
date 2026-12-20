@@ -62,7 +62,7 @@ jobs:
           git config user.name "dongmen-info-bot"
           git config user.email "actions@users.noreply.github.com"
           git add site/data/items.json site/*.ics data/attach-cache.json
-          for f in site/data/issues.json site/data/site.json data/push-state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in site/data/issues.json site/data/site.json site/data/archive.json data/push-state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || git commit -m "更新公告 $(TZ=Asia/Taipei date '+%m/%d %H:%M')"
           git push || echo "沒有新的變更"
 

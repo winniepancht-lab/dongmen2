@@ -26,12 +26,12 @@ const bodyHtml = k => `<a class="wlink" href="week.html?w=${k}">📄 查看本�
 function render() {
   const s = S(); WKS = {};
   $("sem").style.display = SEMS.length > 1 ? "" : "none";
-  $("semsum").textContent = `${SEMS.length > 1 ? "" : s.name + "　"}共 ${s.days.length} 天試菜紀錄、${s.days.reduce((a, x) => a + x.reps.length, 0)} 份代表回報、${s.qa.length} 則反映事項`;
+  $("semsum").textContent = `${SEMS.length > 1 ? "" : s.name + "　"}共 ${s.days.length} 天試菜紀錄、${s.days.reduce((a, x) => a + x.reps.length, 0)} 份代表回報`;
   $("tabs").innerHTML = s.months.map(m => `<button data-m="${m}" class="${m == mo ? "on" : ""} ${has(m) ? "" : "em"}">${+m}月</button>`).join("");
   const D = mDays(mo), Q = mQa(mo), all = S().qa;
   if (!D.length && !Q.length) { $("view").innerHTML = `<div class="empty">🌱 ${+mo}月還沒有紀錄</div>`; return; }
   const photos = D.reduce((a, x) => a + x.ph.length, 0), track = Q.filter(q => q.s == "追蹤中").length;
-  let h = `<div class="st"><div><b>${D.length}</b>試菜天數</div><div><b>${D.reduce((a, x) => a + x.reps.length, 0)}</b>✏️ 代表回報</div><div><b>${photos}</b>📷 照片</div><div><b>${Q.length}</b>💬 反映事項</div>${track ? `<div><b>${track}</b>⏳ 追蹤中</div>` : ""}</div>`;
+  let h = `<div class="st"><div><b>${D.length}</b>試菜天數</div><div><b>${D.reduce((a, x) => a + x.reps.length, 0)}</b>✏️ 代表回報</div><div><b>${photos}</b>📷 照片</div></div>`;
   if (Q.length) h += `<h2>家長反映與校方回覆 <a class="mu" href="issues.html?c=%E5%8D%88%E9%A4%90%E8%88%87%E9%A3%9F%E5%AE%89" style="font-size:.85rem;font-weight:400">搜尋全部議題 →</a></h2><div class="qa">${[...Q].reverse().map(q => H.qaCard(q)).join("")}</div>`;
   if (D.length) {
     const wm = {}; D.forEach(x => (wm[H.monday(x.d)] = wm[H.monday(x.d)] || []).push(x));
@@ -60,7 +60,7 @@ function init() {
 (async () => {
   const { cache, fresh } = H.load(); let started = false, shown = "";
   const apply = d => {
-    const next = H.build(d.l, d.q);
+    const next = H.build(d.l, []);   // 2.0：午餐議題統一放在「家代提問」，這頁只放試菜紀錄
     if (!next.length) { $("view").innerHTML = '<div class="empty">🌱 試算表中尚無資料</div>'; return; }
     const keep = S() && S().id; SEMS = next; if (!started) { init(); started = true; } else { const i = SEMS.findIndex(s => s.id == keep); si = i >= 0 ? i : SEMS.length - 1; $("sem").innerHTML = SEMS.map((s, i) => `<option value="${i}">${E(s.name)}</option>`).join(""); $("sem").value = si; }
     const sig = JSON.stringify(d); if (sig !== shown) { shown = sig; route(); }

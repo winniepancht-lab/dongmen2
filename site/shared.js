@@ -64,7 +64,7 @@
       return Object.assign({}, d, { items, live: new Date().toISOString() });
     } catch (e) { return d; }
   }
-  // 家長提問、網站設定：一樣先讀即時資料，讀不到才用 GitHub 整理好的檔案
+  // 家代提問、網站設定：一樣先讀即時資料，讀不到才用 GitHub 整理好的檔案
   async function liveJson(api, file) {
     if (GAS()) { try { const r = await fetch(GAS() + '?api=' + api + '&t=' + Date.now()); const j = await r.json(); if (j && !j.error && !j.status) return j; } catch (e) {} }
     const r = await fetch('data/' + file + '?t=' + Date.now()); if (!r.ok) throw new Error('讀取失敗'); return r.json();
@@ -124,7 +124,7 @@
       box.replaceChildren();
       const h = document.createElement('h2'); h.className = 'links-h'; h.textContent = '相關網站'; box.append(h);
       const grid = document.createElement('div'); grid.className = 'links-grid';
-      links.filter((l) => /^https?:\/\//.test(l.url)).forEach((l) => {
+      links.filter((l) => /^https?:\/\//.test(l.url) && !/115dmpa?slunch/.test(l.url)).forEach((l) => {
         const a = document.createElement('a'); a.className = 'site-link'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
         const ic = document.createElement('span'); ic.className = 'site-link-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = LINK_ICON[l.name] || (/facebook|fb\.com/.test(l.url) ? '📘' : '🔗');
         const t = document.createElement('span'); t.className = 'site-link-t';
@@ -136,14 +136,51 @@
     });
   }
   // 各頁共用的上方導覽
+  // 各頁共用的上方導覽：每一格寫清楚「是什麼」，手機上排成一列五格
+  const NAV = [
+    ['./', 'home', '📢', '公告整理', '學校＋家長會'],
+    ['issues.html', 'issues', '🙋', '家代提問', '問題與回覆'],
+    ['lunch.html', 'lunch', '🍱', '午餐試菜', '試菜紀錄'],
+    ['digest.html', 'weekly', '📅', '每週摘要', '公告・試菜週報'],
+    ['subscribe.html', 'subscribe', '🔔', '訂閱', '行事曆・通知'],
+  ];
   function renderNav(box, cur) {
     if (!box) return;
-    [['./', 'home', '📢 公告'], ['issues.html', 'issues', '💬 家長提問'], ['lunch.html', 'lunch', '🍱 試菜紀錄'], ['digest.html', 'digest', '📝 每週摘要'], ['subscribe.html', 'subscribe', '🔔 訂閱通知']].forEach(([href, k, label]) => {
-      const a = document.createElement('a'); a.href = href; a.textContent = label; a.className = 'nav-a';
-      if (k === cur) a.setAttribute('aria-current', 'page');
+    box.classList.add('site-nav2');
+    NAV.forEach(([href, k, ic, label, sub]) => {
+      const a = document.createElement('a'); a.href = href; a.className = 'nav-a';
+      const i = document.createElement('span'); i.className = 'nav-ic'; i.textContent = ic; i.setAttribute('aria-hidden', 'true');
+      const t = document.createElement('span'); t.className = 'nav-t'; t.textContent = label;
+      const s2 = document.createElement('span'); s2.className = 'nav-s'; s2.textContent = sub;
+      a.append(i, t, s2);
+      if (k === cur || (cur === 'digest' || cur === 'week') && k === 'weekly') a.setAttribute('aria-current', 'page');
       box.append(a);
     });
   }
+  // 每週摘要頁、試菜週報頁上方的切換
+  function weekSwitch(box, cur) {
+    if (!box) return;
+    box.className = 'week-switch'; box.setAttribute('role', 'tablist');
+    [['digest.html', 'digest', '📢 公告摘要', '給家代轉貼到班群'], ['week.html', 'week', '🍱 試菜週報', '這週的菜色、照片、反映']].forEach(([href, k, label, sub]) => {
+      const a = document.createElement('a'); a.href = href; a.setAttribute('role', 'tab');
+      if (k === cur) a.setAttribute('aria-selected', 'true');
+      const b = document.createElement('b'); b.textContent = label; const sm = document.createElement('small'); sm.textContent = sub;
+      a.append(b, sm); box.append(a);
+    });
+  }
+  // 文字裡的網址變成短連結（只顯示網站名稱），長網址不會把版面撐破
+  function linkify(node, text) {
+    String(text || '').split(/(https?:\/\/[^\s，。、）)」]+)/).forEach((part) => {
+      if (/^https?:\/\//.test(part)) {
+        const a = document.createElement('a'); a.href = part; a.target = '_blank'; a.rel = 'noopener'; a.className = 'auto-link';
+        let host = ''; try { host = new URL(part).hostname.replace(/^www\./, ''); } catch (e) {}
+        a.textContent = (/tmps\.tp\.edu\.tw/.test(host) ? '學校官網' : host || '連結') + ' ↗';
+        node.append(a);
+      } else if (part) node.append(part);
+    });
+    return node;
+  }
+
   // 頁尾：製作資訊、聯絡方式（後台「網站設定」可以改）
   function renderFooter(box) {
     if (!box) return;
@@ -161,8 +198,7 @@
       }
       const p3 = document.createElement('p'); p3.className = 'muted';
       p3.append('資料來源：東門國小官網、家長會網站與家長會布達，由程式整理，請以原文為準。　');
-      const adm = document.createElement('a'); adm.href = 'admin.html'; adm.textContent = '幹部後台'; adm.rel = 'nofollow'; p3.append(adm);
-      p3.append('　v' + ((window.CONFIG || {}).VERSION || ''));
+      p3.append('v' + ((window.CONFIG || {}).VERSION || ''));
       box.append(p3);
     });
   }
@@ -170,6 +206,7 @@
   function chrome(cur) {
     const $ = (id) => document.getElementById(id);
     renderNav($('siteNav'), cur); renderLinks($('siteLinks')); renderFooter($('siteFoot'));
+    if ($('weekSwitch')) weekSwitch($('weekSwitch'), cur);
   }
 
   // ---------- 預覽視窗：圖片、影片、PDF／PPT 直接在頁面裡看 ----------
@@ -222,5 +259,5 @@
   // 範圍：家長會（布達、家長會網站、粉專）或學校官網
   const scopeOf = (it) => (it.source === 'school' ? 'school' : 'pa');
 
-  window.DM = { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, loadSite, renderLinks, renderNav, renderFooter, chrome, homeUrl, live, liveJson, openViewer };
+  window.DM = { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, loadSite, renderLinks, renderNav, renderFooter, chrome, homeUrl, live, liveJson, openViewer, linkify };
 })();

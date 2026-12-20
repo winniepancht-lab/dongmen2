@@ -349,19 +349,19 @@ function renameAsker_(oldName, name, cls) {
 // 舊試菜網備份裡的議題 → 家長提問（午餐與食安）。照片、圖說、隱藏、時間軸、Q&A、重大事件、合併、家代提報都保留
 function importLunchIssues_(list, who) {
   var it = tbl_(ISS_SHEET, ISS_COLS), keys = {}, n = 0;
-  trows_(it).forEach(function (r) { if (r['匯入鍵']) keys[r['匯入鍵']] = 1; });
+  trows_(it).forEach(function (r) { if (r['匯入鍵']) keys[r['匯入鍵']] = r; });
   var sub = { '食安與衛生': '食安與衛生', '菜色與份量': '菜色與份量', '溫度與供餐時間': '溫度與供餐', '特殊飲食／過敏': '特殊飲食／過敏', '制度與流程': '廠商與合約' };
   var prog = function (r) {
     var p = r['進度']; if (['待查證', '已轉達', '已回覆', '持續追蹤', '結案'].indexOf(p) < 0) p = r['狀態'] === '追蹤中' ? '已轉達' : r['狀態'] === '已結案' ? '結案' : r['狀態'] ? '已回覆' : '待查證';
     return p;
   };
-  var idOf = function (x) { return 'L' + String(x).replace(/[^\w]/g, ''); };
+  // 1.x 用「試菜網議題搬移」搬過的議題 ID 不同：合併對照用實際的 ID
+  var idOf = function (x) { var old = keys['lunch:' + x]; return old ? String(old['ID']) : 'L' + String(x).replace(/[^\w]/g, ''); };
   var day = function (v) { var m = String(v || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? new Date(m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) + 'T12:00:00+08:00') : ''; };
   var fileId = function (u) { var m = String(u || '').match(/[?&]id=([\w-]{20,})|\/d\/([\w-]{20,})/); return m ? (m[1] || m[2]) : ''; };
   list.forEach(function (r) {
     if (!r || !r['ID']) return;
-    var key = 'lunch:' + r['ID'];
-    if (keys[key]) return; keys[key] = 1;
+    var key = 'lunch:' + r['ID'], had = keys[key];
     var p = prog(r), rep = r['來源'] === '家代提報', orig = jsonOf_(r['原始提報'], null);
     var st = p === '待查證' ? (rep ? '待審核' : '處理中') : p === '持續追蹤' ? '處理中' : p;
     var pub = r['公開'] !== '否' && !r['合併至'] && p !== '待查證';
@@ -369,6 +369,23 @@ function importLunchIssues_(list, who) {
     var ev = String(r['照片連結'] || '').split(',').filter(Boolean).map(function (u) { return { u: u, c: '' }; }).concat(jsonOf_(r['佐證'], []));
     var media = ev.map(function (e) { var id = fileId(e.u); return id ? { id: id, type: 'image', name: '', cap: String(e.c || ''), pub: !e.h, from: e.f === '家代' ? 'rep' : '' } : null; }).filter(Boolean);
     var reply = String(r['回覆'] || '').trim(), upd = day(r['更新時間']) || day(r['日期']);
+    if (had) {
+      // 已經搬過（1.x 只搬了文字）：補上照片、時間軸、Q&A、重大事件、提問人等，不動幹部後來改過的標題摘要回覆
+      if (had === true) return;
+      var fill = {};
+      if (!jsonOf_(had['附件'], []).length && media.length) fill['附件'] = JSON.stringify(media);
+      if (!jsonOf_(had['時間軸'], []).length) fill['時間軸'] = JSON.stringify(cleanTl_(jsonOf_(r['時間軸'], []).map(function (x) { return { d: x.d, k: x.k === '提報' ? '提問' : x.k, t: x.t }; })));
+      if (!jsonOf_(had['問答'], []).length) fill['問答'] = JSON.stringify(cleanQa_(jsonOf_(r['問答'], [])));
+      if (r['重大'] === '是') fill['重大'] = '是';
+      if (!had['提問人'] && r['提報人']) { fill['提問人'] = String(r['提報人']); fill['班級'] = String(r['班級'] || ''); fill['年級'] = gradeOf_(r['班級']); }
+      if (!had['子分類'] && sub[cats[0]]) fill['子分類'] = sub[cats[0]];
+      if (r['合併至'] && !had['合併至']) { fill['合併至'] = idOf(r['合併至']); fill['公開'] = '否'; }
+      if (!had['給提問人說明'] && r['處理說明']) fill['給提問人說明'] = String(r['處理說明']);
+      if (Object.keys(fill).length) { fill['最後修改'] = new Date(); fill['修改者'] = String(who || '').slice(0, 20); tset_(it, had._r, fill); n++; }
+      keys[key] = true;
+      return;
+    }
+    keys[key] = true;
     tadd_(it, {
       'ID': idOf(r['ID']), '建立時間': day(r['建立時間']) || day(r['日期']) || new Date(), '事件日期': day(r['日期']),
       '來源': rep ? '家代提問' : '試菜網' + (r['來源'] && r['來源'] !== '幹部' ? '・' + r['來源'] : ''), '提問人': String(r['提報人'] || ''), '班級': String(r['班級'] || ''), '年級': gradeOf_(r['班級']),
@@ -507,5 +524,5 @@ function apiLinksSave(pin, list, who) {
 function publicSite_() {
   var st = settings_();
   return { updatedAt: new Date().toISOString(), version: APP_VERSION, credit: st.credit, contact: st.contact, vapidPublic: pushCfg_().pub,
-    links: linksAll_().filter(function (l) { return l.on && l.url; }).map(function (l) { return { name: l.name, url: l.url, note: l.note }; }), issueCats: CONFIG.ISSUE_CATS };
+    links: linksAll_().filter(function (l) { return l.on && l.url && !/115dmpa?slunch/.test(l.url); }).map(function (l) { return { name: l.name, url: l.url, note: l.note }; }), issueCats: CONFIG.ISSUE_CATS };
 }

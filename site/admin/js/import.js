@@ -87,6 +87,6 @@ window.importInit = function () {
   $('impWho').value = CFG.officer;
   try { $('impFrom').value = localStorage.getItem('dmImpFrom') || new Date(Date.now() - 6 * 86400000 + 8 * 3600000).toISOString().slice(0, 10); } catch (e) {}
 };
-// 給「家長提問」的 LINE 匯入共用
+// 給「家代提問」的 LINE 匯入共用
 window.parseLineChat = parseLine;
 })();

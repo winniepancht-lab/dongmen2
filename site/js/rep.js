@@ -70,7 +70,7 @@ ${o.pics && o.pics.length ? `<label><input type="checkbox" id="up" ${o.usePics =
     } catch (e) { m.className = "msg er"; m.textContent = "⚠️ " + (e.message === "Failed to fetch" ? "無法確認是否成功，請稍後重新整理確認，避免重複送出" : e.message); b.disabled = false; }
   };
 }
-// ---- 向家長會提問（家長提問專區；任何問題都可以，不限午餐）----
+// ---- 向家長會提問（家代提問專區；任何問題都可以，不限午餐）----
 const ASK = (() => {
   let sel = { main: "", sub: "" }, media = [], rel = [], editId = "", recent = null;
   const call = (fn, ...a) => window.GAS.call(fn, ...a);
@@ -79,7 +79,7 @@ const ASK = (() => {
   const subBtns = () => { const c = A().cats.find(x => x.name == sel.main); return c ? c.subs.map(s => `<button type="button" class="pick ${sel.sub == s ? "on" : ""}" data-sub="${E(s)}">${E(s)}</button>`).join("") : ""; };
   const thumb = (m, i) => `<span class="ath">${m.type == "image" && m.id ? `<img src="https://drive.google.com/thumbnail?id=${E(m.id)}&sz=w200" alt="" referrerpolicy="no-referrer">` : `<b>${m.type == "video" ? "影片" : "檔案"}</b><small>${E((m.name || "").slice(0, 14))}</small>`}${i >= 0 ? `<button type="button" data-rm="${i}" aria-label="移除">×</button>` : ""}</span>`;
   const html = () => !info.ask ? '<div class="empty">提問功能暫時無法使用，請稍後再試。</div>' : `<section class="f"><h2 id="ask-h">${editId ? "修改提問" : "向家長會提問"}</h2>
-<p class="mini">學校、家長會、午餐、活動、安全…有問題都可以在這裡提問。家長會整理後會回覆您，常見的問題會整理公開在網站的「家長提問」專區（<b>不會出現您的姓名和班級</b>）。孩子身體不適等<b>緊急狀況</b>，請直接聯繫導師或學校。</p>
+<p class="mini">學校、家長會、午餐、活動、安全…有問題都可以在這裡提問。家長會整理後會回覆您，常見的問題會整理公開在網站的「家代提問」專區（<b>不會出現您的姓名和班級</b>）。孩子身體不適等<b>緊急狀況</b>，請直接聯繫導師或學校。</p>
 <label>問題類別</label><div class="picks" id="a-main">${catBtns()}</div>
 <div id="a-subw" ${sel.main ? "" : "hidden"}><label>細項 <span class="mini">（選最接近的，不確定可以不選）</span></label><div class="picks" id="a-sub">${subBtns()}</div></div>
 <label>標題 <span class="mini">（選填，一句話說明）</span></label><input id="a-title" maxlength="60" placeholder="例如：湯品送到教室時溫度不夠">

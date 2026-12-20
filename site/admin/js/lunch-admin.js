@@ -40,7 +40,7 @@ const weekdays = (from, to) => { const o = []; for (let d = from; d && to && d <
 let tt; const toast = (t, er) => { const e = $("ltoast"); e.textContent = t; e.className = er ? "er" : ""; e.style.display = "block"; clearTimeout(tt); tt = setTimeout(() => e.style.display = "none", 3800); };
 const run = async (fn, ok, btn) => { if (btn) btn.disabled = true; try { const r = await fn(); if (ok) toast(typeof ok == "function" ? ok(r) : ok); return r === undefined ? true : r; }
   catch (e) { toast("⚠️ " + (e.message == "Failed to fetch" ? "連線失敗，請先確認是否已送出，避免重複" : e.message), 1); return null; } finally { if (btn) btn.disabled = false; } };
-const FRONT = (window.CONFIG || {}).VERSION || "2.0.0", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
+const FRONT = (window.CONFIG || {}).VERSION || "2.1.0", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
 const reload = async () => { S = await api("state"); if (!S.records) throw new Error("Apps Script 還不是 2.0 版：請貼上新的 Code.gs 並部署為「新版本」"); render(); };
 const gradeOf = c => (String(c || "").match(/[1-6]/) || [""])[0], GN = { 1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六" };
 const ck = c => { const m = String(c || "").split("/")[0].match(/(\d)(\d{2})([A-Za-z]?)/); return m ? [+m[1], +m[2], m[3]] : [9, 99, ""]; };
@@ -82,14 +82,14 @@ let started = false;
 window.LUNCH_ADMIN = { start: async k => { KEY = k; await reload(); started = true; }, show: () => { if (started) render(); }, reload: () => reload() };
 $("rl").onclick = () => run(reload, "已更新為最新資料", $("rl"));
 const TABS = [["pend", "📥 待審核"], ["add", "✍️ 試菜補登"], ["rec", "🔍 試菜紀錄"], ["sch", "🗓️ 排班與名冊"], ["day", "📅 每日輪值"], ["stat", "📊 試菜統計"], ["set", "⚙️ QR 與設定"]];
-const TAB_HINT = { pend: "家代送來、還沒審核的試菜紀錄（核可後上線）。家代提問請到上方「💬 家長提問」處理。",
+const TAB_HINT = { pend: "家代送來、還沒審核的試菜紀錄（核可後上線）。家代提問請到上方「💬 家代提問」處理。",
   add: "幹部代為登錄試菜：單筆補登、貼 LINE 對話批次補登、只補照片；也可以標記「代班」。",
   iss: "已確認的議題：時間軸、校方回覆、佐證照片、公開與否、合併；也可以貼 LINE 對話整理成候選議題。",
   rec: "查詢所有試菜紀錄，修改文字與照片、上下架、刪除，或改「代班」。",
   sch: "月曆排班（新增、移除、改日期、調換、代班）、Excel 匯入、家代名冊維護。",
   day: "逐日看每位輪值家代有沒有填、狀態如何，點姓名看他的紀錄。",
   stat: "各家代與各年級的試菜次數、覆蓋率、達成率、缺填，可匯出 CSV。",
-  set: "家代個人連結與 QR Code（試菜填寫、家長提問共用同一個）、教育部平台菜單同步、從舊試菜網搬資料、備份匯出、系統狀態。" };
+  set: "家代個人連結與 QR Code（試菜填寫、家代提問共用同一個）、教育部平台菜單同步、從舊試菜網搬資料、備份匯出、系統狀態。" };
 const PANES = () => ({ pend: pPend, add: pAdd, rec: pRec, sch: pSch, stat: pStat, day: pDay, set: pSet });
 function render() {
   if (!PANES()[tab]) tab = "pend"; if (window.setLunchBadge) window.setLunchBadge(pend().length); const y = scrollY; $("tabs").innerHTML = TABS.map(([k, v]) => `<button class="${k == tab ? "on" : ""}" data-t="${k}">${v}${k == "pend" && pend().length + pendIss().length ? `<span class="badge2">${pend().length + pendIss().length}</span>` : ""}${k == "sch" && Object.keys(se.pend).length ? '<span class="badge2">未存</span>' : ""}</button>`).join("");
@@ -126,7 +126,7 @@ function pPend() {
   const p = pend().sort((a, b) => a["日期"] < b["日期"] ? 1 : -1), today = S.schedule.filter(x => x.d == S.today), wk = H.monday(S.today);
   const missWk = stats().reduce((a, x) => a + x.sdAll.filter(d => d >= wk && d < S.today && !recFor(x.n, d)).length, 0), trk = S.issues.filter(i => i["狀態"] == "追蹤中").length;
   const pi = pendIss();
-  return `<div class="st"><div><b>${p.length}</b>📝 待審試菜</div><div data-go-issue style="cursor:pointer"><b>💬</b>家長提問 →</div><div><b>${today.filter(x => stOf(x.n, S.today) != "today").length}/${today.length}</b>📅 今日已填</div><div><b>${missWk}</b>❌ 本週缺填</div></div>
+  return `<div class="st"><div><b>${p.length}</b>📝 待審試菜</div><div data-go-issue style="cursor:pointer"><b>💬</b>家代提問 →</div><div><b>${today.filter(x => stOf(x.n, S.today) != "today").length}/${today.length}</b>📅 今日已填</div><div><b>${missWk}</b>❌ 本週缺填</div></div>
 ${today.length ? `<section class="f"><h2>今日輪值（${md(S.today)}）</h2><div class="cxs">${today.map(x => cx(x.n, S.today, ` <span class="mini">${E(x.c)}</span>`)).join("")}</div><button class="g" data-act="todayqr">📱 今日試菜代表 QR Code</button><button class="g" data-act="remind">📋 複製未填提醒（近 3 個輪值日）</button></section>` : `<section class="f"><h2>今日輪值</h2><p class="mini">今天沒有排班。</p><button class="g" data-act="remind">📋 複製未填提醒（近 3 個輪值日）</button></section>`}
 ${pi.length ? `<section class="f"><h2>📣 家代提報的議題（${pi.length}）</h2><p class="mini">確認內容沒有姓名、班級等個資後處理；處理完會移到「💬 議題管理」。提報人只有幹部看得到。</p></section><div class="rvs">${pi.map(piCard).join("")}</div>` : ""}
 <section class="f"><h2>📝 待審試菜紀錄（${p.length}）</h2>${p.length ? `<button data-act="all">✅ 全部核可上線（${p.length}）</button><span class="mini">逐筆檢查文字與照片後，也可一次上線</span>` : '<div class="empty">🎉 沒有待審核的紀錄</div>'}</section><div class="rvs">${p.map(recCard).join("")}</div>`; }
@@ -667,9 +667,14 @@ ${seg("mq", "", [["d1", "今天"], ["d14", "近14天"], ["d30", "近30天"], ["m
   const sel = (k, v, dis) => `<select data-${k}="${m["日期"]}" ${dis ? "disabled" : ""}>${[["自動", "自動"], ["是", "顯示"], ["否", "不顯示"]].map(([a, b]) => `<option value="${a}" ${(v || "自動") == a ? "selected" : ""}>${b}</option>`).join("")}</select>`;
   return `<tr><td data-l="日期" style="white-space:nowrap">${md(m["日期"])}（${wd(m["日期"])}）</td><td data-l="菜色">${E(m["菜色"])}${m["來源"] == "幹部" ? ' <span class="chip in">手動</span>' : ""}</td><td data-l="熱量">${nut && nut.cal ? Math.round(nut.cal) + " 大卡" : "—"}</td><td data-l="平台菜單">${pl ? sel("ms", m["顯示菜單"]) : "—"}</td><td data-l="平台照片">${n ? sel("mps", m["顯示照片"]) + ` <span class="mini">${n}張</span>` : "—"}</td><td class="acts"><button class="g" data-me="${m["日期"]}">✏️ 手動菜色</button></td></tr>`; }).join("") || '<tr><td colspan="6" class="mu">尚無菜單</td></tr>'}</table></div>`)
 + fold("bk", "💾 備份與匯出", `<p class="mini">下載目前所有資料留存（含姓名，請妥善保管；不含家代個人連結）。班表與名冊的匯入、手動調整請到「🗓️ 班表」。</p><button class="g" data-act="bk">⬇️ 全部資料 JSON</button><button class="g" data-act="bkrec">⬇️ 試菜紀錄 CSV</button>`)
-+ fold("v2", "📦 從舊試菜網搬資料（一次性）", `<p class="mini">在<b>舊試菜網</b>後台「⚙️ QR 與設定 → 💾 備份與匯出 → ⬇️ 全部資料 JSON」下載備份檔，再選這個檔案。<br>會搬過來：家代名冊（<b>個人連結會重新產生，QR 要重發</b>）、班表、試菜紀錄與照片、菜單；議題會轉到「💬 家長提問」（照片、圖說、時間軸、Q&A、重大事件、合併、家代提報都保留）。重複按不會重複搬。</p><input type="file" id="mg-file" accept=".json,application/json"><button id="mg">開始搬移</button><div id="mg-o"></div>`)
++ fold("v2", "📦 從舊試菜網搬資料（一次性）", `<p class="mini"><b>一鍵搬：</b>輸入<b>舊試菜網</b>後台的通關密語，系統會直接向舊試菜網讀取全部資料搬過來，不用下載檔案。<br>會搬：家代名冊（<b>保留原本的個人連結碼</b>，只是網址換成新網站）、班表、試菜紀錄與照片、菜單；議題轉到「💬 家代提問」（照片、圖說、時間軸、Q&A、重大事件、合併、家代提報都保留，之前搬過的會補齊）。重複按不會重複搬。</p>
+<label>舊試菜網的通關密語</label><input type="password" id="mg-key" autocomplete="off" placeholder="舊試菜網後台登入用的那組"><button id="mg-remote">一鍵搬過來</button>
+<details style="margin-top:10px"><summary class="mini" style="cursor:pointer">改用備份檔搬（舊試菜網後台「⬇️ 全部資料 JSON」下載的檔案）</summary><input type="file" id="mg-file" accept=".json,application/json"><button id="mg">用備份檔搬移</button></details><div id="mg-o"></div>`)
 + fold("sys", "🔧 系統狀態", `<button class="g" id="sy">檢查</button><pre id="sy-o" style="display:none"></pre><p class="mini">網頁版本：${FRONT}　後端版本：${E(S.version)}</p>`); }
 function bindSet() {
+  const mgDone = r => r ? `✅ 搬好了：家代 ${r.roster} 位、班表 ${r.schedule} 筆、試菜紀錄 ${r.records} 筆、菜單 ${r.menu} 天、議題 ${r.issues} 則（新增或補齊）${r.skipped ? `；${r.skipped} 筆之前搬過` : ""}` : "已取消";
+  $("mg-remote").onclick = () => { const k = $("mg-key").value.trim(); if (!k) return toast("請輸入舊試菜網的通關密語", 1);
+    run(async () => { const r = await api("import_remote", { oldKey: k, who: window.WHO || "幹部" }, 300000); $("mg-key").value = ""; await reload(); return r.result; }, mgDone, $("mg-remote")); };
   $("mg").onclick = () => { const f = $("mg-file").files[0]; if (!f) return toast("請先選備份檔（試菜系統備份_日期.json）", 1);
     run(async () => { let data; try { data = JSON.parse(await f.text()); } catch (e) { throw new Error("檔案不是 JSON"); }
       if (!confirm(`要從「${f.name}」搬資料過來嗎？\n名冊 ${(data.roster || []).length} 位、試菜紀錄 ${(data.records || []).length} 筆、議題 ${(data.issues || []).length} 則`)) return null;

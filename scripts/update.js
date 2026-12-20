@@ -14,6 +14,7 @@ import { analyze, aiEnabled } from './ai.js';
 import { writeCalendars } from './calendar.js';
 import { enrichFromAttachments, hasPdftotext } from './attachments.js';
 import { heuristic, RULE_VERSION } from './heuristics.js';
+import { updateArchive } from './archive.js';
 
 const FIX = !!process.env.FIXTURES;
 const today = process.env.TODAY || taipeiDate();
@@ -115,6 +116,14 @@ export async function main() {
   await writeFile(config.output, JSON.stringify({ updatedAt: new Date().toISOString(), today, sources: status, items: final }, null, 1));
 
   await writeCalendars(final, today);
+
+  // 歷史公告（依月份查、搜尋更早的消息）
+  try {
+    const fx = FIX ? await readJson('test/fixtures/school-history.json', []) : null;
+    const r = await updateArchive(items, { failed, fixture: fx });
+    const b = r.backfill || {};
+    status.archive = { name: '歷史公告', state: b.error ? 'partial' : 'ok', count: r.count, note: b.error ? '補抓較早公告失敗：' + b.error : b.got !== undefined && b.at > new Date(Date.now() - 600000).toISOString() ? '補抓本學期較早公告 ' + b.added + ' 則' : '' };
+  } catch (e) { status.archive = { name: '歷史公告', state: 'error', note: String(e.message || e).slice(0, 120) }; }
 
   // 家長提問專區與相關網站連結：讀不到時保留上一版檔案
   for (const [kind, file, clean, name] of [['issues', 'issues.json', cleanIssues, '家長提問'], ['site', 'site.json', cleanSite, '網站連結']]) {

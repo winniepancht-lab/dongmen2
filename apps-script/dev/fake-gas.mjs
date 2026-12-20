@@ -79,8 +79,14 @@ const ctx = {
     getFileById: () => ({ setTrashed() {} }),
   },
   UrlFetchApp: {
-    fetch: (url) => {
+    fetch: (url, opts) => {
       let body = '', code = 200;
+      if (url.includes('AKfycbymrs')) {   // 模擬舊試菜網：通關密語 oldpass
+        const b = JSON.parse((opts && opts.payload) || '{}');
+        if (b.key !== 'oldpass') body = JSON.stringify({ status: 'error', message: '通關密語錯誤' });
+        else { const j = JSON.parse(readFileSync(process.env.OLD_LUNCH || '/tmp/pw/lunch-backup.json', 'utf8')); j.roster.forEach((r, i) => { r.Token = 'oldtoken' + String(i).padStart(24, '0'); }); body = JSON.stringify(Object.assign({ status: 'success' }, j)); }
+        return { getResponseCode: () => 200, getContentText: () => body };
+      }
       if (url.includes('data/items.json')) body = readFileSync(join(SITE_DIR, 'data/items.json'), 'utf8');
       else if (url.includes('fatraceschool')) { body = JSON.stringify({ data: [] }); }
       else if (url.includes('action=public')) body = JSON.stringify({ q: [{ ID: 'L1', 日期: '2026-11-10', 標題: '湯品溫度不足', 反映摘要: '家代反映湯送到教室時已經不熱', 營養師回覆: '已請廠商改用保溫桶', 狀態: '已回覆', 分類: '溫度與供餐時間', 佐證: '[]', 置頂: '', 更新時間: '2026-11-12' }] });

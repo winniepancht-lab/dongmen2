@@ -46,6 +46,7 @@ export const config = {
     calendarDir: 'site', // 產生 calendar.ics 與各年級的 calendar-g1.ics …
   },
   output: 'site/data/items.json',
-  keepDays: 60, // 發布超過 60 天、且沒有未到期截止日的公告會被移除
+  keepDays: 60,
+  archiveSince: '2026-08-01', // 歷史公告從這天開始保留（本學期）；換學年時改這裡 // 發布超過 60 天、且沒有未到期截止日的公告會被移除
   timezone: 'Asia/Taipei',
 };

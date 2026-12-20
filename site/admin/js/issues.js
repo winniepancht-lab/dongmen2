@@ -1,4 +1,4 @@
-// 家長提問議題（後台）：待審核、議題清單與編輯、LINE 匯入、統計
+// 家代提問議題（後台）：待審核、議題清單與編輯、LINE 匯入、統計
 (function () {
   var I = [];             // 全部議題（含已刪除）
   var f = { st: '', cat: '', misc: '' };
@@ -215,7 +215,7 @@
   window.cur_cap = function (i, v) { cur.media[i].cap = v; };
   window.issueRm = function (k, i) { cur[k].splice(i, 1); ({ replies: drawReplies, related: drawRel, media: drawMedia, tl: drawTl, qa: drawQa })[k](); };
   // 時間軸、Q&A（沿用試菜網的重大事件格式）
-  var TLN = { 通報: '事件發生與通報經過', 查核: '當日與後續查核', 說明: '校方與營養師正式說明', 改善: '後續預防與改善措施', 進度: '進度更新', 提問: '家長提問' };
+  var TLN = { 通報: '事件發生與通報經過', 查核: '當日與後續查核', 說明: '校方與營養師正式說明', 改善: '後續預防與改善措施', 進度: '進度更新', 提問: '家代提問' };
   function drawTl() {
     $('eTl').innerHTML = cur.tl.map(function (t, i) {
       return '<div class="reply-row"><div class="grid2"><select onchange="cur_t(' + i + ',\'k\',this.value)">' + (CFG.tlKinds || Object.keys(TLN)).map(function (k) { return '<option value="' + k + '"' + (k === t.k ? ' selected' : '') + '>' + k + '：' + TLN[k] + '</option>'; }).join('') + '</select>' +
@@ -287,7 +287,7 @@
   window.exportIssues = function () {
     var head = ['ID', '建立時間', '來源', '提問人', '班級', '主分類', '子分類', '標題', '提問原文', '公開摘要', '進度', '公開', '回覆', '相關公告', '合併至', '最後修改', '修改者'];
     var rows = live().map(function (x) { return [x.id, fmt(x.created), x.source, x.asker, x.cls, x.main, x.sub, x.title, x.question, x.summary, x.status, x.pub ? '是' : '否', (x.replies || []).map(function (r) { return r.by + '：' + r.text; }).join(' / '), (x.related || []).map(function (r) { return r.title; }).join(' / '), x.mergedTo, fmt(x.modified), x.modifiedBy]; });
-    downloadCsv('家長提問議題_' + todayYmd() + '.csv', [head].concat(rows));
+    downloadCsv('家代提問議題_' + todayYmd() + '.csv', [head].concat(rows));
   };
 
   // ---------- 統計 ----------

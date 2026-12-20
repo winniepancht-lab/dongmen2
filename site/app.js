@@ -20,10 +20,27 @@
     lastVisit: store('lastVisit'),
     data: null,
     asks: {},
+    range: url.get('r') === 'all' ? 'all' : 'recent',   // recent：最近兩個月；all：本學期全部（依月份）
+    arc: null,
+    month: url.get('m') || '',
   };
+  // 歷史公告：第一次要用時才下載
+  let arcLoading = null;
+  function loadArchive() {
+    if (!arcLoading) arcLoading = fetch('data/archive.json?t=' + Date.now()).then((r) => (r.ok ? r.json() : { items: [] })).catch(() => ({ items: [] }))
+      .then((a) => { state.arc = a; if (state.data) update(); return a; });
+    return arcLoading;
+  }
+  // 全部公告＝歷史＋目前（目前的資料比較新，蓋過歷史；布達以即時讀到的為準）
+  function allItems() {
+    const cur = state.data.items, ids = new Set(cur.map((it) => it.id));
+    const boardLive = !!state.data.live;
+    const old = ((state.arc && state.arc.items) || []).filter((it) => !ids.has(it.id) && it.ai && !(boardLive && it.source === 'board'));
+    return cur.concat(old).sort((a, b) => String(b.postedAt || b.posted).localeCompare(String(a.postedAt || a.posted)));
+  }
   window.DM.chrome('home');
   document.addEventListener('click', (e) => { document.querySelectorAll('details.share-menu[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
-  // 家長提問專區：算出每則公告有幾則相關提問
+  // 家代提問專區：算出每則公告有幾則相關提問
   window.DM.liveJson('issues', 'issues.json').then((d) => {
     if (!d || !d.issues) return;
     d.issues.forEach((x) => (x.related || []).forEach((r) => { (state.asks[r.id] = state.asks[r.id] || []).push(x.id); }));
@@ -40,6 +57,8 @@
     if (state.orgs.length) p.set('o', state.orgs.join(','));
     if (state.q) p.set('q', state.q);
     if (state.showStaff) p.set('staff', '1');
+    if (state.range === 'all') p.set('r', 'all');
+    if (state.range === 'all' && state.month) p.set('m', state.month);
     const s = p.toString();
     history.replaceState(null, '', s ? '?' + s : location.pathname);
     store('grades', state.grades);
@@ -50,7 +69,8 @@
 
   // ---------- 篩選 ----------
   const inScope = (it) => state.scope === 'all' || scopeOf(it) === state.scope;
-  const base = () => state.data.items.filter((it) => it.ai && inScope(it) && (state.showStaff || it.ai.audience !== 'staff'));
+  const pool = () => (state.range === 'all' && state.arc ? allItems() : state.data.items);
+  const base = () => pool().filter((it) => it.ai && inScope(it) && (state.showStaff || it.ai.audience !== 'staff'));
   const matchQ = (it) => {
     if (!state.q) return true;
     const hay = [it.title, it.ai.summary, it.unit, it.ai.category, SRC[it.source], it.full ? it.text : ''].join(' ').toLowerCase();
@@ -76,7 +96,7 @@
 
   function renderScope() {
     const box = $('scopeTabs'); box.replaceChildren();
-    const all = state.data.items.filter((it) => it.ai && (state.showStaff || it.ai.audience !== 'staff'));
+    const all = pool().filter((it) => it.ai && (state.showStaff || it.ai.audience !== 'staff'));
     Object.entries(SCOPES).forEach(([k, label]) => {
       const n = k === 'all' ? all.length : all.filter((it) => scopeOf(it) === k).length;
       const b = el('button', 'scope-tab scope-' + k + (state.scope === k ? ' on' : ''));
@@ -146,7 +166,7 @@
   function renderHero(items) {
     const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', hour: 'numeric', hour12: false }).format(new Date()));
     const greet = h < 5 ? '夜深了' : h < 11 ? '早安' : h < 14 ? '午安' : h < 18 ? '午後好' : '晚安';
-    $('heroDate').textContent = Number(today.slice(5, 7)) + ' 月 ' + Number(today.slice(8)) + ' 日・星期' + wd(today);
+    $('heroDate').textContent = '📢 學校＋家長會公告整理・' + Number(today.slice(5, 7)) + ' 月 ' + Number(today.slice(8)) + ' 日 星期' + wd(today);
     const todos = items.filter(isTodo).sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
     $('heroTitle').textContent = greet + '，' + (state.grades.length ? gradeText(state.grades) + '的家長' : '各位家長');
     const next = todos[0];
@@ -239,7 +259,7 @@
     const sum = el('summary', 'act share', '分享 LINE ▾');
     const pop = el('div', 'share-pop');
     const opt = (mode, title, sub) => { const a = link(lineShareUrl(shareText(it, mode)), 'share-opt', null); a.append(el('b', '', title), el('small', '', sub)); a.addEventListener('click', () => { wrap.open = false; }); return a; };
-    pop.append(opt('short', '濃縮摘要', '標題、重點、截止日與連結'), opt('full', '完整全文', '布達原文約 ' + it.text.trim().length + ' 字'));
+    pop.append(opt('short', '濃縮摘要', '標題、重點、截止日與連結'), opt('full', '完整全文', '原文約 ' + it.text.trim().length + ' 字'));
     wrap.append(sum, pop);
     return wrap;
   }
@@ -296,15 +316,22 @@
     // 最新消息列出全部（有截止日的也在這裡，方便依發布時間找）
     const list = items.filter((it) => !(honorShown && it.ai.category === '榮譽' && !state.cats.includes('榮譽')));
     $('newsCount').textContent = list.length ? list.length + ' 則' : '';
-    const groups = [
+    renderRange(list);
+    $('newsLabel').textContent = state.range === 'all' ? '全部公告（依月份）' : '最新消息';
+    let groups = [
       ['今天', (it) => days(it.posted, today) <= 0],
       ['這週', (it) => { const d = days(it.posted, today); return d > 0 && d <= 7; }],
       ['更早', (it) => days(it.posted, today) > 7],
     ];
-    groups.forEach(([label, f]) => {
+    if (state.range === 'all') {
+      const months = [...new Set(list.map((it) => it.posted.slice(0, 7)))];
+      groups = months.filter((m) => !state.month || m === state.month).map((m) => [Number(m.slice(0, 4)) + ' 年 ' + Number(m.slice(5)) + ' 月', (it) => it.posted.slice(0, 7) === m, 'm-' + m]);
+    }
+    groups.forEach(([label, f, gid]) => {
       const g = list.filter(f);
       if (!g.length) return;
-      box.append(el('h3', 'group-label', label));
+      const h = el('h3', 'group-label', label + (state.range === 'all' ? '（' + g.length + ' 則）' : '')); if (gid) h.id = gid;
+      box.append(h);
       const ul = el('div', 'news-list');
       g.forEach((it) => {
         const a = el('article', 'news ' + scopeOf(it));
@@ -318,6 +345,7 @@
         if (it.ai.grades && it.ai.grades.length) top.append(el('span', 'tag grade', gradeText(it.ai.grades)));
         if (isTodo(it)) top.append(el('span', 'tag due', md(it.ai.deadline).replace(/（.）/, '') + ' 截止'));
         top.append(el('span', 'news-date', Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
+        if (it.expires && days(it.expires, today) > 0) top.append(el('span', 'tag old', '已下架'));
         const title = it.url && !it.full ? link(it.url, 'news-title') : el('div', 'news-title');
         title.textContent = it.title;
         body.append(top, title);
@@ -342,6 +370,39 @@
     t.textContent = state.showStaff ? '收起給老師／行政的公告' : '另有 ' + staffN + ' 則給老師／行政的公告，點此顯示';
   }
 
+  // 最近／全部（依月份）切換，搜尋時提示更早的結果
+  function renderRange(list) {
+    const box = $('rangeBar'); box.replaceChildren();
+    const seg = el('div', 'range-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '時間範圍');
+    [['recent', '最近兩個月'], ['all', '全部・依月份']].forEach(([k, label]) => {
+      const b = el('button', 'range-b', label); b.type = 'button'; b.setAttribute('aria-pressed', String(state.range === k));
+      b.onclick = () => { state.range = k; state.month = ''; if (k === 'all') loadArchive(); update(); $('newsTitle').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+      seg.append(b);
+    });
+    box.append(seg);
+    if (state.range === 'all') {
+      if (!state.arc) { box.append(el('span', 'muted', '讀取歷史公告中…')); return; }
+      const months = [...new Set(list.map((it) => it.posted.slice(0, 7)))];
+      if (months.length > 1) {
+        const mc = el('div', 'month-chips');
+        [''].concat(months).forEach((m) => {
+          const b = el('button', 'quick-chip' + (state.month === m ? ' on' : ''), m ? Number(m.slice(5)) + ' 月' : '全部月份'); b.type = 'button';
+          b.setAttribute('aria-pressed', String(state.month === m));
+          b.onclick = () => { state.month = m; update(); };
+          mc.append(b);
+        });
+        box.append(mc);
+      }
+      const since = state.arc.since || '';
+      box.append(el('p', 'muted range-note', '本學期' + (since ? '（' + Number(since.slice(5, 7)) + ' 月起）' : '') + '的學校公告、家長會網站與布達，依發布時間排列；學校已下架的也查得到。'));
+    } else if (state.q) {
+      if (!state.arc) { loadArchive(); return; }
+      const ids = new Set(list.map((it) => it.id));
+      const more = allItems().filter((it) => it.ai && !ids.has(it.id) && inScope(it) && pass(it)).length;
+      if (more) { const b = el('button', 'more-btn', '更早的公告還有 ' + more + ' 則符合「' + state.q + '」，看全部 →'); b.type = 'button'; b.onclick = () => { state.range = 'all'; update(); }; box.append(b); }
+    }
+  }
+
   function renderStatus(d) {
     const up = new Date(d.updatedAt);
     $('updated').textContent = up.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' 更新';
@@ -356,7 +417,11 @@
     renderScope();
     renderFacets();
     const items = filtered();
-    renderHero(base().filter((it) => mine(it, state.grades)));
+    const recent = state.data.items.filter((it) => it.ai && inScope(it) && (state.showStaff || it.ai.audience !== 'staff'));
+    renderHero(recent.filter((it) => mine(it, state.grades)));
+    // 看「全部」時只列消息，不重複顯示要處理的事、賀報
+    $('todoBlock').hidden = state.range === 'all';
+    if (state.range === 'all') { $('honorBlock').hidden = true; renderNews(items); return; }
     renderTodos(items);
     renderHonors(items);
     renderNews(items);
@@ -377,6 +442,7 @@
   let timer;
   $('q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 200); });
 
+  if (state.range === 'all') loadArchive();
   load().then((d) => {
     state.data = d;
     renderStatus(d);

@@ -418,15 +418,30 @@ function status_() {
 }
 // ---------- 一次性：從舊試菜網的「全部資料 JSON」備份搬進來 ----------
 // 名冊（新網址，個人連結重新產生）、班表、試菜紀錄（保留 ID）、菜單；議題交給 importLunchIssues_ 轉成家長提問
+// 一鍵搬：幹部在後台輸入「舊試菜網的通關密語」，這裡直接向舊試菜網要全部資料（不用下載、上傳檔案）
+const OLD_LUNCH_URL = 'https://script.google.com/macros/s/AKfycbymrsDtI_45T7y_NVqJCksr6sDNBczAZqGdTWN__in9tVqz3IxSDStY1aQxr54vugCj/exec';
+function importRemote_(b) {
+  const url = String(b.url || OLD_LUNCH_URL).trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return err_('舊試菜網的 Apps Script 網址格式不對');
+  if (!String(b.oldKey || '').trim()) return err_('請輸入舊試菜網的通關密語');
+  const res = UrlFetchApp.fetch(url, { method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify({ op: 'state', key: String(b.oldKey).trim() }), muteHttpExceptions: true, followRedirects: true });
+  let j; try { j = JSON.parse(res.getContentText()); } catch (e) { return err_('舊試菜網沒有回應（' + res.getResponseCode() + '），請稍後再試'); }
+  if (j.status !== 'success') return err_('舊試菜網回覆：' + (j.message || '讀取失敗') + (/密語|key/i.test(j.message || '') ? '（請確認是「舊試菜網」的通關密語）' : ''));
+  return importBackup_({ data: { records: j.records || [], issues: j.issues || [], schedule: j.schedule || [], roster: j.roster || [], menu: j.menu || [] }, who: b.who, keepTokens: true });
+}
+
 function importBackup_(b) {
   const j = b.data || {};
   if (!j.records || !j.roster) return err_('這不是試菜網的「全部資料 JSON」備份檔');
   const out = { roster: 0, schedule: 0, records: 0, menu: 0, issues: 0, skipped: 0 };
-  const rt = tbl_(S_ROS, ROS_COLS), have = {};
-  rows_(rt).forEach(function (r) { have[r['姓名']] = 1; });
+  const rt = tbl_(S_ROS, ROS_COLS), have = {}, toks = {};
+  rows_(rt).forEach(function (r) { have[r['姓名']] = 1; toks[r['Token']] = 1; });
   (j.roster || []).forEach(function (r) {
     const n = String(r['姓名'] || '').trim(); if (!n || have[n]) return; have[n] = 1;
-    add_(rt, { '姓名': n, '班級': r['班級'] || '', '年級': r['年級'] || gradeOf_(r['班級']), 'Token': token_(), '啟用': r['啟用'] || '是', '建立時間': r['建立時間'] || now_() }); out.roster++;
+    // 一鍵搬時保留原本的個人連結碼：家代只要改用新網址，不用換碼
+    const old = String(r['Token'] || '');
+    const tk = b.keepTokens && old.length >= 20 && !toks[old] ? old : token_(); toks[tk] = 1;
+    add_(rt, { '姓名': n, '班級': r['班級'] || '', '年級': r['年級'] || gradeOf_(r['班級']), 'Token': tk, '啟用': r['啟用'] || '是', '建立時間': r['建立時間'] || now_() }); out.roster++;
   });
   if ((j.schedule || []).length) {
     const cur = schRead_(), k = {}; cur.forEach(function (x) { k[x.d + '|' + x.n] = 1; });
@@ -452,7 +467,7 @@ function importBackup_(b) {
 }
 
 const OPS = { state: state_, status: status_, menu_test: menuGet_, menu_get: menuGet_, approve: approve_, rec_status: recStatus_, rec_update: recUpdate_, rec_delete: recDelete_, rec_add: recAdd_,
-  menu_set: menuSet_, rs_import: rsImport_, rep_set: repSet_, rep_reset_all: repResetAll_, import_backup: importBackup_,
+  menu_set: menuSet_, rs_import: rsImport_, rep_set: repSet_, rep_reset_all: repResetAll_, import_backup: importBackup_, import_remote: importRemote_,
   rec_bulk: recBulk_, sch_save: schSave_, rep_add: repAdd_, rep_delete: repDelete_ };
 const READ_ONLY = { state: 1, status: 1 };
 
