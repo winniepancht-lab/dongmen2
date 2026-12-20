@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-20T16:35:36.497Z",
+ "updatedAt": "2026-12-20T16:37:15.990Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-20T16:35:29.361Z"
+   "at": "2026-12-20T16:37:09.527Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-20T16:35:30.084Z"
+   "at": "2026-12-20T16:37:10.132Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -22,14 +22,14 @@
   "board": {
    "name": "家長會布達",
    "state": "ok",
-   "count": 17,
-   "at": "2026-12-20T16:35:32.698Z"
+   "count": 18,
+   "at": "2026-12-20T16:37:12.322Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-20T16:35:32.698Z"
+   "at": "2026-12-20T16:37:12.322Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 397,
+   "count": 398,
    "note": ""
   },
   "issues": {
@@ -1597,6 +1597,39 @@
    "ai": {
     "summary": "由於紀念襪尚在廠商打樣階段，因此禮品除了紀念襪會後補之外，其餘禮品會隨著捐款收據先行發下喔！",
     "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
+   "id": "board:261220235615518",
+   "source": "board",
+   "unit": "家長會",
+   "tag": "AI運用 × 親子教養",
+   "title": "AI運用 × 親子教養",
+   "text": "【AI運用 × 親子教養】講座明天早上09:30開始報到\n再麻煩大家提醒一下有報名的家長喔\n\n另\n氣溫驟降天氣寒冷\n請大家要注意穿著保暖衣物喔\n\n我們明天不見不散\n一起學習成長ㄛ\n謝謝大家!!",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [
+    {
+     "id": "1nHV1W6-isRMfvBJBF8pJa6M2_mFfYDd8",
+     "type": "image",
+     "name": "IMG_3180.jpeg"
+    }
+   ],
+   "links": [],
+   "posted": "2026-11-20",
+   "postedAt": "2026-11-20T01:07:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "再麻煩大家提醒一下有報名的家長喔 另 氣溫驟降天氣寒冷 請大家要注意穿著保暖衣物喔 我們明天不見不散 一起學習成長ㄛ",
+    "category": "報名",
     "audience": "parent",
     "grades": [],
     "deadline": null,
