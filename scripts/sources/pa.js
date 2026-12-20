@@ -29,5 +29,9 @@ export function normalize(posts, today = taipeiDate()) {
 
 export async function fetchPA(fixture) {
   if (fixture) return normalize(fixture, fixture.__today);
-  return normalize(await fetchJson(config.pa.api));
+  const posts = await fetchJson(config.pa.api);
+  // 記錄 API 有哪些欄位（不含內容），方便找出每篇文章自己的網址
+  const p0 = (Array.isArray(posts) ? posts : [])[0];
+  if (p0) console.log('家長會網站 API 欄位：' + Object.keys(p0).join(', ') + '｜' + Object.entries(p0).filter(([k, v]) => /id|slug|link|url|path|share/i.test(k) && typeof v !== 'object').map(([k, v]) => k + '=' + String(v).slice(0, 80)).join(' '));
+  return normalize(posts);
 }
