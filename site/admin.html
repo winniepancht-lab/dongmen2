@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex,nofollow">
 <title>管理後台｜東門資訊站</title>
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="css/lunch.css?v=2.1.1">
-<link rel="stylesheet" href="admin/lunch-admin.css?v=2.1.1">
-<link rel="stylesheet" href="admin/admin.css?v=2.1.1">
+<link rel="stylesheet" href="css/lunch.css?v=2.1.2">
+<link rel="stylesheet" href="admin/lunch-admin.css?v=2.1.2">
+<link rel="stylesheet" href="admin/admin.css?v=2.1.2">
 </head>
 <body class="adm">
 <div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
 <div class="w">
-  <h1>🛠️ 東門資訊站 管理後台 <small>布達・家代提問・試菜・網站設定</small></h1>
+  <h1>🛠️ 東門資訊站 管理後台 <small>布達・家代提問・試菜・家代・網站設定</small></h1>
   <div class="adm-links"><a id="siteHome" href="./" target="_blank">🏠 看網站</a><a id="siteLink" href="#" target="_blank" style="display:none">📊 試算表</a><button class="linkbtn" id="logoutBtn" type="button">登出</button></div>
   <div id="verWarn" class="warn hide"></div>
 
@@ -38,6 +38,7 @@
     <button class="mod on" data-mod="board">📢 布達</button>
     <button class="mod" data-mod="issue">💬 家代提問<span class="badge2 hide" id="pendN"></span></button>
     <button class="mod" data-mod="lunch">🍱 試菜<span class="badge2 hide" id="lunchN"></span></button>
+    <button class="mod" data-mod="rep">👥 家代</button>
     <button class="mod" data-mod="set">⚙️ 網站設定</button>
   </nav>
 </div>
@@ -47,8 +48,8 @@
     <div id="mod-board" class="dm">
       <div class="tabs">
         <button class="tab on" data-tab="b-new">貼公告</button>
-        <button class="tab" data-tab="b-imp">匯入紀錄</button>
         <button class="tab" data-tab="b-list">管理布達</button>
+        <button class="tab" data-tab="b-imp">從 LINE 匯入</button>
       </div>
 
       <section id="b-new">
@@ -166,10 +167,10 @@
     </div>
 
 
-  <!-- ===================== 試菜（舊試菜網後台） ===================== -->
+  <!-- ===================== 試菜／家代（同一套資料，依上方項目切換分頁） ===================== -->
   <div id="mod-lunch" class="w hide">
     <p id="lunchErr" class="mini"></p>
-    <div style="text-align:right"><button class="g" id="rl" style="margin:0">🔄 重新整理試菜資料</button></div>
+    <div style="text-align:right"><button class="g" id="rl" style="margin:0">🔄 重新整理</button></div>
     <div class="tabs" id="tabs"></div>
     <div id="pane"><div class="empty">🍚 試菜資料載入中…</div></div>
   </div>
@@ -272,19 +273,19 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="ltoast"></div><button id="top" aria-label="回到最上方">↑</button>
 
-<script src="js/config.js?v=2.1.1"></script>
-<script src="js/gas.js?v=2.1.1"></script>
-<script src="admin/js/cfg.js?v=2.1.1"></script>
-<script src="js/common.js?v=2.1.1"></script>
-<script src="js/qr.js?v=2.1.1"></script>
-<script src="js/linechat.js?v=2.1.1"></script>
-<script src="admin/js/common.js?v=2.1.1"></script>
-<script src="admin/js/detector.js?v=2.1.1"></script>
-<script src="admin/js/board.js?v=2.1.1"></script>
-<script src="admin/js/import.js?v=2.1.1"></script>
-<script src="admin/js/issues.js?v=2.1.1"></script>
-<script src="admin/js/settings.js?v=2.1.1"></script>
-<script src="admin/js/lunch-admin.js?v=2.1.1"></script>
+<script src="js/config.js?v=2.1.2"></script>
+<script src="js/gas.js?v=2.1.2"></script>
+<script src="admin/js/cfg.js?v=2.1.2"></script>
+<script src="js/common.js?v=2.1.2"></script>
+<script src="js/qr.js?v=2.1.2"></script>
+<script src="js/linechat.js?v=2.1.2"></script>
+<script src="admin/js/common.js?v=2.1.2"></script>
+<script src="admin/js/detector.js?v=2.1.2"></script>
+<script src="admin/js/board.js?v=2.1.2"></script>
+<script src="admin/js/import.js?v=2.1.2"></script>
+<script src="admin/js/issues.js?v=2.1.2"></script>
+<script src="admin/js/settings.js?v=2.1.2"></script>
+<script src="admin/js/lunch-admin.js?v=2.1.2"></script>
 <script>start();</script>
 </body>
 </html>

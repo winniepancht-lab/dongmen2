@@ -55,12 +55,21 @@ H.load = () => {
   return { cache, fresh };
 };
 // 照片縮小（手機端先壓縮再上傳）
-H.shrink = f => new Promise(res => {
-  const im = new Image(); im.onerror = () => res(null);
-  im.onload = () => { const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement("canvas");
-    c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-    const u = c.toDataURL("image/jpeg", .72); res({ u, b64: u.split(",")[1] }); };
-  im.src = URL.createObjectURL(f); });
+// 照片縮小成 JPEG（最長邊 1000px）。電腦版 Chrome／Edge 讀不了 iPhone 的 HEIC，遇到時改用 heic2any 轉檔
+const loadImg = b => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = URL.createObjectURL(b); });
+const isHeic = f => /hei[cf]/i.test(f.type || "") || /\.hei[cf]$/i.test(f.name || "");
+let heicLib = null;
+const heicJpeg = async f => { try {
+  if (!window.heic2any) await (heicLib = heicLib || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }));
+  const r = await window.heic2any({ blob: f, toType: "image/jpeg", quality: .85 }); return Array.isArray(r) ? r[0] : r; } catch (e) { heicLib = null; return null; } };
+H.shrink = async f => {
+  let im = await loadImg(f);
+  if (!im && isHeic(f)) { const j = await heicJpeg(f); if (j) im = await loadImg(j); }
+  if (!im || !im.width) return null;
+  const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+  c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+  const u = c.toDataURL("image/jpeg", .72); return { u, b64: u.split(",")[1] }; };
+H.badPics = n => n ? `⚠️ ${n} 張照片讀不到（檔案損壞或格式不支援），請改選 JPG／PNG 再試一次` : "";
 
 // ---- 資料整理 ----
 H.build = (lunch, qa) => {

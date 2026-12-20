@@ -57,16 +57,17 @@ ${o.pics && o.pics.length ? `<label><input type="checkbox" id="up" ${o.usePics =
       if (cur() == o) showMenu(o); } };
   if ($("d").tagName == "SELECT") $("d").onchange = sync; sync();
   $("tpl").onclick = () => H.putTpl(ta, H.dishTpl(useMenu() ? cur().plat : ""));
-  $("ph").onchange = async e => { pics = []; $("th").innerHTML = ""; const fs = [...e.target.files];
-    if (fs.length > MAXPH) $("m").textContent = `最多 ${MAXPH} 張，只會上傳前 ${MAXPH} 張`;
-    for (const f of fs.slice(0, MAXPH)) { const p = await H.shrink(f); if (p) pics.push(p); else $("m").textContent = "有照片格式無法讀取（例如 HEIC），請改選 JPG/PNG"; }
-    $("th").innerHTML = pics.map(p => `<img src="${p.u}" alt="">`).join(""); };
+  let phBusy = null;
+  $("ph").onchange = e => { pics = []; const fs = [...e.target.files]; $("th").innerHTML = '<span class="mini">照片處理中…</span>'; $("m").textContent = "";
+    phBusy = (async () => { let bad = 0; for (const f of fs.slice(0, MAXPH)) { const p = await H.shrink(f); if (p) pics.push(p); else bad++; }
+      $("m").className = bad ? "msg er" : "msg"; $("m").textContent = [fs.length > MAXPH ? `最多 ${MAXPH} 張，只會上傳前 ${MAXPH} 張` : "", H.badPics(bad)].filter(Boolean).join("；");
+      $("th").innerHTML = pics.map(p => `<img src="${p.u}" alt="">`).join(""); phBusy = null; })(); };
   $("go").onclick = async () => {
-    const m = $("m"), b = $("go"); if (H.isTpl(ta) && ta.value.trim() && !pics.length) { m.className = "msg er"; m.textContent = "範本還沒填寫內容喔"; return; }
+    const m = $("m"), b = $("go"); if (phBusy) { m.className = "msg"; m.textContent = "照片處理中，請稍等…"; await phBusy; } if (H.isTpl(ta) && ta.value.trim() && !pics.length) { m.className = "msg er"; m.textContent = "範本還沒填寫內容喔"; return; }
     if (!ta.value.trim() && !pics.length) { m.className = "msg er"; m.textContent = "請填寫試菜心得或選照片"; return; }
     b.disabled = true; m.className = "msg"; m.textContent = "送出中…（有照片會比較久）";
     try { const o = cur(), r = await post({ type: "submit", t: tok, date: o.d, sub: o.sub ? o.sub.c : "", text: ta.value.trim(), photos: pics.map(p => p.b64), useMenu: $("um") ? $("um").checked : true, usePics: $("up") ? $("up").checked : true, menu: o.local });
-      if (r.status !== "success") throw new Error(r.message); pics = []; await load(); $("app").insertAdjacentHTML("afterbegin", '<div class="msg ok">✅ 已送出，等待幹部審核。謝謝您！</div>');
+      if (r.status !== "success") throw new Error(r.message); pics = []; await load(); $("app").insertAdjacentHTML("afterbegin", r.photoFailed ? `<div class="msg er">✅ 文字已送出，但有 ${r.photoFailed} 張照片沒有存進去，請重新選照片再送一次，或告訴幹部。</div>` : '<div class="msg ok">✅ 已送出，等待幹部審核。謝謝您！</div>');
     } catch (e) { m.className = "msg er"; m.textContent = "⚠️ " + (e.message === "Failed to fetch" ? "無法確認是否成功，請稍後重新整理確認，避免重複送出" : e.message); b.disabled = false; }
   };
 }

@@ -18,8 +18,9 @@ function msg(id, text, ok) { $(id).innerHTML = text ? '<div class="msg ' + (ok =
 var onTab = {};
 function showMod(m) {
   [].forEach.call(document.querySelectorAll('.mod'), function (b) { b.classList.toggle('on', b.getAttribute('data-mod') === m); });
-  ['board', 'issue', 'lunch', 'set'].forEach(function (k) { $('mod-' + k).classList.toggle('hide', k !== m); });
-  if (m === 'lunch') { if (window.LUNCH_ADMIN) LUNCH_ADMIN.show(); try { localStorage.setItem('dmMod', m); } catch (e) {} return; }
+  var box = m === 'rep' ? 'lunch' : m;   // 「👥 家代」和「🍱 試菜」共用同一個畫面，分頁不同
+  ['board', 'issue', 'lunch', 'set'].forEach(function (k) { $('mod-' + k).classList.toggle('hide', k !== box); });
+  if (box === 'lunch') { if (window.LUNCH_ADMIN) LUNCH_ADMIN.show(m); try { localStorage.setItem('dmMod', m); } catch (e) {} return; }
   var cur = document.querySelector('#mod-' + m + ' .tab.on');
   if (cur) showTab(cur.getAttribute('data-tab'));
   try { localStorage.setItem('dmMod', m); } catch (e) {}
@@ -47,7 +48,7 @@ function login() {
     window.WHO = WHO; msg('loginMsg', '');
     $('login').classList.add('hide'); $('app').classList.remove('hide'); $('mods').classList.remove('hide');
     run('apiSheetUrl', [PIN], function (u) { var a = $('siteLink'); a.href = u; a.style.display = 'inline-block'; });
-    if (window.LUNCH_ADMIN) LUNCH_ADMIN.start(PIN).then(function () { if (localStorage.getItem('dmMod') === 'lunch') LUNCH_ADMIN.show(); })
+    if (window.LUNCH_ADMIN) LUNCH_ADMIN.start(PIN).then(function () { var mm = localStorage.getItem('dmMod'); if (mm === 'lunch' || mm === 'rep') LUNCH_ADMIN.show(mm); })
       .catch(function (e) { $('lunchErr').textContent = '⚠️ 試菜資料讀取失敗：' + e.message; });
     var m = 'board'; try { m = localStorage.getItem('dmMod') || 'board'; } catch (e) {}
     showMod(m);

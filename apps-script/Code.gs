@@ -16,7 +16,7 @@
  */
 
 // 版本：網站與後端要一致，後台上方會檢查（改版時兩邊一起改：這裡、site/js/version.js）
-var APP_VERSION = '2.1.1';
+var APP_VERSION = '2.1.2';
 
 // ======================= 可調整的設定 =======================
 var CONFIG = {
@@ -1158,17 +1158,25 @@ function set_(t, r, obj) {
 function clearRows_(t) { const n = t.sh.getLastRow(); if (n > 1) t.sh.getRange(2, 1, n - 1, t.hs.length).clearContent(); }
 
 // 照片存雲端硬碟（知道連結者可看；連結只出現在私有試算表與管理後台，退回／刪除時會丟進垃圾桶）
+// 存不進去的照片不會讓整筆失敗：記在 photoErr_，回應時一併告訴後台（見 photoRes_）
+let photoErr_ = [];
 function savePhotos_(photos, date) {
   if (!photos || !photos.length) return '';
-  const it = DriveApp.getFoldersByName(PHOTO_FOLDER);
-  const folder = it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER);
+  let folder;
+  try { const it = DriveApp.getFoldersByName(PHOTO_FOLDER); folder = it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER); }
+  catch (e) { photoErr_.push('雲端硬碟資料夾：' + (e.message || e)); return ''; }
   return photos.map(function (b64, i) {
-    const blob = Utilities.newBlob(Utilities.base64Decode(b64), 'image/jpeg', date + '-' + Date.now() + '-' + (i + 1) + '.jpg');
-    const f = folder.createFile(blob);
-    f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-    return 'https://drive.google.com/thumbnail?id=' + f.getId() + '&sz=w800';
-  }).join(',');
+    try {
+      if (!b64 || typeof b64 !== 'string') throw new Error('照片是空的');
+      const blob = Utilities.newBlob(Utilities.base64Decode(b64), 'image/jpeg', date + '-' + Date.now() + '-' + (i + 1) + '.jpg');
+      const f = folder.createFile(blob);
+      try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); }
+      catch (e) { photoErr_.push('第 ' + (i + 1) + ' 張已存，但無法設成「知道連結者可檢視」，網站上會看不到：' + (e.message || e)); }
+      return 'https://drive.google.com/thumbnail?id=' + f.getId() + '&sz=w800';
+    } catch (e) { photoErr_.push('第 ' + (i + 1) + ' 張：' + (e.message || e)); return ''; }
+  }).filter(Boolean).join(',');
 }
+function photoRes_(o) { if (photoErr_.length) { o.photoFailed = photoErr_.length; o.photoError = photoErr_.slice(0, 3).join('；'); } photoErr_ = []; return o; }
 function trashPhotos_(urls) {
   String(urls || '').split(',').forEach(function (u) {
     const m = u.match(/[?&]id=([\w-]+)/); if (!m) return;
@@ -1339,7 +1347,7 @@ function submit_(b) {
   // 家代裝置查到的平台菜單（伺服器沒有存到時才採用；照片網址限平台網域）
   try { if (b.menu && b.menu.dishes && b.menu.dishes.length && !menuFor_(date, false, false).plat.length) menuSet_({ date: date, platform: b.menu }); } catch (e) {}
   if (ex) set_(t, ex._r, data); else { data['ID'] = id_(); add_(t, data); }
-  return { status: 'success', photos: photos.length };
+  return photoRes_({ status: 'success', photos: photos.length });
 }
 
 // ---------- 幹部操作（需通關密語）----------
@@ -1381,7 +1389,7 @@ function recUpdate_(b) {
   (b.removePhotos || []).forEach(function (u) { trashPhotos_(u); ph = ph.filter(function (x) { return x !== u; }); });
   const add = savePhotos_(b.addPhotos, ds_(r['日期'])); if (add) ph = ph.concat(add.split(','));
   o['照片連結'] = ph.join(',');
-  set_(t, r._r, o); return { status: 'success' };
+  set_(t, r._r, o); return photoRes_({ status: 'success' });
 }
 function recDelete_(b) {
   const t = tbl_(S_REC, REC_COLS), r = recById_(t, b.id); if (!r) return err_('找不到這筆紀錄');
@@ -1398,7 +1406,7 @@ function recAdd_(b) {   // 補登：可一次多筆，預設直接上線；回�
     have.push({ '姓名': name, '日期': d, '狀態': '已發布' });   // 同一批內的重複也要擋下
     n++;
   });
-  return { status: 'success', count: n, skipped: skipped, ids: ids };
+  return photoRes_({ status: 'success', count: n, skipped: skipped, ids: ids });
 }
 function recBulk_(b) {   // 多筆一起改狀態或刪除
   const t = tbl_(S_REC, REC_COLS), ids = b.ids || [], rs = rows_(t).filter(function (r) { return ids.indexOf(r['ID']) >= 0; });

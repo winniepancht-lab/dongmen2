@@ -31,16 +31,19 @@ function parseDone(text, roster, schedule, today) {
 // ---------- 基礎 ----------
 const api = async (op, p = {}, ms = 120000) => { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms);
   try { const r = await (await fetch(C.GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ key: KEY, op }, p)), signal: ac.signal })).json();
-    if (r.status !== "success") throw new Error(r.message || "失敗"); return r; }
+    if (r.status !== "success") throw new Error(r.message || "失敗"); if (r.photoFailed) photoWarn.push(r.photoError || r.photoFailed + " 張照片沒有存進去"); return r; }
   catch (e) { throw new Error(e.name == "AbortError" ? "伺服器回應逾時" : e.message); } finally { clearTimeout(tm); } };
 // 可收合區塊（記住開合狀態）
 const folds = new Set(JSON.parse(localStorage.getItem("dmpa_fold") || '["links","add1"]'));
 const fold = (k, title, body) => `<details class="fold" data-fold="${k}" ${folds.has(k) ? "open" : ""}><summary><h2>${title}</h2></summary><div class="fb">${body}</div></details>`;
 const weekdays = (from, to) => { const o = []; for (let d = from; d && to && d <= to && o.length < 400; d = H.addDays(d, 1)) { const w = new Date(d + "T12:00:00Z").getUTCDay(); if (w > 0 && w < 6) o.push(d); } return o; };
-let tt; const toast = (t, er) => { const e = $("ltoast"); e.textContent = t; e.className = er ? "er" : ""; e.style.display = "block"; clearTimeout(tt); tt = setTimeout(() => e.style.display = "none", 3800); };
-const run = async (fn, ok, btn) => { if (btn) btn.disabled = true; try { const r = await fn(); if (ok) toast(typeof ok == "function" ? ok(r) : ok); return r === undefined ? true : r; }
+let tt; const toast = (t, er) => { const e = $("ltoast"); e.textContent = t; e.className = er ? "er" : ""; e.style.display = "block"; e.style.whiteSpace = "pre-line"; clearTimeout(tt); tt = setTimeout(() => e.style.display = "none", er ? 9000 : 3800); };
+// 照片存不進去、或在這台裝置讀不到時，不要只顯示「✅ 完成」：改成提醒（文字已存好）
+const photoWarn = []; let picBad = 0;
+const warnPics = () => { const m = [picBad ? H.badPics(picBad) : "", photoWarn.length ? "⚠️ 有照片沒有存進雲端硬碟：" + photoWarn.join("；") : ""].filter(Boolean).join("\n"); photoWarn.length = 0; picBad = 0; return m; };
+const run = async (fn, ok, btn) => { if (btn) btn.disabled = true; photoWarn.length = 0; try { const r = await fn(); const w = warnPics(); if (w) toast((ok && r ? (typeof ok == "function" ? ok(r) : ok) + "\n" : "") + w, 1); else if (ok) toast(typeof ok == "function" ? ok(r) : ok); return r === undefined ? true : r; }
   catch (e) { toast("⚠️ " + (e.message == "Failed to fetch" ? "連線失敗，請先確認是否已送出，避免重複" : e.message), 1); return null; } finally { if (btn) btn.disabled = false; } };
-const FRONT = (window.CONFIG || {}).VERSION || "2.1.1", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
+const FRONT = (window.CONFIG || {}).VERSION || "2.1.2", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
 const reload = async () => { S = await api("state"); if (!S.records) throw new Error("Apps Script 還不是 2.0 版：請貼上新的 Code.gs 並部署為「新版本」"); render(); };
 const gradeOf = c => (String(c || "").match(/[1-6]/) || [""])[0], GN = { 1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六" };
 const ck = c => { const m = String(c || "").split("/")[0].match(/(\d)(\d{2})([A-Za-z]?)/); return m ? [+m[1], +m[2], m[3]] : [9, 99, ""]; };
@@ -79,23 +82,30 @@ const seg = (id, val, opts) => `<div class="seg" data-seg="${id}">${opts.map(([k
 // ---------- 登入與版面 ----------
 // 2.0：登入改由資訊站後台統一處理（同一組管理密碼），登入後呼叫 LUNCH_ADMIN.start(密碼)
 let started = false;
-window.LUNCH_ADMIN = { start: async k => { KEY = k; await reload(); started = true; }, show: () => { if (started) render(); }, reload: () => reload() };
+window.LUNCH_ADMIN = { start: async k => { KEY = k; await reload(); started = true; }, show: m => { const nm = m == "rep" ? "rep" : "lunch"; if (nm != mode) { mode = nm; tab = localStorage.getItem(tabKey()) || TABS_OF()[0][0]; } if (started) render(); }, reload: () => reload() };
 $("rl").onclick = () => run(reload, "已更新為最新資料", $("rl"));
-const TABS = [["pend", "📥 待審核"], ["add", "✍️ 試菜補登"], ["rec", "🔍 試菜紀錄"], ["sch", "🗓️ 排班與名冊"], ["day", "📅 每日輪值"], ["stat", "📊 試菜統計"], ["set", "⚙️ QR 與設定"]];
+// 2.1.1：同一套資料分兩個後台項目——「🍱 試菜」與「👥 家代」（名冊、個人連結共用於試菜與家代提問）
+const TABS_BY = { lunch: [["pend", "📥 待審核"], ["add", "✍️ 補登"], ["rec", "🔍 試菜紀錄"], ["sch", "🗓️ 輪值班表"], ["day", "📅 每日輪值"], ["stat", "📊 統計"], ["set", "🍱 菜單與資料"]],
+  rep: [["ros", "👪 家代名冊"], ["lnk", "📱 個人連結與 QR Code"]] };
+let mode = "lunch";
+const TABS_OF = () => TABS_BY[mode];
 const TAB_HINT = { pend: "家代送來、還沒審核的試菜紀錄（核可後上線）。家代提問請到上方「💬 家代提問」處理。",
   add: "幹部代為登錄試菜：單筆補登、貼 LINE 對話批次補登、只補照片；也可以標記「代班」。",
   iss: "已確認的議題：時間軸、校方回覆、佐證照片、公開與否、合併；也可以貼 LINE 對話整理成候選議題。",
   rec: "查詢所有試菜紀錄，修改文字與照片、上下架、刪除，或改「代班」。",
-  sch: "月曆排班（新增、移除、改日期、調換、代班）、Excel 匯入、家代名冊維護。",
+  sch: "月曆排班（新增、移除、改日期、調換、代班）、Excel 匯入班表。家代名單請到上方「👥 家代」。",
   day: "逐日看每位輪值家代有沒有填、狀態如何，點姓名看他的紀錄。",
   stat: "各家代與各年級的試菜次數、覆蓋率、達成率、缺填，可匯出 CSV。",
-  set: "家代個人連結與 QR Code（試菜填寫、家代提問共用同一個）、教育部平台菜單同步、從舊試菜網搬資料、備份匯出、系統狀態。" };
-const PANES = () => ({ pend: pPend, add: pAdd, rec: pRec, sch: pSch, stat: pStat, day: pDay, set: pSet });
+  set: "教育部平台菜單同步與顯示設定、備份匯出、從舊試菜網搬資料、系統狀態。",
+  ros: "家代名單：新增、改班級或姓名、刪除、停用；也可以用 Excel 名冊整批更新。名冊是試菜輪值與家代提問共用的。",
+  lnk: "每位家代一個專屬連結（QR Code），試菜填寫與向家長會提問共用。可依輪值日產生當天的 QR 圖卡、複製邀請訊息、整批重設。" };
+const PANES = () => mode == "rep" ? { ros: pRos, lnk: pLnk } : { pend: pPend, add: pAdd, rec: pRec, sch: pSch, stat: pStat, day: pDay, set: pSet };
 function render() {
-  if (!PANES()[tab]) tab = "pend"; if (window.setLunchBadge) window.setLunchBadge(pend().length); const y = scrollY; $("tabs").innerHTML = TABS.map(([k, v]) => `<button class="${k == tab ? "on" : ""}" data-t="${k}">${v}${k == "pend" && pend().length + pendIss().length ? `<span class="badge2">${pend().length + pendIss().length}</span>` : ""}${k == "sch" && Object.keys(se.pend).length ? '<span class="badge2">未存</span>' : ""}</button>`).join("");
-  $("pane").innerHTML = verWarn() + `<p class="mini tabhint">${TAB_HINT[tab] || ""}</p>` + PANES()[tab](); ({ add: bindAdd, iss: bindIss, sch: bindSch, set: bindSet }[tab] || (() => {}))(); scrollTo(0, y);
+  if (!PANES()[tab]) tab = TABS_OF()[0][0]; if (window.setLunchBadge) window.setLunchBadge(pend().length); const y = scrollY; $("tabs").innerHTML = TABS_OF().map(([k, v]) => `<button class="${k == tab ? "on" : ""}" data-t="${k}">${v}${k == "pend" && pend().length + pendIss().length ? `<span class="badge2">${pend().length + pendIss().length}</span>` : ""}${k == "sch" && Object.keys(se.pend).length ? '<span class="badge2">未存</span>' : ""}</button>`).join("");
+  $("pane").innerHTML = verWarn() + `<p class="mini tabhint">${TAB_HINT[tab] || ""}</p>` + PANES()[tab](); ({ add: bindAdd, iss: bindIss, sch: bindSch, set: bindSet, ros: bindRs }[tab] || (() => {}))(); scrollTo(0, y);
 }
-const go = t => { tab = t; try { localStorage.setItem("dmpa_tab", t); } catch (e) {} render(); scrollTo(0, 0); };
+const tabKey = () => mode == "rep" ? "dmpa_tab_rep" : "dmpa_tab";
+const go = t => { tab = t; try { localStorage.setItem(tabKey(), t); } catch (e) {} render(); scrollTo(0, 0); };
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (b) go(b.dataset.t); };
 
 // ---------- 紀錄卡 ----------
@@ -114,7 +124,7 @@ ${(() => { const ns = dutyNames(r["日期"]).filter(n => n != r["姓名"]); retu
 async function recAct(b) {
   const card = b.closest(".rv"), id = card.dataset.id, a = b.dataset.a, q = k => card.querySelector(`[data-k=${k}]`);
   const text = q("text").value, note = q("note").value, rm = [...card.querySelectorAll("[data-rm]:checked")].map(x => x.dataset.rm), add = [];
-  for (const f of q("add").files) { const p = await H.shrink(f); if (p) add.push(p.b64); }
+  for (const f of q("add").files) { const p = await H.shrink(f); if (p) add.push(p.b64); else picBad++; }
   const orig = S.records.find(r => r.ID == id), up = q("up").checked, upCh = up != (orig["使用平台照片"] != "否"), um = q("um").checked, umCh = um != (orig["使用平台菜單"] != "否"), sub = q("sub") ? q("sub").value : (orig["代班"] || ""), subCh = sub != (orig["代班"] || ""), changed = text != orig["試菜內容"] || rm.length || add.length || upCh || umCh || subCh;
   if (a == "del" && !confirm("確定刪除這筆紀錄與照片？無法復原。")) return;
   run(async () => { if (a != "del" && (changed || a == "save")) await api("rec_update", Object.assign({ id, text, removePhotos: rm, addPhotos: add }, upCh ? { usePics: up } : {}, umCh ? { useMenu: um } : {}, subCh ? { sub } : {}));
@@ -163,11 +173,11 @@ const phPoolHtml = (sc, targets) => { const a = PH[sc].pool; if (!a.length) retu
   return `<p class="mini er">還有 ${a.length} 張沒有自動對應（照片日期和紀錄對不上，或讀不到日期），請逐張選擇要放到哪一筆：</p><div class="pks">${a.map((p, j) => `<div class="pk"><img src="${p.u}" alt=""><span>${E(phTime(p))}・${E(p.src || "")}</span><select data-phm="${sc}|${j}"><option value="">放到…</option>${targets.map(x => `<option value="${E(x.key)}">${E(x.label)}</option>`).join("")}<option value="__del">不使用</option></select></div>`).join("")}</div>`; };
 const phCount = sc => Object.values(PH[sc].list).reduce((a, x) => a + x.length, 0);
 async function phUpload(sc, key, id) { const a = PH[sc].list[key] || [];
-  for (let i = 0; i < a.length; i += 4) { const b64 = []; for (const p of a.slice(i, i + 4)) { const s = await H.shrink(p.f); if (s) b64.push(s.b64); } if (b64.length) await api("rec_update", { id, addPhotos: b64 }); }
-  const n = a.length; delete PH[sc].list[key]; return n; }
+  let n = 0; for (let i = 0; i < a.length; i += 4) { const b64 = []; for (const p of a.slice(i, i + 4)) { const s = await H.shrink(p.f); if (s) b64.push(s.b64); else picBad++; } if (b64.length) { const r = await api("rec_update", { id, addPhotos: b64 }); n += b64.length - (r.photoFailed || 0); } }
+  delete PH[sc].list[key]; return n; }
 
 // ---------- 補登 ----------
-let aPics = [], aMenu = null, bTxt = "", bSeq = 0;
+let aPics = [], aBad = 0, aBusy = null, aMenu = null, bTxt = "", bSeq = 0;
 const fp = { from: "", to: "", no: true };
 const dutyNames = d => [...new Set(S.schedule.filter(x => x.d == d).map(x => x.n))];
 const recOf = (n, d) => n && S.records.find(r => r["姓名"] == n && r["日期"] == d && r["狀態"] != "隱藏");
@@ -226,12 +236,14 @@ ${aMenu.pics.length ? `<details class="pv"><summary class="mini">看平台菜色
     $("a-sub").innerHTML = `<option value="">（不是代班）</option>` + ns.map(n => `<option value="${E(n)}" ${!on && me && ns.length ? (n == ns[0] ? "selected" : "") : ""}>${E((repOf(n) || {})["班級"] || "")} ${E(n)}</option>`).join(""); };
   $("a-r").onchange = () => { $("a-o").style.display = $("a-r").value ? "none" : ""; duty(); subOpts(); }; $("a-r").dispatchEvent(new Event("change"));
   $("a-tpl").onclick = () => H.putTpl(ta, tplNow());
-  $("a-p").onchange = async e => { aPics = []; for (const f of e.target.files) { const p = await H.shrink(f); if (p) aPics.push(p); } $("a-th").innerHTML = aPics.map(p => `<img src="${p.u}" alt="">`).join(""); };
-  $("a-go").onclick = () => { const rp = S.roster.find(r => r["姓名"] == $("a-r").value), t = $("a-t").value.trim(); if (!t && !aPics.length) return toast("請填寫心得或選照片", 1);
+  $("a-p").onchange = e => { const fs = [...e.target.files]; aPics = []; $("a-th").innerHTML = '<span class="mini">照片處理中…</span>';
+    aBusy = (async () => { let bad = 0; for (const f of fs) { const p = await H.shrink(f); if (p) aPics.push(p); else bad++; } aBad = bad;
+      const th = $("a-th"); if (th) th.innerHTML = aPics.map(p => `<img src="${p.u}" alt="">`).join("") + (bad ? `<p class="mini er">${H.badPics(bad)}</p>` : ""); aBusy = null; })(); };
+  $("a-go").onclick = async () => { if (aBusy) { toast("照片處理中，請稍等…"); await aBusy; } const rp = S.roster.find(r => r["姓名"] == $("a-r").value), t = $("a-t").value.trim(); if (!t && !aPics.length) return toast(aBad ? H.badPics(aBad) : "請填寫心得或選照片", 1);
     const mv = $("a-m").value.trim(), dv = $("a-d").value;
     run(async () => { if (H.isTpl(ta) && ta.value.trim() && !aPics.length && !confirm("範本還沒填寫內容，確定要送出嗎？")) return null;
       const r = await api("rec_add", { items: [{ date: dv, name: rp ? rp["姓名"] : $("a-n").value.trim(), cls: rp ? rp["班級"] : $("a-c").value.trim(), text: t, photos: aPics.map(p => p.b64), status: $("a-pub").checked ? "已發布" : "待審", sub: $("a-sub").value, usePics: $("a-up") ? $("a-up").checked : undefined, useMenu: $("a-um") ? $("a-um").checked : undefined }] });
-      if (mv && (!aMenu || mv != aMenu.dishes)) await api("menu_set", { date: dv, dishes: mv, source: "幹部" }); ta.dataset.tpl = ""; aPics = []; await reload(); return r; }, r => !r ? "" : r.skipped.length ? "這位家代這天已有紀錄，已略過" : "✅ 已補登", $("a-go")); };
+      if (mv && (!aMenu || mv != aMenu.dishes)) await api("menu_set", { date: dv, dishes: mv, source: "幹部" }); picBad += aBad; ta.dataset.tpl = ""; aPics = []; aBad = 0; await reload(); return r; }, r => !r ? "" : r.skipped.length ? "這位家代這天已有紀錄，已略過" : "✅ 已補登", $("a-go")); };
   // 已完成名單
   $("d-f").onchange = e => run(async () => { const f = e.target.files[0]; if (!f) return; await xlsxLib(); const wb = XLSX.read(await f.arrayBuffer(), { type: "array" });
     $("d-t").value = wb.SheetNames.flatMap(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true }).map(r => r.map(c => { const i = toIso(c); return typeof c == "number" && i ? i : c; }).filter(c => c !== "" && c != null).join(" "))).filter(Boolean).join("\n"); });
@@ -571,23 +583,28 @@ ${fold("sch-tools", "🔁 調換・代班・文字匯入・匯出", `<label>兩�
 <div class="row"><div><select id="se-mode"><option value="add">追加到當天（保留原本的人）</option><option value="replace">取代當天名單</option></select></div><div style="flex:none"><button class="g" data-act="stxt">加入（儲存前可再檢查）</button></div></div>
 <label>清空一段期間</label><div class="row"><div><input type="date" id="se-cf"></div><div><input type="date" id="se-ct"></div><div style="flex:none"><button class="g r" data-act="sclr">清空</button></div></div>
 <button class="g" data-act="scsv">⬇️ 匯出班表 CSV</button>`)}
-${fold("rs", "📥 用 Excel 匯入輪值班表與家代名冊", `<p class="mini">選擇「輪值表.xlsx」與「家長代表名冊.xlsx」。檔案只在你的裝置解析，姓名只存進私有試算表。重新匯入會保留每位家代原本的個人連結。</p>
+${rsFold()}`; }
+// ---------- 家代名冊（2.1.1 起獨立成「👥 家代」）----------
+const rsFold = () => fold("rs", "📥 用 Excel 匯入輪值班表與家代名冊", `<p class="mini">選擇「輪值表.xlsx」與「家長代表名冊.xlsx」（只更新名冊時，輪值表可以不選）。檔案只在你的裝置解析，姓名只存進私有試算表。重新匯入會保留每位家代原本的個人連結。</p>
 <label>輪值表</label><input type="file" id="xs" accept=".xlsx,.xls"><label>家長代表名冊</label><input type="file" id="xr" accept=".xlsx,.xls">
-<label>班表匯入方式</label><select id="xmode"><option value="range">只取代檔案涵蓋的日期區間（其他日期保留）</option><option value="all">整份取代</option><option value="add">只追加（不刪除既有）</option><option value="none">只更新名冊，不動班表</option></select><button id="xgo">解析並匯入</button>`)}
-${fold("roster", `👪 家代名冊維護（${S.roster.length} 位）`, `<div class="row"><div><label>姓名</label><input id="ro-n"></div><div><label>班級 <span class="mini">（兩個孩子用 / 分隔，如 206/412）</span></label><input id="ro-c" placeholder="206"></div><div style="flex:none;align-self:flex-end"><button data-act="roadd">＋ 新增家代</button></div></div>
+<label>班表匯入方式</label><select id="xmode"><option value="range">只取代檔案涵蓋的日期區間（其他日期保留）</option><option value="all">整份取代</option><option value="add">只追加（不刪除既有）</option><option value="none">只更新名冊，不動班表</option></select><button id="xgo">解析並匯入</button>`);
+function pRos() { const ss = semStart(S.today), es = effSched(), semCnt = n => es.filter(x => x.n == n && x.d >= ss).length;
+  return `<section class="f"><h2>👪 家代名冊（${S.roster.length} 位）</h2><div class="row"><div><label>姓名</label><input id="ro-n"></div><div><label>班級 <span class="mini">（兩個孩子用 / 分隔，如 206/412）</span></label><input id="ro-c" placeholder="206"></div><div style="flex:none;align-self:flex-end"><button data-act="roadd">＋ 新增家代</button></div></div>
 <div class="row" style="margin-top:8px"><div><input id="ro-q" placeholder="搜尋姓名／班級" value="${E(ro.q)}"></div></div>
 <div class="tb-w"><table class="tb cards"><tr><th>班級</th><th>姓名</th><th>本學期排班／已試菜</th><th></th></tr>${S.roster.filter(r => !ro.q.trim() || (r["姓名"] + r["班級"]).includes(ro.q.trim())).sort((a, b) => cmpCls(a["班級"], b["班級"])).map(r => { const n = r["姓名"];
   return `<tr data-ro="${E(n)}"><td data-l="班級"><input data-rc value="${E(r["班級"])}" style="max-width:110px"></td><td data-l="姓名"><input data-rn value="${E(n)}" style="max-width:140px">${r["啟用"] == "否" ? " <span class='chip in'>停用</span>" : ""}</td><td data-l="排班／已試">${semCnt(n)}／${S.records.filter(x => x["姓名"] == n && DONE.has(x["狀態"])).length}</td><td class="acts"><button class="g" data-rsv="${E(n)}">💾 儲存</button><button class="g" data-en="${E(n)}" data-v="${r["啟用"] == "否" ? 1 : 0}">${r["啟用"] == "否" ? "啟用" : "停用"}</button><button class="g r" data-rdel="${E(n)}">刪除</button></td></tr>`; }).join("")}</table></div>
-<p class="mini">改班級或姓名後按「儲存」：班表與該家代的試菜紀錄會一起更新。刪除家代會一併移除他的班表，試菜紀錄保留。</p>`)}`; }
-function bindSch() {
-  $("se-mon").onchange = e => { if (e.target.value) { se.mon = e.target.value; render(); } };
-  $("xgo").onclick = () => run(async () => { if (!$("xs").files[0] || !$("xr").files[0]) throw new Error("請選擇輪值表與名冊兩個檔案"); await xlsxLib();
+<p class="mini">改班級或姓名後按「儲存」：班表與該家代的試菜紀錄會一起更新。刪除家代會一併移除他的班表，試菜紀錄保留。</p></section>` + rsFold(); }
+function bindRs() { const x = $("xgo"); if (!x) return;
+  x.onclick = () => run(async () => { const mode = $("xmode").value; if (!$("xr").files[0] || (!$("xs").files[0] && mode != "none")) throw new Error(mode == "none" ? "請選擇家代名冊檔案" : "請選擇輪值表與名冊兩個檔案（只更新名冊請把匯入方式選「只更新名冊」）"); await xlsxLib();
     const aoa = async f => { const wb = XLSX.read(await f.arrayBuffer(), { type: "array" }); return wb.SheetNames.map(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true })); };
-    const res = parseRS(await aoa($("xs").files[0]), (await aoa($("xr").files[0]))[0]), mode = $("xmode").value; if (!res.schedule.length && mode != "none") throw new Error("沒有解析到任何輪值，請確認檔案格式");
+    const res = parseRS($("xs").files[0] ? await aoa($("xs").files[0]) : [], (await aoa($("xr").files[0]))[0]); if (!res.schedule.length && mode != "none") throw new Error("沒有解析到任何輪值，請確認檔案格式");
     const ds = res.schedule.map(x => x.date).sort(), how = { all: "整份取代舊班表", range: `取代 ${ds[0] ? md(ds[0]) : ""}～${ds.length ? md(ds[ds.length - 1]) : ""} 的班表`, add: "追加到現有班表", none: "只更新名冊" }[mode];
     if (Object.keys(se.pend).length && !confirm("班表還有未儲存的手動變更，匯入後會被放棄。要繼續嗎？")) return null;
-    if (!confirm(`解析到家代 ${new Set(res.roster.map(x => x.name)).size} 位、${new Set(ds).size} 天共 ${res.schedule.length} 筆輪值（${res.missing.length} 個名字不在名冊，多為行政代表，會略過）。\n要${how}嗎？`)) return null;
-    const r = await api("rs_import", { roster: res.roster, schedule: res.schedule, schMode: mode }); se.pend = {}; await reload(); return r; }, r => r ? `✅ 新增 ${r.added} 位、更新 ${r.updated} 位，班表共 ${r.schedule} 筆` : "", $("xgo")); }
+    if (!confirm(`解析到家代 ${new Set(res.roster.map(x => x.name)).size} 位${mode == "none" ? "" : `、${new Set(ds).size} 天共 ${res.schedule.length} 筆輪值（${res.missing.length} 個名字不在名冊，多為行政代表，會略過）`}。\n要${how}嗎？`)) return null;
+    const r = await api("rs_import", { roster: res.roster, schedule: mode == "none" ? [] : res.schedule, schMode: mode }); se.pend = {}; await reload(); return r; }, r => r ? `✅ 新增 ${r.added} 位、更新 ${r.updated} 位，班表共 ${r.schedule} 筆` : "", x); }
+function bindSch() {
+  $("se-mon").onchange = e => { if (e.target.value) { se.mon = e.target.value; render(); } };
+  bindRs(); }
 // 文字 → [{d,names}]：日期＋姓名，或日期＋班級（依名冊找人）
 function schFromText(txt) { const rows = parseDone(txt, S.roster, [], S.today), out = {}, bad = [];
   rows.forEach(x => { let n = x.name; if (!n && x.c) { const m = reps().filter(r => clsHit(r["班級"], x.c)); if (m.length == 1) n = m[0]["姓名"]; }
@@ -613,7 +630,7 @@ async function schAct(t) { const a = t.dataset.act, sel = se.sel;
   if (a == "ssave") { const days = Object.keys(se.pend).sort().map(d => ({ date: d, names: se.pend[d] }));
     return run(async () => { const r = await api("sch_save", { days }); se.pend = {}; await reload(); return r; }, r => `✅ 已儲存 ${r.days} 天的變更，班表共 ${r.schedule} 筆`, t); }
   if (a == "roadd") { const n = $("ro-n").value.trim(), c = $("ro-c").value.trim(); if (!n || !c) return toast("請填姓名與班級", 1);
-    return run(async () => { await api("rep_add", { name: n, cls: c }); await reload(); }, `✅ 已新增 ${n}，可到「QR 與設定」複製他的連結`, t); } }
+    return run(async () => { await api("rep_add", { name: n, cls: c }); await reload(); }, `✅ 已新增 ${n}，可到「📱 個人連結與 QR Code」複製他的連結`, t); } }
 
 // ---------- 家代與設定 ----------
 const link = r => new URL("rep.html?t=" + r["Token"], location.href).href;
@@ -644,18 +661,18 @@ function qrModal(c, name, text) { let m = $("qrm"); if (!m) { m = document.creat
   const url = c.toDataURL("image/png");
   m.innerHTML = `<div class="box"><img src="${url}" alt="${E(text)}"><div class="acts"><a class="btn" href="${url}" download="${E(name)}">⬇️ 下載圖片</a>${navigator.share ? '<button id="qr-share">📤 分享（LINE 等）</button>' : ""}<button class="g" data-x>關閉</button></div><p class="mini">手機可長按圖片儲存；圖上的 QR Code 掃描後會直接開啟填寫頁。</p></div>`;
   m.classList.add("on"); if ($("qr-share")) $("qr-share").onclick = async () => { try { const f = await fileOf(c, name); await navigator.share({ files: [f], title: text }); } catch (e) { if (e.name != "AbortError") toast("此裝置不支援直接分享，請改用下載", 1); } }; }
-function pSet() { const lr = linkRows(), months = [...new Set(S.menu.map(m => m["日期"].slice(0, 7)))].sort().reverse(); if (!mm.from) { mm.from = H.addDays(S.today, -13); mm.to = S.today; } if (!months.includes(mm.mon)) mm.mon = months[0] || "";
-  const menus = S.menu.filter(m => m["日期"].startsWith(mm.mon)).sort((a, b) => a["日期"] < b["日期"] ? 1 : -1);
-  const dayN = lk.d ? new Set(S.schedule.filter(x => x.d == lk.d).map(x => x.n)).size : 0;
-  return fold("links", `👪 家代個人連結與 QR Code（${S.roster.length} 位）`, `<p class="mini">每位家代用自己的連結（或 QR Code）填寫試菜紀錄、向家長會提問，只看得到自己的輪值日與提問。選「輪值日期」可直接找出當天的試菜代表；QR 圖卡會標示【日期 試菜代表】與班級姓名。</p>
+function pLnk() { const lr = linkRows(), dayN = lk.d ? new Set(S.schedule.filter(x => x.d == lk.d).map(x => x.n)).size : 0;
+  return `<section class="f"><h2>📱 家代個人連結與 QR Code（${S.roster.length} 位）</h2><p class="mini">每位家代用自己的連結（或 QR Code）填寫試菜紀錄、向家長會提問，只看得到自己的輪值日與提問。選「輪值日期」可直接找出當天的試菜代表；QR 圖卡會標示【日期 試菜代表】與班級姓名。</p>
 <div class="row"><div><label>輪值日期</label><input type="date" id="l-d" value="${lk.d}"></div><div><label class="sp">&nbsp;</label>${seg("ld", "", [["today", "今天"], ["tmr", "明天"], ["clear", "不限日期"]])}</div></div>
 <div class="row"><div><input id="l-q" placeholder="搜尋姓名／班級" value="${E(lk.q)}"></div><div><select id="l-grade"><option value="">全部年級</option>${[1, 2, 3, 4, 5, 6].map(g => `<option value="${g}" ${lk.grade == g ? "selected" : ""}>${GN[g]}年級</option>`).join("")}</select></div>
 <div><select id="l-f">${[["all", "全部"], ["sched", "有排班"], ["nosch", "尚未排班"], ["off", "已停用"]].map(([k, v]) => `<option value="${k}" ${lk.f == k ? "selected" : ""}>${v}</option>`).join("")}</select></div><div><select id="l-sort"><option value="cls">依班級</option><option value="name" ${lk.sort == "name" ? "selected" : ""}>依姓名</option></select></div></div>
 ${lk.d ? `<div class="dayqr">📅 <b>${md(lk.d)}（${wd(lk.d)}）</b>輪值 ${dayN} 位${dayN ? ` <button data-act="dayqr">📱 這天全部 QR（合併成一張圖）</button>` : '<span class="mini">　這天沒有排班</span>'}</div>` : ""}
 <p class="mini">顯示 ${lr.length} / ${S.roster.length} 位</p><div class="tb-w"><table class="tb cards"><tr><th>班級</th><th>姓名</th><th>排班／已試</th><th>${lk.d ? "" : "下次輪值"}</th><th>連結</th></tr>${lr.map(({ r, sc, dn }) => `<tr><td data-l="班級">${E(r["班級"])}</td><td data-l="姓名">${E(r["姓名"])}${r["啟用"] == "否" ? " <span class='chip in'>停用</span>" : ""}</td><td data-l="排班／已試">${sc}／${dn}</td><td data-l="下次輪值">${lk.d ? cx(r["姓名"], lk.d) : nextDuty(r["姓名"]) ? md(nextDuty(r["姓名"])) : "—"}</td><td class="acts"><button data-qr="${E(r["姓名"])}">📱 QR</button><button class="g" data-cp="${E(r["姓名"])}">複製連結</button><button class="g" data-cm="${E(r["姓名"])}">複製邀請訊息</button><button class="g" data-nt="${E(r["姓名"])}">重產</button><button class="g" data-en="${E(r["姓名"])}" data-v="${r["啟用"] == "否" ? 1 : 0}">${r["啟用"] == "否" ? "啟用" : "停用"}</button></td></tr>`).join("")}</table></div>
 <button class="g" data-act="lcsv">⬇️ 下載目前列表連結 CSV</button>
-<div class="danger"><b>🔄 整批重設全部連結</b><p class="mini">所有家代的連結與 QR Code 會一起更換，舊的立即失效（適合每月更換一次）。重設後請重新傳送新的 QR Code。</p><button class="r" data-act="resetall">整批重設全部連結</button></div>`)
-+ fold("menu", `🍱 教育部平台菜單、營養與菜色照片（已存 ${S.menu.length} 天）`, `<p class="mini">向「教育部校園食材登錄平台」取得每日菜單（含類別）、營養份量、熱量、食材產地與菜色照片。家代頁與補登選日期時會自動取得；這裡可一次同步一段期間，並逐日決定前台要不要顯示。</p>
+<div class="danger"><b>🔄 整批重設全部連結</b><p class="mini">所有家代的連結與 QR Code 會一起更換，舊的立即失效（適合每月更換一次）。重設後請重新傳送新的 QR Code。</p><button class="r" data-act="resetall">整批重設全部連結</button></div></section>`; }
+function pSet() { const months = [...new Set(S.menu.map(m => m["日期"].slice(0, 7)))].sort().reverse(); if (!mm.from) { mm.from = H.addDays(S.today, -13); mm.to = S.today; } if (!months.includes(mm.mon)) mm.mon = months[0] || "";
+  const menus = S.menu.filter(m => m["日期"].startsWith(mm.mon)).sort((a, b) => a["日期"] < b["日期"] ? 1 : -1);
+  return fold("menu", `🍱 教育部平台菜單、營養與菜色照片（已存 ${S.menu.length} 天）`, `<p class="mini">向「教育部校園食材登錄平台」取得每日菜單（含類別）、營養份量、熱量、食材產地與菜色照片。家代頁與補登選日期時會自動取得；這裡可一次同步一段期間，並逐日決定前台要不要顯示。</p>
 <p class="mini"><b>顯示設定</b>：「自動」＝依家代／補登時的勾選；「顯示」＝不論家代選擇都顯示（平台照片會和家代實拍並列、分開標示）；「不顯示」＝前台不出現。</p>
 <div class="row"><div><label>從</label><input type="date" id="m-f" value="${mm.from}"></div><div><label>到</label><input type="date" id="m-t" value="${mm.to}"></div></div>
 ${seg("mq", "", [["d1", "今天"], ["d14", "近14天"], ["d30", "近30天"], ["mon", "本月"], ["pmon", "上個月"], ["sem", "本學期"]])}
@@ -666,7 +683,7 @@ ${seg("mq", "", [["d1", "今天"], ["d14", "近14天"], ["d30", "近30天"], ["m
 <div class="tb-w"><table class="tb cards"><tr><th>日期</th><th>菜色</th><th>熱量</th><th>平台菜單</th><th>平台照片</th><th></th></tr>${menus.map(m => { let n = 0, nut = null, pl = 0; try { n = JSON.parse(m["平台照片"] || "[]").length; nut = JSON.parse(m["營養"] || "null"); pl = JSON.parse(m["平台菜色"] || "[]").length; } catch (e) {}
   const sel = (k, v, dis) => `<select data-${k}="${m["日期"]}" ${dis ? "disabled" : ""}>${[["自動", "自動"], ["是", "顯示"], ["否", "不顯示"]].map(([a, b]) => `<option value="${a}" ${(v || "自動") == a ? "selected" : ""}>${b}</option>`).join("")}</select>`;
   return `<tr><td data-l="日期" style="white-space:nowrap">${md(m["日期"])}（${wd(m["日期"])}）</td><td data-l="菜色">${E(m["菜色"])}${m["來源"] == "幹部" ? ' <span class="chip in">手動</span>' : ""}</td><td data-l="熱量">${nut && nut.cal ? Math.round(nut.cal) + " 大卡" : "—"}</td><td data-l="平台菜單">${pl ? sel("ms", m["顯示菜單"]) : "—"}</td><td data-l="平台照片">${n ? sel("mps", m["顯示照片"]) + ` <span class="mini">${n}張</span>` : "—"}</td><td class="acts"><button class="g" data-me="${m["日期"]}">✏️ 手動菜色</button></td></tr>`; }).join("") || '<tr><td colspan="6" class="mu">尚無菜單</td></tr>'}</table></div>`)
-+ fold("bk", "💾 備份與匯出", `<p class="mini">下載目前所有資料留存（含姓名，請妥善保管；不含家代個人連結）。班表與名冊的匯入、手動調整請到「🗓️ 班表」。</p><button class="g" data-act="bk">⬇️ 全部資料 JSON</button><button class="g" data-act="bkrec">⬇️ 試菜紀錄 CSV</button>`)
++ fold("bk", "💾 備份與匯出", `<p class="mini">下載目前所有資料留存（含姓名，請妥善保管；不含家代個人連結）。班表的匯入與調整請到「🗓️ 輪值班表」，家代名單請到上方「👥 家代」。</p><button class="g" data-act="bk">⬇️ 全部資料 JSON</button><button class="g" data-act="bkrec">⬇️ 試菜紀錄 CSV</button>`)
 + fold("v2", "📦 從舊試菜網搬資料（一次性）", `<p class="mini"><b>一鍵搬：</b>輸入<b>舊試菜網</b>後台的通關密語，系統會直接向舊試菜網讀取全部資料搬過來，不用下載檔案。<br>會搬：家代名冊（<b>保留原本的個人連結碼</b>，只是網址換成新網站）、班表、試菜紀錄與照片、菜單；議題轉到「💬 家代提問」（照片、圖說、時間軸、Q&A、重大事件、合併、家代提報都保留，之前搬過的會補齊）。重複按不會重複搬。</p>
 <label>舊試菜網的通關密語</label><input type="password" id="mg-key" autocomplete="off" placeholder="舊試菜網後台登入用的那組"><button id="mg-remote">一鍵搬過來</button>
 <details style="margin-top:10px"><summary class="mini" style="cursor:pointer">改用備份檔搬（舊試菜網後台「⬇️ 全部資料 JSON」下載的檔案）</summary><input type="file" id="mg-file" accept=".json,application/json"><button id="mg">用備份檔搬移</button></details><div id="mg-o"></div>`)
