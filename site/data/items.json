@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-20T16:30:57.318Z",
+ "updatedAt": "2026-12-20T16:32:25.145Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-20T16:30:49.394Z"
+   "at": "2026-12-20T16:32:18.151Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-20T16:30:50.137Z"
+   "at": "2026-12-20T16:32:18.719Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -22,14 +22,14 @@
   "board": {
    "name": "家長會布達",
    "state": "ok",
-   "count": 14,
-   "at": "2026-12-20T16:30:53.033Z"
+   "count": 15,
+   "at": "2026-12-20T16:32:21.172Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-20T16:30:53.034Z"
+   "at": "2026-12-20T16:32:21.173Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 394,
+   "count": 395,
    "note": ""
   },
   "issues": {
@@ -1432,7 +1432,13 @@
    "full": true,
    "url": "",
    "attachments": [],
-   "media": [],
+   "media": [
+    {
+     "id": "1v1acZwaSf6mjeous8nkYDwDGqBoJtiO-",
+     "type": "image",
+     "name": "IMG_3178.jpeg"
+    }
+   ],
    "links": [],
    "posted": "2026-12-04",
    "postedAt": "2026-12-04T00:52:00.000Z",
@@ -1442,6 +1448,39 @@
    "ai": {
     "summary": "感謝好鄰居熱情贊助，準備了 限量200份驚喜小福袋，楊基教育更加碼提供 10份驚喜大禮，讓大家一起開袋、抽好禮！",
     "category": "榮譽",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
+   "id": "board:261220235615230",
+   "source": "board",
+   "unit": "家長會",
+   "tag": "體表會應援甜湯第二天",
+   "title": "體表會應援甜湯第二天",
+   "text": "【體表會應援甜湯第二天】\n\n今天換仙草綜合圓登場啦！\n連續兩天的甜湯應援，滿滿都是家長們對孩子的疼愛與鼓勵\n\n謝謝老師及家長們的協助，讓孩子們補足能量，一起迎接星期六的體表會！\n\n東門孩子們，加油！",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [
+    {
+     "id": "1g9FFtXNCFlVNsQ40_iEpGuK-H8u3z_uZ",
+     "type": "image",
+     "name": "IMG_3177.jpeg"
+    }
+   ],
+   "links": [],
+   "posted": "2026-12-03",
+   "postedAt": "2026-12-03T06:52:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "連續兩天的甜湯應援，滿滿都是家長們對孩子的疼愛與鼓勵 謝謝老師及家長們的協助，讓孩子們補足能量，一起迎接星期六的體表會！",
+    "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
