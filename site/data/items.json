@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-20T16:46:28.006Z",
+ "updatedAt": "2026-12-20T16:48:21.530Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-20T16:46:19.045Z"
+   "at": "2026-12-20T16:48:10.808Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-20T16:46:19.764Z"
+   "at": "2026-12-20T16:48:11.277Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 18,
-   "at": "2026-12-20T16:46:22.255Z"
+   "at": "2026-12-20T16:48:13.383Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-20T16:46:22.255Z"
+   "at": "2026-12-20T16:48:13.384Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,7 +41,7 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 12 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
@@ -1643,6 +1643,7 @@
    "unit": "家長會・家長會計畫",
    "title": "115學年度十月~十一月計畫",
    "text": "115學年度十月～十一月會務與活動分享",
+   "full": false,
    "url": "https://uschoolnet.ai/pa/3?tab=posts",
    "attachments": [],
    "images": [
@@ -1670,6 +1671,7 @@
    "unit": "家長會・捐款芳名錄",
    "title": "114-2 家長會捐款芳名錄",
    "text": "愛心捐款芳名錄 \n 114-2學年度捐款 (自2026/1/1至2026/5/5止)",
+   "full": true,
    "url": "https://uschoolnet.ai/pa/3?tab=posts",
    "attachments": [],
    "images": [
