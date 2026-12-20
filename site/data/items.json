@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-20T16:32:25.145Z",
+ "updatedAt": "2026-12-20T16:35:36.497Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-20T16:32:18.151Z"
+   "at": "2026-12-20T16:35:29.361Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-20T16:32:18.719Z"
+   "at": "2026-12-20T16:35:30.084Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -22,14 +22,14 @@
   "board": {
    "name": "家長會布達",
    "state": "ok",
-   "count": 15,
-   "at": "2026-12-20T16:32:21.172Z"
+   "count": 17,
+   "at": "2026-12-20T16:35:32.698Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-20T16:32:21.173Z"
+   "at": "2026-12-20T16:35:32.698Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 395,
+   "count": 397,
    "note": ""
   },
   "issues": {
@@ -1489,6 +1489,39 @@
    }
   },
   {
+   "id": "board:261220235615250",
+   "source": "board",
+   "unit": "家長會",
+   "tag": "體表會應援甜湯第一天",
+   "title": "體表會應援甜湯第一天",
+   "text": "【體表會應援甜湯第一天】\n\n今天的珍珠撞奶登場囉！\n一碗暖暖的甜湯，為孩子們補充能量，也為即將到來的體表會加油打氣！\n\n謝謝老師及家長們的協助，讓孩子們在忙碌的練習之餘，多了一份幸福\n\n明天的仙草綜合圓，繼續為大家應援！",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [
+    {
+     "id": "1BNY6qjl9xNDN5ZxPLozF2rxoUrTuOdJW",
+     "type": "image",
+     "name": "IMG_3176.jpeg"
+    }
+   ],
+   "links": [],
+   "posted": "2026-12-02",
+   "postedAt": "2026-12-02T05:56:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "一碗暖暖的甜湯，為孩子們補充能量，也為即將到來的體表會加油打氣！",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
    "id": "board:261220235615267",
    "source": "board",
    "unit": "家長會",
@@ -1532,6 +1565,41 @@
     "audience": "parent",
     "grades": [],
     "deadline": "2026-12-05",
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
+   "id": "board:261220235615407",
+   "source": "board",
+   "unit": "家長會",
+   "tag": "",
+   "title": "感謝家長們對於募款活動的支持，我們預計於本週四至各班發下11/22（ㄧ）之前收到…",
+   "text": "感謝家長們對於募款活動的支持，我們預計於本週四至各班發下11/22（ㄧ）之前收到的募款金額禮品🎁\n由於紀念襪尚在廠商打樣階段，因此禮品除了紀念襪會後補之外，其餘禮品會隨著捐款收據先行發下喔！！\n\n募款互動網站🔗\n東門國小迎向 130 週年！家長會募款已達 92.5 萬（目標 180 萬），完成了 4 項校園支持項目。再 7.5 萬 就跑完第 5 棒，12/5 體表會前，一起接力到終點！https://dongmen130.pages.dev/",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [
+    {
+     "id": "1_asoWOk-T8c1n4b4G6USp7Uy5FvByxH0",
+     "type": "image",
+     "name": "IMG_3179.jpeg"
+    }
+   ],
+   "links": [
+    "https://dongmen130.pages.dev/"
+   ],
+   "posted": "2026-11-24",
+   "postedAt": "2026-11-24T04:45:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "由於紀念襪尚在廠商打樣階段，因此禮品除了紀念襪會後補之外，其餘禮品會隨著捐款收據先行發下喔！",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
     "urgent": false,
     "by": "board"
    }
