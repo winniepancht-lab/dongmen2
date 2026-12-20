@@ -220,12 +220,20 @@
     b.onclick = () => openViewer(m, title);
     return b;
   }
+  // 家長會網站文章裡的圖片（放在家長會網站上，點了開原圖）
+  const webImgs = (it) => (it.images || []).filter((u) => /^https:\/\//.test(u));
+  function webImg(u) {
+    const a = link(u, 'media image', null); const img = el('img'); img.loading = 'lazy'; img.alt = ''; img.src = u;
+    img.onerror = () => { img.remove(); a.classList.add('noimg'); a.append(el('span', 'file-label', '看圖片')); };
+    a.append(img); a.setAttribute('aria-label', '看大圖'); return a;
+  }
   function mediaStrip(it) {
-    const ms = (it.media || []).filter((m) => okId(m.id) && m.type !== 'file');
-    if (!ms.length) return null;
+    const ms = (it.media || []).filter((m) => okId(m.id) && m.type !== 'file'), ws = webImgs(it);
+    if (!ms.length && !ws.length) return null;
     const box = el('div', 'media-strip');
     ms.slice(0, 3).forEach((m) => { const e = mediaEl(m, 400, it.title); if (e) box.append(e); });
-    if (ms.length > 3) box.lastChild.append(el('span', 'more-n', '+' + (ms.length - 3)));
+    ws.slice(0, Math.max(0, 3 - box.childNodes.length)).forEach((u) => box.append(webImg(u)));
+    const n = ms.length + ws.length; if (n > 3 && box.lastChild) box.lastChild.append(el('span', 'more-n', '+' + (n - 3)));
     return box;
   }
   function fileRow(it) {
@@ -240,7 +248,8 @@
     d.append(el('summary', '', '看完整內容'));
     const t = el('div', 'full-text'); t.append(linkify(it.text || '')); d.append(t);
     const ms = (it.media || []).filter((m) => okId(m.id) && m.type !== 'file');
-    if (ms.length) { const g = el('div', 'media-grid'); ms.forEach((m) => { const e = mediaEl(m, 800, it.title); if (e) g.append(e); }); d.append(g); }
+    const ws = webImgs(it);
+    if (ms.length || ws.length) { const g = el('div', 'media-grid'); ms.forEach((m) => { const e = mediaEl(m, 800, it.title); if (e) g.append(e); }); ws.forEach((u) => g.append(webImg(u))); d.append(g); }
     return d;
   }
   function actions(it, big) {

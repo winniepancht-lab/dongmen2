@@ -46,3 +46,13 @@ test('CSV 解析（含逗號與換行）', () => {
   const rows = parseCsv('標題,摘要\n"a,b","第一行\n第二行"\n');
   assert.deepEqual(rows, [['標題', '摘要'], ['a,b', '第一行\n第二行']]);
 });
+
+test('家長會網站：文章圖片與網址', async () => {
+  const { config } = await import('../scripts/config.js');
+  const posts = [{ id: 99, title: '範例文章', content: '<p>短</p><img src="https://example.org/a.jpg"><img src="https://example.org/b.jpg">', postedAt: '2026-12-01T00:00:00Z' }];
+  let [it] = pa(posts, '2026-12-02');
+  assert.deepEqual(it.images, ['https://example.org/a.jpg', 'https://example.org/b.jpg']);
+  assert.equal(it.url, config.pa.postUrl ? config.pa.postUrl.replace('{id}', 99) : config.pa.pageUrl);
+  const keep = config.pa.postUrl; config.pa.postUrl = 'https://example.org/posts/{id}';
+  [it] = pa(posts, '2026-12-02'); assert.equal(it.url, 'https://example.org/posts/99'); config.pa.postUrl = keep;
+});

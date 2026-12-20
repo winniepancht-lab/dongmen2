@@ -12,6 +12,7 @@ export const config = {
   pa: {
     api: 'https://uschoolnet.ai/api/parent-associations/3/posts',
     pageUrl: 'https://uschoolnet.ai/pa/3?tab=posts',
+    postUrl: '',   // 單篇文章網址格式，例如 'https://uschoolnet.ai/pa/3/posts/{id}'（確認後再填）
     maxAgeDays: 120,
   },
   // 家長會 FB 粉專（Graph API，需要粉專權杖）

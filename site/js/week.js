@@ -11,7 +11,7 @@ const { $, E, md, wd } = H;
   const D = days.filter(x => H.monday(x.d) == k);
   const photos = D.flatMap(x => x.ph), kw = H.kw(D);
   document.title = `${md(k)}–${md(end)} 營養午餐週報・東門國小家長會`;
-  $("nav").innerHTML = `<a href="?w=${H.addDays(k, -7)}">‹ 上一週</a><a href="?w=${H.monday(last)}">本週／最新</a><a href="?w=${H.addDays(k, 7)}">下一週 ›</a><button onclick="print()">🖨️ 列印／存成 PDF</button>`;
+  $("nav").innerHTML = `<a href="?w=${H.addDays(k, -7)}">‹ 上一週</a><a href="?w=${H.monday(last)}">本週／最新</a><a href="?w=${H.addDays(k, 7)}">下一週 ›</a><button onclick="DM.printPage()">🖨️ 列印／存成 PDF</button>`;
   let h = `<h1>📄 營養午餐週報 <small>${md(k)}（一）– ${md(end)}（五）</small></h1><p class="mu">東門國小家長會・由家長代表每天試菜記錄，本頁依試算表資料自動產生。</p>`;
   if (!D.length) { $("rep").innerHTML = h + `<div class="empty">🌱 這一週還沒有紀錄</div>`; return; }
   h += `<div class="st"><div><b>${D.length}/5</b>試菜天數</div><div><b>${D.reduce((a, x) => a + x.reps.length, 0)}</b>✏️ 代表回報</div><div><b>${photos.length}</b>📷 照片</div></div>`;

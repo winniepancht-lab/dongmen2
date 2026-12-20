@@ -15,9 +15,11 @@ export function normalize(posts, today = taipeiDate()) {
         unit: '家長會' + (p.category ? '・' + p.category.replace(/\s+/g, '') : ''),
         title: (p.title || '').trim(),
         text: htmlToText(p.content).slice(0, 3000),
-        url: p.websiteLink || c.pageUrl,
+        full: htmlToText(p.content).replace(/\s/g, '').length >= 30,
+        // 每篇文章自己的網址：家長會網站沒有提供，知道格式後填在 config.pa.postUrl（{id} 會換成文章編號）
+        url: p.websiteLink || (c.postUrl ? c.postUrl.replace('{id}', p.id) : c.pageUrl),
         attachments: [],
-        images: imgs.slice(0, 2),
+        images: imgs.filter((u) => /^https:\/\//.test(u)).slice(0, 8),
         posted: taipeiDate(new Date(at)),
         postedAt: new Date(at).toISOString(),
         expires: p.visibleUntil ? taipeiDate(new Date(p.visibleUntil)) : null,

@@ -15,7 +15,7 @@
     const answered = L.filter((x) => !fresh.includes(x) && x.replies.some((r) => inW(r.at)));
     const open = L.filter((x) => x.status === '追蹤中' && !fresh.includes(x) && day(x.created || x.date) <= end);
     document.title = `${md(k)}–${md(end)} 家代提問週報・東門資訊站`;
-    $('nav').innerHTML = `<a href="?w=${H.addDays(k, -7)}">‹ 上一週</a><a href="?w=${H.monday(today)}">本週</a><a href="?w=${H.addDays(k, 7)}">下一週 ›</a><button onclick="print()">🖨️ 列印／存成 PDF</button>`;
+    $('nav').innerHTML = `<a href="?w=${H.addDays(k, -7)}">‹ 上一週</a><a href="?w=${H.monday(today)}">本週</a><a href="?w=${H.addDays(k, 7)}">下一週 ›</a><button onclick="DM.printPage()">🖨️ 列印／存成 PDF</button>`;
     const byCat = (list) => cats.concat(['其他']).filter((c, i, a) => a.indexOf(c) === i).map((c) => [c, list.filter((x) => (x.main || '其他') === c)]).filter(([, l]) => l.length);
     const last = (x) => x.replies[x.replies.length - 1];
     const card = (x, showNew) => { const r = last(x), rs = showNew ? x.replies.filter((y) => inW(y.at)).slice(-1)[0] || r : r;

@@ -259,5 +259,19 @@
   // 範圍：家長會（布達、家長會網站、粉專）或學校官網
   const scopeOf = (it) => (it.source === 'school' ? 'school' : 'pa');
 
-  window.DM = { okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, loadSite, renderLinks, renderNav, renderFooter, chrome, homeUrl, live, liveJson, openViewer, linkify };
+  // 列印：主畫面 App（iPhone「加入主畫面」）、LINE／FB 內建瀏覽器不支援列印，改提示用瀏覽器開啟
+  function printPage() {
+    const ua = navigator.userAgent, inApp = /\bLine\/|FBAN|FBAV|Instagram/i.test(ua), stand = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (!inApp && !stand && typeof window.print === 'function') { try { window.print(); return; } catch (e) { /* 改用下面的提示 */ } }
+    let d = document.getElementById('printHelp');
+    if (!d) { d = document.createElement('dialog'); d.id = 'printHelp'; d.className = 'print-help'; document.body.append(d); }
+    const url = location.href.replace(/[?&]openExternalBrowser=1/, '');
+    const ext = /\bLine\//i.test(ua) ? url + (url.includes('?') ? '&' : '?') + 'openExternalBrowser=1' : url;
+    d.innerHTML = `<h3>🖨️ 這裡沒辦法直接列印</h3><p>${inApp ? 'LINE／Facebook 裡開的網頁不支援列印。' : '從主畫面打開的東門資訊站不支援列印。'}請用 Safari 或 Chrome 打開這一頁，再按「列印／存成 PDF」。<br><small>iPhone 也可以在 Safari 按「分享」→「列印」，用兩指放大預覽圖就能存成 PDF。</small></p>
+<p class="ph-btns"><a class="ph-go" href="${ext}" target="_blank" rel="noopener">用瀏覽器開啟</a><button type="button" class="ph-copy">複製網址</button><button type="button" class="ph-close">關閉</button></p>`;
+    d.querySelector('.ph-close').onclick = () => d.close();
+    d.querySelector('.ph-copy').onclick = (e) => { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { e.target.textContent = '✅ 已複製'; }, () => prompt('請複製這個網址', url)); };
+    d.showModal ? d.showModal() : d.setAttribute('open', '');
+  }
+  window.DM = { printPage, okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, loadSite, renderLinks, renderNav, renderFooter, chrome, homeUrl, live, liveJson, openViewer, linkify };
 })();
