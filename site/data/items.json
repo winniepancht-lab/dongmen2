@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-21T03:04:30.284Z",
+ "updatedAt": "2026-12-21T04:04:33.627Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-21T03:04:21.356Z"
+   "at": "2026-12-21T04:04:25.450Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-21T03:04:21.805Z"
+   "at": "2026-12-21T04:04:26.225Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 18,
-   "at": "2026-12-21T03:04:24.968Z"
+   "at": "2026-12-21T04:04:29.302Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-21T03:04:24.968Z"
+   "at": "2026-12-21T04:04:29.303Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 402,
+   "count": 405,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,97 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b289da7e4d7a82314caa743",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "東吳大學舉辦2027年寒假兒童營隊",
+   "text": "一、本次共計招生三個研習營：匹克球 ( 上午班 ) 、 AI 星際開拓者麥塊 AIGC+ 麥塊 NASA 太空探索營 ( 全天班 ) 、 Roblox 賽車宇宙開發營 ( 下午班 ) 。 \n 二、研習營於 2027 年 1 月 9 日前報名享優惠價，額滿即止。課程網址 https://www.ext.scu.edu.tw/courses3.php?cid=57c0010f-dcef-11e8-8f6e-000c29ad6982#search",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b289da7e4d7a82314caa743?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "東吳大學2027兒童營隊.jpg",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797823910554W8YM9oSn.jpg"
+    }
+   ],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T03:31:00.000Z",
+   "expires": "2027-01-20",
+   "pinned": false,
+   "full": true,
+   "fp": "1swa8hz",
+   "ai": {
+    "summary": "本次共計招生三個研習營：匹克球 ( 上午班 ) 、 AI 星際開拓者麥塊 AIGC+ 麥塊 NA…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [],
+    "deadline": "2027-01-09",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b289d37c67d392836ebe386",
+   "source": "school",
+   "unit": "人事室",
+   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第2次招考公告",
+   "text": "甄選教師類別及名額： \n 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 \n 2.五年級體育科代理教師 ：正取1名、備取2名（聘期：自116年2月1日起至116年7月31日止）。 \n 報名日期： 115 年12月23日（星期三）上午 9 時至 11 時 \n 報名地點：本校人事室 ( 臺北市中正區仁愛路一段 2-4 號 ) \n 應徵資格條件及甄試日期、榜示等相關訊息詳如附件簡章。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b289d37c67d392836ebe386?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115-2代理教師甄選簡章1216.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797823792565qXduyL2r.pdf"
+    }
+   ],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T03:28:00.000Z",
+   "expires": "2027-01-20",
+   "pinned": true,
+   "full": true,
+   "fp": "zxyixz",
+   "ai": {
+    "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [
+     3,
+     5
+    ],
+    "deadline": "2027-07-31",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b289c24c14604279a138497",
+   "source": "school",
+   "unit": "人事室",
+   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第1次招考結果",
+   "text": "1. 三年級級任代理教師 ：無人報名。 \n 2. 五年級體育科代理教師 ：無人報名。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b289c24c14604279a138497?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T03:24:00.000Z",
+   "expires": "2027-01-20",
+   "pinned": true,
+   "full": true,
+   "fp": "526p7l",
+   "ai": {
+    "summary": "1. 三年級級任代理教師 ：無人報名。",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [
+     3,
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2889a38c307d2109cf6d10",
    "source": "school",
@@ -745,7 +836,7 @@
    "posted": "2026-12-16",
    "postedAt": "2026-12-16T06:03:00.000Z",
    "expires": "2027-01-15",
-   "pinned": true,
+   "pinned": false,
    "full": true,
    "fp": "8lvpqy",
    "ai": {
@@ -1269,97 +1360,6 @@
     "category": "報名",
     "audience": "external",
     "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b1fbb2a780371dfb09f3110",
-   "source": "school",
-   "unit": "教務處",
-   "title": "賀!本校參加115年全國語文競賽成績優異~~ 601林于歆榮獲臺灣客語朗讀國小組特優!!609鄭至詠榮獲臺灣台語朗讀國小組優等!!",
-   "text": "601 林于歆榮獲臺灣客語朗讀國小組特優 !! \n 609 鄭至詠榮獲臺灣台語朗讀國小組優等 !! \n 兩位同學能夠取得臺北市的代表權進入全國賽已經很不容易，在全國賽中拿到佳績，更是莫大的榮耀，東門以你們為榮 !! \n 也感謝辛勞的指導老師:温含笑老師、余晉旼老師。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1fbb2a780371dfb09f3110?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-14",
-   "postedAt": "2026-12-14T09:46:00.000Z",
-   "expires": "2027-01-13",
-   "pinned": true,
-   "full": true,
-   "fp": "efuqe6",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b1fb0f219c645dd0f854a51",
-   "source": "school",
-   "unit": "學務處",
-   "title": "轉知 荒野保護協會 – 校園兒童環境教育課程",
-   "text": "一、因應環境污染問題、生物多樣性消失乃至氣候變遷衝擊，期引導孩子更了解永續議題的重要性，進而關懷環境，因此本會策劃環境教育體驗課程，並於今年升級內容。\n 二、本課程對象為雙北地區國小兒童，入班推廣課程部分共十一套單元課程（每單元80分鐘，詳課程簡章)。以貼近生活的主題與實際操作方式，引導孩子觀察、體驗、反思與實踐，從日常生活中培養守護環境行動力，歡迎各校踴躍申請。\n 三、隨文檢附荒野兒童環境教育課程簡章乙式，線上申請網址： https://pse.is/8kbstu",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1fb0f219c645dd0f854a51?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "校園兒童環境教育課程.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797239019143NBsR7Zm9.pdf"
-    }
-   ],
-   "posted": "2026-12-14",
-   "postedAt": "2026-12-14T09:03:00.000Z",
-   "expires": "2027-01-13",
-   "pinned": false,
-   "full": true,
-   "fp": "v0tie7",
-   "ai": {
-    "summary": "因應環境污染問題、生物多樣性消失乃至氣候變遷衝擊，期引導孩子更了解永續議題的重要性，進而關懷環境…",
-    "category": "報名",
-    "audience": "external",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b1fa7f5c1c4c5d74bdaf025",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告-- 四五年級國語字音字形比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1fa7f5c1c4c5d74bdaf025?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "四年級字音字形成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797236718972dMrIQ5As.pdf"
-    },
-    {
-     "name": "五年級字音字形成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797325474098zzVza8pQ.pdf"
-    }
-   ],
-   "posted": "2026-12-14",
-   "postedAt": "2026-12-14T08:19:00.000Z",
-   "expires": "2027-01-13",
-   "pinned": false,
-   "full": false,
-   "fp": "12vhwpq",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5
-    ],
     "deadline": null,
     "urgent": false,
     "by": "rule",
