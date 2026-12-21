@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-20T22:16:26.629Z",
+ "updatedAt": "2026-12-21T01:29:33.817Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-20T22:16:17.881Z"
+   "at": "2026-12-21T01:29:26.325Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-20T22:16:18.762Z"
+   "at": "2026-12-21T01:29:26.848Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 18,
-   "at": "2026-12-20T22:16:21.587Z"
+   "at": "2026-12-21T01:29:28.580Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-20T22:16:21.588Z"
+   "at": "2026-12-21T01:29:28.580Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 3 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 398,
+   "count": 401,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,95 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2877e0b8d35f1d9215eac1",
+   "source": "school",
+   "unit": "總務處",
+   "title": "本校115學年度第2學期校務會議將於116年1月21日（四）11:00召開，委員名單如附件。",
+   "text": "",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2877e0b8d35f1d9215eac1?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "附件1：115-2臺北市中正區東門國民小學校務會議委員名單(1150801-1160731).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797814237942Tmde58mu.pdf"
+    }
+   ],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T00:49:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "full": false,
+   "fp": "c2t9xz",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "會議",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b2875fe6e15381d3be7fe8b",
+   "source": "school",
+   "unit": "學務處",
+   "title": "轉知 臺北市教育局午餐食品安全及後續供餐廠商履約疑義",
+   "text": "一、依據臺北市議會115年12月14日議秘服字第11519272730號書函辦理。\n 二、旨案現業經本局督導「新北食品股份有限公司（下簡稱該公司）」應針對兩校午餐食安及供餐廠房環境衛生等疑慮，研擬改善方案及配套措施，並赴兩校說明改善作為；查該公司現已分別於115年12月14日及15日赴兩校並就供餐廠房環境衛生等精進作為妥適說明。\n 三、另本局近期亦規劃增加對該公司突擊查核頻率，並同步移請新北市政府衛生局辦理跨縣市聯合稽查，強化跨縣市食安保障機制，並由該公司之供餐學校共同加強供餐履約及訪廠稽查措施；若該公司有違失情形，供餐學校即依約續處，共同保障學童用餐權益。\n 四、另本局後續將配合學年度採購契約及記點裁罰範本修訂期程，審慎研議增訂相關條款，精進各校午餐安全管理效能機制。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2875fe6e15381d3be7fe8b?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T00:39:00.000Z",
+   "expires": "2027-01-20",
+   "pinned": false,
+   "full": true,
+   "fp": "b0btc",
+   "ai": {
+    "summary": "依據臺北市議會115年12月14日議秘服字第11519272730號書函辦理。",
+    "category": "資訊",
+    "audience": "external",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b28737ebe92771bd8bfa4f0",
+   "source": "school",
+   "unit": "總務處",
+   "title": "本校116年01~03月活動中心羽球場開放租借登記公告",
+   "text": "一、登記時間及方式： 115 年 12 月 21 日至 115 年 12 月 25 日，請至以下連結填寫資料 \n https://forms.gle/T5g9dZ8paXjbnSqT9 \n 二、登記借用人必須依民法之規定具備完全行為能力之人（年滿 20 歲，或未滿 20 歲但已結婚者）。登記以借用人為單位，每一借用人最多登記 1 時段為限。 \n 三、借用期間： 116 年 01 月 04 日至 116 年 03 月 31 日，每週一至週五晚上 19 ： 00~21 ： 00 ，共計 5 個時段。 \n 四、抽籤時間及地點：同一時段若登記者超過一人以上，於 115 年 12 月 29 日 ( 星期二 ) ， 09 時 00 分，於本校會議室 ( 一 ) 採現場抽籤，登記人 ( 或委託人 ) 請攜帶身分證明文件於當日 08:30~09:00 至本校會議室 ( 一 ) 完成報到手續，如需委託他人代為報到，請出示委託人證件影本及受託人證件正本並填寫委託書。 ( 登記人不得為他人之受託人，登記人或受託人僅得參加 1 時段抽籤 ) 。 \n 五、當日抽籤全程錄影，登記人 ( 或委託人 ) 於報到後可先行離開，抽籤結果會公布於學校網站上。 \n 六、其他事項請參考臺北市東門國民小學活動中心羽球場開放使用登記要點，若有相關問題請於 09:00-12:00,13:30 至 16:00 ，以電話聯繫總務處承辦人鄒先生登記，登記電話： 02-23412822 轉 27 。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b28737ebe92771bd8bfa4f0?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "臺北市東門國民小學 116年01月116年03月活動中心羽球場開放使用登記要點.odt",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797813106437PAAvIyBA.odt"
+    },
+    {
+     "name": "臺北市東門國民小學活動中心羽球場借用抽籤委託書.odt",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797813106618kn1RY3cw.odt"
+    }
+   ],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T00:17:00.000Z",
+   "expires": "2026-12-26",
+   "pinned": false,
+   "full": true,
+   "fp": "1s8foq2",
+   "ai": {
+    "summary": "登記時間及方式： 115 年 12 月 21 日至 115 年 12 月 25 日，請至以下連結…",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-25",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "board:261220015305009",
    "source": "board",
@@ -1276,65 +1365,6 @@
    }
   },
   {
-   "id": "school:6b1f77d3294430cc642c19c8",
-   "source": "school",
-   "unit": "教務處",
-   "title": "賀!!本校珍愛演戲劇社參加115學年度學生創意戲劇比賽成績優異!!",
-   "text": "賀！東門國小珍愛演戲劇社參加115學年度學生創意戲劇比賽 舞台劇類國小組西區優等第一名 ，取得全國決賽資格！ \n 這是對大家的熱情與創意最佳肯定。 \n 感謝瑪莉老師、蠻頭老師及大樹老師指導、家長全力支援、師長們的鼓勵及團員們的努力！ \n 我們未來將繼續在舞台上閃耀，創造更多精彩的演出 ！ \n 也歡迎有興趣的同學快來加入劇團的行列喔！ \n 聯絡人：設備組長分機15",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1f77d3294430cc642c19c8?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-14",
-   "postedAt": "2026-12-14T04:58:00.000Z",
-   "expires": "2027-01-13",
-   "pinned": true,
-   "full": true,
-   "fp": "1xvgehu",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b1f73a9e115d2c945e7e584",
-   "source": "school",
-   "unit": "學務處",
-   "title": "「臺北市校園疑似食品中毒事件緊急應變及處理標準作業流程」及「臺北市各級學校疑似食品中毒事件處理流程」",
-   "text": "為精進臺北市校園食安事件通報認定機制、明確分級停餐範圍及跨校聯防分工，特修訂「臺北市校園疑似食品中毒事件緊急應變及處理標準作業流程標準作業流程」及「臺北市各級學校疑似食品中毒事件處理流程」。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1f73a9e115d2c945e7e584?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "臺北市各級學校疑似食品中毒事件處理流程.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797223302005fOTo6au9.pdf"
-    },
-    {
-     "name": "臺北市校園疑似食品中毒事件緊急應變及處理標準作業流程.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797223302036yPSDHWza.pdf"
-    }
-   ],
-   "posted": "2026-12-14",
-   "postedAt": "2026-12-14T04:37:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "full": true,
-   "fp": "j74x9a",
-   "ai": {
-    "summary": "為精進臺北市校園食安事件通報認定機制、明確分級停餐範圍及跨校聯防分工，特修訂「臺北市校園疑似食品…",
-    "category": "異動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
    "id": "board:261220235615034",
    "source": "board",
    "unit": "家長會",
@@ -1359,40 +1389,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b1c07bff67b650a7a50bb27",
-   "source": "school",
-   "unit": "學務處",
-   "title": "營養午餐事件說明1151211",
-   "text": "敬愛的家長，您好：\n 本校向來高度重視學生的食品安全與飲食健康，針對十一月份新北食品發生的環境衛生事件，本校秉持嚴格把關的原則，已要求廠商全面檢討並提升衛生標準；校方亦將加強稽核，全力守護學童的飲食安全。\n 附上新北食品提供之相關檢驗資料，敬請參閱。\n 讓我們一起守護孩子的健康與安全，感謝您的支持與配合！\n 臺北市東門國小 謹啟 115.12.11",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b1c07bff67b650a7a50bb27?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "新北食品廠區環境衛生事件說明暨改善聲明書1151211.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1796999062921Gisw2UXY.pdf"
-    },
-    {
-     "name": "新北食品_廠區衛生事件說明 pdf.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17969990624819xTLNpCu.pdf"
-    }
-   ],
-   "posted": "2026-12-11",
-   "postedAt": "2026-12-11T14:18:00.000Z",
-   "expires": "2027-01-10",
-   "pinned": false,
-   "full": true,
-   "fp": "1knbxqz",
-   "ai": {
-    "summary": "敬愛的家長，您好： 本校向來高度重視學生的食品安全與飲食健康，針對十一月份新北食品發生的環境衛生…",
-    "category": "異動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": true,
-    "by": "rule",
-    "rv": 5
    }
   },
   {
