@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-21T06:04:33.158Z",
+ "updatedAt": "2026-12-21T07:04:47.789Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-21T06:04:26.014Z"
+   "at": "2026-12-21T07:04:38.439Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-21T06:04:26.548Z"
+   "at": "2026-12-21T07:04:39.194Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 18,
-   "at": "2026-12-21T06:04:29.556Z"
+   "at": "2026-12-21T07:04:43.039Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-21T06:04:29.556Z"
+   "at": "2026-12-21T07:04:43.039Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 405,
+   "count": 407,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,64 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b28cb8233538e36f0fd7a3a",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度國民中小學本土語言（閩南語、客家語）教學支援工作人員認證計畫",
+   "text": "一、依據《國民中小學教學支援工作人員聘任辦法》及「臺北 市國民中等學校本土教育計畫推動工作小組計畫」辦理。 \n 二、旨揭計畫內容如下：\n (一)參加資格：年滿20歲以上，持有教育部臺灣閩南語語文 能力認證中高級（含）以上證書或國立成功大學台灣語 文測驗中心全民台語認證中高級（含）以上證書或行政 院客家委員會中高級（含）以上客家語能力認證證書 （已持有閩南語或客家語教學支援工作人員證書者，請 勿報名）。\n (二)認證辦法：認證工作分兩階段進行，兩階段均合格者， 由本局核發認證合格證書。 １、第一階段：報名資格審查。\n ２、第二階段：通過第一階段認證之人員，須參加本局安 排之36小時專業培訓課程（以語言別分為2組，共通之 教學專業能力課程合班進行課程，語言專業教學能力 課程為分組授課，如附件1），及試教成績平均達 80 分以上者，方為合格。\n (三)報名方式及資格審查時間:\n １、報名方式：請於115年1月8日（星期五）下午4點前， 至下列表單填寫報名資料：https://forms.gle /jfu4eB3ZQV1HygfDA \n ２、1月12日（星期二）公告審查通過名單，各語言別報名 人數上限30名，若報名人數不足3人，則該組取消開 課。\n (四)實施方式：本市立關渡國民中學（臺北市北投區知行路 212號）實體研習方式辦理。 (五)研習內容及課表如附件。\n 三、檢附臺北市115學年度國民中小學本土語文（閩南語、客家 語）教學支援工作人員認證計畫1份。 \n 四、如有相關疑問，請洽關渡國中教務處陳主任、李組長，聯 絡電話：02-28581770分機200、210。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b28cb8233538e36f0fd7a3a?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115本土語言教學支援工作人員認證計畫.odt",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797835571228gbVPA5CM.odt"
+    }
+   ],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T06:40:00.000Z",
+   "expires": "2027-01-20",
+   "pinned": false,
+   "full": true,
+   "fp": "m9i6pi",
+   "ai": {
+    "summary": "依據《國民中小學教學支援工作人員聘任辦法》及「臺北 市國民中等學校本土教育計畫推動工作小組計畫」…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b28c8c9e8685d330dcc7f37",
+   "source": "school",
+   "unit": "教務處",
+   "title": "轉知臺北市立大學博愛校區辦理115學年第2學期「言心翎兒童線上寫作班」線上課程",
+   "text": "一、旨揭活動業公告於本校博愛校區進修推廣處網站 （https://cee.utaipei.edu.tw/），課程詳細資訊請至網 站查詢。 \n 二、課程時間：116年2月17日至116年6月24日，每週三A班及週 四B班。 \n 三、招生對象：國小四年級至六年級學生。 \n 四、報名日期：即日起至116年2月12日止。 \n 五、如有課程相關疑問，請逕洽本案承 辦人翁小姐（02-23113040轉分機1523）。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b28c8c9e8685d330dcc7f37?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T06:35:00.000Z",
+   "expires": "2027-01-20",
+   "pinned": false,
+   "full": true,
+   "fp": "1rqcgz",
+   "ai": {
+    "summary": "活動業公告於本校博愛校區進修推廣處網站 （ 站查詢。",
+    "category": "報名",
+    "audience": "external",
+    "grades": [
+     4,
+     6
+    ],
+    "deadline": "2027-02-12",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b289da7e4d7a82314caa743",
    "source": "school",
@@ -1253,52 +1311,6 @@
    }
   },
   {
-   "id": "school:6b20a3fbad55d0152592a1f2",
-   "source": "school",
-   "unit": "學務處",
-   "title": "臺北市東門國小115學年度第1學期午餐臨時供應委員會會議紀錄",
-   "text": "臺北市東門國小115學年度第1學期午餐臨時供應委員會會議紀錄，如附件。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b20a3fbad55d0152592a1f2?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115-1午餐臨時供應委員會會議紀錄 -核章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153522lRxLDf5r.pdf"
-    },
-    {
-     "name": "附件1.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153518IXm9T8JR.pdf"
-    },
-    {
-     "name": "附件2.1.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153630rDd9w3i3.pdf"
-    },
-    {
-     "name": "附件2.2.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153538BXDDXBCH.pdf"
-    },
-    {
-     "name": "附件3.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797301153606gyBeD7LK.pdf"
-    }
-   ],
-   "posted": "2026-12-15",
-   "postedAt": "2026-12-15T02:17:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "full": false,
-   "fp": "17g9pum",
-   "ai": {
-    "summary": "詳見原文附件。",
-    "category": "會議",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
    "id": "board:261220015305134",
    "source": "board",
    "unit": "家長會・轉知總務處",
@@ -1339,31 +1351,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b208b95db79f30ea035faf4",
-   "source": "school",
-   "unit": "教務處",
-   "title": "轉知臺北醫學大學進修推廣處116年「兒童課後照顧服務人員職前 180小時訓練第21期」招生",
-   "text": "一、依據臺北市政府教育局115年11月18日北市教終字第 1153020211號函核准辦理。 二、旨揭課程由臺北市政府教育局主辦，本校進修推廣處承 辦。參訓學員全程參與課程並經測驗及格者，將由臺北市 政府核發「課後照顧服務人員合格證書」乙紙，符合「兒 童課後照顧服務班與中心設立及管理辦法」第二十三條第 五款所定之合格人員資格。 \n 三、兒童課後照顧服務人員職前180小時訓練課程第21期假日 班，課程期間116年2月20日至116年06月27日，每週六、日 上午9時至下午4時。 \n 四、可逕至本校進修推廣處 網站政府委訓（https://cee.tmu.edu.tw/）查詢與報名。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b208b95db79f30ea035faf4?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-15",
-   "postedAt": "2026-12-15T00:34:00.000Z",
-   "expires": "2027-01-14",
-   "pinned": false,
-   "full": true,
-   "fp": "ol6juv",
-   "ai": {
-    "summary": "依據臺北市政府教育局115年11月18日北市教終字第 1153020211號函核准辦理。",
-    "category": "報名",
-    "audience": "external",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
    }
   },
   {
