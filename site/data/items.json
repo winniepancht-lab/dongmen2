@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-21T09:04:40.474Z",
+ "updatedAt": "2026-12-21T10:04:52.816Z",
  "today": "2026-12-21",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-21T09:04:32.140Z"
+   "at": "2026-12-21T10:04:43.322Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-21T09:04:32.776Z"
+   "at": "2026-12-21T10:04:43.838Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 18,
-   "at": "2026-12-21T09:04:35.862Z"
+   "at": "2026-12-21T10:04:47.342Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-21T09:04:35.863Z"
+   "at": "2026-12-21T10:04:47.343Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 3 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 407,
+   "count": 408,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,50 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b28f1376cf87c4233453b5a",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告-- 四五年級臺灣台語情境式演說、朗讀比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b28f1376cf87c4233453b5a?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "五年級臺灣台語朗讀成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797845297807rIQH20D7.pdf"
+    },
+    {
+     "name": "四年級臺灣台語朗讀成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797845297799VE3Cmnxf.pdf"
+    },
+    {
+     "name": "五年級臺灣台語情境式演說成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797845297818BqGCFK4P.pdf"
+    },
+    {
+     "name": "四年級臺灣台語情境式演說.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797845297801s1AW34oT.pdf"
+    }
+   ],
+   "posted": "2026-12-21",
+   "postedAt": "2026-12-21T09:24:00.000Z",
+   "expires": "2027-01-20",
+   "pinned": false,
+   "full": false,
+   "fp": "1sry24e",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b28cb8233538e36f0fd7a3a",
    "source": "school",
@@ -1278,36 +1322,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b20a8644173c712c5cadd00",
-   "source": "school",
-   "unit": "學務處",
-   "title": "轉知 臺北市政府教育局115學年度世界海洋日國小海洋教育桌遊競賽「龍王爭奪戰」參賽說明會資訊",
-   "text": "一、研習對象係針對本市公私立國民小學、公立實驗小學、私立實驗教育機構教師，每校一人為限，辦理時間為115年12月24日(四)13:30-16:30，辦理地點為臺北市大安區銘傳國民小學。\n 三、敬請各校核予參與研習教師公假及課務派代。全程參與研習者核發3小時研習時數。\n 四、請欲報名教師於115年12月17日前至臺北市教師在職研習網報名。\n 五、本案聯繫人為泉源實小謝一韡組長，連絡電話：02-28951258分機123，電子信箱：simon@cyps.tp.edu.tw",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b20a8644173c712c5cadd00?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "「龍王爭奪戰」參賽說明會實施計畫.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797302369962Dkpy6mF7.pdf"
-    }
-   ],
-   "posted": "2026-12-15",
-   "postedAt": "2026-12-15T02:38:00.000Z",
-   "expires": "2027-01-14",
-   "pinned": false,
-   "full": true,
-   "fp": "4ay5sf",
-   "ai": {
-    "summary": "研習對象係針對本市公私立國民小學、公立實驗小學、私立實驗教育機構教師，每校一人為限，辦理時間為1…",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [],
-    "deadline": "2026-12-17",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
    }
   },
   {
