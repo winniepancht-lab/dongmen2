@@ -28,3 +28,9 @@ test('名冊：內文名字 > 顯示名稱 > 班級', () => {
   assert.equal(ctx.llWho_('12/1 小明試菜', 'Mia', ros).name, '王小明');
   assert.equal(ctx.llWho_('12/1 試菜', 'Mia', ros).name, '');
 });
+test('名冊：同班兩位家代時看當天輪值', () => {
+  const ros = [{ 姓名: '測試甲', 班級: '102' }, { 姓名: '測試丁', 班級: '102' }, { 姓名: '測試戊', 班級: '309/505' }];
+  assert.equal(ctx.llWho_('12/18 102家代試菜', 'Mia', ros, []).name, '');
+  assert.equal(ctx.llWho_('12/18 102家代試菜', 'Mia', ros, ['測試丁']).name, '測試丁');
+  assert.equal(ctx.llWho_('12/18 505家代試菜', 'Mia', ros, []).name, '測試戊');
+});

@@ -16,7 +16,7 @@
  */
 
 // 版本：網站與後端要一致，後台上方會檢查（改版時兩邊一起改：這裡、site/js/version.js）
-var APP_VERSION = '2.2.2';
+var APP_VERSION = '2.2.3';
 
 // ======================= 可調整的設定 =======================
 var CONFIG = {
@@ -1681,14 +1681,19 @@ function llDate_(t, evDay) {
   cand.forEach(function (c) { var g = Math.abs(new Date(c + 'T12:00:00Z') - new Date(evDay + 'T12:00:00Z')) / 864e5; if (g < gap) { gap = g; best = c; } });
   return gap <= 7 ? best : evDay;
 }
-// 對到名冊：內文寫了誰（全名或名字）> LINE 顯示名稱 > 內文的班級（該班只有一位家代時）
-function llWho_(t, disp, ros) {
+// 對到名冊：內文寫了誰（全名或名字）> LINE 顯示名稱 > 內文的班級（該班只有一位家代，或當天輪值的只有其中一位）
+function llWho_(t, disp, ros, duty) {
   var txt = String(t || '').split('\n').slice(0, 3).join(' ');
   var cls = (txt.match(/(?:^|[^\d])([1-6]0\d)(?!\d)/) || [])[1] || '';
   var hit = function (s) { return ros.filter(function (r) { var n = r['姓名']; return n && (s.indexOf(n) >= 0 || (n.length >= 3 && s.indexOf(n.slice(-2)) >= 0)); }); };
   var a = hit(txt); if (a.length === 1) return { name: a[0]['姓名'], cls: a[0]['班級'] };
   var b = hit(String(disp || '')); if (b.length === 1) return { name: b[0]['姓名'], cls: cls || b[0]['班級'] };
-  if (cls) { var c = ros.filter(function (r) { return String(r['班級']).split(/[\/、,]/).indexOf(cls) >= 0; }); if (c.length === 1) return { name: c[0]['姓名'], cls: cls }; }
+  if (cls) {
+    var c = ros.filter(function (r) { return String(r['班級']).split(/[\/、,，\s]+/).indexOf(cls) >= 0; });
+    if (c.length === 1) return { name: c[0]['姓名'], cls: cls };
+    var on = c.filter(function (r) { return (duty || []).indexOf(r['姓名']) >= 0; });
+    if (on.length === 1) return { name: on[0]['姓名'], cls: cls };
+  }
   return { name: '', cls: cls };
 }
 
@@ -1709,7 +1714,8 @@ function lineLunchEvent_(ev) {
   var disp = lineName_(ev.source.groupId, uid);
   lock_(function () {
     var ros = rows_(tbl_(S_ROS, ROS_COLS)).filter(function (r) { return r['啟用'] !== '否'; });
-    var who = llWho_(m.text, disp, ros), d = llDate_(m.text, day);
+    var d = llDate_(m.text, day), duty = rows_(tbl_(S_SCH, SCH_COLS)).filter(function (x) { return ds_(x['日期']) === d; }).map(function (x) { return x['姓名']; });
+    var who = llWho_(m.text, disp, ros, duty);
     var rt = tbl_(S_REC, REC_COLS), recs = rows_(rt), t = llTbl_(), rows = rows_(t);
     var note = 'LINE 小幫手（顯示名稱：' + String(disp || '未知').slice(0, 30) + '）';
     // 同一人同一天又貼一次（多半是修正）：以後面那則為準
@@ -1720,7 +1726,7 @@ function lineLunchEvent_(ev) {
     else {
       rid = id_();
       add_(rt, { 'ID': rid, '日期': d, '姓名': who.name, '班級': who.cls, '年級': gradeOf_(who.cls), '填報時間': now_(), '試菜內容': String(m.text).slice(0, 2000),
-        '照片連結': '', '狀態': '待審', '審核備註': note + (who.name ? '' : '：名冊對不到人，請補上姓名'), '來源': 'LINE小幫手' });
+        '照片連結': '', '狀態': '待審', '審核備註': note + (who.name ? '' : '：名冊對不到人，請在下面「家代」選是誰'), '來源': 'LINE小幫手' });
     }
     // 回報之前先傳的照片（同一人、30 分鐘內、還沒附到別筆）
     var pre = rows.filter(function (r) { return r['使用者'] === uid && r['類型'] === 'image' && !r['紀錄ID'] && Number(r['時間']) <= ts && ts - Number(r['時間']) <= LL_PRE; });

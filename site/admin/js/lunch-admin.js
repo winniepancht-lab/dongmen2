@@ -43,7 +43,7 @@ const photoWarn = []; let picBad = 0;
 const warnPics = () => { const m = [picBad ? H.badPics(picBad) : "", photoWarn.length ? "⚠️ 有照片沒有存進雲端硬碟：" + photoWarn.join("；") : ""].filter(Boolean).join("\n"); photoWarn.length = 0; picBad = 0; return m; };
 const run = async (fn, ok, btn) => { if (btn) btn.disabled = true; photoWarn.length = 0; try { const r = await fn(); const w = warnPics(); if (w) toast((ok && r ? (typeof ok == "function" ? ok(r) : ok) + "\n" : "") + w, 1); else if (ok) toast(typeof ok == "function" ? ok(r) : ok); return r === undefined ? true : r; }
   catch (e) { toast("⚠️ " + (e.message == "Failed to fetch" ? "連線失敗，請先確認是否已送出，避免重複" : e.message), 1); return null; } finally { if (btn) btn.disabled = false; } };
-const FRONT = (window.CONFIG || {}).VERSION || "2.2.2", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
+const FRONT = (window.CONFIG || {}).VERSION || "2.2.3", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
 const reload = async () => { S = await api("state"); if (!S.records) throw new Error("Apps Script 還不是 2.0 版：請貼上新的 Code.gs 並部署為「新版本」"); render(); };
 const gradeOf = c => (String(c || "").match(/[1-6]/) || [""])[0], GN = { 1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六" };
 const ck = c => { const m = String(c || "").split("/")[0].match(/(\d)(\d{2})([A-Za-z]?)/); return m ? [+m[1], +m[2], m[3]] : [9, 99, ""]; };
@@ -109,6 +109,13 @@ const go = t => { tab = t; try { localStorage.setItem(tabKey(), t); } catch (e) 
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (b) go(b.dataset.t); };
 
 // ---------- 紀錄卡 ----------
+// 是哪位家代、哪一天：LINE 小幫手對不到名冊時在這裡選（同班、當天輪值的排前面）
+const whoRow = r => {
+  const cls = String(r["班級"] || ""), duty = dutyNames(r["日期"]), inCls = x => cls && String(x["班級"]).split(/[\/、,，\s]+/).includes(cls);
+  const ros = [...S.roster].sort((a, b) => (inCls(b) - inCls(a)) || (duty.includes(b["姓名"]) - duty.includes(a["姓名"])) || String(a["班級"]).localeCompare(String(b["班級"])));
+  const opt = x => `<option value="${E(x["姓名"])}" data-c="${E(x["班級"])}" ${x["姓名"] == r["姓名"] ? "selected" : ""}>${E(x["班級"])} ${E(x["姓名"])}${duty.includes(x["姓名"]) ? "（當天輪值）" : ""}</option>`;
+  return `<div class="mini who${r["姓名"] ? "" : " need"}">${r["姓名"] ? "" : "⚠️ 還沒對到家代，請選是誰："}<label>家代 <select data-k="who" style="width:auto;display:inline-block"><option value="">（未指定）</option>${ros.map(opt).join("")}${r["姓名"] && !S.roster.some(x => x["姓名"] == r["姓名"]) ? `<option selected>${E(r["姓名"])}</option>` : ""}</select></label>
+<label>班級 <input data-k="cls" value="${E(cls)}" style="width:5.5em;display:inline-block"></label><label>日期 <input type="date" data-k="date" value="${E(r["日期"])}" style="width:auto;display:inline-block"></label></div>`; };
 const recCard = r => {
   const ph = H.urls(r["照片連結"]), s = r["狀態"];
   const acts = (s == "待審" ? `<button data-a="ok">✅ 核可上線</button><button class="g" data-a="no">↩ 退回</button>` : s == "已發布" ? `<button class="g" data-a="hide">🔽 下架</button>` : `<button data-a="ok">✅ 上線</button>`) + `<button class="g" data-a="save">💾 存修改</button><button class="g r" data-a="del">🗑 刪除</button>`;
@@ -116,6 +123,7 @@ const recCard = r => {
 <div><b>${nm(r["姓名"])}</b> <span class="mu">${E(r["班級"])}</span><br><span class="mini">${r["填報時間"] ? "填報 " + E(r["填報時間"]) : "無填報時間"}・${E(r["來源"] || "")}${r["審核時間"] ? "・審核 " + E(r["審核時間"]) : ""}</span></div>${chipOf(s)}</div>
 ${r["審核備註"] ? `<p class="mini">備註：${E(r["審核備註"])}</p>` : ""}
 ${ph.length ? `<div class="pks">${ph.map(u => `<div class="pk"><a href="${E(H.big(u))}" target="_blank" rel="noopener"><img src="${E(H.thumb(u))}" loading="lazy" referrerpolicy="no-referrer" alt=""></a><label><input type="checkbox" data-rm="${E(u)}"> 移除</label></div>`).join("")}</div>` : ""}
+${whoRow(r)}
 <textarea data-k="text">${E(r["試菜內容"])}</textarea>
 <div class="mini">追加照片：<input type="file" data-k="add" accept="image/*" multiple></div>
 ${(() => { const ns = dutyNames(r["日期"]).filter(n => n != r["姓名"]); return ns.length || r["代班"] ? `<div class="mini">🤝 代班：代替 <select data-k="sub" style="width:auto;display:inline-block"><option value="">（不是代班）</option>${[...new Set([...ns, ...(r["代班"] ? [r["代班"]] : [])])].map(n => `<option ${r["代班"] == n ? "selected" : ""}>${E(n)}</option>`).join("")}</select> 當天的輪值</div>` : ""; })()}
@@ -125,9 +133,12 @@ async function recAct(b) {
   const card = b.closest(".rv"), id = card.dataset.id, a = b.dataset.a, q = k => card.querySelector(`[data-k=${k}]`);
   const text = q("text").value, note = q("note").value, rm = [...card.querySelectorAll("[data-rm]:checked")].map(x => x.dataset.rm), add = [];
   for (const f of q("add").files) { const p = await H.shrink(f); if (p) add.push(p.b64); else picBad++; }
-  const orig = S.records.find(r => r.ID == id), up = q("up").checked, upCh = up != (orig["使用平台照片"] != "否"), um = q("um").checked, umCh = um != (orig["使用平台菜單"] != "否"), sub = q("sub") ? q("sub").value : (orig["代班"] || ""), subCh = sub != (orig["代班"] || ""), changed = text != orig["試菜內容"] || rm.length || add.length || upCh || umCh || subCh;
+  const orig = S.records.find(r => r.ID == id), up = q("up").checked, upCh = up != (orig["使用平台照片"] != "否"), um = q("um").checked, umCh = um != (orig["使用平台菜單"] != "否"), sub = q("sub") ? q("sub").value : (orig["代班"] || ""), subCh = sub != (orig["代班"] || ""), who = q("who") ? q("who").value : orig["姓名"], cls = q("cls") ? q("cls").value.trim() : orig["班級"], dt = q("date") ? q("date").value : orig["日期"],
+    whoCh = who != (orig["姓名"] || "") || cls != (orig["班級"] || "") || (dt && dt != orig["日期"]),
+    changed = text != orig["試菜內容"] || rm.length || add.length || upCh || umCh || subCh || whoCh;
+  if (a == "ok" && !who && !confirm("這筆還沒指定是哪位家代，確定要上線嗎？（前台只顯示年級）")) return;
   if (a == "del" && !confirm("確定刪除這筆紀錄與照片？無法復原。")) return;
-  run(async () => { if (a != "del" && (changed || a == "save")) await api("rec_update", Object.assign({ id, text, removePhotos: rm, addPhotos: add }, upCh ? { usePics: up } : {}, umCh ? { useMenu: um } : {}, subCh ? { sub } : {}));
+  run(async () => { if (a != "del" && (changed || a == "save")) await api("rec_update", Object.assign({ id, text, removePhotos: rm, addPhotos: add }, upCh ? { usePics: up } : {}, umCh ? { useMenu: um } : {}, subCh ? { sub } : {}, whoCh ? { name: who, cls, date: dt } : {}));
     if (a == "ok") await api("rec_status", { id, status: "已發布" }); if (a == "no") await api("rec_status", { id, status: "退回", note }); if (a == "hide") await api("rec_status", { id, status: "隱藏" });
     if (a == "del") await api("rec_delete", { id }); await reload(); }, { ok: "✅ 已核可上線", no: "已退回", hide: "已下架", save: "已儲存", del: "已刪除" }[a], b); }
 
@@ -810,6 +821,8 @@ function remind() { const ds = [...new Set(S.schedule.map(x => x.d))].filter(d =
 addEventListener("beforeunload", e => { if (Object.keys(se.pend).length || batch.length || ib.length) { e.preventDefault(); e.returnValue = ""; } });
 addEventListener("scroll", () => { $("top").style.display = scrollY > 700 ? "block" : "none"; }, { passive: true });
 $("top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+// 選了家代就帶入他的班級（可再改）
+pane.addEventListener("change", e => { const t = e.target; if (t.dataset.k != "who") return; const o = t.selectedOptions[0], c = t.closest(".rv")?.querySelector('[data-k="cls"]'); if (o && c && o.dataset.c) c.value = o.dataset.c; t.closest(".who")?.classList.toggle("need", !t.value); });
 pane.addEventListener("change", e => { const t = e.target; const d = t.dataset.ms || t.dataset.mps; if (!d) return;
   run(async () => { await api("menu_set", Object.assign({ date: d }, t.dataset.ms ? { showMenu: t.value } : { showPics: t.value })); await reload(); }, `已更新 ${md(d)} 的顯示設定`); });
 })();
