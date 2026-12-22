@@ -11,7 +11,7 @@ const TZ = 'Asia/Taipei';
 const PHOTO_FOLDER = '東門試菜照片';
 const WINDOW_DAYS = 2;   // 家代可在輪值日當天起、往後 2 天內補填
 const S_REC = '試菜紀錄', S_SCH = '班表', S_ROS = ROSTER_SHEET, S_MENU = '菜單';
-const REC_COLS = ['ID', '日期', '姓名', '班級', '年級', '填報時間', '試菜內容', '照片連結', '狀態', '審核備註', '審核時間', '來源', '菜單圖片', '使用平台照片', '使用平台菜單', '代班'];
+const REC_COLS = ['ID', '日期', '姓名', '班級', '年級', '填報時間', '試菜內容', '照片連結', '狀態', '審核備註', '審核時間', '來源', '菜單圖片', '使用平台照片', '使用平台菜單', '代班', '取代ID'];
 const SCH_COLS = ['日期', '姓名', '班級'];
 const ROS_COLS = ROSTER_COLS;
 const MENU_COLS = ['日期', '菜色', '來源', '更新時間', '平台照片', '顯示照片', '平台菜色', '顯示菜單', '營養', '食材'];
@@ -272,7 +272,7 @@ function recById_(t, id) { return rows_(t).filter(function (r) { return r['ID'] 
 function approve_(b) {
   const t = tbl_(S_REC, REC_COLS); let n = 0;
   rows_(t).forEach(function (r) {
-    if (b.all ? r['狀態'] === '待審' : (b.ids || []).indexOf(r['ID']) >= 0) { set_(t, r._r, { '狀態': '已發布', '審核時間': now_(), '審核備註': '' }); n++; }
+    if (b.all ? r['狀態'] === '待審' : (b.ids || []).indexOf(r['ID']) >= 0) { set_(t, r._r, { '狀態': '已發布', '審核時間': now_(), '審核備註': '' }); if (r['取代ID']) llMergeRev_(t, r['ID']); n++; }
   });
   return { status: 'success', count: n };
 }
@@ -280,6 +280,7 @@ function recStatus_(b) {
   if (['待審', '已發布', '退回', '隱藏', '僅記錄'].indexOf(b.status) < 0) return err_('狀態不正確');
   const t = tbl_(S_REC, REC_COLS), r = recById_(t, b.id); if (!r) return err_('找不到這筆紀錄');
   set_(t, r._r, { '狀態': b.status, '審核時間': now_(), '審核備註': b.note || '' });
+  if (b.status === '已發布' && r['取代ID']) llMergeRev_(t, r['ID']);
   return { status: 'success' };
 }
 function recUpdate_(b) {
@@ -319,7 +320,7 @@ function recBulk_(b) {   // 多筆一起改狀態或刪除
   const t = tbl_(S_REC, REC_COLS), ids = b.ids || [], rs = rows_(t).filter(function (r) { return ids.indexOf(r['ID']) >= 0; });
   if (b.del) { rs.sort(function (a, c) { return c._r - a._r; }).forEach(function (r) { trashPhotos_(r['照片連結']); t.sh.deleteRow(r._r); }); return { status: 'success', count: rs.length }; }
   if (['待審', '已發布', '退回', '隱藏', '僅記錄'].indexOf(b.status) < 0) return err_('狀態不正確');
-  rs.forEach(function (r) { set_(t, r._r, { '狀態': b.status, '審核時間': now_() }); });
+  rs.forEach(function (r) { set_(t, r._r, { '狀態': b.status, '審核時間': now_() }); if (b.status === '已發布' && r['取代ID']) llMergeRev_(t, r['ID']); });
   return { status: 'success', count: rs.length };
 }
 const okPic_ = function (u) { return String(u || '').indexOf(MOE_HOST + '/dish/pic/') === 0; };
@@ -558,7 +559,8 @@ function llClean_(t, names) {
   (names || []).filter(function (n) { return n && n.length >= 2; }).sort(function (a, b) { return b.length - a.length; }).forEach(function (n) {
     s = s.split(n).join(''); if (n.length >= 3) s = s.split(n.slice(-2)).join('');
   });
-  s = s.replace(/^\s*\(right\)\s*/gm, '').replace(/(^|[^\d.\/／\-])[1-6](?:0\d|1[0-2])(?:\s*[\/／]\s*[1-6](?:0\d|1[0-2]))?(?![\d.:：％%度元])/g, '$1');
+  // 100、200 這種整百不是班級；後面接單位（分、克、大卡、元、人…）的是數量，都要留著
+  s = s.replace(/^\s*\(right\)\s*/gm, '').replace(/(^|[^\d.\/／\-])[1-6](?:0[1-9]|1[0-2])(?:\s*[\/／]\s*[1-6](?:0[1-9]|1[0-2]))?(?!\d|[ \t]*(?:[.:：％%度元克卡]|大卡|公克|毫升|cc|ml|g(?![a-z])|kcal|分(?!享|量)|人(?!員)))/gi, '$1');
   var out = [], head = true;
   s.split('\n').forEach(function (ln) {
     var x = ln.trim();
@@ -602,25 +604,33 @@ function lineLunchEvent_(ev) {
     var note = 'LINE 小幫手（顯示名稱：' + String(disp || '未知').slice(0, 30) + '）';
     // 同一人同一天又貼一次（多半是修正）：以後面那則為準
     var mineIds = rows.filter(function (r) { return r['使用者'] === uid && r['紀錄ID'] && r['類型'] === 'text'; }).map(function (r) { return r['紀錄ID']; });
-    var old = recs.filter(function (r) { return mineIds.indexOf(r['ID']) >= 0 && ds_(r['日期']) === d && (r['狀態'] === '待審' || r['狀態'] === '已發布') && r['來源'] === 'LINE小幫手' &&
-      (r['姓名'] && who.name ? r['姓名'] === who.name : (!r['班級'] || !who.cls || r['班級'] === who.cls)); }).pop();   // 幫不同家代代貼的不算修正
+    var same = recs.filter(function (r) { return mineIds.indexOf(r['ID']) >= 0 && ds_(r['日期']) === d && (r['狀態'] === '待審' || r['狀態'] === '已發布') && r['來源'] === 'LINE小幫手' &&
+      (r['姓名'] && who.name ? r['姓名'] === who.name : (!r['班級'] || !who.cls || r['班級'] === who.cls)); });   // 幫不同家代代貼的不算修正
+    var live = same.filter(function (r) { return r['狀態'] === '已發布'; }).pop(), wait = same.filter(function (r) { return r['狀態'] === '待審'; }).pop();
     var text = llClean_(m.text, ros.map(function (r) { return r['姓名']; })).slice(0, 2000), blank = !text;
     var pub = llAuto_() && who.sure && pd.ok && !blank, rid;   // 人、日期都確定才直接上線
     var why = blank ? '只有標題，沒有內容' : !who.name || !who.sure ? who.why + '，請確認「家代」是誰' : !pd.ok ? '寫的日期（' + d + '）和傳訊息的日子（' + day + '）不同，請確認日期' : '';
+    var pre = rows.filter(function (r) { return r['使用者'] === uid && r['類型'] === 'image' && !r['紀錄ID'] && Number(r['時間']) <= ts && ts - Number(r['時間']) <= LL_PRE; });
+    var addPre = function (id) { if (!pre.length) return; id = llAttach_(id, pre.map(function (r) { return r['照片連結']; })) || id; pre.forEach(function (r) { set_(t, r._r, { '紀錄ID': id }); }); };
+    if (blank && (live || wait)) { addPre((wait || live)['ID']); return; }   // 只重貼標題：原本的內容照舊，不能被清空
+    var old = pub ? live || wait : wait, whoIs = { '姓名': who.name, '班級': who.cls, '年級': gradeOf_(who.cls) };
     if (old) {
-      var o = { '試菜內容': text, '填報時間': now_(), '審核備註': note + '（已用後來的修正版取代）' };
+      var o = { '試菜內容': text, '填報時間': now_(), '審核備註': note + '（已用後來的修正版取代）' + (old['取代ID'] && !pub ? '：' + LL_REV : '') + (why ? '：' + why : '') };
       if (old['狀態'] === '待審' && pub) { o['狀態'] = '已發布'; o['審核時間'] = now_(); }
-      if (old['狀態'] === '待審' && !old['姓名'] && who.name) { o['姓名'] = who.name; o['班級'] = who.cls; o['年級'] = gradeOf_(who.cls); }
+      if (old['狀態'] === '待審' && who.name && (pub || !old['姓名'])) Object.assign(o, whoIs);
       set_(rt, old._r, o); rid = old['ID'];
+      if (pub && live && wait && wait['取代ID'] === live['ID']) llCloseRev_(rt, wait, live);   // 等審核的修正版已經用不到了
+      else if (pub && old === wait && old['取代ID']) { llMergeRev_(rt, rid); rid = (recById_(rt, rid)['狀態'] === '隱藏' ? old['取代ID'] : rid); }
+    } else if (live) {   // 已上線的不直接蓋掉：另存一筆待審的修正版，核可後才取代
+      rid = llRevise_(rt, live, Object.assign({ '試菜內容': text }, who.name ? whoIs : {}), note + '：' + LL_REV + (why ? '：' + why : ''));
     } else {
       rid = id_();
-      add_(rt, { 'ID': rid, '日期': d, '姓名': who.name, '班級': who.cls, '年級': gradeOf_(who.cls), '填報時間': now_(), '試菜內容': text,
+      add_(rt, Object.assign({ 'ID': rid, '日期': d, '填報時間': now_(), '試菜內容': text,
         '照片連結': '', '狀態': pub ? '已發布' : '待審', '審核時間': pub ? now_() : '', '來源': 'LINE小幫手',
-        '審核備註': note + (pub ? '：已自動上線' : why ? '：' + why : '') });
+        '審核備註': note + (pub ? '：已自動上線' : why ? '：' + why : '') }, whoIs));
     }
     // 回報之前先傳的照片（同一人、30 分鐘內、還沒附到別筆）
-    var pre = rows.filter(function (r) { return r['使用者'] === uid && r['類型'] === 'image' && !r['紀錄ID'] && Number(r['時間']) <= ts && ts - Number(r['時間']) <= LL_PRE; });
-    if (pre.length) { llAttach_(rid, pre.map(function (r) { return r['照片連結']; })); pre.forEach(function (r) { set_(t, r._r, { '紀錄ID': rid }); }); }
+    addPre(rid);
     add_(t, { '訊息ID': m.id, '時間': String(ts), '使用者': uid, '顯示名稱': '', '類型': 'text', '照片連結': '', '紀錄ID': rid });
     lineStat_({ lastRec: now_() + ' ' + d + ' ' + (who.name || who.cls || '未對到名冊') + (pub ? '（已自動上線）' : '（待審' + (why ? '：' + why : '') + '）') });
   });
@@ -635,8 +645,10 @@ function llSupplement_(text, uid, ts, mid) {
     var rt = tbl_(S_REC, REC_COLS), r = recById_(rt, rec['紀錄ID']);
     if (!r || r['來源'] !== 'LINE小幫手' || r['狀態'] === '隱藏') return;
     var add = llClean_(mm[1], rows_(tbl_(S_ROS, ROS_COLS)).map(function (q) { return q['姓名']; }));
-    set_(rt, r._r, { '試菜內容': (String(r['試菜內容'] || '') + '\n\n補充：' + add).slice(0, 2000) });
-    add_(llTbl_(), { '訊息ID': mid || '', '時間': String(ts), '使用者': uid, '顯示名稱': '', '類型': 'supp', '照片連結': '', '紀錄ID': rec['紀錄ID'] });
+    var rid = r['ID'], base = r;
+    if (r['狀態'] === '已發布' && !llAuto_()) { rid = llRevise_(rt, r, {}, 'LINE 小幫手：家代傳了補充，' + LL_REV); base = recById_(rt, rid); }   // 設成「一律待審」時，補充也要先審
+    set_(rt, base._r, { '試菜內容': (String(base['試菜內容'] || '') + '\n\n補充：' + add).slice(0, 2000) });
+    add_(llTbl_(), { '訊息ID': mid || '', '時間': String(ts), '使用者': uid, '顯示名稱': '', '類型': 'supp', '照片連結': '', '紀錄ID': rid });
   });
 }
 // 在 LINE 收回訊息：回報就從網站拿掉（改成「隱藏」）、照片就移除、補充就退回待審讓幹部看
@@ -650,18 +662,48 @@ function lineLunchUnsend_(ev) {
       trashPhotos_(x['照片連結']); t.sh.deleteRow(x._r); return;
     }
     if (!r) return;
-    if (x['類型'] === 'supp') { set_(rt, r._r, { '狀態': '待審', '審核備註': '家代收回了「補充」，請刪掉那段再核可' }); return; }
+    if (x['類型'] === 'supp') { if (r['狀態'] === '待審' || r['狀態'] === '已發布') set_(rt, r._r, { '狀態': '待審', '審核備註': '家代收回了「補充」，請刪掉那段再核可' }); return; }   // 幹部已下架、退回的維持原狀
     var last = rows.filter(function (q) { return q['紀錄ID'] === x['紀錄ID'] && q['類型'] === 'text'; }).pop();
     if (last && last._r !== x._r) return;   // 收回的是舊版，後來已經有修正版
-    set_(rt, r._r, { '狀態': '隱藏', '照片連結': '', '審核備註': '家代已在 LINE 收回這則回報' });
+    // 由補充、照片產生的修正版（沒有自己的訊息）內容也是這一則，要一起拿掉
+    var gone = [r['ID']];
+    rows_(rt).forEach(function (q) { if (q['取代ID'] === r['ID'] && q['狀態'] === '待審' && !rows.some(function (y) { return y['紀錄ID'] === q['ID'] && y['類型'] === 'text'; })) gone.push(q['ID']); });
+    gone.forEach(function (id) { set_(rt, recById_(rt, id)._r, { '狀態': '隱藏', '照片連結': '', '審核備註': '家代已在 LINE 收回這則回報' }); });
     // 照片先放開，家代重貼時會再附上（沒重貼的兩天後清掉）
-    rows.forEach(function (q) { if (q['紀錄ID'] === x['紀錄ID'] && q['類型'] === 'image') set_(t, q._r, { '紀錄ID': '' }); });
+    rows.forEach(function (q) { if (gone.indexOf(q['紀錄ID']) >= 0 && q['類型'] === 'image') set_(t, q._r, { '紀錄ID': '' }); });
     set_(t, x._r, { '紀錄ID': '' });
   });
+}
+// ---- 修正版：已上線的紀錄又有改動、但不能直接公開時，另存一筆待審（「取代ID」指向原本那筆），核可後併回去 ----
+var LL_REV = '這是修正版，核可後會取代已上線的那筆';
+function llRevise_(rt, live, change, note) {   // 已經有等審核的修正版就改那一筆；回傳修正版的 ID。照片只放新的，舊的留在原本那筆
+  var w = rows_(rt).filter(function (q) { return q['取代ID'] === live['ID'] && q['狀態'] === '待審'; }).pop();
+  var o = Object.assign({ '填報時間': now_(), '審核備註': note }, change);
+  if (w) { set_(rt, w._r, o); return w['ID']; }
+  var rid = id_();
+  add_(rt, Object.assign({ 'ID': rid, '日期': ds_(live['日期']), '姓名': live['姓名'], '班級': live['班級'], '年級': live['年級'], '代班': live['代班'], '試菜內容': live['試菜內容'],
+    '照片連結': '', '狀態': '待審', '來源': 'LINE小幫手', '取代ID': live['ID'] }, o));
+  return rid;
+}
+function llMergeRev_(rt, revId) {   // 修正版核可了：內容併回原本那筆。原本那筆已下架或刪除時，修正版自己上線
+  var w = recById_(rt, revId), live = w && recById_(rt, w['取代ID']); if (!w) return;
+  if (!live || live['狀態'] !== '已發布') { set_(rt, w._r, { '取代ID': '' }); return; }
+  var o = { '日期': ds_(w['日期']), '試菜內容': w['試菜內容'], '填報時間': w['填報時間'], '審核時間': now_(), '審核備註': '' };
+  if (w['姓名']) { o['姓名'] = w['姓名']; o['班級'] = w['班級']; o['年級'] = w['年級']; o['代班'] = w['代班']; }
+  set_(rt, live._r, o); llCloseRev_(rt, w, live);
+}
+function llCloseRev_(rt, w, live) {   // 修正版收尾：照片與 LINE 訊息改掛到原本那筆，修正版隱藏
+  w = recById_(rt, w['ID']); live = recById_(rt, live['ID']);
+  var have = String(live['照片連結'] || '').split(',').filter(Boolean);
+  String(w['照片連結'] || '').split(',').filter(Boolean).forEach(function (u) { if (have.indexOf(u) < 0) have.push(u); });
+  set_(rt, live._r, { '照片連結': have.join(',') });
+  set_(rt, w._r, { '狀態': '隱藏', '照片連結': '', '審核備註': '修正版已併入原本的紀錄', '取代ID': '' });
+  var t = llTbl_(); rows_(t).forEach(function (q) { if (q['紀錄ID'] === w['ID']) set_(t, q._r, { '紀錄ID': live['ID'] }); });
 }
 function llAttach_(rid, urls) {
   var rt = tbl_(S_REC, REC_COLS), r = recById_(rt, rid);
   if (!r || (r['狀態'] !== '待審' && !(r['狀態'] === '已發布' && r['來源'] === 'LINE小幫手'))) return '';
+  if (r['狀態'] === '已發布' && !llAuto_()) { rid = llRevise_(rt, r, {}, 'LINE 小幫手：家代補傳了照片，' + LL_REV); r = recById_(rt, rid); }   // 設成「一律待審」時，照片也要先審
   var have = String(r['照片連結'] || '').split(',').filter(Boolean);
   urls.forEach(function (u) { if (have.indexOf(u) < 0) have.push(u); });
   set_(rt, r._r, { '照片連結': have.join(',') });
