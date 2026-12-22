@@ -16,7 +16,7 @@
  */
 
 // 版本：網站與後端要一致，後台上方會檢查（改版時兩邊一起改：這裡、site/js/version.js）
-var APP_VERSION = '2.2.0';
+var APP_VERSION = '2.2.1';
 
 // ======================= 可調整的設定 =======================
 var CONFIG = {
@@ -971,6 +971,27 @@ function apiLineKeyReset(pin, who) {
   checkPin_(pin); LINE_P().setProperty('LINE_KEY', Utilities.getUuid().replace(/-/g, '')); log_(who, '重設 LINE Webhook 網址', '', ''); return apiLine(pin);
 }
 
+// 檢查連線：讀 LINE 那邊設定的 Webhook 網址與開關，必要時幫忙填好，再請 LINE 送一次測試
+function apiLineCheck(pin, hook, fix, who) {
+  checkPin_(pin);
+  if (!LINE_P().getProperty('LINE_TOKEN')) throw new Error('請先完成第 1 步（貼上金鑰）');
+  hook = String(hook || ''); if (hook.indexOf('?key=' + LINE_P().getProperty('LINE_KEY')) < 0) throw new Error('Webhook 網址不對，請重新整理後台再試');
+  if (fix) {
+    var w = UrlFetchApp.fetch('https://api.line.me/v2/bot/channel/webhook/endpoint', { method: 'put', contentType: 'application/json', payload: JSON.stringify({ endpoint: hook }),
+      headers: { Authorization: 'Bearer ' + LINE_P().getProperty('LINE_TOKEN') }, muteHttpExceptions: true });
+    if (w.getResponseCode() !== 200) throw new Error('LINE 不讓我們填網址（' + w.getResponseCode() + '）：' + w.getContentText().slice(0, 120));
+    log_(who, '自動設定 LINE Webhook 網址', '', '');
+  }
+  var g = lineApi_('/v2/bot/channel/webhook/endpoint'), info = g.getResponseCode() === 200 ? JSON.parse(g.getContentText()) : {};
+  var before = lineStat_().ping || '';
+  var t = UrlFetchApp.fetch('https://api.line.me/v2/bot/channel/webhook/test', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ endpoint: hook }),
+    headers: { Authorization: 'Bearer ' + LINE_P().getProperty('LINE_TOKEN') }, muteHttpExceptions: true });
+  var test = t.getResponseCode() === 200 ? JSON.parse(t.getContentText()) : { success: false, reason: 'HTTP ' + t.getResponseCode() };
+  Utilities.sleep(1500);
+  var reached = (lineStat_().ping || '') !== before;
+  return { endpoint: info.endpoint || '', active: !!info.active, same: info.endpoint === hook, test: test, reached: reached, line: apiLine(pin) };
+}
+
 // 由 95-pages.js 的 doPost 轉過來（網址上有 ?key= 的才是 LINE）
 function lineWebhook_(e) {
   var p = LINE_P();
@@ -993,6 +1014,7 @@ function lineWebhook_(e) {
     if (changed) lineGroupsSave_(g);
     if (board) processLineBuffer_();
     if (evs.length) lineStat_({ last: new Date().toISOString(), events: (lineStat_().events || 0) + n });
+    else lineStat_({ ping: new Date().toISOString() });   // LINE 的連線測試（沒有事件）
   } catch (err) { console.error(err); lineStat_({ lastErr: new Date().toISOString() + ' ' + (err.message || err) }); }
   return ContentService.createTextOutput('OK');
 }
@@ -1644,7 +1666,7 @@ function llIsTrial_(t) {
   var dish = lines.filter(function (x) { return LL_DISH.test(x) || /^(白飯|糙米|主食|主菜|副菜|湯品|青菜|蔬菜|甜湯|水果|點心)/.test(x); }).length;
   var kw = /試菜|試吃|試餐/.test(head), dated = LL_DATE.test(first);
   var cls = /(?:^|[^\d])[1-6]0\d(?!\d)/.test(first);
-  return (kw && dish >= 1) || (kw && dated) || (kw && cls && lines.length >= 3) || dish >= 3 || (dated && lines.length >= 4);
+  return (kw && dish >= 1) || (kw && dated) || (kw && cls && lines.length >= 3) || dish >= 3 || (dated && (dish >= 1 || lines.length >= 4));
 }
 // 回報裡寫的日期（例如「12/18」「115/11/20」「2026/11/12」），和傳訊息的日子差太多就不採用
 function llDate_(t, evDay) {
@@ -1949,7 +1971,7 @@ var API = {
   apiPosts: apiPosts, apiIssueList: apiIssueList, apiIssueSave: apiIssueSave, apiIssueAction: apiIssueAction, apiIssueImport: apiIssueImport,
   apiRoster: apiRoster, apiLinks: apiLinks, apiLinksSave: apiLinksSave,
   apiSettings: apiSettings, apiSettingsSave: apiSettingsSave, apiGitHubSave: apiGitHubSave, apiUpdateNow: apiUpdateNow,
-  apiLine: apiLine, apiLineSave: apiLineSave, apiLineGroup: apiLineGroup, apiLineKeyReset: apiLineKeyReset,
+  apiLine: apiLine, apiLineSave: apiLineSave, apiLineGroup: apiLineGroup, apiLineKeyReset: apiLineKeyReset, apiLineCheck: apiLineCheck,
   apiPushSetup: apiPushSetup, apiPushStatus: apiPushStatus, apiPushSubscribe: apiPushSubscribe, apiPushUnsubscribe: apiPushUnsubscribe, apiPushReport: apiPushReport,
 };
 

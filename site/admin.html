@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>管理後台｜東門資訊站</title>
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="css/lunch.css?v=2.2.0">
-<link rel="stylesheet" href="admin/lunch-admin.css?v=2.2.0">
-<link rel="stylesheet" href="admin/admin.css?v=2.2.0">
+<link rel="stylesheet" href="css/lunch.css?v=2.2.1">
+<link rel="stylesheet" href="admin/lunch-admin.css?v=2.2.1">
+<link rel="stylesheet" href="admin/admin.css?v=2.2.1">
 </head>
 <body class="adm">
 <div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
@@ -249,15 +249,17 @@
       </div>
       <div class="card">
         <h3 style="margin-top:0">2. Webhook 網址</h3>
-        <p class="meta" style="margin-top:0">複製後貼到 LINE Developers Console →「Messaging API」分頁 → Webhook URL，按 Update，再打開「Use webhook」。按「Verify」顯示 302 錯誤是正常的，以實際傳訊息測試為準。</p>
+        <p class="meta" style="margin-top:0">按「自動填到 LINE 並檢查」，網址會直接寫進 LINE，不用自己複製貼上；接著會請 LINE 送一次測試，告訴你通不通。「Use webhook」開關還是要自己到 LINE Developers Console →「Messaging API」分頁打開。</p>
         <div class="row" style="flex-wrap:nowrap"><input id="lnHook" type="text" readonly placeholder="先完成第 1 步"><button class="btn ghost small" style="flex-shrink:0" onclick="lineCopy()">複製</button></div>
-        <p class="meta">網址外流時按 <button class="btn ghost small" onclick="lineKeyReset()">換一個新網址</button>，再把新網址貼回 LINE。</p>
+        <p class="row"><button class="btn primary" onclick="lineCheck(true)">自動填到 LINE 並檢查</button><button class="btn ghost" onclick="lineCheck(false)">只檢查</button></p>
+        <div id="lnCheck"></div>
+        <p class="meta">網址外流時按 <button class="btn ghost small" onclick="lineKeyReset()">換一個新網址</button>，再按「自動填到 LINE 並檢查」。</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0">3. 群組</h3>
-        <p class="meta" style="margin-top:0">把小幫手邀進群組後（邀請的人要先加小幫手為好友），按「重新整理」，群組就會出現在這裡。</p>
+        <p class="meta" style="margin-top:0">把小幫手邀進群組後（邀請的人要先加小幫手為好友），按「重新整理」，群組就會出現在這裡。如果邀請時連線還沒通，在群組裡傳任何一句話就會補上。</p>
         <div id="lnGroups"></div>
-        <p class="row"><button class="btn ghost small" onclick="lineLoad()">🔄 重新整理</button></p>
+        <p class="row"><button class="btn ghost small" onclick="lineLoad(1)">🔄 重新整理</button></p>
       </div>
     </section>
     <section id="s-push" class="hide">
@@ -300,19 +302,19 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="ltoast"></div><button id="top" aria-label="回到最上方">↑</button>
 
-<script src="js/config.js?v=2.2.0"></script>
-<script src="js/gas.js?v=2.2.0"></script>
-<script src="admin/js/cfg.js?v=2.2.0"></script>
-<script src="js/common.js?v=2.2.0"></script>
-<script src="js/qr.js?v=2.2.0"></script>
-<script src="js/linechat.js?v=2.2.0"></script>
-<script src="admin/js/common.js?v=2.2.0"></script>
-<script src="admin/js/detector.js?v=2.2.0"></script>
-<script src="admin/js/board.js?v=2.2.0"></script>
-<script src="admin/js/import.js?v=2.2.0"></script>
-<script src="admin/js/issues.js?v=2.2.0"></script>
-<script src="admin/js/settings.js?v=2.2.0"></script>
-<script src="admin/js/lunch-admin.js?v=2.2.0"></script>
+<script src="js/config.js?v=2.2.1"></script>
+<script src="js/gas.js?v=2.2.1"></script>
+<script src="admin/js/cfg.js?v=2.2.1"></script>
+<script src="js/common.js?v=2.2.1"></script>
+<script src="js/qr.js?v=2.2.1"></script>
+<script src="js/linechat.js?v=2.2.1"></script>
+<script src="admin/js/common.js?v=2.2.1"></script>
+<script src="admin/js/detector.js?v=2.2.1"></script>
+<script src="admin/js/board.js?v=2.2.1"></script>
+<script src="admin/js/import.js?v=2.2.1"></script>
+<script src="admin/js/issues.js?v=2.2.1"></script>
+<script src="admin/js/settings.js?v=2.2.1"></script>
+<script src="admin/js/lunch-admin.js?v=2.2.1"></script>
 <script>start();</script>
 </body>
 </html>

@@ -16,7 +16,7 @@ var API = {
   apiPosts: apiPosts, apiIssueList: apiIssueList, apiIssueSave: apiIssueSave, apiIssueAction: apiIssueAction, apiIssueImport: apiIssueImport,
   apiRoster: apiRoster, apiLinks: apiLinks, apiLinksSave: apiLinksSave,
   apiSettings: apiSettings, apiSettingsSave: apiSettingsSave, apiGitHubSave: apiGitHubSave, apiUpdateNow: apiUpdateNow,
-  apiLine: apiLine, apiLineSave: apiLineSave, apiLineGroup: apiLineGroup, apiLineKeyReset: apiLineKeyReset,
+  apiLine: apiLine, apiLineSave: apiLineSave, apiLineGroup: apiLineGroup, apiLineKeyReset: apiLineKeyReset, apiLineCheck: apiLineCheck,
   apiPushSetup: apiPushSetup, apiPushStatus: apiPushStatus, apiPushSubscribe: apiPushSubscribe, apiPushUnsubscribe: apiPushUnsubscribe, apiPushReport: apiPushReport,
 };
 

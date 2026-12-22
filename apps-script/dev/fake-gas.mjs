@@ -69,6 +69,7 @@ const ctx = {
     formatDate, getUuid: () => crypto.randomUUID(),
     base64Decode: (b) => Array.from(Buffer.from(b, 'base64')),
     newBlob: (bytes, mime, name) => ({ bytes, mime, name }),
+    sleep() {},
   },
   DriveApp: {
     Access: { ANYONE_WITH_LINK: 1 }, Permission: { VIEW: 1 },
@@ -94,6 +95,8 @@ const ctx = {
         const tok = String(((opts || {}).headers || {}).Authorization || '');
         if (!tok.endsWith('good-token')) code = 401;
         else if (url.endsWith('/v2/bot/info')) body = JSON.stringify({ displayName: '測試小幫手' });
+        else if (url.endsWith('/webhook/endpoint')) { if ((opts || {}).method === 'put') props.__hook = JSON.parse(opts.payload).endpoint; else body = JSON.stringify({ endpoint: props.__hook || '', active: true }); }
+        else if (url.endsWith('/webhook/test')) { const ep = JSON.parse(opts.payload).endpoint; const k = (ep.split('key=')[1] || ''); ctx.doPost({ parameter: { key: k }, postData: { contents: '{"events":[]}' } }); body = JSON.stringify({ success: false, statusCode: 302, reason: 'unexpected status code' }); }
         else if (/\/summary$/.test(url)) body = JSON.stringify({ groupName: '測試試菜群' });
         else if (/\/member\//.test(url)) body = JSON.stringify({ displayName: url.includes('U-a') ? '測試甲媽媽' : '測試路人' });
         else if (/\/content$/.test(url)) return { getResponseCode: () => 200, getContentText: () => '', getBlob: () => { const b = { bytes: [1, 2, 3], mime: 'image/jpeg', name: 'x.jpg' }; b.setName = (n) => { b.name = n; return b; }; return b; } };
