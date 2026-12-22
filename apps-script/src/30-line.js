@@ -1,49 +1,98 @@
 // ======================= LINE 小幫手（預留） =======================
 // 啟用方式見 README：在 LINE Developers 建立 Messaging API，Webhook 網址填「部署網址?key=你的密鑰」
-function setupLine() {
-  var ui = SpreadsheetApp.getUi();
-  var tok = ui.prompt('LINE 小幫手', 'Channel access token（長期）：', ui.ButtonSet.OK_CANCEL);
-  if (tok.getSelectedButton() !== ui.Button.OK) return;
-  var key = Utilities.getUuid().replace(/-/g, '');
-  var p = PropertiesService.getScriptProperties();
-  p.setProperty('LINE_TOKEN', tok.getResponseText().trim());
-  p.setProperty('LINE_KEY', key);
-  buffer_();
+// 2.2：設定改在後台「⚙️ 網站設定 → LINE 小幫手」（手機也能操作），這裡只放共用的部分。
+// 群組角色：lunch＝試菜群（整理試菜回報，見 32-line-lunch.js）、board＝家代群（只記錄幹部布達）、空白＝不處理。
+var LINE_P = function () { return PropertiesService.getScriptProperties(); };
+function lineGroups_() { try { return JSON.parse(LINE_P().getProperty('LINE_GROUPS') || '{}'); } catch (e) { return {}; } }
+function lineGroupsSave_(g) { LINE_P().setProperty('LINE_GROUPS', JSON.stringify(g)); }
+function lineStat_(o) {
+  var s; try { s = JSON.parse(LINE_P().getProperty('LINE_STAT') || '{}'); } catch (e) { s = {}; }
+  if (o) { Object.keys(o).forEach(function (k) { s[k] = o[k]; }); LINE_P().setProperty('LINE_STAT', JSON.stringify(s)); }
+  return s;
+}
+function lineApi_(path, data) {
+  var o = { headers: { Authorization: 'Bearer ' + LINE_P().getProperty('LINE_TOKEN') }, muteHttpExceptions: true };
+  return UrlFetchApp.fetch((data ? 'https://api-data.line.me' : 'https://api.line.me') + path, o);
+}
+function lineGroupName_(gid) {
+  var r = lineApi_('/v2/bot/group/' + gid + '/summary');
+  return r.getResponseCode() === 200 ? JSON.parse(r.getContentText()).groupName : '';
+}
+
+// ---- 後台 API ----
+function apiLine(pin) {
+  checkPin_(pin);
+  var p = LINE_P(), g = lineGroups_();
+  return { hasToken: !!p.getProperty('LINE_TOKEN'), hasSecret: !!p.getProperty('LINE_SECRET'), key: p.getProperty('LINE_KEY') || '',
+    groups: Object.keys(g).map(function (id) { return { id: id, name: g[id].name || '', role: g[id].role || '', at: g[id].at || '', left: !!g[id].left }; }),
+    stat: lineStat_() };
+}
+function apiLineSave(pin, o, who) {
+  checkPin_(pin);
+  var p = LINE_P(); o = o || {};
+  if (o.token) p.setProperty('LINE_TOKEN', String(o.token).trim());
+  if (o.secret) p.setProperty('LINE_SECRET', String(o.secret).trim());
+  if (!p.getProperty('LINE_KEY')) p.setProperty('LINE_KEY', Utilities.getUuid().replace(/-/g, ''));
+  var bot = null;
+  if (p.getProperty('LINE_TOKEN')) {
+    var r = lineApi_('/v2/bot/info');
+    if (r.getResponseCode() !== 200) throw new Error('LINE 不接受這組 Channel access token（' + r.getResponseCode() + '），請確認是「長期」的那組、整串都有複製到');
+    bot = JSON.parse(r.getContentText());
+  }
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'cleanupLine') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('cleanupLine').timeBased().everyDays(1).atHour(3).create();
-  ui.alert('LINE 小幫手設定完成',
-    'Webhook 網址請填：\n（網頁應用程式網址）?key=' + key + '\n\n' +
-    '小幫手只會記錄顯示名稱含「' + CONFIG.OFFICER_PATTERN.replace(/\|/g, '、') + '」的人的訊息，其他人的訊息一收到就丟掉。\n' +
-    '目前設定：' + (CONFIG.LINE_AUTO_PUBLISH ? '直接發佈' : '先放「待審」，確認後再發佈'), ui.ButtonSet.OK);
+  log_(who, '設定 LINE 小幫手', '', '');
+  var res = apiLine(pin); res.bot = bot ? (bot.displayName || '') : ''; return res;
+}
+function apiLineGroup(pin, id, role, who) {
+  checkPin_(pin);
+  var g = lineGroups_(); if (!g[id]) throw new Error('找不到這個群組');
+  g[id].role = ['lunch', 'board'].indexOf(role) >= 0 ? role : '';
+  if (!g[id].name) g[id].name = lineGroupName_(id);
+  lineGroupsSave_(g); log_(who, 'LINE 群組設定：' + (g[id].name || id) + ' → ' + (g[id].role || '不處理'), '', '');
+  return apiLine(pin);
+}
+function apiLineKeyReset(pin, who) {
+  checkPin_(pin); LINE_P().setProperty('LINE_KEY', Utilities.getUuid().replace(/-/g, '')); log_(who, '重設 LINE Webhook 網址', '', ''); return apiLine(pin);
 }
 
 // 由 95-pages.js 的 doPost 轉過來（網址上有 ?key= 的才是 LINE）
 function lineWebhook_(e) {
-  var p = PropertiesService.getScriptProperties();
+  var p = LINE_P();
   // Apps Script 讀不到 LINE 的簽章標頭，所以用網址上的密鑰確認是 LINE 送來的
-  if (!p.getProperty('LINE_KEY') || !e || !e.parameter || e.parameter.key !== p.getProperty('LINE_KEY')) {
-    return ContentService.createTextOutput('forbidden');
-  }
+  if (!p.getProperty('LINE_KEY') || !e || !e.parameter || e.parameter.key !== p.getProperty('LINE_KEY')) return ContentService.createTextOutput('forbidden');
+  var body; try { body = JSON.parse(e.postData.contents || '{}'); } catch (x) { return ContentService.createTextOutput('OK'); }
+  var evs = body.events || [], g = lineGroups_(), changed = false, board = false, n = 0;
   try {
-    var body = JSON.parse(e.postData.contents || '{}');
-    var touched = false;
-    (body.events || []).forEach(function (ev) {
-      if (ev.type !== 'message' || !ev.source || ev.source.type !== 'group') return;
-      var name = lineName_(ev.source.groupId, ev.source.userId);
-      if (!new RegExp(CONFIG.OFFICER_PATTERN).test(name)) return; // 不是幹部：不記錄
-      var m = ev.message, text = '', fileId = '';
-      if (m.type === 'text') text = m.text;
-      else if (m.type === 'image' || m.type === 'video') {
-        text = m.type === 'image' ? '[照片]' : '[影片]';
-        fileId = saveLineContent_(m.id, m.type);
-      } else if (m.type === 'file') { text = '[檔案]'; fileId = saveLineContent_(m.id, 'file', m.fileName); }
-      else return;
-      buffer_().appendRow([m.id, new Date(ev.timestamp), ev.source.userId, name, m.type, text, fileId]);
-      touched = true;
+    evs.forEach(function (ev) {
+      var src = ev.source || {}, gid = src.groupId; if (src.type !== 'group' || !gid) return;
+      if (!g[gid]) { g[gid] = { name: '', role: '', at: new Date().toISOString() }; changed = true; }
+      if (ev.type === 'join') { g[gid].name = lineGroupName_(gid) || g[gid].name; g[gid].left = false; g[gid].at = new Date(ev.timestamp).toISOString(); changed = true; return; }
+      if (ev.type === 'leave') { g[gid].left = true; changed = true; return; }
+      if (ev.type !== 'message') return;
+      n++;
+      if (g[gid].role === 'lunch') LUNCH.lineEvent(ev);
+      else if (g[gid].role === 'board') { if (lineBoardEvent_(ev)) board = true; }
+      // 沒設定角色的群組：什麼都不留
     });
-    if (touched) processLineBuffer_();
-  } catch (err) { console.error(err); }
+    if (changed) lineGroupsSave_(g);
+    if (board) processLineBuffer_();
+    if (evs.length) lineStat_({ last: new Date().toISOString(), events: (lineStat_().events || 0) + n });
+  } catch (err) { console.error(err); lineStat_({ lastErr: new Date().toISOString() + ' ' + (err.message || err) }); }
   return ContentService.createTextOutput('OK');
+}
+
+// 家代群：只記錄幹部（顯示名稱含會長／副會）的訊息，組成布達放「待審」
+function lineBoardEvent_(ev) {
+  var name = lineName_(ev.source.groupId, ev.source.userId);
+  if (!new RegExp(CONFIG.OFFICER_PATTERN).test(name)) return false;
+  var m = ev.message, text = '', fileId = '';
+  if (m.type === 'text') text = m.text;
+  else if (m.type === 'image' || m.type === 'video') { text = m.type === 'image' ? '[照片]' : '[影片]'; fileId = saveLineContent_(m.id, m.type); }
+  else if (m.type === 'file') { text = '[檔案]'; fileId = saveLineContent_(m.id, 'file', m.fileName); }
+  else return false;
+  buffer_().appendRow([m.id, new Date(ev.timestamp), ev.source.userId, name, m.type, text, fileId]);
+  return true;
 }
 
 function lineName_(groupId, userId) {
@@ -101,6 +150,7 @@ function processLineBuffer_() {
 
 // 每天清掉 2 天前的暫存訊息，以及沒有被任何布達用到的檔案
 function cleanupLine() {
+  try { LUNCH.cleanupLine(); } catch (e) { console.error(e); }
   var b = buffer_(), vals = b.getDataRange().getValues(), cut = Date.now() - 2 * 86400000;
   var used = {}; readAll_().forEach(function (r) { parseMedia_(r['圖片影片']).forEach(function (m) { used[m.id] = 1; }); });
   for (var i = vals.length - 1; i >= 1; i--) {

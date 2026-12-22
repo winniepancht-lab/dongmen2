@@ -479,7 +479,116 @@ const OPS = { state: state_, status: status_, menu_test: menuGet_, menu_get: men
   rec_bulk: recBulk_, sch_save: schSave_, rep_add: repAdd_, rep_delete: repDelete_ };
 const READ_ONLY = { state: 1, status: 1 };
 
-return { OPS: OPS, READ_ONLY: READ_ONLY, publicData: publicData_, repInfo: repInfo_, submit: submit_, lock: lock_, authorizeAll: authorizeAll, out: out_, err: err_ };
+// ---- LINE-LUNCH-BEGIN ----
+// ======================= LINE 小幫手：試菜群 =======================
+// 試菜群裡的「試菜回報」整理成一筆試菜紀錄，一律先放「待審」；同一人回報前後 30 分鐘內傳的照片自動附上。
+// 不是試菜回報的文字（聊天、公告、問答）一收到就丟掉，不保存。
+var LL_SHEET = 'LINE試菜暫存';
+var LL_COLS = ['訊息ID', '時間', '使用者', '顯示名稱', '類型', '照片連結', '紀錄ID'];
+var LL_WIN = 30 * 60000, LL_PRE = 60 * 60000;   // 回報後 30 分鐘、回報前 60 分鐘內的照片算同一筆
+
+function llTbl_() { return tbl_(LL_SHEET, LL_COLS); }
+
+// ---- 判斷是不是試菜回報（純文字規則，跟後台「貼 LINE 補登」同一套想法） ----
+var LL_DISH = /^[\s*＊・•\-－➡️▶️►→✅☑️🔸🔹]*(?:\(right\)|right\))?\s*[^\s：:，。,]{1,16}?\s*(?:[（(][^）)]{0,20}[）)])?\s*[：:－\-—]/;
+var LL_DATE = /(?:^|[^\d])\d{1,2}\s*[\/／.]\s*\d{1,2}(?![\d:：])/;
+function llIsTrial_(t) {
+  t = String(t || '').trim(); if (t.length < 20) return false;
+  var lines = t.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  var head = lines.slice(0, 3).join(' '), first = lines[0] || '';
+  if (/@All|請各位|請大家|提醒各位/.test(head)) return false;
+  var dish = lines.filter(function (x) { return LL_DISH.test(x) || /^(白飯|糙米|主食|主菜|副菜|湯品|青菜|蔬菜|甜湯|水果|點心)/.test(x); }).length;
+  var kw = /試菜|試吃|試餐/.test(head), dated = LL_DATE.test(first);
+  var cls = /(?:^|[^\d])[1-6]0\d(?!\d)/.test(first);
+  return (kw && dish >= 1) || (kw && dated) || (kw && cls && lines.length >= 3) || dish >= 3 || (dated && (dish >= 1 || lines.length >= 4));
+}
+// 回報裡寫的日期（例如「12/18」「115/11/20」「2026/11/12」），和傳訊息的日子差太多就不採用
+function llDate_(t, evDay) {
+  var head = String(t || '').split('\n').slice(0, 3).join(' ');
+  var y = Number(evDay.slice(0, 4)), m, d, r;
+  if ((r = head.match(/(?:(\d{3,4})\s*[\/／.年]\s*)?(\d{1,2})\s*[\/／.月]\s*(\d{1,2})/))) { m = Number(r[2]); d = Number(r[3]); }
+  if (!m || m > 12 || !d || d > 31) return evDay;
+  var cand = [y - 1, y, y + 1].map(function (yy) { return yy + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2); });
+  var best = evDay, gap = 1e9;
+  cand.forEach(function (c) { var g = Math.abs(new Date(c + 'T12:00:00Z') - new Date(evDay + 'T12:00:00Z')) / 864e5; if (g < gap) { gap = g; best = c; } });
+  return gap <= 7 ? best : evDay;
+}
+// 對到名冊：內文寫了誰（全名或名字）> LINE 顯示名稱 > 內文的班級（該班只有一位家代時）
+function llWho_(t, disp, ros) {
+  var txt = String(t || '').split('\n').slice(0, 3).join(' ');
+  var cls = (txt.match(/(?:^|[^\d])([1-6]0\d)(?!\d)/) || [])[1] || '';
+  var hit = function (s) { return ros.filter(function (r) { var n = r['姓名']; return n && (s.indexOf(n) >= 0 || (n.length >= 3 && s.indexOf(n.slice(-2)) >= 0)); }); };
+  var a = hit(txt); if (a.length === 1) return { name: a[0]['姓名'], cls: a[0]['班級'] };
+  var b = hit(String(disp || '')); if (b.length === 1) return { name: b[0]['姓名'], cls: cls || b[0]['班級'] };
+  if (cls) { var c = ros.filter(function (r) { return String(r['班級']).split(/[\/、,]/).indexOf(cls) >= 0; }); if (c.length === 1) return { name: c[0]['姓名'], cls: cls }; }
+  return { name: '', cls: cls };
+}
+
+function lineLunchEvent_(ev) {
+  var m = ev.message, uid = ev.source.userId || '', ts = ev.timestamp, day = Utilities.formatDate(new Date(ts), TZ, 'yyyy-MM-dd');
+  if (m.type === 'image') {
+    var url = llSavePhoto_(m.id, day); if (!url) return;
+    lock_(function () {
+      var t = llTbl_(), rows = rows_(t);
+      // 回報之後才傳的照片：附到這個人 30 分鐘內的那筆回報
+      var rec = rows.filter(function (r) { return r['使用者'] === uid && r['紀錄ID'] && ts - Number(r['時間']) <= LL_WIN && ts >= Number(r['時間']) && r['類型'] === 'text'; }).pop();
+      var rid = rec ? llAttach_(rec['紀錄ID'], [url]) : '';
+      add_(t, { '訊息ID': m.id, '時間': String(ts), '使用者': uid, '顯示名稱': '', '類型': 'image', '照片連結': url, '紀錄ID': rid });
+    });
+    return;
+  }
+  if (m.type !== 'text' || !llIsTrial_(m.text)) return;   // 不是試菜回報：不保存
+  var disp = lineName_(ev.source.groupId, uid);
+  lock_(function () {
+    var ros = rows_(tbl_(S_ROS, ROS_COLS)).filter(function (r) { return r['啟用'] !== '否'; });
+    var who = llWho_(m.text, disp, ros), d = llDate_(m.text, day);
+    var rt = tbl_(S_REC, REC_COLS), recs = rows_(rt), t = llTbl_(), rows = rows_(t);
+    var note = 'LINE 小幫手（顯示名稱：' + String(disp || '未知').slice(0, 30) + '）';
+    // 同一人同一天又貼一次（多半是修正）：以後面那則為準
+    var mineIds = rows.filter(function (r) { return r['使用者'] === uid && r['紀錄ID'] && r['類型'] === 'text'; }).map(function (r) { return r['紀錄ID']; });
+    var old = recs.filter(function (r) { return mineIds.indexOf(r['ID']) >= 0 && ds_(r['日期']) === d && r['狀態'] === '待審' && r['來源'] === 'LINE小幫手'; }).pop();
+    var rid;
+    if (old) { set_(rt, old._r, { '試菜內容': String(m.text).slice(0, 2000), '填報時間': now_(), '審核備註': note + '（已用後來的修正版取代）' }); rid = old['ID']; }
+    else {
+      rid = id_();
+      add_(rt, { 'ID': rid, '日期': d, '姓名': who.name, '班級': who.cls, '年級': gradeOf_(who.cls), '填報時間': now_(), '試菜內容': String(m.text).slice(0, 2000),
+        '照片連結': '', '狀態': '待審', '審核備註': note + (who.name ? '' : '：名冊對不到人，請補上姓名'), '來源': 'LINE小幫手' });
+    }
+    // 回報之前先傳的照片（同一人、30 分鐘內、還沒附到別筆）
+    var pre = rows.filter(function (r) { return r['使用者'] === uid && r['類型'] === 'image' && !r['紀錄ID'] && Number(r['時間']) <= ts && ts - Number(r['時間']) <= LL_PRE; });
+    if (pre.length) { llAttach_(rid, pre.map(function (r) { return r['照片連結']; })); pre.forEach(function (r) { set_(t, r._r, { '紀錄ID': rid }); }); }
+    add_(t, { '訊息ID': m.id, '時間': String(ts), '使用者': uid, '顯示名稱': '', '類型': 'text', '照片連結': '', '紀錄ID': rid });
+    lineStat_({ lastRec: now_() + ' ' + d + ' ' + (who.name || who.cls || '未對到名冊') });
+  });
+}
+function llAttach_(rid, urls) {
+  var rt = tbl_(S_REC, REC_COLS), r = recById_(rt, rid);
+  if (!r || r['狀態'] !== '待審') return '';
+  var have = String(r['照片連結'] || '').split(',').filter(Boolean);
+  urls.forEach(function (u) { if (have.indexOf(u) < 0) have.push(u); });
+  set_(rt, r._r, { '照片連結': have.join(',') });
+  return rid;
+}
+function llSavePhoto_(mid, day) {
+  var res = lineApi_('/v2/bot/message/' + mid + '/content', true);
+  if (res.getResponseCode() !== 200) { lineStat_({ lastErr: new Date().toISOString() + ' 照片下載失敗 ' + res.getResponseCode() }); return ''; }
+  var it = DriveApp.getFoldersByName(PHOTO_FOLDER), folder = it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER);
+  var f = folder.createFile(res.getBlob().setName(day + '-line-' + mid + '.jpg'));
+  try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+  return 'https://drive.google.com/thumbnail?id=' + f.getId() + '&sz=w800';
+}
+// 每天清理：兩天前的暫存列刪掉；沒附到任何紀錄的照片（例如聊天時傳的）丟進垃圾桶
+function cleanupLineLunch_() {
+  var t = llTbl_(), rows = rows_(t), cut = Date.now() - 2 * 864e5;
+  for (var i = rows.length - 1; i >= 0; i--) {
+    var r = rows[i]; if (Number(r['時間']) >= cut) continue;
+    if (r['類型'] === 'image' && !r['紀錄ID']) trashPhotos_(r['照片連結']);
+    t.sh.deleteRow(r._r);
+  }
+}
+// ---- LINE-LUNCH-END ----
+
+return { OPS: OPS, READ_ONLY: READ_ONLY, publicData: publicData_, repInfo: repInfo_, submit: submit_, lock: lock_, authorizeAll: authorizeAll, out: out_, err: err_, lineEvent: lineLunchEvent_, cleanupLine: cleanupLineLunch_ };
 })();
 
 // 在 Apps Script 編輯器執行一次，授權「連外網（教育部平台）」「雲端硬碟」「快取」
