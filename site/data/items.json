@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-22T01:19:02.528Z",
+ "updatedAt": "2026-12-22T10:04:32.914Z",
  "today": "2026-12-22",
  "sources": {
   "school": {
    "name": "學校官網",
-   "state": "error",
-   "note": "This operation was aborted",
-   "at": "2026-12-22T01:18:55.172Z"
+   "state": "ok",
+   "count": 30,
+   "at": "2026-12-22T10:04:25.101Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-22T01:18:55.780Z"
+   "at": "2026-12-22T10:04:25.610Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 19,
-   "at": "2026-12-22T01:18:58.709Z"
+   "at": "2026-12-22T10:04:28.191Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-22T01:18:58.710Z"
+   "at": "2026-12-22T10:04:28.191Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 410,
+   "count": 416,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,183 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2a3e14ea5ae997bd65466c",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告--四年級國語演說比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a3e14ea5ae997bd65466c?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "四年級國語演說成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797930514799bmmBtCjX.pdf"
+    }
+   ],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T09:07:00.000Z",
+   "expires": "2027-01-21",
+   "pinned": false,
+   "full": false,
+   "fp": "1a9hhf1",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     4
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b2a28d26041ce91b883d674",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "臺北市私立新民高級中等學校116學年度國中部雙語／國際招生說明會",
+   "text": "請詳見附件",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a28d26041ce91b883d674?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "002.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17979250709648j7WefV1.pdf"
+    }
+   ],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T07:35:00.000Z",
+   "expires": "2027-01-21",
+   "pinned": false,
+   "full": false,
+   "fp": "8dnfat",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b2a28184ebac9900f596ab2",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "基隆市立中山高級中學國中部大德分校 115學年度慈輝班招生簡章",
+   "text": "請詳見附件",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a28184ebac9900f596ab2?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "001.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/179792487335334xT7tGR.pdf"
+    }
+   ],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T07:30:00.000Z",
+   "expires": "2027-01-21",
+   "pinned": false,
+   "full": false,
+   "fp": "hupwcq",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2027-10-15",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5,
+    "deadlineFrom": "001.pdf"
+   }
+  },
+  {
+   "id": "school:6b2a1a36f74bfc8da957b963",
+   "source": "school",
+   "unit": "學務處",
+   "title": "115學年度體育表演會徑賽預賽、決賽程序表",
+   "text": "12月28、30日徑賽比賽程序表",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a1a36f74bfc8da957b963?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115體育表演會預賽程序表完整版1208.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17979213290145Yu1NGOq.pdf"
+    },
+    {
+     "name": "115體育表演會決賽程序表完整版1208.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797921329018VXqZhA4g.pdf"
+    }
+   ],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T06:30:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "full": false,
+   "fp": "1m2ceu2",
+   "ai": {
+    "summary": "12月28、30日徑賽比賽程序表",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b29d34afe5a1c78cc904723",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "賀！本校參加115年全國第二次少年擊劍錦標賽榮獲佳績！",
+   "text": "310 沈永承 榮獲 U9 男子鈍劍 第七名",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b29d34afe5a1c78cc904723?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T01:31:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "full": false,
+   "fp": "18qromo",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b29d2ec8b629b7afa02afc9",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "賀！本校參加115學年度教育盃國小擊劍錦標賽榮獲佳績！",
+   "text": "310 沈永承 榮獲 中年級男子鈍劍 第五名",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b29d2ec8b629b7afa02afc9?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T01:30:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "full": false,
+   "fp": "1qnyblr",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b29b8b322fe38722c9ea565",
    "source": "school",
@@ -1073,150 +1250,6 @@
    }
   },
   {
-   "id": "school:6b21ffa7409a5a63d930ad44",
-   "source": "school",
-   "unit": "教務處",
-   "title": "轉知中國文化大學推廣教育部辦理「臺灣台語語言能力認證 【考試衝刺班】」課程",
-   "text": "一、為加強教師專業素養及學生語言能力，本校推廣教育部終 身學習中心開設旨揭課程，學員修畢並符合出席時數者， 核發研習結業證書。 \n 二、課程資訊如下： \n (一)課程名稱：臺灣台語語言能力認證【考試衝刺班】。 （確定開班）\n (二)上課日期與時間：116年1月10日至116年1月31日，每週 日9時00分至16時00分，共計24小時，分4次上課。\n (三)上課方式：實體及遠距同步教學（Google Meet），學員 擇一方式參加。 \n １、實體地點：臺北市大安區建國南路二段231號（本校推 廣教育部建國本部）。 \n ２、遠距方式：Google Meet。\n (四)課程費用：新臺幣5,400元整；舊生報名享9折優惠；早 鳥報名享95折優惠。 \n (五)課程詳情及報名方式請參見本校推廣教育部網站（連結 https://m.sce.pccu.edu.tw/class_detail? id=0K35B6017）。\n 三、課程目標：加強學員在臺灣台語（台羅拼音）聽、說、 讀、寫等能力，進行全面性訓練，以通過臺灣台語語言能 力認證中高級（B2）為目標，掌握解題要領與作答技巧， 以提升就業與個人價值。 \n 四、若有相關問題，請洽本案承辦人員林裕浤先生，電話：02- 2700-5858分機8553或總機1；電子郵件信箱： yuhulin@sce.pccu.edu.tw",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21ffa7409a5a63d930ad44?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T03:02:00.000Z",
-   "expires": "2027-01-15",
-   "pinned": false,
-   "full": true,
-   "fp": "pkp3n1",
-   "ai": {
-    "summary": "為加強教師專業素養及學生語言能力，本校推廣教育部終 身學習中心開設課程，學員修畢並符合出席時數者…",
-    "category": "資訊",
-    "audience": "staff",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b21fef931b2355e9318ecc8",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度「聲聲不息母語情—親子說故事」徵件活動",
-   "text": "一、依據教育部高級中等以下學校及幼兒園推動臺灣母語日活 動實施要點及本市國民小學推動臺灣母語日及世界母語日 暨本土語文績優學校評選實施計畫辦理。 \n 二、為鼓勵學校推動母語融入家庭生活，延續母語傳承聲聲不 息的精神，培養學生運用母語對話及創作欣賞的能力，本 局委託本市中山區長安國民小學（以下簡稱長安國小）自 即日起至116年2月12日（星期五）中午12時前，以徵件方 式辦理旨揭活動。 \n 三、活動分為中、高年級臺灣台語、臺灣客語及原住民族語計6 組，報名方式請參閱實施計畫，獲獎作品將頒贈本局獎狀 及圖書禮券以資鼓勵。 \n 四、倘有活動相關問題，可洽長安國小楊皎瑜教師，聯絡電 話：（02）2561-7600轉282。 五、檢送「聲聲不息母語情—親子說故事」徵件活動實施計畫1 份。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21fef931b2355e9318ecc8?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "「聲聲不息母語情-親子說故事」徵件活動實施計畫.odt",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797390070750EniDwFGn.odt"
-    }
-   ],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T02:59:00.000Z",
-   "expires": "2027-01-15",
-   "pinned": false,
-   "full": true,
-   "fp": "wgrn1u",
-   "ai": {
-    "summary": "依據教育部高級中等以下學校及幼兒園推動臺灣母語日活 動實施要點及本市國民小學推動臺灣母語日及世界…",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b21f4725d4d745e81baf333",
-   "source": "school",
-   "unit": "教務處",
-   "title": "轉知國立彰化師範大學推廣教育「精緻Moocs系列課程」數位課程招生",
-   "text": "一、由本校教務處數位學習組、進修學院共同規劃線上非學分 班數位學習課程，學員依規定完成線上數位課程後，將頒 發國立彰化師範大學「精緻Moocs 系列課程研習證書」， 若具有教師資格本校會自動在全國教師在職進修網登錄研 習時數。 \n 二、精緻Moocs系列課程之招生簡章，請詳網站說明 (https://reurl.cc/Y9o0ro)。 \n 三、課程時間：完成繳費後，自指定開課日起算21天，不限時 段，隨時至本校雲端學院上課。 \n 四、課程費用：請參閱各課程簡章。 \n 五、報名時間：即日起至116年7月31日止，隨報名隨開班。\n 六、線上報名連結：https://reurl.cc/Y9o0ro。 \n 七、如有課程相關問題，請向本校教務處數位學習組洽詢：04- 7232105分機1776蘇小姐，E-mail：suyujui@gm.ncue.edu. tw",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21f4725d4d745e81baf333?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T02:14:00.000Z",
-   "expires": "2027-01-15",
-   "pinned": false,
-   "full": true,
-   "fp": "11smjnu",
-   "ai": {
-    "summary": "由本校教務處數位學習組、進修學院共同規劃線上非學分 班數位學習課程，學員依規定完成線上數位課程後…",
-    "category": "繳費",
-    "audience": "staff",
-    "grades": [],
-    "deadline": "2027-07-31",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b21f0b7cc3f4c60e75960d2",
-   "source": "school",
-   "unit": "學務處",
-   "title": "116年度中正區參與式預算提案說明會暨住民大會，歡迎符合報名資格者參加及提案。",
-   "text": "一、116年度中正區參與式預算提案說明會暨住民大會場次資訊如下：\n (一)時間：116年1月5日（二）19:00-21:00\n (二)地點：臺北市中正區公所7樓多功能會議室 \n (三)地址：臺北市中正區羅斯福路1段8號 \n 二、報名資格：年滿18歲（高中職學生為年滿16歲）且設籍、 就學、就業或居住於臺北市中正區者，皆可提案（擇一符 合即可）。\n 三、報名方式：\n (一)網路報名：https://reurl.cc/M91Vpn \n (二)電話報名：02-2341-6721轉282，陳小姐 \n (三)臨櫃報名：自即日起至115年12月31日下午5時\n (四)現場報名：開會前半小時內至會場報名\n 四、宣傳海報如附件。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21f0b7cc3f4c60e75960d2?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "參與式預算提案說明會暨住民大會宣傳海報.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797386416594TeyV3JFM.pdf"
-    }
-   ],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T01:56:00.000Z",
-   "expires": "2027-01-05",
-   "pinned": false,
-   "full": true,
-   "fp": "1n5zzwj",
-   "ai": {
-    "summary": "116年度中正區參與式預算提案說明會暨住民大會場次資訊如下： 時間：116年1月5日19:00-…",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": "2026-12-31",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b21134eab58412c5995aa90",
-   "source": "school",
-   "unit": "學務處 訓育組",
-   "title": "社團法人台中市象數棋教育協會辦理「第45屆人格心智潛能激發特訓營——大腦藍海策略：理性分析與感性覺知」",
-   "text": "一、活動時間： 116 年 2 月 26 日 ( 星期五 ) 下午 6:30 至 116 年 2 月 08 日 ( 星期日 ) 下午 4:00 \n 二、活動地點： 2100 教育訓練會館 ( 臺中市豐原區水源路坪頂巷 8-7 號 ) \n 三、活動內容：詳如附件 \n 四、活動官網 https://www.wisdomcamp347.com/",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21134eab58412c5995aa90?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "45人格心智潛能激發特訓營.jpg",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797329738343BMztAOgY.jpg"
-    },
-    {
-     "name": "課程表.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797329738269070tKJIn.pdf"
-    }
-   ],
-   "posted": "2026-12-15",
-   "postedAt": "2026-12-15T10:12:00.000Z",
-   "expires": "2027-01-14",
-   "pinned": false,
-   "full": true,
-   "fp": "p2i6lq",
-   "ai": {
-    "summary": "活動時間： 116 年 2 月 26 日 ( 星期五 ) 下午 6:30 至 116 年 2 月…",
-    "category": "活動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
    "id": "board:261220015305083",
    "source": "board",
    "unit": "家長會",
@@ -1249,42 +1282,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b2102ede1c33d2b2eb5b6c4",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告-- 四五年級寫字組比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2102ede1c33d2b2eb5b6c4?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "四年級寫字組成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17973255460158sT1CVjg.pdf"
-    },
-    {
-     "name": "五年級寫字組成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797329093790lqVHkZg8.pdf"
-    }
-   ],
-   "posted": "2026-12-15",
-   "postedAt": "2026-12-15T09:04:00.000Z",
-   "expires": "2027-01-14",
-   "pinned": false,
-   "full": false,
-   "fp": "gbyxe0",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
    }
   },
   {

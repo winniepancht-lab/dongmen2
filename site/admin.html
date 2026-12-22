@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>管理後台｜東門資訊站</title>
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="css/lunch.css?v=2.1.3">
-<link rel="stylesheet" href="admin/lunch-admin.css?v=2.1.3">
-<link rel="stylesheet" href="admin/admin.css?v=2.1.3">
+<link rel="stylesheet" href="css/lunch.css?v=2.3.0">
+<link rel="stylesheet" href="admin/lunch-admin.css?v=2.3.0">
+<link rel="stylesheet" href="admin/admin.css?v=2.3.0">
 </head>
 <body class="adm">
 <div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
@@ -181,6 +181,7 @@
       <button class="tab on" data-tab="s-links">連結與製作資訊</button>
       <button class="tab" data-tab="s-update">更新與版本</button>
       <button class="tab" data-tab="s-push">手機推播</button>
+      <button class="tab" data-tab="s-line">LINE 小幫手</button>
       <button class="tab" data-tab="s-more">操作紀錄</button>
     </div>
 
@@ -233,6 +234,36 @@
       </div>
     </section>
 
+    <section id="s-line" class="hide">
+      <div class="card">
+        <h2 class="h">LINE 小幫手</h2>
+        <p class="meta" style="margin-top:0">把 LINE 官方帳號（小幫手）拉進群組後，在這裡指定每個群組要做什麼。<b>試菜群</b>：試菜回報和照片自動整理成試菜紀錄，一律先進「🍱 試菜 → 待審核」。<b>家代群</b>：只記錄會長、副會的布達，放「📢 布達」待審。沒指定的群組什麼都不保存。小幫手只收不回，不會在群組發言。</p>
+        <p class="meta">狀態：<span id="lnState">讀取中…</span></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">1. 金鑰（只要設定一次）</h3>
+        <p class="meta" style="margin-top:0">到 LINE Developers Console → 你的 channel 複製貼上。存好後這裡不會再顯示內容；要換新的再貼一次就好。</p>
+        <label for="lnToken">Channel access token（long-lived，在「Messaging API」分頁最下面）</label><input id="lnToken" type="password" autocomplete="off" placeholder="貼上後按儲存">
+        <label for="lnSecret">Channel secret（在「Basic settings」分頁）</label><input id="lnSecret" type="password" autocomplete="off" placeholder="貼上後按儲存">
+        <p class="row"><button class="btn primary" onclick="lineSave()">儲存並檢查</button></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">2. Webhook 網址</h3>
+        <p class="meta" style="margin-top:0">按「自動填到 LINE 並檢查」，網址會直接寫進 LINE，不用自己複製貼上；接著會請 LINE 送一次測試，告訴你通不通。「Use webhook」開關還是要自己到 LINE Developers Console →「Messaging API」分頁打開。</p>
+        <div class="row" style="flex-wrap:nowrap"><input id="lnHook" type="text" readonly placeholder="先完成第 1 步"><button class="btn ghost small" style="flex-shrink:0" onclick="lineCopy()">複製</button></div>
+        <p class="row"><button class="btn primary" onclick="lineCheck(true)">自動填到 LINE 並檢查</button><button class="btn ghost" onclick="lineCheck(false)">只檢查</button></p>
+        <div id="lnCheck"></div>
+        <p class="meta">網址外流時按 <button class="btn ghost small" onclick="lineKeyReset()">換一個新網址</button>，再按「自動填到 LINE 並檢查」。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">3. 群組</h3>
+        <p class="meta" style="margin-top:0">把小幫手邀進群組後（邀請的人要先加小幫手為好友），按「重新整理」，群組就會出現在這裡。如果邀請時連線還沒通，在群組裡傳任何一句話就會補上。</p>
+        <div id="lnGroups"></div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="lnAuto" onchange="lineAuto(this.checked)"> 試菜回報對得到家代名冊就<b>直接上線</b>（對不到的才進「待審核」）</label>
+        <p class="meta" style="margin-top:4px">上線時會自動拿掉開頭的日期、班級、姓名，前台只顯示年級。同一人當天再貼一次會取代前一則；回報後 1 小時內傳「補充：…」「更正：…」會接在後面。</p>
+        <p class="row"><button class="btn ghost small" onclick="lineLoad(1)">🔄 重新整理</button></p>
+      </div>
+    </section>
     <section id="s-push" class="hide">
       <div class="card">
         <h2 class="h">手機推播</h2>
@@ -273,19 +304,19 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="ltoast"></div><button id="top" aria-label="回到最上方">↑</button>
 
-<script src="js/config.js?v=2.1.3"></script>
-<script src="js/gas.js?v=2.1.3"></script>
-<script src="admin/js/cfg.js?v=2.1.3"></script>
-<script src="js/common.js?v=2.1.3"></script>
-<script src="js/qr.js?v=2.1.3"></script>
-<script src="js/linechat.js?v=2.1.3"></script>
-<script src="admin/js/common.js?v=2.1.3"></script>
-<script src="admin/js/detector.js?v=2.1.3"></script>
-<script src="admin/js/board.js?v=2.1.3"></script>
-<script src="admin/js/import.js?v=2.1.3"></script>
-<script src="admin/js/issues.js?v=2.1.3"></script>
-<script src="admin/js/settings.js?v=2.1.3"></script>
-<script src="admin/js/lunch-admin.js?v=2.1.3"></script>
+<script src="js/config.js?v=2.3.0"></script>
+<script src="js/gas.js?v=2.3.0"></script>
+<script src="admin/js/cfg.js?v=2.3.0"></script>
+<script src="js/common.js?v=2.3.0"></script>
+<script src="js/qr.js?v=2.3.0"></script>
+<script src="js/linechat.js?v=2.3.0"></script>
+<script src="admin/js/common.js?v=2.3.0"></script>
+<script src="admin/js/detector.js?v=2.3.0"></script>
+<script src="admin/js/board.js?v=2.3.0"></script>
+<script src="admin/js/import.js?v=2.3.0"></script>
+<script src="admin/js/issues.js?v=2.3.0"></script>
+<script src="admin/js/settings.js?v=2.3.0"></script>
+<script src="admin/js/lunch-admin.js?v=2.3.0"></script>
 <script>start();</script>
 </body>
 </html>

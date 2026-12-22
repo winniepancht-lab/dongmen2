@@ -63,12 +63,13 @@ const ctx = {
   },
   PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); } }) },
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-  CacheService: { getScriptCache: () => ({ get: () => null, put() {} }) },
+  CacheService: { getScriptCache: () => ({ get: (k) => (k === 'line_ping' ? (props.__ping || null) : null), put(k, v) { if (k === 'line_ping') props.__ping = v; } }) },
   Logger: { log() {} },
   Utilities: {
     formatDate, getUuid: () => crypto.randomUUID(),
     base64Decode: (b) => Array.from(Buffer.from(b, 'base64')),
     newBlob: (bytes, mime, name) => ({ bytes, mime, name }),
+    sleep() {},
   },
   DriveApp: {
     Access: { ANYONE_WITH_LINK: 1 }, Permission: { VIEW: 1 },
@@ -90,6 +91,16 @@ const ctx = {
       if (url.includes('data/items.json')) body = readFileSync(join(SITE_DIR, 'data/items.json'), 'utf8');
       else if (url.includes('fatraceschool')) { body = JSON.stringify({ data: [] }); }
       else if (url.includes('action=public')) body = JSON.stringify({ q: [{ ID: 'L1', 日期: '2026-11-10', 標題: '湯品溫度不足', 反映摘要: '家代反映湯送到教室時已經不熱', 營養師回覆: '已請廠商改用保溫桶', 狀態: '已回覆', 分類: '溫度與供餐時間', 佐證: '[]', 置頂: '', 更新時間: '2026-11-12' }] });
+      else if (url.includes('api.line.me') || url.includes('api-data.line.me')) {   // 模擬 LINE（測試用的假帳號與假群組）
+        const tok = String(((opts || {}).headers || {}).Authorization || '');
+        if (!tok.endsWith('good-token')) code = 401;
+        else if (url.endsWith('/v2/bot/info')) body = JSON.stringify({ displayName: '測試小幫手' });
+        else if (url.endsWith('/webhook/endpoint')) { if ((opts || {}).method === 'put') props.__hook = JSON.parse(opts.payload).endpoint; else body = JSON.stringify({ endpoint: props.__hook || '', active: true }); }
+        else if (url.endsWith('/webhook/test')) { const ep = JSON.parse(opts.payload).endpoint; const k = (ep.split('key=')[1] || ''); ctx.doPost({ parameter: { key: k }, postData: { contents: '{"events":[]}' } }); body = JSON.stringify({ success: false, statusCode: 302, reason: 'unexpected status code' }); }
+        else if (/\/summary$/.test(url)) body = JSON.stringify({ groupName: '測試試菜群' });
+        else if (/\/member\//.test(url)) body = JSON.stringify({ displayName: url.includes('U-a') ? '測試甲媽媽' : '測試路人' });
+        else if (/\/content$/.test(url)) return { getResponseCode: () => 200, getContentText: () => '', getBlob: () => { const b = { bytes: [1, 2, 3], mime: 'image/jpeg', name: 'x.jpg' }; b.setName = (n) => { b.name = n; return b; }; return b; } };
+      }
       else if (url.includes('api.github.com')) code = 204;
       else code = 404;
       return { getResponseCode: () => code, getContentText: () => body };

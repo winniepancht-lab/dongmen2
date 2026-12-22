@@ -55,7 +55,7 @@
     await reg.showNotification('東門資訊站', { body: '測試通知：之後有新消息會像這樣出現 👋', icon: 'img/icon-192.png', badge: 'img/badge-72.png', data: { url: './' } });
   }
   window.PUSH = { changed() { if (sub) msg('年級改了，記得按「更新通知設定」。'); } };
-  if (!window.GAS) { const s = document.createElement('script'); s.src = 'js/gas.js?v=2.1.3'; document.head.append(s); }
+  if (!window.GAS) { const s = document.createElement('script'); s.src = 'js/gas.js?v=2.3.0'; document.head.append(s); }
   $('pushOn').onclick = on; $('pushOff').onclick = off; $('pushTest').onclick = test;
   init().catch((e) => msg('⚠️ ' + e.message));
 })();

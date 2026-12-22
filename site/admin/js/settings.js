@@ -1,11 +1,12 @@
 // 網站設定：相關連結、製作資訊、更新方式、手機推播、操作紀錄
-// （家代名冊與 QR Code 在「🍱 試菜 → ⚙️ QR 與設定」，試菜與提問共用同一個個人連結）
+// （家代名冊與 QR Code 在「👥 家代」，試菜與提問共用同一個個人連結）
 (function () {
   var LINKS = [], ST = null;
   window.settingsInit = function () {
     onTab['s-links'] = function () { loadLinks(); loadSettings(); };
     onTab['s-update'] = loadSettings;
     onTab['s-push'] = loadPush;
+    onTab['s-line'] = lineLoad;
   };
 
   // ---------- 網站連結 ----------
@@ -88,5 +89,43 @@
       run('apiPushSetup', [PIN, pub, jwk.d, WHO], function () { toast('推播金鑰已產生'); loadPush(); });
     } catch (e) { toast('這個瀏覽器不能產生金鑰，請改用電腦版 Chrome', true); }
   };
+  // ---------- LINE 小幫手 ----------
+  var LN = null, ROLE = { lunch: '試菜群（整理試菜回報）', board: '家代群（記錄幹部布達）', '': '不處理' };
+  window.lineLoad = function (e) { run('apiLine', [PIN], function (l) { drawLine(l); if (e) toast('已重新整理：' + (l.groups || []).filter(function (g) { return !g.left; }).length + ' 個群組'); }); };
+  window.lineAuto = function (on) { run('apiLineAuto', [PIN, !!on, WHO], function (r) { toast(on ? '已設定：對得到名冊就直接上線' : '已設定：一律先待審'); drawLine(r); }); };
+  window.lineCheck = function (fix) {
+    var hook = $('lnHook').value; if (!hook) { toast('先完成第 1 步', true); return; }
+    $('lnCheck').innerHTML = '<p class="meta">檢查中…（約 5 秒）</p>';
+    run('apiLineCheck', [PIN, hook, !!fix, WHO], function (r) {
+      var ok = '✅ ', no = '❌ ', rows = [];
+      rows.push((r.same ? ok + 'LINE 上的 Webhook 網址正確' : no + 'LINE 上的 Webhook 網址跟這裡不一樣' + (r.endpoint ? '（目前是另一個網址）' : '（還沒填）') + '，請按「自動填到 LINE 並檢查」'));
+      rows.push(r.active ? ok + '「Use webhook」已開啟' : no + '「Use webhook」沒開：到 LINE Developers Console →「Messaging API」分頁 → Webhook settings 打開它');
+      rows.push(r.reached ? ok + 'LINE 送來的測試已收到，連線正常' + (r.test && r.test.statusCode == 302 ? '（LINE 那邊顯示 302 是 Apps Script 的正常現象，可以忽略）' : '') : no + 'LINE 的測試沒有送到這裡' + (r.test && r.test.reason ? '（LINE 回報：' + esc(String(r.test.reason)) + (r.test.statusCode ? ' ' + r.test.statusCode : '') + '）' : '') + '。請確認 Apps Script 部署的「誰可以存取」是「所有人」');
+      $('lnCheck').innerHTML = '<div class="qbox">' + rows.join('<br>') + (r.same && r.active && r.reached ? '<br><b>都正常了！</b>到試菜群傳一句話，再按下面的「重新整理」，群組就會出現。' : '') + '</div>';
+      drawLine(r.line);
+    }, function (m) { $('lnCheck').innerHTML = '<p class="er">' + esc(m) + '</p>'; });
+  };
+  function drawLine(l) {
+    LN = l; var s = l.stat || {};
+    $('lnState').innerHTML = (l.hasToken && l.hasSecret ? '<span class="pubp">金鑰已設定</span>' : '<span class="pubn">還沒設定金鑰</span>') +
+      (s.last ? '　最後收到訊息：' + esc(fmt(Date.parse(s.last))) : '　還沒收到任何訊息') + (s.lastRec ? '<br>最後整理的試菜：' + esc(s.lastRec) : '') + (s.lastErr ? '<br><span class="er">最近的錯誤：' + esc(s.lastErr) + '</span>' : '');
+    $('lnHook').value = l.key ? CONFIG.GAS_URL + '?key=' + l.key : '';
+    $('lnAuto').checked = l.autoLunch !== false;
+    var gs = (l.groups || []).filter(function (g) { return !g.left; });
+    $('lnGroups').innerHTML = gs.length ? gs.map(function (g) {
+      return '<div class="row" style="align-items:center;justify-content:space-between;border-top:1px solid #eee;padding:8px 0"><b>' + esc(g.name || '（群組名稱讀取中）') + '</b>' +
+        '<select data-lg="' + esc(g.id) + '" style="width:auto">' + Object.keys(ROLE).map(function (k) { return '<option value="' + k + '"' + (g.role === k ? ' selected' : '') + '>' + ROLE[k] + '</option>'; }).join('') + '</select></div>';
+    }).join('') : '<p class="meta">還沒有群組。完成 1、2 步後，把小幫手邀進試菜群，再按「重新整理」。</p>';
+    [].forEach.call($('lnGroups').querySelectorAll('[data-lg]'), function (el) {
+      el.onchange = function () { run('apiLineGroup', [PIN, el.getAttribute('data-lg'), el.value, WHO], function (r) { toast('已設定為「' + ROLE[el.value] + '」'); drawLine(r); }); };
+    });
+  }
+  window.lineSave = function () {
+    var t = $('lnToken').value.trim(), s = $('lnSecret').value.trim();
+    if (!t && !s && !(LN && LN.hasToken)) { toast('請先貼上 Channel access token 和 Channel secret', true); return; }
+    run('apiLineSave', [PIN, { token: t, secret: s }, WHO], function (r) { $('lnToken').value = ''; $('lnSecret').value = ''; toast('✅ 已儲存' + (r.bot ? '，連上「' + r.bot + '」' : '') + '。下一步：複製 Webhook 網址貼到 LINE'); drawLine(r); });
+  };
+  window.lineCopy = function () { var v = $('lnHook').value; if (!v) { toast('先完成第 1 步', true); return; } navigator.clipboard.writeText(v).then(function () { toast('已複製 Webhook 網址'); }, function () { $('lnHook').select(); }); };
+  window.lineKeyReset = function () { if (!confirm('換新網址後，舊網址立刻失效，要把新網址貼回 LINE 才會繼續收訊息。確定嗎？')) return; run('apiLineKeyReset', [PIN, WHO], function (r) { drawLine(r); toast('已換新網址，請貼回 LINE'); }); };
   window.copyPushKey = function () { navigator.clipboard.writeText($('pushKey').value).then(function () { toast('已複製'); }); };
 })();

@@ -28,3 +28,8 @@ section.f,.rv,.card2{background:#fff;border:2px solid var(--bd);border-radius:22
 .card2.ic.off{background:#fafafa}.card2.ic .acts select{width:auto!important;padding:3px 8px!important;font-size:.85rem}.card2.ic .dh input{width:20px;height:20px;flex:none}
 #issw .st div[data-qp]:hover{outline:2px solid var(--ac)}
 @media (max-width:640px){.scal{gap:2px}.scd{min-height:60px;padding:2px 3px;font-size:.7rem}.scn{padding:0 1px}.pendbar{top:96px}}
+/* 審核卡片：家代、班級、日期 */
+.rv .who{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0;padding:6px 8px;border-radius:10px;background:#f7f3ea}
+.rv .who.need{background:#fff1e6;outline:2px solid #f3b27a}
+.rv .who label{display:inline-flex;gap:4px;align-items:center;font-weight:400;margin:0}
+.rv .who select{max-width:100%}
