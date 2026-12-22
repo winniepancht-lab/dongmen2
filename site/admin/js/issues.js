@@ -194,8 +194,17 @@
     $('eMain').onchange = fillSubs; fillSubs(); $('eSub').value = x.sub;
     drawReplies(); drawRel(); drawMedia(); drawTl(); drawQa();
     $('eRelQ').oninput = searchPosts; $('eRelQ').onfocus = searchPosts;
-    $('eFiles').onchange = function () { var fs = this.files; this.value = ''; uploadFiles(fs, 'apiUpload', [PIN], function (st, ph, m) { if (st === 'done') { m.pub = false; cur.media.push(m); drawMedia(); } }, 48); };
+    $('eFiles').onchange = function () { addIssueFiles(this.files); this.value = ''; };   // 先讀檔再清空：清空欄位時，選到的檔案清單也會一起被清掉
   };
+  function addIssueFiles(fs) {
+    var x = cur;   // 記住是哪一則：上傳到一半換到別則時，照片不會跑錯地方
+    uploadFiles(fs, 'apiUpload', [PIN], function (st, ph, m) {
+      var i = x.media.indexOf(ph);
+      if (st === 'start') x.media.push(ph);
+      else if (i >= 0) { if (st === 'done') { m.pub = !!ph.pub; m.cap = ph.cap || ''; x.media[i] = m; } else x.media.splice(i, 1); }
+      if (cur === x) drawMedia();
+    }, 48);
+  }
   function kidsHtml(x) {
     var kids = childrenOf(x.id);
     return kids.length ? '<label>已併入的提問（' + kids.length + '）</label>' + kids.map(function (k) { return '<div class="qbox"><span class="meta">' + esc(fmt(k.created)) + '・' + esc(k.cls) + ' ' + esc(k.asker) + '</span>\n' + esc(k.question) + '</div>'; }).join('') : '';
@@ -267,6 +276,7 @@
   }
   window.drawMediaG = drawMedia;
   window.saveIssue = function () {
+    if (cur.media.some(function (m) { return !m.id; })) { toast('檔案還在上傳，請稍等'); return; }
     var d = {
       id: cur.id, main: $('eMain').value, sub: $('eSub').value, title: $('eTitle').value, question: $('eQ').value, summary: $('eSum').value,
       status: $('eSt').value, pub: $('ePub').checked, pinned: $('ePin').checked, date: $('eDate').value, replies: cur.replies, related: cur.related, media: cur.media,

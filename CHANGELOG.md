@@ -2,6 +2,10 @@
 
 版本號要同時改：`apps-script/src/00-config.js` 的 `APP_VERSION`、`site/js/config.js` 的 `VERSION`（`npm test` 會檢查）。
 
+## 2.3.1 補充修正（2026-12-22，只改網站，Apps Script 不用動）
+
+- 後台「家長提問」編輯議題：選了照片或檔案卻沒有上傳，已修正；上傳時會顯示「上傳中」，還沒傳完按儲存會提醒稍等。
+
 ## 2.3.1（2026-12-22）
 
 - LINE 小幫手修正（要更新 Apps Script）：
