@@ -92,6 +92,7 @@
   // ---------- LINE 小幫手 ----------
   var LN = null, ROLE = { lunch: '試菜群（整理試菜回報）', board: '家代群（記錄幹部布達）', '': '不處理' };
   window.lineLoad = function (e) { run('apiLine', [PIN], function (l) { drawLine(l); if (e) toast('已重新整理：' + (l.groups || []).filter(function (g) { return !g.left; }).length + ' 個群組'); }); };
+  window.lineAuto = function (on) { run('apiLineAuto', [PIN, !!on, WHO], function (r) { toast(on ? '已設定：對得到名冊就直接上線' : '已設定：一律先待審'); drawLine(r); }); };
   window.lineCheck = function (fix) {
     var hook = $('lnHook').value; if (!hook) { toast('先完成第 1 步', true); return; }
     $('lnCheck').innerHTML = '<p class="meta">檢查中…（約 5 秒）</p>';
@@ -109,6 +110,7 @@
     $('lnState').innerHTML = (l.hasToken && l.hasSecret ? '<span class="pubp">金鑰已設定</span>' : '<span class="pubn">還沒設定金鑰</span>') +
       (s.last ? '　最後收到訊息：' + esc(fmt(Date.parse(s.last))) : '　還沒收到任何訊息') + (s.lastRec ? '<br>最後整理的試菜：' + esc(s.lastRec) : '') + (s.lastErr ? '<br><span class="er">最近的錯誤：' + esc(s.lastErr) + '</span>' : '');
     $('lnHook').value = l.key ? CONFIG.GAS_URL + '?key=' + l.key : '';
+    $('lnAuto').checked = l.autoLunch !== false;
     var gs = (l.groups || []).filter(function (g) { return !g.left; });
     $('lnGroups').innerHTML = gs.length ? gs.map(function (g) {
       return '<div class="row" style="align-items:center;justify-content:space-between;border-top:1px solid #eee;padding:8px 0"><b>' + esc(g.name || '（群組名稱讀取中）') + '</b>' +

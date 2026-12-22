@@ -25,7 +25,7 @@ function apiLine(pin) {
   var p = LINE_P(), g = lineGroups_();
   return { hasToken: !!p.getProperty('LINE_TOKEN'), hasSecret: !!p.getProperty('LINE_SECRET'), key: p.getProperty('LINE_KEY') || '',
     groups: Object.keys(g).map(function (id) { return { id: id, name: g[id].name || '', role: g[id].role || '', at: g[id].at || '', left: !!g[id].left }; }),
-    stat: lineStat_() };
+    stat: lineStat_(), autoLunch: p.getProperty('LINE_AUTO_LUNCH') !== '0' };
 }
 function apiLineSave(pin, o, who) {
   checkPin_(pin);
@@ -51,6 +51,9 @@ function apiLineGroup(pin, id, role, who) {
   if (!g[id].name) g[id].name = lineGroupName_(id);
   lineGroupsSave_(g); log_(who, 'LINE 群組設定：' + (g[id].name || id) + ' → ' + (g[id].role || '不處理'), '', '');
   return apiLine(pin);
+}
+function apiLineAuto(pin, on, who) {
+  checkPin_(pin); LINE_P().setProperty('LINE_AUTO_LUNCH', on ? '1' : '0'); log_(who, 'LINE 試菜回報：' + (on ? '對到名冊就直接上線' : '一律先待審'), '', ''); return apiLine(pin);
 }
 function apiLineKeyReset(pin, who) {
   checkPin_(pin); LINE_P().setProperty('LINE_KEY', Utilities.getUuid().replace(/-/g, '')); log_(who, '重設 LINE Webhook 網址', '', ''); return apiLine(pin);

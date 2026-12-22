@@ -34,3 +34,12 @@ test('名冊：同班兩位家代時看當天輪值', () => {
   assert.equal(ctx.llWho_('12/18 102家代試菜', 'Mia', ros, ['測試丁']).name, '測試丁');
   assert.equal(ctx.llWho_('12/18 505家代試菜', 'Mia', ros, []).name, '測試戊');
 });
+test('公開前去識別：標頭、姓名、班級', () => {
+  const names = ['測試甲', '王小明'];
+  assert.equal(ctx.llClean_('12/18 102家代試菜\n白飯：軟硬適中\n主菜：好吃', names), '白飯：軟硬適中\n主菜：好吃');
+  assert.equal(ctx.llClean_('115/11/20 102 測試甲\n\n糙米飯（主食）：不錯', names), '糙米飯（主食）：不錯');
+  assert.equal(ctx.llClean_('12/15 309/505試餐\n11:50 飯菜溫度微溫\n湯：好喝', names), '11:50 飯菜溫度微溫\n湯：好喝');
+  assert.equal(ctx.llClean_('11/9 試菜 小明\n白飯：正常，100度熱', names), '白飯：正常，100度熱');
+  const c = ctx.llClean_('12/4\n307家代試菜，我坐在合作社旁邊和工作人員一起吃\n白飯：好吃', names);
+  assert.ok(!/307/.test(c) && /合作社/.test(c), c);
+});
