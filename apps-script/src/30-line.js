@@ -68,12 +68,12 @@ function apiLineCheck(pin, hook, fix, who) {
     log_(who, '自動設定 LINE Webhook 網址', '', '');
   }
   var g = lineApi_('/v2/bot/channel/webhook/endpoint'), info = g.getResponseCode() === 200 ? JSON.parse(g.getContentText()) : {};
-  var before = lineStat_().ping || '';
+  var cache = CacheService.getScriptCache(), before = cache.get('line_ping') || '';
   var t = UrlFetchApp.fetch('https://api.line.me/v2/bot/channel/webhook/test', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ endpoint: hook }),
     headers: { Authorization: 'Bearer ' + LINE_P().getProperty('LINE_TOKEN') }, muteHttpExceptions: true });
   var test = t.getResponseCode() === 200 ? JSON.parse(t.getContentText()) : { success: false, reason: 'HTTP ' + t.getResponseCode() };
-  Utilities.sleep(1500);
-  var reached = (lineStat_().ping || '') !== before;
+  var reached = false;
+  for (var i = 0; i < 4 && !reached; i++) { if (i) Utilities.sleep(1000); reached = (cache.get('line_ping') || '') !== before; }
   return { endpoint: info.endpoint || '', active: !!info.active, same: info.endpoint === hook, test: test, reached: reached, line: apiLine(pin) };
 }
 
@@ -82,6 +82,8 @@ function lineWebhook_(e) {
   var p = LINE_P();
   // Apps Script 讀不到 LINE 的簽章標頭，所以用網址上的密鑰確認是 LINE 送來的
   if (!p.getProperty('LINE_KEY') || !e || !e.parameter || e.parameter.key !== p.getProperty('LINE_KEY')) return ContentService.createTextOutput('forbidden');
+  // 記下「LINE 有連到這裡」（用快取，後台檢查時才讀得到最新的；指令碼屬性在同一次執行中可能讀到舊值）
+  try { CacheService.getScriptCache().put('line_ping', String(Date.now()), 21600); } catch (x) {}
   var body; try { body = JSON.parse(e.postData.contents || '{}'); } catch (x) { return ContentService.createTextOutput('OK'); }
   var evs = body.events || [], g = lineGroups_(), changed = false, board = false, n = 0;
   try {

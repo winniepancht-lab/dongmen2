@@ -2,6 +2,10 @@
 
 版本號要同時改：`apps-script/src/00-config.js` 的 `APP_VERSION`、`site/js/config.js` 的 `VERSION`（`npm test` 會檢查）。
 
+## 2.2.2（2026-12-22）
+
+- LINE 小幫手連線檢查修正：LINE 顯示 302 時其實已經連到，之前會誤報「沒有送到」，改用快取確認。
+
 ## 2.2.1（2026-12-22）
 
 - LINE 小幫手新增「自動填到 LINE 並檢查」：Webhook 網址直接寫進 LINE（不用複製貼上），並請 LINE 送一次測試，逐項告訴你網址、Use webhook 開關、連線是否正常。

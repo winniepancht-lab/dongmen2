@@ -99,7 +99,7 @@
       var ok = '✅ ', no = '❌ ', rows = [];
       rows.push((r.same ? ok + 'LINE 上的 Webhook 網址正確' : no + 'LINE 上的 Webhook 網址跟這裡不一樣' + (r.endpoint ? '（目前是另一個網址）' : '（還沒填）') + '，請按「自動填到 LINE 並檢查」'));
       rows.push(r.active ? ok + '「Use webhook」已開啟' : no + '「Use webhook」沒開：到 LINE Developers Console →「Messaging API」分頁 → Webhook settings 打開它');
-      rows.push(r.reached ? ok + 'LINE 送來的測試已收到，連線正常' : no + 'LINE 的測試沒有送到這裡' + (r.test && r.test.reason ? '（LINE 回報：' + esc(String(r.test.reason)) + (r.test.statusCode ? ' ' + r.test.statusCode : '') + '）' : '') + '。請確認 Apps Script 部署的「誰可以存取」是「所有人」');
+      rows.push(r.reached ? ok + 'LINE 送來的測試已收到，連線正常' + (r.test && r.test.statusCode == 302 ? '（LINE 那邊顯示 302 是 Apps Script 的正常現象，可以忽略）' : '') : no + 'LINE 的測試沒有送到這裡' + (r.test && r.test.reason ? '（LINE 回報：' + esc(String(r.test.reason)) + (r.test.statusCode ? ' ' + r.test.statusCode : '') + '）' : '') + '。請確認 Apps Script 部署的「誰可以存取」是「所有人」');
       $('lnCheck').innerHTML = '<div class="qbox">' + rows.join('<br>') + (r.same && r.active && r.reached ? '<br><b>都正常了！</b>到試菜群傳一句話，再按下面的「重新整理」，群組就會出現。' : '') + '</div>';
       drawLine(r.line);
     }, function (m) { $('lnCheck').innerHTML = '<p class="er">' + esc(m) + '</p>'; });

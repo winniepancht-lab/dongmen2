@@ -63,7 +63,7 @@ const ctx = {
   },
   PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); } }) },
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-  CacheService: { getScriptCache: () => ({ get: () => null, put() {} }) },
+  CacheService: { getScriptCache: () => ({ get: (k) => (k === 'line_ping' ? (props.__ping || null) : null), put(k, v) { if (k === 'line_ping') props.__ping = v; } }) },
   Logger: { log() {} },
   Utilities: {
     formatDate, getUuid: () => crypto.randomUUID(),
