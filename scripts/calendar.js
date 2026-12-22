@@ -26,8 +26,16 @@ function nextDay(s) {
   return d.toISOString().slice(0, 10);
 }
 
+// DTSTAMP 用公告自己的發布時間，不用「現在」：內容沒變時檔案就一模一樣，
+// 不會每小時多一筆更新紀錄，訂閱的手機也不會以為行程改過
+const NOW_STAMP = new Date().toISOString();
+function stampOf(it) {
+  let t = it.postedAt && !Number.isNaN(Date.parse(it.postedAt)) ? new Date(it.postedAt).toISOString()
+    : /^\d{4}-\d{2}-\d{2}$/.test(it.posted || '') ? new Date(it.posted + 'T00:00:00+08:00').toISOString() : NOW_STAMP;
+  return t.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+}
+
 export function buildIcs(items, today, grade) {
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
   const name = config.site.name + (grade ? `（${'一二三四五六'[grade - 1]}年級）` : '（全校）') + '截止日';
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//dongmen-info//ZH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
@@ -39,7 +47,7 @@ export function buildIcs(items, today, grade) {
     lines.push(
       'BEGIN:VEVENT',
       'UID:' + esc(it.id.replace(/[^\w:-]/g, '')) + '@dongmen-info',
-      'DTSTAMP:' + stamp,
+      'DTSTAMP:' + stampOf(it),
       'DTSTART;VALUE=DATE:' + ymd(it.ai.deadline),
       'DTEND;VALUE=DATE:' + ymd(nextDay(it.ai.deadline)),
       'SUMMARY:' + esc('【截止】' + it.title),

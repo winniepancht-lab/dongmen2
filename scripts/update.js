@@ -4,7 +4,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { config } from './config.js';
-import { fingerprint, sleep, taipeiDate, daysBetween } from './util.js';
+import { fingerprint, sleep, taipeiDate, daysBetween, writeJsonIfChanged } from './util.js';
 import { fetchSchool } from './sources/school.js';
 import { fetchPA } from './sources/pa.js';
 import { fetchFB } from './sources/fb.js';
@@ -132,7 +132,7 @@ export async function main() {
       const raw = FIX && !fixture ? null : await fetchBoardApi(kind, fixture);
       if (!raw) { status[kind] = { name, state: 'skipped', note: '尚未設定' }; continue; }
       const d = clean(raw);
-      await writeFile(join(dirname(config.output), file), JSON.stringify(d, null, 1));
+      await writeJsonIfChanged(join(dirname(config.output), file), d, 1);
       status[kind] = { name, state: 'ok', count: d.issues ? d.issues.length : d.links.length };
     } catch (e) {
       status[kind] = { name, state: 'error', note: String(e.message || e).slice(0, 120) + '（保留上一版；布達管理需要更新到新版）' };

@@ -1,10 +1,10 @@
 // 歷史公告：把每次抓到的公告都留下來（學校下架了也保留），網站可以依月份查、搜尋更早的消息。
 // 家長會布達以布達管理為準：下架、刪除的會從歷史拿掉。
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { config } from './config.js';
 import { fetchSchoolHistory } from './sources/school.js';
 import { heuristic } from './heuristics.js';
-import { fingerprint } from './util.js';
+import { fingerprint, writeJsonIfChanged } from './util.js';
 
 const FILE = 'site/data/archive.json';
 const slim = (it) => {
@@ -42,6 +42,6 @@ export async function updateArchive(items, { failed = new Set(), fixture = null,
   }
   const list = [...byId.values()].filter((it) => (it.posted || '') >= since)
     .sort((a, b) => (b.postedAt || b.posted || '').localeCompare(a.postedAt || a.posted || ''));
-  await writeFile(FILE, JSON.stringify({ updatedAt: new Date().toISOString(), since, backfill, items: list }));
+  await writeJsonIfChanged(FILE, { updatedAt: new Date().toISOString(), since, backfill, items: list });
   return { count: list.length, backfill };
 }
