@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-22T01:19:02.528Z",
+ "updatedAt": "2026-12-22T02:04:30.474Z",
  "today": "2026-12-22",
  "sources": {
   "school": {
    "name": "學校官網",
-   "state": "error",
-   "note": "This operation was aborted",
-   "at": "2026-12-22T01:18:55.172Z"
+   "state": "ok",
+   "count": 30,
+   "at": "2026-12-22T02:04:23.133Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-22T01:18:55.780Z"
+   "at": "2026-12-22T02:04:23.602Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 19,
-   "at": "2026-12-22T01:18:58.709Z"
+   "at": "2026-12-22T02:04:25.479Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-22T01:18:58.710Z"
+   "at": "2026-12-22T02:04:25.480Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 410,
+   "count": 412,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,56 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b29d34afe5a1c78cc904723",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "賀！本校參加115年全國第二次少年擊劍錦標賽榮獲佳績！",
+   "text": "310 沈永承 榮獲 U9 男子鈍劍 第七名",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b29d34afe5a1c78cc904723?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T01:31:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "full": false,
+   "fp": "18qromo",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b29d2ec8b629b7afa02afc9",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "賀！本校參加115學年度教育盃國小擊劍錦標賽榮獲佳績！",
+   "text": "310 沈永承 榮獲 中年級男子鈍劍 第五名",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b29d2ec8b629b7afa02afc9?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T01:30:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "full": false,
+   "fp": "1qnyblr",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b29b8b322fe38722c9ea565",
    "source": "school",
@@ -1183,40 +1233,6 @@
    }
   },
   {
-   "id": "school:6b21134eab58412c5995aa90",
-   "source": "school",
-   "unit": "學務處 訓育組",
-   "title": "社團法人台中市象數棋教育協會辦理「第45屆人格心智潛能激發特訓營——大腦藍海策略：理性分析與感性覺知」",
-   "text": "一、活動時間： 116 年 2 月 26 日 ( 星期五 ) 下午 6:30 至 116 年 2 月 08 日 ( 星期日 ) 下午 4:00 \n 二、活動地點： 2100 教育訓練會館 ( 臺中市豐原區水源路坪頂巷 8-7 號 ) \n 三、活動內容：詳如附件 \n 四、活動官網 https://www.wisdomcamp347.com/",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21134eab58412c5995aa90?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "45人格心智潛能激發特訓營.jpg",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797329738343BMztAOgY.jpg"
-    },
-    {
-     "name": "課程表.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797329738269070tKJIn.pdf"
-    }
-   ],
-   "posted": "2026-12-15",
-   "postedAt": "2026-12-15T10:12:00.000Z",
-   "expires": "2027-01-14",
-   "pinned": false,
-   "full": true,
-   "fp": "p2i6lq",
-   "ai": {
-    "summary": "活動時間： 116 年 2 月 26 日 ( 星期五 ) 下午 6:30 至 116 年 2 月…",
-    "category": "活動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
    "id": "board:261220015305083",
    "source": "board",
    "unit": "家長會",
@@ -1249,42 +1265,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b2102ede1c33d2b2eb5b6c4",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告-- 四五年級寫字組比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2102ede1c33d2b2eb5b6c4?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "四年級寫字組成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17973255460158sT1CVjg.pdf"
-    },
-    {
-     "name": "五年級寫字組成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797329093790lqVHkZg8.pdf"
-    }
-   ],
-   "posted": "2026-12-15",
-   "postedAt": "2026-12-15T09:04:00.000Z",
-   "expires": "2027-01-14",
-   "pinned": false,
-   "full": false,
-   "fp": "gbyxe0",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
    }
   },
   {
