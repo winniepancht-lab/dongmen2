@@ -95,6 +95,7 @@ function lineWebhook_(e) {
       if (!g[gid]) { g[gid] = { name: '', role: '', at: new Date().toISOString() }; changed = true; }
       if (ev.type === 'join') { g[gid].name = lineGroupName_(gid) || g[gid].name; g[gid].left = false; g[gid].at = new Date(ev.timestamp).toISOString(); changed = true; return; }
       if (ev.type === 'leave') { g[gid].left = true; changed = true; return; }
+      if (ev.type === 'unsend') { if (g[gid].role === 'lunch') LUNCH.lineUnsend(ev); return; }
       if (ev.type !== 'message') return;
       n++;
       if (g[gid].role === 'lunch') LUNCH.lineEvent(ev);

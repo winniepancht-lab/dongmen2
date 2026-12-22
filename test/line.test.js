@@ -22,7 +22,7 @@ test('日期：寫的日期在一週內才採用', () => {
 });
 test('名冊：內文名字 > 顯示名稱 > 班級', () => {
   const ros = [{ 姓名: '測試甲', 班級: '102' }, { 姓名: '測試乙', 班級: '206' }, { 姓名: '王小明', 班級: '305' }];
-  assert.deepEqual(JSON.parse(JSON.stringify(ctx.llWho_('12/1 試菜 測試乙', '某某', ros))), { name: '測試乙', cls: '206' });
+  const w0 = ctx.llWho_('12/1 試菜 測試乙', '某某', ros); assert.equal(w0.name, '測試乙'); assert.equal(w0.cls, '206'); assert.ok(w0.sure);
   assert.equal(ctx.llWho_('12/1 試菜', '測試甲媽媽', ros).name, '測試甲');
   assert.equal(ctx.llWho_('12/1 305家代試菜', 'Mia', ros).name, '王小明');
   assert.equal(ctx.llWho_('12/1 小明試菜', 'Mia', ros).name, '王小明');
@@ -42,4 +42,37 @@ test('公開前去識別：標頭、姓名、班級', () => {
   assert.equal(ctx.llClean_('11/9 試菜 小明\n白飯：正常，100度熱', names), '白飯：正常，100度熱');
   const c = ctx.llClean_('12/4\n307家代試菜，我坐在合作社旁邊和工作人員一起吃\n白飯：好吃', names);
   assert.ok(!/307/.test(c) && /合作社/.test(c), c);
+});
+
+test('不是回報的：通知、時間說明；短回報要收', () => {
+  ['但當然啦 現在有兩位家長一起試 時間上可以微調沒問題\n\n但解釋一下11:30試菜的原因', '12/22 試菜的家長請提早到11:20入校簽到喔，謝謝', '12/22 試菜提醒\n請記得簽到\n背心在警衛室\n謝謝大家'].forEach((t) => assert.ok(!ctx.llIsTrial_(t), t));
+  assert.ok(ctx.llIsTrial_('12/22 102家代試菜\n白飯：好吃'));
+});
+test('班級 310、411、610 這類也要認得，民國年不能當班級', () => {
+  const ros = [{ 姓名: '測試己', 班級: '610' }, { 姓名: '測試庚', 班級: '203B/511B' }];
+  assert.equal(ctx.llWho_('12/18 610家代試菜', 'Mia', ros, []).name, '測試己');
+  assert.equal(ctx.llWho_('12/18 511家代試菜', 'Mia', ros, []).name, '測試庚');
+  assert.equal(ctx.llWho_('115/11/20 試菜', 'Mia', ros, []).cls, '');
+  assert.ok(!/511|610/.test(ctx.llClean_('12/18 610家代試菜\n湯：511 班也覺得好喝', [])));
+});
+test('後兩字相同時先看全名；幫別班代貼要待審', () => {
+  const ros = [{ 姓名: '黃小怡', 班級: '406' }, { 姓名: '施小怡', 班級: '308' }, { 姓名: '王會長', 班級: '309/505' }, { 姓名: '林一', 班級: '606' }];
+  let w = ctx.llWho_('12/10 406黃小怡試菜', '王會長', ros, []); assert.equal(w.name, '黃小怡'); assert.ok(w.sure);
+  w = ctx.llWho_('12/21 606家代試菜', '王會長', ros, []); assert.equal(w.name, '林一'); assert.equal(w.cls, '606'); assert.ok(!w.sure);
+  w = ctx.llWho_('2026/12/14\n()供菜廠商：某某\n\n601試菜:\n麵很乾', '王會長', ros, []); assert.equal(w.name, ''); assert.equal(w.cls, '601'); assert.ok(!w.sure);
+  w = ctx.llWho_('12/1 308 黃小怡試菜', 'x', ros, []); assert.ok(!w.sure);
+});
+test('寫的日期和傳訊息的日子不同', () => {
+  const duty = { '2026-12-10': ['測試甲'], '2026-12-17': ['測試乙'] }, of = (d) => duty[d] || [];
+  const p = (a, b, n) => JSON.parse(JSON.stringify(ctx.llPickDate_(a, b, n, of)));
+  assert.deepEqual(p('2026-12-10', '2026-12-14', '測試甲'), { d: '2026-12-10', ok: true });   // 真的是補貼
+  assert.deepEqual(p('2026-12-11', '2026-12-17', '測試乙'), { d: '2026-12-17', ok: true });   // 打錯日期
+  assert.deepEqual(p('2026-12-11', '2026-12-17', '某某'), { d: '2026-12-11', ok: false });
+  assert.deepEqual(p('2026-11-12', '2026-11-11', '某某'), { d: '2026-11-11', ok: true });
+  assert.deepEqual(p('2026-11-01', '2026-11-02', '某某'), { d: '2026-11-02', ok: true });
+});
+test('去識別：民國年月日標頭、名冊外的名字標頭', () => {
+  assert.equal(ctx.llClean_('115年1月11日/206家代試餐\n\n白飯\nQ甜', []), '白飯\nQ甜');
+  assert.equal(ctx.llClean_('12/9\n綿羊班家代小明試菜，時間11:40。\n\n湯：好喝', []), '湯：好喝');
+  assert.equal(ctx.llClean_('12/15 510試餐\n(right)湯：好喝', []), '湯：好喝');
 });
