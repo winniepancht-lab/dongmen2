@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-22T06:04:49.576Z",
+ "updatedAt": "2026-12-22T07:04:32.334Z",
  "today": "2026-12-22",
  "sources": {
   "school": {
    "name": "學校官網",
-   "state": "error",
-   "note": "This operation was aborted",
-   "at": "2026-12-22T06:04:41.354Z"
+   "state": "ok",
+   "count": 30,
+   "at": "2026-12-22T07:04:22.848Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-22T06:04:42.016Z"
+   "at": "2026-12-22T07:04:23.428Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 19,
-   "at": "2026-12-22T06:04:45.184Z"
+   "at": "2026-12-22T07:04:26.438Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-22T06:04:45.185Z"
+   "at": "2026-12-22T07:04:26.439Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 2 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 412,
+   "count": 413,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,40 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2a1a36f74bfc8da957b963",
+   "source": "school",
+   "unit": "學務處",
+   "title": "115學年度體育表演會徑賽預賽、決賽程序表",
+   "text": "12月28、30日徑賽比賽程序表",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a1a36f74bfc8da957b963?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115體育表演會預賽程序表完整版1208.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17979213290145Yu1NGOq.pdf"
+    },
+    {
+     "name": "115體育表演會決賽程序表完整版1208.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797921329018VXqZhA4g.pdf"
+    }
+   ],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T06:30:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "full": false,
+   "fp": "1m2ceu2",
+   "ai": {
+    "summary": "12月28、30日徑賽比賽程序表",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b29d34afe5a1c78cc904723",
    "source": "school",
@@ -1197,36 +1231,6 @@
     "audience": "staff",
     "grades": [],
     "deadline": "2027-07-31",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b21f0b7cc3f4c60e75960d2",
-   "source": "school",
-   "unit": "學務處",
-   "title": "116年度中正區參與式預算提案說明會暨住民大會，歡迎符合報名資格者參加及提案。",
-   "text": "一、116年度中正區參與式預算提案說明會暨住民大會場次資訊如下：\n (一)時間：116年1月5日（二）19:00-21:00\n (二)地點：臺北市中正區公所7樓多功能會議室 \n (三)地址：臺北市中正區羅斯福路1段8號 \n 二、報名資格：年滿18歲（高中職學生為年滿16歲）且設籍、 就學、就業或居住於臺北市中正區者，皆可提案（擇一符 合即可）。\n 三、報名方式：\n (一)網路報名：https://reurl.cc/M91Vpn \n (二)電話報名：02-2341-6721轉282，陳小姐 \n (三)臨櫃報名：自即日起至115年12月31日下午5時\n (四)現場報名：開會前半小時內至會場報名\n 四、宣傳海報如附件。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21f0b7cc3f4c60e75960d2?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "參與式預算提案說明會暨住民大會宣傳海報.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797386416594TeyV3JFM.pdf"
-    }
-   ],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T01:56:00.000Z",
-   "expires": "2027-01-05",
-   "pinned": false,
-   "full": true,
-   "fp": "1n5zzwj",
-   "ai": {
-    "summary": "116年度中正區參與式預算提案說明會暨住民大會場次資訊如下： 時間：116年1月5日19:00-…",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": "2026-12-31",
     "urgent": false,
     "by": "rule",
     "rv": 5
