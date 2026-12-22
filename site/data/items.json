@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-22T09:04:38.407Z",
+ "updatedAt": "2026-12-22T10:04:32.914Z",
  "today": "2026-12-22",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-22T09:04:30.341Z"
+   "at": "2026-12-22T10:04:25.101Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-22T09:04:30.795Z"
+   "at": "2026-12-22T10:04:25.610Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 19,
-   "at": "2026-12-22T09:04:33.582Z"
+   "at": "2026-12-22T10:04:28.191Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-22T09:04:33.583Z"
+   "at": "2026-12-22T10:04:28.191Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 415,
+   "count": 416,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,38 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2a3e14ea5ae997bd65466c",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告--四年級國語演說比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a3e14ea5ae997bd65466c?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "四年級國語演說成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1797930514799bmmBtCjX.pdf"
+    }
+   ],
+   "posted": "2026-12-22",
+   "postedAt": "2026-12-22T09:07:00.000Z",
+   "expires": "2027-01-21",
+   "pinned": false,
+   "full": false,
+   "fp": "1a9hhf1",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     4
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2a28d26041ce91b883d674",
    "source": "school",
@@ -1209,31 +1241,6 @@
    "ai": {
     "summary": "「臺北市STEAM教育期刊」第六期已出版，本期刊係依據115年「臺北STEAM教育期刊實施計畫」…",
     "category": "行政",
-    "audience": "staff",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b21ffa7409a5a63d930ad44",
-   "source": "school",
-   "unit": "教務處",
-   "title": "轉知中國文化大學推廣教育部辦理「臺灣台語語言能力認證 【考試衝刺班】」課程",
-   "text": "一、為加強教師專業素養及學生語言能力，本校推廣教育部終 身學習中心開設旨揭課程，學員修畢並符合出席時數者， 核發研習結業證書。 \n 二、課程資訊如下： \n (一)課程名稱：臺灣台語語言能力認證【考試衝刺班】。 （確定開班）\n (二)上課日期與時間：116年1月10日至116年1月31日，每週 日9時00分至16時00分，共計24小時，分4次上課。\n (三)上課方式：實體及遠距同步教學（Google Meet），學員 擇一方式參加。 \n １、實體地點：臺北市大安區建國南路二段231號（本校推 廣教育部建國本部）。 \n ２、遠距方式：Google Meet。\n (四)課程費用：新臺幣5,400元整；舊生報名享9折優惠；早 鳥報名享95折優惠。 \n (五)課程詳情及報名方式請參見本校推廣教育部網站（連結 https://m.sce.pccu.edu.tw/class_detail? id=0K35B6017）。\n 三、課程目標：加強學員在臺灣台語（台羅拼音）聽、說、 讀、寫等能力，進行全面性訓練，以通過臺灣台語語言能 力認證中高級（B2）為目標，掌握解題要領與作答技巧， 以提升就業與個人價值。 \n 四、若有相關問題，請洽本案承辦人員林裕浤先生，電話：02- 2700-5858分機8553或總機1；電子郵件信箱： yuhulin@sce.pccu.edu.tw",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b21ffa7409a5a63d930ad44?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T03:02:00.000Z",
-   "expires": "2027-01-15",
-   "pinned": false,
-   "full": true,
-   "fp": "pkp3n1",
-   "ai": {
-    "summary": "為加強教師專業素養及學生語言能力，本校推廣教育部終 身學習中心開設課程，學員修畢並符合出席時數者…",
-    "category": "資訊",
     "audience": "staff",
     "grades": [],
     "deadline": null,
