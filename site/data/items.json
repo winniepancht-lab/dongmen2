@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-23T09:04:33.087Z",
+ "updatedAt": "2026-12-23T09:49:15.184Z",
  "today": "2026-12-23",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-23T09:04:24.150Z"
+   "at": "2026-12-23T09:49:05.273Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-23T09:04:24.730Z"
+   "at": "2026-12-23T09:49:06.042Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-23T09:04:28.574Z"
+   "at": "2026-12-23T09:49:09.055Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-23T09:04:28.575Z"
+   "at": "2026-12-23T09:49:09.056Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 439,
+   "count": 440,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,36 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2b960065574d75056bc8e5",
+   "source": "school",
+   "unit": "學務處",
+   "title": "新北食品食材更換通知",
+   "text": "因產地因素影響導致養殖水產品供應時程及供應量不穩定，故更改菜單。 \n 12/29(二)【沙嗲花生雞】更改為【烤無骨雞腿排*1】。 \n 12/31(四)【蒜蓉蒸九孔鮑*2】更改為【燒烤嫩雞】。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b960065574d75056bc8e5?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115.12.29新北食品改菜通知(東門)@ .pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798018545294YT4rzgK6.pdf"
+    }
+   ],
+   "posted": "2026-12-23",
+   "postedAt": "2026-12-23T09:33:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "full": true,
+   "fp": "xn6z55",
+   "ai": {
+    "summary": "因產地因素影響導致養殖水產品供應時程及供應量不穩定，故更改菜單。",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2b7896902bbce74b4d1aaf",
    "source": "school",
@@ -1205,31 +1235,6 @@
     "deadline": "2026-12-31",
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b225f0f7e08b07aae497ee0",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內科展特優作品決選結果",
-   "text": "科展特優作品決選結果，以下四件將參加市賽。\n 1.啡常防線：洗一洗菜發芽，洗太多蝸牛爬 \n2.魔屆的挑戰書: 結合闖關桌遊與隨機命運牌之魔方教學設計與學習成效探討 \n3.「啡」比尋常！！高抗氧化咖啡的沖泡祕笈\n4.「乒」盡全力-自製乒乓球發射器之結構改良與應用\n 相關資訊將另行通知。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b225f0f7e08b07aae497ee0?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T09:50:00.000Z",
-   "expires": "2027-01-15",
-   "pinned": false,
-   "full": true,
-   "fp": "1isq2jt",
-   "ai": {
-    "summary": "科展特優作品決選結果，以下四件將參加市賽。",
-    "category": "資訊",
-    "audience": "staff",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
    }
   },
   {
