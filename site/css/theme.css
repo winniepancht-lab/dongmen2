@@ -163,3 +163,17 @@ a { color: var(--brand); }
 .switch-row small { display: block; font-size: 13px; color: var(--muted); }
 .empty { flex-wrap: wrap; }
 .empty-text { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+
+/* 手機版（首頁、家代提問）：頁首縮短，一打開就看得到搜尋和「即將截止」 */
+@media (max-width: 600px) {
+  .hero { padding-top: 8px; }
+  .hero .hero-card { padding: 12px 14px; gap: 10px; border-radius: 18px; }
+  .hero .hero-deco, .hero .hero-card::before { display: none; }
+  .hero .hero-text { padding-right: 0; flex-basis: 100%; }
+  .hero .hero-title { margin: 2px 0; font-size: 21px; }
+  .hero .hero-sub { font-size: 13px; }
+  .hero .stat { flex-direction: row; align-items: baseline; justify-content: center; gap: 3px; padding: 5px 4px; }
+  .hero .stat b { font-size: 18px; }
+  .hero ~ .scope .scope-note { display: none; }
+  .search input::placeholder { font-size: 15px; }
+}

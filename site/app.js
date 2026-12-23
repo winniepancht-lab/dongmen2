@@ -166,13 +166,8 @@
   function renderHero(items) {
     const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', hour: 'numeric', hour12: false }).format(new Date()));
     const greet = h < 5 ? '夜深了' : h < 11 ? '早安' : h < 14 ? '午安' : h < 18 ? '午後好' : '晚安';
-    $('heroDate').textContent = '📢 學校＋家長會公告整理・' + Number(today.slice(5, 7)) + ' 月 ' + Number(today.slice(8)) + ' 日 星期' + wd(today);
-    const todos = items.filter(isTodo).sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
-    $('heroTitle').textContent = greet + '，' + (state.grades.length ? gradeText(state.grades) + '的家長' : '各位家長');
-    const next = todos[0];
-    $('heroSub').textContent = next
-      ? '最近的截止：' + next.title.slice(0, 28) + (next.title.length > 28 ? '…' : '') + '（' + (days(today, next.ai.deadline) === 0 ? '今天' : '還有 ' + days(today, next.ai.deadline) + ' 天') + '）'
-      : '目前沒有要趕的截止日，喘口氣吧！';
+    $('heroDate').textContent = Number(today.slice(5, 7)) + ' 月 ' + Number(today.slice(8)) + ' 日 星期' + wd(today) + '・' + greet + '，' + (state.grades.length ? gradeText(state.grades) + '的家長' : '各位家長');
+    const todos = items.filter(isTodo);
     const box = $('heroStats'); box.replaceChildren();
     const stat = (n, label, cls, target) => { const a = el('a', 'stat ' + cls); a.href = target; a.append(el('b', '', String(n)), el('span', '', label)); box.append(a); };
     stat(todos.length, '則即將截止', 'warm', '#todoBlock');

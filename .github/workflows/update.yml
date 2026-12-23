@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -72,6 +72,15 @@ jobs:
           path: site
       - name: 發佈到 GitHub Pages
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # GitHub 偶爾會暫時出錯：等一下再發佈一次，還是失敗才標成失敗、寄通知信
+      - name: 等 60 秒
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - name: 發佈到 GitHub Pages（重試）
+        id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       # 有來源抓取失敗時讓這次執行標成失敗，GitHub 會寄 email 通知（網站仍會用上次的資料）

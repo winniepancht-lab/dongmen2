@@ -32,10 +32,11 @@
     if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
     return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   }
-  const toDate = (s) => new Date(s + 'T00:00:00+08:00');
+  // 只拿來算日期：一律用 UTC，手機在哪個時區看到的日期都一樣
+  const toDate = (s) => new Date(s + 'T00:00:00Z');
   const days = (a, b) => Math.round((toDate(b) - toDate(a)) / 86400000);
-  const wd = (s) => WD[toDate(s).getDay()];
-  const md = (s) => { const d = toDate(s); return (d.getMonth() + 1) + '/' + d.getDate() + '（' + wd(s) + '）'; };
+  const wd = (s) => WD[toDate(s).getUTCDay()];
+  const md = (s) => { const d = toDate(s); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + wd(s) + '）'; };
   const gradeText = (g) => (!g || !g.length ? '全校' : g.map((x) => '一二三四五六'[x - 1]).join('、') + '年級');
 
   function store(key, val) {
@@ -81,7 +82,7 @@
     if (it.ai && it.ai.deadline) {
       const d = it.ai.deadline.replace(/-/g, '');
       const next = new Date(toDate(it.ai.deadline).getTime() + 86400000);
-      const n = next.getFullYear() + String(next.getMonth() + 1).padStart(2, '0') + String(next.getDate()).padStart(2, '0');
+      const n = next.toISOString().slice(0, 10).replace(/-/g, '');
       p.set('dates', d + '/' + n);
     }
     return 'https://calendar.google.com/calendar/render?' + p.toString();
@@ -207,7 +208,7 @@
       const p3 = document.createElement('p'); p3.className = 'muted';
       p3.append('資料整理自東門國小官網、家長會網站與家長會布達');
       const upd = document.createElement('span'); upd.id = 'footUpdated'; upd.textContent = updatedText; p3.append(upd);
-      p3.append(document.createElement('br'), '本站方便家長快速查閱，實際內容與時程請以學校及家長會原公告為準。　');
+      p3.append(document.createElement('br'), '本站方便家長快速查閱，實際內容與時程請以學校及家長會正式公告為準。　');
       p3.append('v' + ((window.CONFIG || {}).VERSION || ''));
       box.append(p3);
     });
