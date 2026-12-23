@@ -47,7 +47,7 @@ ${h.note ? `<p class="mini">幹部備註：${E(h.note)}</p>` : ""}<div class="ht
   const tplHint = () => { $("tplh").textContent = useMenu() ? "（依當日平台菜單）" : "（一般範本）"; };
   const showMenu = o => {
     const has = o.plat && o.plat.length;
-    $("menu").innerHTML = has ? `<div class="mbox"><b>📋 當日菜單</b><span class="src">資料來源：教育部校園食材登錄平台</span>${H.platMenu(o.plat)}${H.nutHtml(o.nut)}${H.vegHtml(o.plat, o.nut, [])}
+    $("menu").innerHTML = has ? `<div class="mbox"><b>📋 當日菜單</b><span class="src">資料來源：教育部校園食材登錄平台</span>${H.platMenu(o.plat)}${H.nutHtml(o.nut)}${H.vegHtml(o.plat)}
 ${o.pics && o.pics.length ? `<details class="pv"><summary class="mini">看平台菜色照片（${o.pics.length} 張，僅供對照）</summary>${H.moeGal(o.pics, false)}</details>` : ""}
 <div class="opts"><label><input type="checkbox" id="um" ${o.useMenu === false ? "" : "checked"}> 帶入平台菜單（前台顯示菜單、營養與食材資訊）</label>
 ${o.pics && o.pics.length ? `<label><input type="checkbox" id="up" ${o.usePics === false ? "" : "checked"}> 帶入平台菜色照片（會和你拍的照片分開標示）</label>` : ""}</div></div>`
@@ -56,7 +56,7 @@ ${o.pics && o.pics.length ? `<label><input type="checkbox" id="up" ${o.usePics =
   const sync = async () => { const o = cur(); ta.value = o.text || ""; ta.dataset.tpl = ""; showMenu(o);
     $("note").innerHTML = o.note ? `<p class="msg er">幹部備註：${E(o.note)}</p>` : (o.nph ? `<p class="mu">已上傳 ${o.nph} 張照片；要換照片請重新選擇，沒選就保留原照片。</p>` : "");
     if (!(o.plat && o.plat.length) && !o.menuTried) { const r = await H.moeFetch(o.d, true); o.menuTried = true;
-      if (r.dishes.length) { o.plat = r.dishes.map(d => ({ n: d.n, t: d.t, v: d.v })); o.pics = r.dishes.filter(d => d.u).map(d => ({ n: d.n, t: d.t, u: d.u, v: d.v })); o.nut = r.nut; o.ing = r.ing; o.local = { dishes: r.dishes.map(d => ({ n: d.n, t: d.t, u: d.u, v: d.v })), nut: r.nut, ing: r.ing }; }
+      if (r.dishes.length) { o.plat = r.dishes.map(d => ({ n: d.n, t: d.t })); o.pics = r.dishes.filter(d => d.u).map(d => ({ n: d.n, t: d.t, u: d.u })); o.nut = r.nut; o.ing = r.ing; o.local = { dishes: r.dishes.map(d => ({ n: d.n, t: d.t, u: d.u })), nut: r.nut, ing: r.ing }; }
       if (cur() == o) showMenu(o); } };
   if ($("d").tagName == "SELECT") $("d").onchange = sync;
   if (back != null && ed.some(o => o.k == keepK)) $("d").value = keepK; sync();

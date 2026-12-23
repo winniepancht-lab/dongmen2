@@ -235,7 +235,7 @@ async function getMenu(date, force, withIng = true) { let r = null;
   try { r = await api("menu_get", { date, fetch: false }, 20000); } catch (e) {}
   if (r && r.plat && r.plat.length && !force) { r.date = date; return r; }
   const c = await H.moeFetch(date, withIng);
-  if (c.dishes.length) { await api("menu_set", { date, platform: { dishes: c.dishes.map(d => ({ n: d.n, t: d.t, u: d.u, v: d.v })), nut: c.nut, ing: withIng ? c.ing : undefined } }); r = await api("menu_get", { date, fetch: false }); r.via = 1; }
+  if (c.dishes.length) { await api("menu_set", { date, platform: { dishes: c.dishes.map(d => ({ n: d.n, t: d.t, u: d.u })), nut: c.nut, ing: withIng ? c.ing : undefined } }); r = await api("menu_get", { date, fetch: false }); r.via = 1; }
   else { let sv; try { sv = await api("menu_get", { date, force: true, ing: withIng }, 40000); } catch (e) { sv = { failed: true, log: ["伺服器：" + e.message] }; }
     if (sv && sv.plat && sv.plat.length && !sv.failed) r = sv; else r = Object.assign(r || { dishes: "", source: "" }, { failed: true, log: (sv && sv.log) || [], clog: c.log, raw: (sv && sv.raw) || "" }); }
   r.plat = r.plat || []; r.pics = r.pics || []; r.date = date; return r; }
@@ -255,7 +255,7 @@ function bindAdd() {
   const fillMenu = async () => { const d = $("a-d").value, box = $("a-menu"); if (!d) return; box.innerHTML = '<p class="mini">正在查詢教育部平台菜單…</p>';
     try { aMenu = await getMenu(d); } catch (e) { aMenu = null; }
     if (!$("a-d") || $("a-d").value != d) return;
-    $("a-menu").innerHTML = aMenu && aMenu.plat.length ? `<div class="mbox"><b>📋 教育部平台菜單</b>${aMenu.via ? '<span class="src">剛由這台裝置取得</span>' : ""}${H.platMenu(aMenu.plat)}${H.nutHtml(aMenu.nut)}${H.ingHtml(aMenu.ing)}${H.vegHtml(aMenu.plat, aMenu.nut, aMenu.ing)}
+    $("a-menu").innerHTML = aMenu && aMenu.plat.length ? `<div class="mbox"><b>📋 教育部平台菜單</b>${aMenu.via ? '<span class="src">剛由這台裝置取得</span>' : ""}${H.platMenu(aMenu.plat)}${H.nutHtml(aMenu.nut)}${H.ingHtml(aMenu.ing)}${H.vegHtml(aMenu.plat, aMenu.ing)}
 ${aMenu.pics.length ? `<details class="pv"><summary class="mini">看平台菜色照片（${aMenu.pics.length} 張）</summary>${H.moeGal(aMenu.pics, false)}</details>` : ""}
 <div class="opts"><label><input type="checkbox" id="a-um" checked> 帶入平台菜單（前台顯示菜單、營養與食材）</label>${aMenu.pics.length ? '<label><input type="checkbox" id="a-up" checked> 帶入平台菜色照片（與家代實拍分開標示）</label>' : ""}</div></div>`
       : `<p class="mini">（查不到 ${md(d)} 的平台菜單，可在下方手動填寫菜色）<button type="button" class="g" id="a-re">重試</button></p>`;
@@ -736,7 +736,7 @@ function bindSet() {
       const r = await api("import_backup", { data, who: window.WHO || "幹部" }, 300000); await reload(); return r.result; },
       r => r ? `✅ 搬好了：家代 ${r.roster} 位、班表 ${r.schedule} 筆、試菜紀錄 ${r.records} 筆、菜單 ${r.menu} 天、議題 ${r.issues} 則${r.skipped ? `（${r.skipped} 筆之前搬過）` : ""}` : "已取消", $("mg")); };
   const detail = r => `<details><summary class="mini">技術細節（平日也失敗時，請把這段貼給開發者）</summary><pre>${E([...(r.log || []), ...(r.clog || [])].join("\n"))}\n\n${E(r.raw || "")}</pre></details>`;
-  const showM = r => r.plat.length && !r.failed ? `<p class="msg ok">✅ ${md(r.date)}：${E(r.dishes)}（${r.via ? "由這台裝置的瀏覽器取得" : "由伺服器取得"}${r.source == "幹部" ? "，保留手動菜色" : ""}；平台照片 ${r.pics.length} 張）</p>${H.platMenu(r.plat)}${H.nutHtml(r.nut)}${H.moeGal(r.pics, false)}`
+  const showM = r => r.plat.length && !r.failed ? `<p class="msg ok">✅ ${md(r.date)}：${E(r.dishes)}（${r.via ? "由這台裝置的瀏覽器取得" : "由伺服器取得"}${r.source == "幹部" ? "，保留手動菜色" : ""}；平台照片 ${r.pics.length} 張）</p>${H.platMenu(r.plat)}${H.nutHtml(r.nut)}${H.vegHtml(r.plat, r.ing)}${H.moeGal(r.pics, false)}`
     : `<p class="msg er">⚠️ 沒有取得 ${md(r.date)} 的菜單（假日，或平台沒有這天的資料）。</p>${detail(r)}`;
   $("m-f").onchange = e => mm.from = e.target.value; $("m-t").onchange = e => mm.to = e.target.value;
   $("m-stop").onclick = () => { mm.stop = true; };
