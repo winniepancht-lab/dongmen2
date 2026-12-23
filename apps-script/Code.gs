@@ -16,7 +16,7 @@
  */
 
 // 版本：網站與後端要一致，後台上方會檢查（改版時兩邊一起改：這裡、site/js/version.js）
-var APP_VERSION = '2.3.1';
+var APP_VERSION = '2.3.2';
 
 // ======================= 可調整的設定 =======================
 var CONFIG = {
@@ -1022,6 +1022,7 @@ function lineWebhook_(e) {
     if (evs.length) lineStat_({ last: new Date().toISOString(), events: (lineStat_().events || 0) + n });
     else lineStat_({ ping: new Date().toISOString() });   // LINE 的連線測試（沒有事件）
   } catch (err) { console.error(err); lineStat_({ lastErr: new Date().toISOString() + ' ' + (err.message || err) }); }
+  try { LUNCH.fillLineMenus(); } catch (err) { console.error(err); }   // 紀錄都存好了，最後才去查教育部菜單
   return ContentService.createTextOutput('OK');
 }
 
@@ -1094,6 +1095,7 @@ function processLineBuffer_() {
 // 每天清掉 2 天前的暫存訊息，以及沒有被任何布達用到的檔案
 function cleanupLine() {
   try { LUNCH.cleanupLine(); } catch (e) { console.error(e); }
+  try { LUNCH.fillRecentMenus(); } catch (e) { console.error(e); }
   var b = buffer_(), vals = b.getDataRange().getValues(), cut = Date.now() - 2 * 86400000;
   var used = {}; readAll_().forEach(function (r) { parseMedia_(r['圖片影片']).forEach(function (m) { used[m.id] = 1; }); });
   for (var i = vals.length - 1; i >= 1; i--) {
@@ -1326,6 +1328,24 @@ function menuFor_(date, doFetch, force, withIng) {
   if (!r.dishes.length) { cache.put('mf_' + date, '1', 900); cur.failed = true; cur.log = r.log; cur.raw = r.raw; return cur; }
   menuSet_({ date: date, platform: { dishes: r.dishes, nut: r.nut, ing: r.ing } });
   const now = menuInfo_(rows_(t).filter(function (x) { return ds_(x['日期']) === date; })[0]); now.log = r.log; now.kept = cur.source === '幹部'; return now;
+}
+// LINE 收到的回報：把那天的菜單補上。查詢平台要好幾秒，所以不鎖試算表，只有寫入時才鎖；查不到不影響已存好的紀錄
+function fillMenu_(date) {
+  if (menuFor_(date, false).plat.length) return true;
+  const cache = CacheService.getScriptCache(); if (cache.get('mf_' + date)) return false;
+  const r = fetchMoe_(date, true), md = date.slice(5).replace('-', '/');
+  if (!r.dishes.length) { cache.put('mf_' + date, '1', 900); lineStat_({ lastMenu: now_() + ' ' + md + ' 平台查不到菜單，晚點會再試' }); return false; }
+  lock_(function () { menuSet_({ date: date, platform: { dishes: r.dishes, nut: r.nut, ing: r.ing } }); });
+  lineStat_({ lastMenu: now_() + ' ' + md + ' 菜單已帶入' }); return true;
+}
+let llDays = {};   // 這次收到的回報是哪幾天的
+function fillLineMenus_() { const ds = Object.keys(llDays); llDays = {}; ds.forEach(function (d) { try { fillMenu_(d); } catch (e) { console.error(e); } }); }
+// 每天清晨補一次：最近 14 天有試菜紀錄、還沒有平台菜單的日子（廠商較晚登錄，或當時平台連不上）
+function fillRecentMenus_() {
+  const from = addDays_(today_(), -14), have = {}, need = {};
+  rows_(tbl_(S_MENU, MENU_COLS)).forEach(function (m) { if (menuInfo_(m).plat.length) have[ds_(m['日期'])] = 1; });
+  rows_(tbl_(S_REC, REC_COLS)).forEach(function (r) { const d = ds_(r['日期']); if (d >= from && d <= today_() && !have[d] && ['待審', '已發布', '僅記錄'].indexOf(r['狀態']) >= 0) need[d] = 1; });
+  Object.keys(need).sort().reverse().slice(0, 5).forEach(function (d) { try { fillMenu_(d); } catch (e) { console.error(e); } });
 }
 function menuGet_(b) {
   const d = ds_(b.date || today_()), r = menuFor_(d, b.fetch !== false, !!b.force, b.ing !== false);
@@ -1802,7 +1822,7 @@ function lineLunchEvent_(ev) {
         '審核備註': note + (pub ? '：已自動上線' : why ? '：' + why : '') }, whoIs));
     }
     // 回報之前先傳的照片（同一人、30 分鐘內、還沒附到別筆）
-    addPre(rid);
+    addPre(rid); llDays[d] = 1;
     add_(t, { '訊息ID': m.id, '時間': String(ts), '使用者': uid, '顯示名稱': '', '類型': 'text', '照片連結': '', '紀錄ID': rid });
     lineStat_({ lastRec: now_() + ' ' + d + ' ' + (who.name || who.cls || '未對到名冊') + (pub ? '（已自動上線）' : '（待審' + (why ? '：' + why : '') + '）') });
   });
@@ -1900,7 +1920,7 @@ function cleanupLineLunch_() {
 }
 // ---- LINE-LUNCH-END ----
 
-return { OPS: OPS, READ_ONLY: READ_ONLY, publicData: publicData_, repInfo: repInfo_, submit: submit_, lock: lock_, authorizeAll: authorizeAll, out: out_, err: err_, lineEvent: lineLunchEvent_, lineUnsend: lineLunchUnsend_, cleanupLine: cleanupLineLunch_ };
+return { OPS: OPS, READ_ONLY: READ_ONLY, publicData: publicData_, repInfo: repInfo_, submit: submit_, lock: lock_, authorizeAll: authorizeAll, out: out_, err: err_, lineEvent: lineLunchEvent_, lineUnsend: lineLunchUnsend_, cleanupLine: cleanupLineLunch_, fillLineMenus: fillLineMenus_, fillRecentMenus: fillRecentMenus_ };
 })();
 
 // 在 Apps Script 編輯器執行一次，授權「連外網（教育部平台）」「雲端硬碟」「快取」

@@ -110,7 +110,7 @@
   function drawLine(l) {
     LN = l; var s = l.stat || {};
     $('lnState').innerHTML = (l.hasToken && l.hasSecret ? '<span class="pubp">金鑰已設定</span>' : '<span class="pubn">還沒設定金鑰</span>') +
-      (s.last ? '　最後收到訊息：' + esc(fmt(Date.parse(s.last))) : '　還沒收到任何訊息') + (s.lastRec ? '<br>最後整理的試菜：' + esc(s.lastRec) : '') + (s.lastErr ? '<br><span class="er">最近的錯誤：' + esc(s.lastErr) + '</span>' : '');
+      (s.last ? '　最後收到訊息：' + esc(fmt(Date.parse(s.last))) : '　還沒收到任何訊息') + (s.lastRec ? '<br>最後整理的試菜：' + esc(s.lastRec) : '') + (s.lastMenu ? '<br>教育部菜單：' + esc(s.lastMenu) : '') + (s.lastErr ? '<br><span class="er">最近的錯誤：' + esc(s.lastErr) + '</span>' : '');
     if (!drawLine.done) { drawLine.done = 1; $('lnKeys').open = !(l.hasToken && l.hasSecret); $('lnWeb').open = !(l.hasToken && l.hasSecret && s.last); }
     $('lnHook').value = l.key ? CONFIG.GAS_URL + '?key=' + l.key : '';
     $('lnAuto').checked = l.autoLunch !== false;

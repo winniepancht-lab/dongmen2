@@ -89,7 +89,12 @@ const ctx = {
         return { getResponseCode: () => 200, getContentText: () => body };
       }
       if (url.includes('data/items.json')) body = readFileSync(join(SITE_DIR, 'data/items.json'), 'utf8');
-      else if (url.includes('fatraceschool')) { body = JSON.stringify({ data: [] }); }
+      else if (url.includes('fatraceschool')) {   // 模擬教育部平台：預設查不到；FAKE_MOE=1 時回傳編造的菜單（12/25 仍查不到）
+        const d = (url.match(/period=([\d-]+)/) || [])[1];
+        body = JSON.stringify({ data: !process.env.FAKE_MOE || d === '2026-12-25' ? [] : url.includes('/offered/meal') ? [{ BatchDataId: 'B' + d, Calorie: '650', TypeGrains: '4' }]
+          : url.includes('/dish?') ? [{ DishName: '測試白飯', DishType: '主食', DishId: 11, DishOrder: 1 }, { DishName: '測試雞腿', DishType: '主菜', DishId: 12, DishOrder: 2 }]
+          : [{ IngredientName: '測試食材', IngredientSourceNameList: '臺灣' }] });
+      }
       else if (url.includes('action=public')) body = JSON.stringify({ q: [{ ID: 'L1', 日期: '2026-11-10', 標題: '湯品溫度不足', 反映摘要: '家代反映湯送到教室時已經不熱', 營養師回覆: '已請廠商改用保溫桶', 狀態: '已回覆', 分類: '溫度與供餐時間', 佐證: '[]', 置頂: '', 更新時間: '2026-11-12' }] });
       else if (url.includes('api.line.me') || url.includes('api-data.line.me')) {   // 模擬 LINE（測試用的假帳號與假群組）
         const tok = String(((opts || {}).headers || {}).Authorization || '');

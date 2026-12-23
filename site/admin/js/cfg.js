@@ -1,6 +1,6 @@
 // 由 apps-script/src/00-config.js 產生（node apps-script/build.mjs），請改原始檔
 window.CFG = {
- "version": "2.3.1",
+ "version": "2.3.2",
  "siteUrl": "https://winniepancht-lab.github.io/dongmen2/",
  "cats": [
   "繳費",

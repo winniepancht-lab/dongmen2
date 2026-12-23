@@ -43,8 +43,8 @@ const photoWarn = []; let picBad = 0;
 const warnPics = () => { const m = [picBad ? H.badPics(picBad) : "", photoWarn.length ? "⚠️ 有照片沒有存進雲端硬碟：" + photoWarn.join("；") : ""].filter(Boolean).join("\n"); photoWarn.length = 0; picBad = 0; return m; };
 const run = async (fn, ok, btn) => { if (btn) btn.disabled = true; photoWarn.length = 0; try { const r = await fn(); const w = warnPics(); if (w) toast((ok && r ? (typeof ok == "function" ? ok(r) : ok) + "\n" : "") + w, 1); else if (ok) toast(typeof ok == "function" ? ok(r) : ok); return r === undefined ? true : r; }
   catch (e) { toast("⚠️ " + (e.message == "Failed to fetch" ? "連線失敗，請先確認是否已送出，避免重複" : e.message), 1); return null; } finally { if (btn) btn.disabled = false; } };
-const FRONT = (window.CONFIG || {}).VERSION || "2.3.1", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
-const reload = async () => { S = await api("state"); if (!S.records) throw new Error("Apps Script 還不是 2.0 版：請貼上新的 Code.gs 並部署為「新版本」"); render(); };
+const FRONT = (window.CONFIG || {}).VERSION || "2.3.2", verWarn = () => S.version == FRONT ? "" : `<div class="warn">⚠️ 後端 Apps Script 是 ${E(S.version)} 版，網頁是 ${FRONT} 版，部分功能會異常。請貼上最新的 Code.gs 並部署為「新版本」。</div>`;
+const reload = async () => { S = await api("state"); if (!S.records) throw new Error("Apps Script 還不是 2.0 版：請貼上新的 Code.gs 並部署為「新版本」"); render(); autoMenu(); };
 const gradeOf = c => (String(c || "").match(/[1-6]/) || [""])[0], GN = { 1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六" };
 const ck = c => { const m = String(c || "").split("/")[0].match(/(\d)(\d{2})([A-Za-z]?)/); return m ? [+m[1], +m[2], m[3]] : [9, 99, ""]; };
 const cmpCls = (a, b) => { const x = ck(a), y = ck(b); return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2]); };
@@ -239,6 +239,14 @@ async function getMenu(date, force, withIng = true) { let r = null;
   else { let sv; try { sv = await api("menu_get", { date, force: true, ing: withIng }, 40000); } catch (e) { sv = { failed: true, log: ["伺服器：" + e.message] }; }
     if (sv && sv.plat && sv.plat.length && !sv.failed) r = sv; else r = Object.assign(r || { dishes: "", source: "" }, { failed: true, log: (sv && sv.log) || [], clog: c.log, raw: (sv && sv.raw) || "" }); }
   r.plat = r.plat || []; r.pics = r.pics || []; r.date = date; return r; }
+// 有試菜紀錄、卻還沒有平台菜單的日子（例如 LINE 進來的），打開後台時在背景自動補；查不到的 30 分鐘內不重試。不重畫畫面，才不會打斷正在輸入的人
+let amBusy = false;
+async function autoMenu() { if (amBusy) return; amBusy = true;
+  try { const have = new Set(S.menu.filter(m => m["平台菜色"] && m["平台菜色"] != "[]").map(m => m["日期"])), from = H.addDays(S.today, -45), key = d => "dmMenu" + d, done = [];
+    const need = [...new Set(S.records.filter(r => ["待審", "已發布", "僅記錄"].includes(r["狀態"])).map(r => r["日期"]))].filter(d => d >= from && d <= S.today && !have.has(d) && Date.now() - (+sessionStorage.getItem(key(d)) || 0) > 18e5).sort().reverse().slice(0, 6);
+    for (const d of need) { sessionStorage.setItem(key(d), Date.now()); try { if ((await getMenu(d)).plat.length) done.push(d); } catch (e) {} }
+    if (done.length) { S.menu = (await api("state")).menu; if (tab == "set" && mode == "lunch") render(); toast(`🍱 已自動帶入 ${done.map(md).join("、")} 的教育部菜單`); } }
+  catch (e) {} finally { amBusy = false; } }
 async function syncMenus(dates, force) { let ok = 0, fail = 0; for (let i = 0; i < dates.length; i++) { toast(`同步教育局菜單 ${i + 1}/${dates.length}…`); try { const r = await getMenu(dates[i], force); r.plat.length ? ok++ : fail++; } catch (e) { fail++; } } return { ok, fail }; }
 function bindAdd() {
   const ta = $("a-t"), useM = () => !!$("a-um") && $("a-um").checked && aMenu && aMenu.plat.length;
@@ -702,7 +710,7 @@ ${lk.d ? `<div class="dayqr">📅 <b>${md(lk.d)}（${wd(lk.d)}）</b>輪值 ${da
 <div class="danger"><b>🔄 整批重設全部連結</b><p class="mini">所有家代的連結與 QR Code 會一起更換，舊的立即失效（適合每月更換一次）。重設後請重新傳送新的 QR Code。</p><button class="r" data-act="resetall">整批重設全部連結</button></div></section>`; }
 function pSet() { const months = [...new Set(S.menu.map(m => m["日期"].slice(0, 7)))].sort().reverse(); if (!mm.from) { mm.from = H.addDays(S.today, -13); mm.to = S.today; } if (!months.includes(mm.mon)) mm.mon = months[0] || "";
   const menus = S.menu.filter(m => m["日期"].startsWith(mm.mon)).sort((a, b) => a["日期"] < b["日期"] ? 1 : -1);
-  return fold("menu", `🍱 教育部平台菜單、營養與菜色照片（已存 ${S.menu.length} 天）`, `<p class="mini">向「教育部校園食材登錄平台」取得每日菜單（含類別）、營養份量、熱量、食材產地與菜色照片。家代頁與補登選日期時會自動取得；這裡可一次同步一段期間，並逐日決定前台要不要顯示。</p>
+  return fold("menu", `🍱 教育部平台菜單、營養與菜色照片（已存 ${S.menu.length} 天）`, `<p class="mini">向「教育部校園食材登錄平台」取得每日菜單（含類別）、營養份量、熱量、食材產地與菜色照片。家代頁填寫、幹部補登、LINE 群回報時都會自動取得，漏掉的在打開後台時補上；這裡可一次同步一段期間，並逐日決定前台要不要顯示。</p>
 <p class="mini"><b>顯示設定</b>：「自動」＝依家代／補登時的勾選；「顯示」＝不論家代選擇都顯示（平台照片會和家代實拍並列、分開標示）；「不顯示」＝前台不出現。</p>
 <div class="row"><div><label>從</label><input type="date" id="m-f" value="${mm.from}"></div><div><label>到</label><input type="date" id="m-t" value="${mm.to}"></div></div>
 ${seg("mq", "", [["d1", "今天"], ["d14", "近14天"], ["d30", "近30天"], ["mon", "本月"], ["pmon", "上個月"], ["sem", "本學期"]])}

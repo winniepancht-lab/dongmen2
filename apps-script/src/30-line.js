@@ -107,6 +107,7 @@ function lineWebhook_(e) {
     if (evs.length) lineStat_({ last: new Date().toISOString(), events: (lineStat_().events || 0) + n });
     else lineStat_({ ping: new Date().toISOString() });   // LINE 的連線測試（沒有事件）
   } catch (err) { console.error(err); lineStat_({ lastErr: new Date().toISOString() + ' ' + (err.message || err) }); }
+  try { LUNCH.fillLineMenus(); } catch (err) { console.error(err); }   // 紀錄都存好了，最後才去查教育部菜單
   return ContentService.createTextOutput('OK');
 }
 
@@ -179,6 +180,7 @@ function processLineBuffer_() {
 // 每天清掉 2 天前的暫存訊息，以及沒有被任何布達用到的檔案
 function cleanupLine() {
   try { LUNCH.cleanupLine(); } catch (e) { console.error(e); }
+  try { LUNCH.fillRecentMenus(); } catch (e) { console.error(e); }
   var b = buffer_(), vals = b.getDataRange().getValues(), cut = Date.now() - 2 * 86400000;
   var used = {}; readAll_().forEach(function (r) { parseMedia_(r['圖片影片']).forEach(function (m) { used[m.id] = 1; }); });
   for (var i = vals.length - 1; i >= 1; i--) {

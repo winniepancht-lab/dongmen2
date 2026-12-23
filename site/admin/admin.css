@@ -148,7 +148,7 @@ body.adm > .w { padding-bottom: 4px; }
 .dm .cand.off{opacity:.55}
 .dm .chipbox{display:flex;flex-wrap:wrap;gap:6px}
 .dm .cand select{margin-top:0}
-/* ---------- 2.3.1.2：首頁、手機選單不再切掉、少用的收合 ---------- */
+/* ---------- 2.3.2：首頁、手機選單不再切掉、少用的收合 ---------- */
 .adm .mods.tabs{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible;gap:6px;padding:6px}
 .adm .mods .mod{padding:8px 4px;border:0;white-space:nowrap;min-height:44px}
 .adm .mods .mod:hover{transform:none}
