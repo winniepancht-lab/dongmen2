@@ -2,6 +2,10 @@
 
 版本號要同時改：`apps-script/src/00-config.js` 的 `APP_VERSION`、`site/js/config.js` 的 `VERSION`（`npm test` 會檢查）。
 
+## 2.3.2.3（2026-12-24，只改網站，不用重貼 Code.gs）
+
+- 訂閱行事曆拿掉基隆中山高中慈輝班那則；之後要排除別則，在 `scripts/config.js` 的 `calendarSkip` 加公告 id。
+
 ## 2.3.2.2（2026-12-24，只改網站，不用重貼 Code.gs）
 
 - 修正：手機時區不在台灣時，截止日與星期會少一天，加到 Google 日曆的日期也會錯。
