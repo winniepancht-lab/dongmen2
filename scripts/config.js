@@ -45,13 +45,13 @@ export const config = {
   site: {
     name: '東門資訊站',
     calendarDir: 'site', // 產生 calendar.ics 與各年級的 calendar-g1.ics …
-    // 不放進訂閱行事曆的公告（填公告的 id；公告本身照常顯示）
-    calendarSkip: [
-      'school:6b2a28184ebac9900f596ab2',   // 基隆中山高中慈輝班招生簡章：截止日 2027/10/15 是程式從 PDF 判讀的，可能不對
-    ],
   },
   output: 'site/data/items.json',
   keepDays: 60,
   archiveSince: '2026-08-01', // 歷史公告從這天開始保留（本學期）；換學年時改這裡 // 發布超過 60 天、且沒有未到期截止日的公告會被移除
+  // 截止日判讀有誤、不要採用的公告（填公告的 id）：公告照常顯示，但不標截止日、不進行事曆、不推播提醒
+  noDeadline: [
+    'school:6b2a28184ebac9900f596ab2',   // 基隆中山高中慈輝班招生簡章：程式從 PDF 讀到 2027/10/15，不採用
+  ],
   timezone: 'Asia/Taipei',
 };

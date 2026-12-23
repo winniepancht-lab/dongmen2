@@ -100,6 +100,8 @@ export async function main() {
     } catch (e) { status.attach = { name: '附件截止日', state: 'partial', note: String(e.message || e).slice(0, 120) }; }
   }
 
+  dropDeadlines(items);
+
   // 清理：學校已下架的、太舊又沒有未來截止日的
   const kept = items.filter((it) => {
     if (it.expires && daysBetween(it.expires, today) > 0) return false;
@@ -143,6 +145,11 @@ export async function main() {
   console.log(`完成：共 ${final.length} 則，AI 整理 ${done} 則`);
   for (const s of Object.values(status)) console.log(`  ${s.name}：${s.state}${s.count !== undefined ? ' ' + s.count : ''}${s.note ? '（' + s.note + '）' : ''}`);
   return failed.size ? 2 : 0;
+}
+
+// config.noDeadline 列出的公告不採用截止日（附件、AI、規則判讀的都不算）
+export function dropDeadlines(items, ids = config.noDeadline) {
+  for (const it of items) if (ids.includes(it.id) && it.ai) { it.ai = { ...it.ai, deadline: null }; delete it.ai.deadlineFrom; }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
