@@ -181,6 +181,14 @@
     return node;
   }
 
+  // 頁尾的最後更新時間（首頁讀到資料後填入；頁尾先畫好或後畫好都可以）
+  let updatedText = '';
+  function setUpdated(d) {
+    const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).forEach((x) => { p[x.type] = x.value; });
+    updatedText = '｜最後更新：' + p.year + '/' + p.month + '/' + p.day + ' ' + p.hour + ':' + p.minute;
+    const s = document.getElementById('footUpdated'); if (s) s.textContent = updatedText;
+  }
+
   // 頁尾：製作資訊、聯絡方式（後台「網站設定」可以改）
   function renderFooter(box) {
     if (!box) return;
@@ -197,7 +205,9 @@
         box.append(p2);
       }
       const p3 = document.createElement('p'); p3.className = 'muted';
-      p3.append('資料來源：東門國小官網、家長會網站與家長會布達，由程式整理，請以原文為準。　');
+      p3.append('資料整理自東門國小官網、家長會網站與家長會布達');
+      const upd = document.createElement('span'); upd.id = 'footUpdated'; upd.textContent = updatedText; p3.append(upd);
+      p3.append(document.createElement('br'), '本站方便家長快速查閱，實際內容與時程請以學校及家長會原公告為準。　');
       p3.append('v' + ((window.CONFIG || {}).VERSION || ''));
       box.append(p3);
     });
@@ -273,5 +283,5 @@
     d.querySelector('.ph-copy').onclick = (e) => { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { e.target.textContent = '✅ 已複製'; }, () => prompt('請複製這個網址', url)); };
     d.showModal ? d.showModal() : d.setAttribute('open', '');
   }
-  window.DM = { printPage, okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, loadSite, renderLinks, renderNav, renderFooter, chrome, homeUrl, live, liveJson, openViewer, linkify };
+  window.DM = { setUpdated, printPage, okId, thumbUrl, viewUrl, previewUrl, scopeOf, SRC, GRADES, CAT, CAT_ORDER, org, taipeiToday, days, wd, md, gradeText, store, load, mine, calendarUrl, shareText, hasFull, lineShareUrl, loadSite, renderLinks, renderNav, renderFooter, chrome, homeUrl, live, liveJson, openViewer, linkify };
 })();

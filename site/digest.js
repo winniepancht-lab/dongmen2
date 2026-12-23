@@ -21,7 +21,7 @@
     const byCat = (a, b) => (CAT_ORDER.indexOf(a.ai.category) - CAT_ORDER.indexOf(b.ai.category)) || b.posted.localeCompare(a.posted);
     L.push('📮 東門資訊站｜' + md(today) + ' 每週摘要' + (grade ? '（' + gradeText([grade]) + '）' : ''));
     L.push('');
-    L.push('⏰ 兩週內要處理（依截止日）');
+    L.push('⏰ 兩週內截止');
     if (!todo.length) L.push('・目前沒有');
     todo.forEach((it) => L.push('・' + md(it.ai.deadline) + ' 截止 ' + tag(it) + cut(it.title) + gradeTag(it)));
     const section = (title, list) => {

@@ -157,3 +157,9 @@ a { color: var(--brand); }
 .range-note { margin: 6px 0 0; font-size: 13px; }
 .range-bar .more-btn { margin-top: 10px; width: 100%; }
 .tag.old { background: #efece7; color: #6b6559; }
+
+/* 2.3.2 文案調整：分區副標、篩選開關小字、空白狀態按鈕 */
+.block-sub { margin: -6px 0 12px; font-size: 14px; color: var(--muted); }
+.switch-row small { display: block; font-size: 13px; color: var(--muted); }
+.empty { flex-wrap: wrap; }
+.empty-text { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }

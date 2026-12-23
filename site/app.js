@@ -156,8 +156,8 @@
     state.cats.forEach((c) => chip(c, () => { state.cats = toggle(state.cats, c); update(); }));
     state.orgs.forEach((o) => chip(o, () => { state.orgs = toggle(state.orgs, o); update(); }));
     if (state.q) chip('「' + state.q + '」', () => { state.q = ''; $('q').value = ''; update(); });
-    if (n > 1) { const c = el('button', 'clear-link', '全部清除'); c.type = 'button'; c.onclick = clearAll; row.append(c); }
-    $('applyFilters').textContent = '看 ' + filtered().length + ' 則結果';
+    if (n > 1) { const c = el('button', 'clear-link', '重設篩選'); c.type = 'button'; c.onclick = clearAll; row.append(c); }
+    $('applyFilters').textContent = '顯示結果（' + filtered().length + '）';
   }
 
   function clearAll() { state.grades = []; state.cats = []; state.orgs = []; state.q = ''; $('q').value = ''; update(); }
@@ -175,8 +175,8 @@
       : '目前沒有要趕的截止日，喘口氣吧！';
     const box = $('heroStats'); box.replaceChildren();
     const stat = (n, label, cls, target) => { const a = el('a', 'stat ' + cls); a.href = target; a.append(el('b', '', String(n)), el('span', '', label)); box.append(a); };
-    stat(todos.length, '件要處理', 'warm', '#todoBlock');
-    stat(items.filter(isNew).length, '則新消息', 'cool', '#newsTitle');
+    stat(todos.length, '則即將截止', 'warm', '#todoBlock');
+    stat(items.filter(isNew).length, '則新公告', 'cool', '#newsTitle');
     const honors = items.filter((it) => it.ai.category === '榮譽' && days(it.posted, today) <= 14).length;
     if (honors) stat(honors, '則賀報', 'gold', '#honorBlock');
   }
@@ -184,7 +184,9 @@
   const openViewer = window.DM.openViewer;
 
   // ---------- 卡片的組成 ----------
-  const isTodo = (it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0;
+  const hasDue = (it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0;
+  const SOON_DAYS = 60;   // 「即將截止」只列這幾天內的；更晚的留在「最新公告」並標出截止日
+  const isTodo = (it) => hasDue(it) && days(today, it.ai.deadline) <= SOON_DAYS;
   const isNew = (it) => (state.lastVisit ? (it.postedAt || '') > state.lastVisit : days(it.posted, today) <= 1);
   function link(href, cls, text) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
@@ -278,7 +280,7 @@
     const list = items.filter(isTodo).sort((a, b) => a.ai.deadline.localeCompare(b.ai.deadline));
     if (!list.length) {
       const e = el('div', 'empty');
-      e.append(el('span', 'empty-emoji', '✓'), el('span', '', state.q || state.cats.length || state.orgs.length ? '這個條件下沒有要處理的事' : '目前沒有要處理的事，太好了！'));
+      e.append(el('span', 'empty-emoji', '✓'), el('span', '', state.q || state.cats.length || state.orgs.length ? '這個條件下沒有即將截止的公告' : '目前沒有即將截止的公告，太好了！'));
       box.append(e);
       return;
     }
@@ -322,11 +324,11 @@
   function renderNews(items) {
     const box = $('news'); box.replaceChildren();
     const honorShown = !$('honorBlock').hidden;
-    // 最新消息列出全部（有截止日的也在這裡，方便依發布時間找）
+    // 最新公告列出全部（有截止日的也在這裡，方便依發布時間找）
     const list = items.filter((it) => !(honorShown && it.ai.category === '榮譽' && !state.cats.includes('榮譽')));
     $('newsCount').textContent = list.length ? list.length + ' 則' : '';
     renderRange(list);
-    $('newsLabel').textContent = state.range === 'all' ? '全部公告（依月份）' : '最新消息';
+    $('newsLabel').textContent = state.range === 'all' ? '全部公告（依月份）' : '最新公告';
     let groups = [
       ['今天', (it) => days(it.posted, today) <= 0],
       ['這週', (it) => { const d = days(it.posted, today); return d > 0 && d <= 7; }],
@@ -352,7 +354,7 @@
         if (it.ai.audience === 'external') top.append(el('span', 'tag', '轉知'));
         if (it.ai.audience === 'staff') top.append(el('span', 'tag', '給老師'));
         if (it.ai.grades && it.ai.grades.length) top.append(el('span', 'tag grade', gradeText(it.ai.grades)));
-        if (isTodo(it)) top.append(el('span', 'tag due', md(it.ai.deadline).replace(/（.）/, '') + ' 截止'));
+        if (hasDue(it)) top.append(el('span', 'tag due', (it.ai.deadline.slice(0, 4) !== today.slice(0, 4) && !isTodo(it) ? it.ai.deadline.slice(0, 4) + '/' : '') + md(it.ai.deadline).replace(/（.）/, '') + ' 截止'));
         top.append(el('span', 'news-date', Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
         if (it.expires && days(it.expires, today) > 0) top.append(el('span', 'tag old', '已下架'));
         const title = it.url && !it.full ? link(it.url, 'news-title') : el('div', 'news-title');
@@ -370,7 +372,12 @@
     });
     if (!list.length) {
       const e = el('div', 'empty');
-      e.append(el('span', 'empty-emoji', '?'), el('span', '', '找不到符合的公告，試試減少篩選條件'));
+      const filtering = state.grades.length + state.cats.length + state.orgs.length > 0;
+      const msg = state.q ? '找不到符合「' + state.q + '」的公告，換個詞試試' : filtering ? '目前篩選條件下沒有符合的公告' : '目前沒有公告';
+      e.append(el('span', 'empty-emoji', '?'), el('span', 'empty-text', msg));
+      const btn = (text, fn) => { const b = el('button', 'btn ghost empty-btn', text); b.type = 'button'; b.onclick = fn; e.append(b); };
+      if (state.q) btn('清除搜尋', () => { state.q = ''; $('q').value = ''; update(); });
+      if (filtering) btn('重設篩選', clearAll);
       box.append(e);
     }
     const staffN = state.data.items.filter((it) => it.ai && it.ai.audience === 'staff' && inScope(it)).length;
@@ -415,6 +422,7 @@
   function renderStatus(d) {
     const up = new Date(d.updatedAt);
     $('updated').textContent = up.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) + ' 更新';
+    window.DM.setUpdated(up);
     const bad = Object.values(d.sources || {}).filter((s) => s.state === 'error');
     $('sourceStatus').textContent = bad.length ? bad.map((s) => s.name).join('、') + ' 暫時抓不到，先顯示上次的資料' : '';
   }
@@ -428,7 +436,7 @@
     const items = filtered();
     const recent = state.data.items.filter((it) => it.ai && inScope(it) && (state.showStaff || it.ai.audience !== 'staff'));
     renderHero(recent.filter((it) => mine(it, state.grades)));
-    // 看「全部」時只列消息，不重複顯示要處理的事、賀報
+    // 看「全部」時只列消息，不重複顯示即將截止、賀報
     $('todoBlock').hidden = state.range === 'all';
     if (state.range === 'all') { $('honorBlock').hidden = true; renderNews(items); return; }
     renderTodos(items);
