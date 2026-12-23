@@ -41,3 +41,9 @@ test('平台查不到時，試菜紀錄照樣存好；一般聊天不會去查�
   assert.equal(s.records.filter((r) => r.日期 === '2026-12-25').length, 1);
   assert.equal(s.menu.filter((x) => x.日期 >= '2026-12-24').length, 0);
 });
+test('葷食、素食分開：主菜單與熱量以葷食為準，素食另外標記', async () => {
+  await say(18, '12/18 102家代試菜\n白飯：好吃');
+  const m = (await state()).menu.find((x) => x.日期 === '2026-12-18'), p = JSON.parse(m.平台菜色), nut = JSON.parse(m.營養);
+  assert.equal(m.菜色, '測試白飯、測試雞腿'); assert.equal(nut.cal, 650); assert.equal(nut.veg.cal, 580);
+  assert.deepEqual(p.map((x) => x.n + (x.v ? '素' : '')), ['測試白飯', '測試雞腿', '測試白飯素', '測試豆包素']);
+});

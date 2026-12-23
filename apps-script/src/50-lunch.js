@@ -106,21 +106,26 @@ function moeGet_(u, log) {
   log.push(r.getResponseCode() + ' ' + u.replace(MOE_HOST, ''));
   return JSON.parse(r.getContentText());
 }
+// 這一批是不是素食
+function isVeg_(b) { return Object.keys(b).some(function (k) { return !/Kitchen|School/i.test(k) && /素/.test(String(b[k])) && !/葷/.test(String(b[k])); }); }
 function fetchMoe_(date, withIng) {
   const log = [], out = { dishes: [], nut: null, ing: [], log: log, raw: '' };
   try {
     const meal = moeGet_(MOE_HOST + '/offered/meal?KitchenId=all&MenuType=1&period=' + date + '&SchoolId=' + SCHOOL_ID, log);
     const batches = (meal && meal.data) || [];
     if (!batches.length) { out.raw = JSON.stringify(meal).slice(0, 500); return out; }
-    const b0 = batches[0], nut = {}; NUT_KEYS.forEach(function (k) { const v = parseFloat(b0[k[0]]); if (!isNaN(v)) nut[k[1]] = v; });
-    out.nut = Object.keys(nut).length ? nut : null;
-    batches.forEach(function (b) {
+    const nutOf = function (b) { const nut = {}; if (b) NUT_KEYS.forEach(function (k) { const v = parseFloat(b[k[0]]); if (!isNaN(v)) nut[k[1]] = v; }); return Object.keys(nut).length ? nut : null; };
+    // 葷食、素食是不同批：熱量各算各的，主菜單以葷食為準（素食放在 nut.veg，菜色標 v: 1）
+    const meat = batches.filter(function (b) { return !isVeg_(b); }), veg = batches.filter(isVeg_);
+    out.nut = nutOf(meat[0]); if (veg.length) { const vn = nutOf(veg[0]); if (vn) (out.nut = out.nut || {}).veg = vn; }
+    meat.concat(veg).forEach(function (b) {
+      const v = isVeg_(b) ? 1 : 0;
       const ds = (moeGet_(MOE_HOST + '/dish?BatchDataId=' + encodeURIComponent(b.BatchDataId), log).data || []);
       ds.filter(function (d) { return d.DishName && d.DishType && d.DishName !== '調味料'; })
         .sort(function (a, c) { return (a.DishOrder || 0) - (c.DishOrder || 0); })
         .forEach(function (d) {
-          if (out.dishes.some(function (x) { return x.n === d.DishName; })) return;
-          out.dishes.push({ n: String(d.DishName).trim(), t: d.DishType || '', u: d.DishId ? MOE_HOST + '/dish/pic/' + d.DishId : '', id: String(d.DishId || ''), b: String(b.BatchDataId) });
+          if (out.dishes.some(function (x) { return x.n === String(d.DishName).trim() && !!x.v === !!v; })) return;
+          out.dishes.push({ v: v, n: String(d.DishName).trim(), t: d.DishType || '', u: d.DishId ? MOE_HOST + '/dish/pic/' + d.DishId : '', id: String(d.DishId || ''), b: String(b.BatchDataId) });
         });
     });
     if (withIng) out.dishes.forEach(function (d) {
@@ -130,14 +135,14 @@ function fetchMoe_(date, withIng) {
           const cert = (x.Certification || []).map(function (c) { return c.SourceCertification; }).filter(Boolean).join('/');
           return [String(x.IngredientName || '').trim(), String(x.IngredientSourceNameList || '').trim(), cert];
         }).filter(function (x) { return x[0]; });
-        if (list.length) out.ing.push({ n: d.n, i: list });
+        if (list.length) out.ing.push({ n: d.n, i: list, v: d.v });
       } catch (e) { log.push('食材讀取失敗：' + d.n); }
     });
   } catch (e) { log.push('連線或格式錯誤：' + e); }
   return out;
 }
 function jsonOf_(v, dflt) { try { return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }
-function picsOf_(row) { return jsonOf_(row && row['平台照片'], []).map(function (p) { return { n: p.n, t: p.t || '', u: picUrl_(p.u) }; }); }
+function picsOf_(row) { return jsonOf_(row && row['平台照片'], []).map(function (p) { return { n: p.n, t: p.t || '', u: picUrl_(p.u), v: p.v ? 1 : undefined }; }); }
 function menuInfo_(ex) {
   return { dishes: ex ? ex['菜色'] : '', source: ex ? ex['來源'] : '', plat: jsonOf_(ex && ex['平台菜色'], []), pics: picsOf_(ex),
     nut: jsonOf_(ex && ex['營養'], null), ing: jsonOf_(ex && ex['食材'], []),
@@ -202,7 +207,7 @@ function publicData_() {
     const o = { '日期': d, '班級': r['年級'], '午餐菜色': '', '菜單來源': '', '平台菜色': '', '平台照片': '', '營養': '', '食材': '', '家代意見反饋': llClean_(r['試菜內容'], rosNames), '照片連結': r['照片連結'], '營養師回應': '', '菜單圖片': r['菜單圖片'] };
     if (first && m) {
       const recs = byDay[d], hasPlat = m.plat.length > 0, sm = showOf_(m.showMenu, recs, '使用平台菜單', hasPlat), sp = showOf_(m.showPics, recs, '使用平台照片', m.pics.length > 0);
-      if (sm) { o['平台菜色'] = JSON.stringify(m.plat); o['營養'] = m.nut ? JSON.stringify(m.nut) : ''; o['食材'] = m.ing.length ? JSON.stringify(m.ing) : ''; o['菜單來源'] = '教育局'; o['午餐菜色'] = m.plat.map(function (x) { return x.n; }).join('、'); }
+      if (sm) { o['平台菜色'] = JSON.stringify(m.plat); o['營養'] = m.nut ? JSON.stringify(m.nut) : ''; o['食材'] = m.ing.length ? JSON.stringify(m.ing) : ''; o['菜單來源'] = '教育局'; o['午餐菜色'] = m.plat.filter(function (x) { return !x.v; }).map(function (x) { return x.n; }).join('、'); }
       else if (m.dishes && m.source !== '教育局') { o['午餐菜色'] = m.dishes; o['菜單來源'] = m.source; }
       if (sp) o['平台照片'] = JSON.stringify(m.pics);
     }
@@ -349,14 +354,14 @@ function menuSet_(b) {
   if (b.dishes != null) { o['菜色'] = String(b.dishes).slice(0, 300); o['來源'] = b.source || '幹部'; }
   const P = b.platform;
   if (P && P.dishes && P.dishes.length) {   // 平台資料（伺服器或使用者瀏覽器取得）：只接受平台網域的照片
-    const ds = P.dishes.slice(0, 15).map(function (x) { return { n: String(x.n || '').slice(0, 40), t: String(x.t || '').slice(0, 10), u: okPic_(x.u) ? String(x.u) : '' }; }).filter(function (x) { return x.n; });
-    o['平台菜色'] = JSON.stringify(ds.map(function (x) { return { n: x.n, t: x.t }; }));
+    const ds = P.dishes.slice(0, 30).map(function (x) { return { v: x.v ? 1 : undefined, n: String(x.n || '').slice(0, 40), t: String(x.t || '').slice(0, 10), u: okPic_(x.u) ? String(x.u) : '' }; }).filter(function (x) { return x.n; });
+    o['平台菜色'] = JSON.stringify(ds.map(function (x) { return { n: x.n, t: x.t, v: x.v }; }));
     o['平台照片'] = JSON.stringify(ds.filter(function (x) { return x.u; }));
-    if (P.nut) { const n = {}; ['g', 'm', 'v', 'o', 'k', 'f', 'cal'].forEach(function (k) { const v = parseFloat(P.nut[k]); if (!isNaN(v)) n[k] = v; }); o['營養'] = JSON.stringify(n); }
-    if (P.ing) o['食材'] = JSON.stringify((P.ing || []).slice(0, 15).map(function (x) { return { n: String(x.n || '').slice(0, 40), i: (x.i || []).slice(0, 20).map(function (y) { return [String(y[0] || '').slice(0, 30), String(y[1] || '').slice(0, 30), String(y[2] || '').slice(0, 30)]; }) }; }));
-    if (!ex || !ex['菜色'] || ex['來源'] === '教育局') { o['菜色'] = ds.map(function (x) { return x.n; }).join('、'); o['來源'] = '教育局'; }
+    if (P.nut) { const pick = function (s) { const n = {}; ['g', 'm', 'v', 'o', 'k', 'f', 'cal'].forEach(function (k) { const v = parseFloat(s[k]); if (!isNaN(v)) n[k] = v; }); return n; }, n = pick(P.nut); if (P.nut.veg) n.veg = pick(P.nut.veg); o['營養'] = JSON.stringify(n); }
+    if (P.ing) o['食材'] = JSON.stringify((P.ing || []).slice(0, 30).map(function (x) { return { v: x.v ? 1 : undefined, n: String(x.n || '').slice(0, 40), i: (x.i || []).slice(0, 20).map(function (y) { return [String(y[0] || '').slice(0, 30), String(y[1] || '').slice(0, 30), String(y[2] || '').slice(0, 30)]; }) }; }));
+    if (!ex || !ex['菜色'] || ex['來源'] === '教育局') { o['菜色'] = ds.filter(function (x) { return !x.v; }).map(function (x) { return x.n; }).join('、'); o['來源'] = '教育局'; }
   }
-  if (b.pics != null) o['平台照片'] = JSON.stringify((b.pics || []).filter(function (x) { return x && okPic_(picUrl_(x.u)); }).map(function (x) { return { n: String(x.n || '').slice(0, 40), t: String(x.t || ''), u: picUrl_(x.u) }; }).slice(0, 15));
+  if (b.pics != null) o['平台照片'] = JSON.stringify((b.pics || []).filter(function (x) { return x && okPic_(picUrl_(x.u)); }).map(function (x) { return { n: String(x.n || '').slice(0, 40), t: String(x.t || ''), u: picUrl_(x.u), v: x.v ? 1 : undefined }; }).slice(0, 30));
   const sp = sw_(b.showPics), sm = sw_(b.showMenu);
   if (sp) o['顯示照片'] = sp; if (sm) o['顯示菜單'] = sm;
   if (ex) set_(t, ex._r, o); else add_(t, o);

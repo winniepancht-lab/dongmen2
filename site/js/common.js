@@ -131,13 +131,19 @@ H.moeOk = img => { if (img.naturalWidth == 484 && img.naturalHeight == 476) H.mo
 H.moeErr = img => { const a = img.closest("a"), box = img.closest(".moe"); if (a) a.remove(); if (box && !box.querySelector(".gal a")) box.remove(); };
 const TYPE_ICON = { "主食": "🍚", "主菜": "🍗", "副菜": "🥚", "蔬菜": "🥬", "湯品": "🍲", "點心": "🍪", "水果": "🍎", "飲品": "🥛" };
 // 平台菜色照片（明確標示來源，非家代拍攝）；note=false 時只出圖
-H.moeGal = (pics, note) => pics && pics.length ? `<div class="moe">${note === false ? "" : `<div class="sec">🏫 平台菜色照片 <span class="src">取自${SRC_LINK}，非家代現場拍攝</span></div>`}<div class="gal moeg">${pics.map(p => `<a href="${H.E(p.u)}"><img src="${H.E(p.u)}" alt="${H.E(p.n)}（平台照片）" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="H.moeOk(this)" onerror="H.moeErr(this)"><span class="cap">${p.t ? H.E(p.t) + "・" : ""}${H.E(p.n)}</span></a>`).join("")}</div></div>` : "";
+H.moeGal = (pics, note) => (pics = [...meatOf(pics), ...vegOf(pics)]).length ? `<div class="moe">${note === false ? "" : `<div class="sec">🏫 平台菜色照片 <span class="src">取自${SRC_LINK}，非家代現場拍攝</span></div>`}<div class="gal moeg">${pics.map(p => `<a href="${H.E(p.u)}"><img src="${H.E(p.u)}" alt="${H.E(p.n)}（平台照片）" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="H.moeOk(this)" onerror="H.moeErr(this)"><span class="cap">${p.v ? "素食・" : ""}${p.t ? H.E(p.t) + "・" : ""}${H.E(p.n)}</span></a>`).join("")}</div></div>` : "";
 // 菜單：有平台菜色就依類別列出
-H.platMenu = plat => `<ul class="dishes">${plat.map(d => `<li><span class="dt">${TYPE_ICON[d.t] || "🍴"} ${H.E(d.t || "菜色")}</span>${H.E(d.n)}</li>`).join("")}</ul>`;
+const meatOf = a => (a || []).filter(x => !x.v), vegOf = a => (a || []).filter(x => x.v), dishUl = a => `<ul class="dishes">${a.map(d => `<li><span class="dt">${TYPE_ICON[d.t] || "🍴"} ${H.E(d.t || "菜色")}</span>${H.E(d.n)}</li>`).join("")}</ul>`;
+H.platMenu = plat => dishUl(meatOf(plat));   // 主菜單只列葷食
 const NUT = [["cal", "熱量", "大卡"], ["g", "全穀雜糧", "份"], ["m", "豆魚蛋肉", "份"], ["v", "蔬菜", "份"], ["o", "油脂", "份"], ["k", "乳品", "份"], ["f", "水果", "份"]];
 H.nutHtml = n => n ? `<div class="nut">${NUT.filter(([k]) => n[k] > 0).map(([k, l, u]) => `<span class="${k == "cal" ? "cal" : ""}"><b>${k == "cal" ? Math.round(n[k]) : (+n[k]).toFixed(1).replace(/\.0$/, "")}</b> ${u}<small>${l}</small></span>`).join("")}</div>` : "";
-H.ingHtml = ing => ing && ing.length ? `<details class="ing"><summary>🥬 食材與產地 <span class="src">資料來源：${SRC_LINK}</span></summary><ul>${ing.map(d => `<li><b>${H.E(d.n)}</b>：${d.i.map(([a, o, c]) => H.E(a) + (o ? `<small>（${H.E(o)}）</small>` : "") + (c ? `<span class="cert">${H.E(c)}</span>` : "")).join("、")}</li>`).join("")}</ul></details>` : "";
+const ingBox = ing => ing.length ? `<details class="ing"><summary>🥬 食材與產地 <span class="src">資料來源：${SRC_LINK}</span></summary><ul>${ing.map(d => `<li><b>${H.E(d.n)}</b>：${d.i.map(([a, o, c]) => H.E(a) + (o ? `<small>（${H.E(o)}）</small>` : "") + (c ? `<span class="cert">${H.E(c)}</span>` : "")).join("、")}</li>`).join("")}</ul></details>` : "";
+H.ingHtml = ing => ingBox(meatOf(ing));
+// 素食菜單：收合在葷食下面，熱量、食材各自列
+H.vegHtml = (plat, nut, ing) => { const p = vegOf(plat), n = nut && nut.veg; return p.length ? `<details class="ing veg"><summary>🥗 素食菜單${n && n.cal ? `<span class="src">${Math.round(n.cal)} 大卡</span>` : ""}</summary>${dishUl(p)}${H.nutHtml(n)}${ingBox(vegOf(ing))}</details>` : ""; };
 // 由使用者的瀏覽器直接向平台查詢：菜色（含類別、照片）、營養、食材
+// 這一批是不是素食
+H.isVeg = b => Object.keys(b).some(k => !/Kitchen|School/i.test(k) && /素/.test(String(b[k])) && !/葷/.test(String(b[k])));
 H.moeFetch = async (date, withIng = true) => { const log = [];
   const get = async u => { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 9000);
     try { const r = await fetch(H.MOE + u, { headers: { Accept: "application/json" }, signal: ac.signal }); log.push(r.status + " " + u); return await r.json(); }
@@ -145,19 +151,21 @@ H.moeFetch = async (date, withIng = true) => { const log = [];
   try {
     const meal = await get(`/offered/meal?KitchenId=all&MenuType=1&period=${date}&SchoolId=${H.SCHOOL_ID}`), bs = (meal && meal.data) || [];
     if (!bs.length) return { dishes: [], nut: null, ing: [], log };
-    const nut = {}; [["TypeGrains", "g"], ["TypeMeatBeans", "m"], ["TypeVegetable", "v"], ["TypeOil", "o"], ["TypeMilk", "k"], ["TypeFruit", "f"], ["Calorie", "cal"]].forEach(([a, b]) => { const v = parseFloat(bs[0][a]); if (!isNaN(v)) nut[b] = v; });
+    const nutOf = b => { const nut = {}; if (b) [["TypeGrains", "g"], ["TypeMeatBeans", "m"], ["TypeVegetable", "v"], ["TypeOil", "o"], ["TypeMilk", "k"], ["TypeFruit", "f"], ["Calorie", "cal"]].forEach(([a, k]) => { const v = parseFloat(b[a]); if (!isNaN(v)) nut[k] = v; }); return Object.keys(nut).length ? nut : null; };
+    // 葷食、素食是不同批：熱量各算各的，主菜單以葷食為準（素食放在 nut.veg，菜色標 v: 1；和 50-lunch.js 的規則一樣）
+    const meat = bs.filter(b => !H.isVeg(b)), veg = bs.filter(H.isVeg); let nut = nutOf(meat[0]); const vn = nutOf(veg[0]); if (vn) (nut = nut || {}).veg = vn;
     const dishes = [];
-    for (const b of bs) { const ds = ((await get(`/dish?BatchDataId=${encodeURIComponent(b.BatchDataId)}`)).data || []).filter(d => d.DishName && d.DishType && d.DishName != "調味料").sort((a, c) => (a.DishOrder || 0) - (c.DishOrder || 0));
-      ds.forEach(d => { if (!dishes.some(x => x.n == d.DishName)) dishes.push({ n: String(d.DishName).trim(), t: d.DishType || "", u: d.DishId ? H.MOE + "/dish/pic/" + d.DishId : "", id: String(d.DishId || ""), b: String(b.BatchDataId) }); }); }
+    for (const b of [...meat, ...veg]) { const v = H.isVeg(b) ? 1 : 0; const ds = ((await get(`/dish?BatchDataId=${encodeURIComponent(b.BatchDataId)}`)).data || []).filter(d => d.DishName && d.DishType && d.DishName != "調味料").sort((a, c) => (a.DishOrder || 0) - (c.DishOrder || 0));
+      ds.forEach(d => { if (!dishes.some(x => x.n == String(d.DishName).trim() && x.v == v)) dishes.push({ v, n: String(d.DishName).trim(), t: d.DishType || "", u: d.DishId ? H.MOE + "/dish/pic/" + d.DishId : "", id: String(d.DishId || ""), b: String(b.BatchDataId) }); }); }
     const ing = [];
     if (withIng) await Promise.all(dishes.filter(d => d.id).map(async d => { try {
       const l = ((await get(`/ingredient?BatchDataId=${d.b}&DishId=${d.id}`)).data || []).map(x => [String(x.IngredientName || "").trim(), String(x.IngredientSourceNameList || "").trim(), (x.Certification || []).map(c => c.SourceCertification).filter(Boolean).join("/")]).filter(x => x[0]);
-      if (l.length) ing.push({ n: d.n, i: l }); } catch (e) { log.push("食材讀取失敗：" + d.n); } }));
-    ing.sort((a, b) => dishes.findIndex(d => d.n == a.n) - dishes.findIndex(d => d.n == b.n));
-    return { dishes, nut: Object.keys(nut).length ? nut : null, ing, log };
+      if (l.length) ing.push({ n: d.n, i: l, v: d.v }); } catch (e) { log.push("食材讀取失敗：" + d.n); } }));
+    const at = x => dishes.findIndex(d => d.n == x.n && d.v == x.v); ing.sort((a, b) => at(a) - at(b));
+    return { dishes, nut, ing, log };
   } catch (e) { log.push("瀏覽器查詢失敗：" + e.message); return { dishes: [], nut: null, ing: [], log }; } };
 // 填寫範本：有平台菜色就依菜名（附類別），否則一般範本
-H.dishTpl = menu => { const list = Array.isArray(menu) ? menu.map(d => d.t ? `${d.n}（${d.t}）` : d.n) : String(menu || "").split(/[、，,\n]+/).map(s => s.trim()).filter(Boolean);
+H.dishTpl = menu => { const list = Array.isArray(menu) ? meatOf(menu).map(d => d.t ? `${d.n}（${d.t}）` : d.n) : String(menu || "").split(/[、，,\n]+/).map(s => s.trim()).filter(Boolean);
   return (list.length ? list : ["白飯", "主菜", "副菜", "青菜", "湯"]).map(x => x + "：").join("\n") + "\n整體："; };
 // 「插入範本」：內容是空的或仍是上一次的範本就直接取代；有自己寫的內容才先確認
 H.putTpl = (ta, tpl) => { const cur = ta.value.trim(); if (cur && cur != (ta.dataset.tpl || "").trim() && !confirm("要用新的範本取代目前已填寫的內容嗎？")) return false;
@@ -166,7 +174,7 @@ H.isTpl = ta => !ta.value.trim() || ta.value.trim() == (ta.dataset.tpl || "").tr
 
 // 每日卡 / 反映卡（首頁與週報共用）
 H.dayCard = x => `<section class="day" id="d-${x.d.slice(5, 7)}${x.d.slice(8, 10)}"><div class="dh"><div class="badge">${H.md(x.d)}<small>週${H.wd(x.d)}</small></div>${x.nut && x.nut.cal ? `<span class="kcal">🔥 ${Math.round(x.nut.cal)} 大卡</span>` : ""}</div>
-${x.plat.length ? `<div class="menu">📋 <b>今日菜色</b><span class="src">資料來源：${SRC_LINK}</span>${H.platMenu(x.plat)}${H.nutHtml(x.nut)}${H.ingHtml(x.ing)}</div>`
+${x.plat.length ? `<div class="menu">📋 <b>今日菜色</b><span class="src">資料來源：${SRC_LINK}</span>${H.platMenu(x.plat)}${H.nutHtml(x.nut)}${H.ingHtml(x.ing)}${H.vegHtml(x.plat, x.nut, x.ing)}</div>`
   : x.menu ? `<div class="menu">📋 <b>今日菜色</b>　${H.E(x.menu)}${x.msrc == "教育局" ? `<span class="src">資料來源：${SRC_LINK}</span>` : ""}</div>` : ""}${x.mi.length ? H.gal(x.mi, "menus") : ""}
 ${H.moeGal(x.mp)}${x.ph.length ? `<div class="realbox"><div class="sec">📷 家代現場實拍 <span class="src">由當天試菜的家長代表拍攝（${x.ph.length} 張）</span></div>${H.gal(x.ph, "real")}</div>` : ""}
 ${x.reps.length ? `<div class="sec">✏️ 代表試菜紀錄</div>` + x.reps.map(r => `<div class="rep"><strong>${H.E(r.c)}</strong><ul>${r.l.map(l => `<li>${H.E(l)}</li>`).join("")}</ul></div>`).join("") : ""}
