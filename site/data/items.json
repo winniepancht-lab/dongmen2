@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-23T04:55:23.875Z",
+ "updatedAt": "2026-12-23T04:56:44.422Z",
  "today": "2026-12-23",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-23T04:55:16.943Z"
+   "at": "2026-12-23T04:56:38.230Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-23T04:55:17.739Z"
+   "at": "2026-12-23T04:56:38.813Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -22,14 +22,14 @@
   "board": {
    "name": "家長會布達",
    "state": "ok",
-   "count": 30,
-   "at": "2026-12-23T04:55:20.403Z"
+   "count": 34,
+   "at": "2026-12-23T04:56:41.127Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-23T04:55:20.403Z"
+   "at": "2026-12-23T04:56:41.128Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 427,
+   "count": 431,
    "note": ""
   },
   "issues": {
@@ -1645,6 +1645,33 @@
    }
   },
   {
+   "id": "board:261220235615379",
+   "source": "board",
+   "unit": "家長會・轉知合作社",
+   "tag": "家長會分享- 合作社工商服務",
+   "title": "家長會分享- 合作社工商服務",
+   "text": "［家長會分享- 合作社工商服務］\n\n下週一（11/30）體表會預演，若班級需要團購運動飲料🥤，歡迎家代/家長直接向合作社預購！\n\n📌 登記截止：本週四（11/26）下午13:00\n📌 取貨方式：11/30（一）預演當日直接到合作社領取，毋須從校外搬運，更輕鬆方便🙏🏼",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [],
+   "links": [],
+   "posted": "2026-11-25",
+   "postedAt": "2026-11-25T05:52:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "📌 登記截止：本週四（11/26）下午13:00 📌 取貨方式：11/30（一）預演當日直接到合作社領取，毋須從…",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-11-26",
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
    "id": "board:261220235615407",
    "source": "board",
    "unit": "家長會",
@@ -1680,6 +1707,35 @@
    }
   },
   {
+   "id": "board:261220235615451",
+   "source": "board",
+   "unit": "家長會・轉知學務處",
+   "tag": "轉知學務處資訊",
+   "title": "115年度校慶運動會，歡迎撥冗蒞校，共襄盛舉",
+   "text": "[轉知學務處資訊]\n\n115年度校慶運動會，歡迎撥冗蒞校，共襄盛舉\n\n本校將於 115年12月5日（星期六）上午8時舉行 115 學年度校慶暨體育表演會！\n誠摯地歡迎大家蒞臨指導，您的掌聲與微笑，就是給孩子們最棒的禮物！💖\n祝福大家平安順心\n\nhttps://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6afff0349634b190c21e9e44?vector=private&static=false",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [],
+   "links": [
+    "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6afff0349634b190c21e9e44?vector=private&static=false"
+   ],
+   "posted": "2026-11-20",
+   "postedAt": "2026-11-20T09:10:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "本校將於 115年12月5日（星期六）上午8時舉行 115 學年度校慶暨體育表演會！",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
    "id": "board:261220235615518",
    "source": "board",
    "unit": "家長會",
@@ -1704,6 +1760,33 @@
    "reviewed": true,
    "ai": {
     "summary": "再麻煩大家提醒一下有報名的家長喔 另 氣溫驟降天氣寒冷 請大家要注意穿著保暖衣物喔 我們明天不見不散 一起學習成長ㄛ",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
+   "id": "board:261220235615537",
+   "source": "board",
+   "unit": "家長會",
+   "tag": "轉知先前營養午餐群組的衛生組長訊息",
+   "title": "各位委員早，",
+   "text": "[轉知先前營養午餐群組的衛生組長訊息]\n\n各位委員早，\n我們預計12/29(二)早上到新北食品參觀，帶領學生參觀製作營養午餐流程與環境，邀請各位午餐供應委員一同前往。\n\n請接龍報名，截止日期11/20(五)16:00前，感謝大家\n\n也謝謝以下兩位家委已經報名參加\n\n1.李俞佑\n2.張筱嬋",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [],
+   "links": [],
+   "posted": "2026-11-19",
+   "postedAt": "2026-11-19T05:59:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "我們預計12/29(二)早上到新北食品參觀，帶領學生參觀製作營養午餐流程與環境，邀請各位午餐供應委員一同前往。",
     "category": "報名",
     "audience": "parent",
     "grades": [],
