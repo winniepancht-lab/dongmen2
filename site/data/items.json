@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-23T07:04:31.173Z",
+ "updatedAt": "2026-12-23T08:04:36.202Z",
  "today": "2026-12-23",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-23T07:04:23.106Z"
+   "at": "2026-12-23T08:04:23.297Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-23T07:04:23.658Z"
+   "at": "2026-12-23T08:04:24.033Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-23T07:04:26.682Z"
+   "at": "2026-12-23T08:04:26.534Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-23T07:04:26.682Z"
+   "at": "2026-12-23T08:04:26.534Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 4 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 437,
+   "count": 439,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,78 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2b7896902bbce74b4d1aaf",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告-- 四五年級臺灣客語朗讀比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b7896902bbce74b4d1aaf?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "四年級臺灣客語朗讀成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798011028441xpk6eJW1.pdf"
+    },
+    {
+     "name": "五年級臺灣客語朗讀成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798011028459KNcvHbwa.pdf"
+    }
+   ],
+   "posted": "2026-12-23",
+   "postedAt": "2026-12-23T07:29:00.000Z",
+   "expires": "2027-01-22",
+   "pinned": false,
+   "full": false,
+   "fp": "1sacayy",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b2b7848755c0fe8c5dbdd23",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告--四五年級作文比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b7848755c0fe8c5dbdd23?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "四年級作文成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798010949253V64h00lz.pdf"
+    },
+    {
+     "name": "五年級作文成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17980109492661GV1yaDe.pdf"
+    }
+   ],
+   "posted": "2026-12-23",
+   "postedAt": "2026-12-23T07:28:00.000Z",
+   "expires": "2027-01-22",
+   "pinned": false,
+   "full": false,
+   "fp": "dh0fxz",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2b6000aedc2ce2b1282383",
    "source": "school",
@@ -1153,66 +1225,6 @@
     "summary": "科展特優作品決選結果，以下四件將參加市賽。",
     "category": "資訊",
     "audience": "staff",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b224d3b93225877b7c1ab52",
-   "source": "school",
-   "unit": "學務處",
-   "title": "轉知 環境部第4屆首惜廚師「學校午餐特別賽」之活動簡章",
-   "text": "一、環境部為推廣惜食環境教育，於第4屆首惜廚師徵選活動首度增設「學校午餐特別賽」，期能徵選兼具營養均衡、食材全食利用、在地飲食文化及健康飲食創新之優良午餐料理及教學案例，並促進各縣市校園交流觀摩，本次賽事分為「料理食譜－學校午餐團膳組」及「創意教案－學校午餐教案組」兩大組別，開放全國高級中等以下學校自由報名參加，資訊摘要如下：\n (一)料理食譜－學校午餐團膳組：\n １、組隊方式：以高級中等以下學校為單位組隊報名，每隊由營養師（學校現職或學校合作團膳業者配合之合格營養師）及學校現職廚勤人員各1名組成（共2名）。\n ２、初選報名：請於116年6月1日（星期二）下午4時前，至線上報名網頁（https://reurl.cc/jVbe9q）完成資料提報。\n ３、全國決賽：初選擇優6組晉級，訂於116年8月7日（星期六）假國立高雄餐旅大學辦理現場料理及說菜評比；最高獎項「金獎」頒發新臺幣3萬元禮券。\n (二)創意教案－學校午餐教案組：\n １、組隊方式：以高級中等以下學校為單位組隊報名，每隊由學校教師、營養師及校內現職相關專業人員組成（至多6人），第一作者須為學校現職編制內教職員。\n ２、初選報名：請於116年6月15日（星期二）下午4時前，至線上報名網頁（https://reurl.cc/jVbe9q）完成資料提報。\n ３、全國大賽：初選擇優10組晉級，訂於116年8月21日（星期六）於環境部後棟會議中心辦理12分鐘現場教學展演與問答；最高獎項「學惜金獎」頒發新臺幣7萬元禮券。\n 二、本競賽活動簡章之「附件編輯檔」可至雲端下載（網址： https://reurl.cc/3ydELM ）；另活動詳情，得參閱活動網頁（ https://eatnfinishwell.com.tw/ ）。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b224d3b93225877b7c1ab52?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "環境部第4屆首惜廚師「學校午餐特別賽」之活動簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797408817259OXh9LrCd.pdf"
-    }
-   ],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T08:09:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "full": true,
-   "fp": "k1y9tp",
-   "ai": {
-    "summary": "環境部為推廣惜食環境教育，於第4屆首惜廚師徵選活動首度增設「學校午餐特別賽」，期能徵選兼具營養均…",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [],
-    "deadline": "2027-06-01",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b224100f12004730d5baff6",
-   "source": "school",
-   "unit": "學務處",
-   "title": "假投資陷阱多，房產抵押要三思！切勿輕信保證獲利、高額報酬等話術，有疑問請撥165查證。",
-   "text": "假投資陷阱多，房產抵押要三思！切勿輕信保證獲利、高額報酬等話術，更別為投資抵押房屋，以免血本無歸，有疑問請撥165查證。\n 宣導圖片請參考附件，宣導影片於學務處外電視循環播放。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b224100f12004730d5baff6?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "防詐宣導.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797406922665gtCPAL5I.pdf"
-    }
-   ],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T07:39:00.000Z",
-   "expires": "2027-01-15",
-   "pinned": false,
-   "full": true,
-   "fp": "t3hvnx",
-   "ai": {
-    "summary": "假投資陷阱多，房產抵押要三思！",
-    "category": "資訊",
-    "audience": "parent",
     "grades": [],
     "deadline": null,
     "urgent": false,
