@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>東門資訊站｜東門國小學校與家長會公告整理</title>
-<meta name="description" content="學校官網、家長會網站、家長會粉專與家代轉傳的公告，一頁看完。">
+<title>東門資訊站｜學校與家長會公告彙整</title>
+<meta name="description" content="快速查詢東門國小與家長相關的校務、家長會公告與重要時程。">
 <meta property="og:title" content="東門資訊站">
-<meta property="og:description" content="東門國小學校與家長會公告，一頁看完：要處理的事、最新消息、賀報。">
+<meta property="og:description" content="快速查詢東門國小與家長相關的校務、家長會公告與重要時程。">
 <meta name="theme-color" content="#fff8ef">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://drive.google.com">
 <link rel="stylesheet" href="style.css?v=2.3.2">
 <link rel="stylesheet" href="css/site.css?v=2.3.2">
-<link rel="stylesheet" href="css/theme.css?v=2.3.2">
+<link rel="stylesheet" href="css/theme.css?v=2.3.2-1">
 </head>
 <body>
 <div class="ban"><img src="img/banner.jpg" fetchpriority="high" alt="115東門國小學生家長會"></div>
@@ -24,9 +24,9 @@
     <div class="search">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
       <label for="q" class="sr-only">搜尋公告</label>
-      <input id="q" type="search" placeholder="搜尋：冬令營、繳費、學務處…" autocomplete="off" enterkeyhint="search">
+      <input id="q" type="search" placeholder="搜尋公告，如：校慶、繳費" autocomplete="off" enterkeyhint="search">
     </div>
-    <span class="updated" id="updated">讀取中…</span>
+    <span class="updated" id="updated">公告載入中…</span>
   </div>
 </header>
 
@@ -58,17 +58,17 @@
 <div class="wrap shell">
   <aside id="filters" class="filters" aria-label="篩選">
     <div class="sheet-head">
-      <h2>篩選</h2>
+      <h2>篩選公告</h2>
       <button type="button" class="icon-btn" id="closeFilters" aria-label="關閉篩選">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <div class="facet">
-      <h3>我的孩子 <small>可複選</small></h3>
+      <h3>孩子年級 <small>可複選</small></h3>
       <div class="facet-opts" id="fGrade"></div>
     </div>
     <div class="facet">
-      <h3>類別</h3>
+      <h3>公告類別</h3>
       <div class="facet-opts" id="fCat"></div>
     </div>
     <div class="facet">
@@ -77,11 +77,11 @@
     </div>
     <label class="switch-row">
       <input type="checkbox" id="fStaff">
-      <span>也顯示給老師／行政的公告</span>
+      <span>同時顯示校內行政／教師公告<small>校內行政公告預設不顯示</small></span>
     </label>
     <div class="sheet-foot">
-      <button type="button" class="btn ghost" id="clearAll">全部清除</button>
-      <button type="button" class="btn primary" id="applyFilters">看結果</button>
+      <button type="button" class="btn ghost" id="clearAll">重設篩選</button>
+      <button type="button" class="btn primary" id="applyFilters">顯示結果</button>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
@@ -90,7 +90,7 @@
     <div class="toolbar">
       <button type="button" class="filter-btn" id="openFilters" aria-haspopup="dialog">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-        篩選<span class="badge" id="filterBadge" hidden></span>
+        篩選條件<span class="badge" id="filterBadge" hidden></span>
       </button>
       <div class="quick" id="quickGrades" aria-label="快速選年級"></div>
     </div>
@@ -98,9 +98,10 @@
 
     <section class="block" id="todoBlock" aria-labelledby="todoTitle">
       <div class="block-head">
-        <h2 id="todoTitle"><span class="h-icon todo-icon" aria-hidden="true"></span>要處理的事</h2>
-        <a class="head-link" href="subscribe.html">訂閱到行事曆 ›</a>
+        <h2 id="todoTitle"><span class="h-icon todo-icon" aria-hidden="true"></span>即將截止</h2>
+        <a class="head-link" href="subscribe.html">訂閱截止日行事曆 ›</a>
       </div>
+      <p class="block-sub">報名、繳費、回條等有期限的公告</p>
       <div id="todos" class="todo-grid"></div>
     </section>
 
@@ -109,12 +110,13 @@
         <h2 id="honorTitle"><span class="h-icon honor-icon" aria-hidden="true"></span>東門賀報</h2>
         <span class="head-note" id="honorCount"></span>
       </div>
+      <p class="block-sub">師生獲獎與校內好消息</p>
       <div id="honors" class="honor-strip"></div>
     </section>
 
     <section class="block" aria-labelledby="newsTitle">
       <div class="block-head">
-        <h2 id="newsTitle"><span class="h-icon news-icon" aria-hidden="true"></span><span id="newsLabel">最新消息</span></h2>
+        <h2 id="newsTitle"><span class="h-icon news-icon" aria-hidden="true"></span><span id="newsLabel">最新公告</span></h2>
         <span class="head-note" id="newsCount"></span>
       </div>
       <div class="range-bar" id="rangeBar"></div>
@@ -131,7 +133,7 @@
 <footer class="wrap site-foot" id="siteFoot"></footer>
 
 <script src="js/config.js?v=2.3.2"></script>
-<script src="shared.js?v=2.3.2"></script>
-<script src="app.js?v=2.3.2"></script>
+<script src="shared.js?v=2.3.2-1"></script>
+<script src="app.js?v=2.3.2-1"></script>
 </body>
 </html>
