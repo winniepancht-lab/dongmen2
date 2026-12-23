@@ -184,7 +184,9 @@
   const openViewer = window.DM.openViewer;
 
   // ---------- 卡片的組成 ----------
-  const isTodo = (it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0;
+  const hasDue = (it) => it.ai.audience === 'parent' && it.ai.deadline && days(today, it.ai.deadline) >= 0;
+  const SOON_DAYS = 60;   // 「即將截止」只列這幾天內的；更晚的留在「最新公告」並標出截止日
+  const isTodo = (it) => hasDue(it) && days(today, it.ai.deadline) <= SOON_DAYS;
   const isNew = (it) => (state.lastVisit ? (it.postedAt || '') > state.lastVisit : days(it.posted, today) <= 1);
   function link(href, cls, text) { const a = el('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; }
 
@@ -352,7 +354,7 @@
         if (it.ai.audience === 'external') top.append(el('span', 'tag', '轉知'));
         if (it.ai.audience === 'staff') top.append(el('span', 'tag', '給老師'));
         if (it.ai.grades && it.ai.grades.length) top.append(el('span', 'tag grade', gradeText(it.ai.grades)));
-        if (isTodo(it)) top.append(el('span', 'tag due', md(it.ai.deadline).replace(/（.）/, '') + ' 截止'));
+        if (hasDue(it)) top.append(el('span', 'tag due', (it.ai.deadline.slice(0, 4) !== today.slice(0, 4) && !isTodo(it) ? it.ai.deadline.slice(0, 4) + '/' : '') + md(it.ai.deadline).replace(/（.）/, '') + ' 截止'));
         top.append(el('span', 'news-date', Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
         if (it.expires && days(it.expires, today) > 0) top.append(el('span', 'tag old', '已下架'));
         const title = it.url && !it.full ? link(it.url, 'news-title') : el('div', 'news-title');
