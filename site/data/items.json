@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-23T05:16:24.484Z",
+ "updatedAt": "2026-12-23T06:04:29.344Z",
  "today": "2026-12-23",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-23T05:16:12.509Z"
+   "at": "2026-12-23T06:04:21.798Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-23T05:16:13.122Z"
+   "at": "2026-12-23T06:04:22.366Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-23T05:16:19.902Z"
+   "at": "2026-12-23T06:04:24.887Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-23T05:16:19.904Z"
+   "at": "2026-12-23T06:04:24.887Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 435,
+   "count": 437,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,67 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2b6000aedc2ce2b1282383",
+   "source": "school",
+   "unit": "人事室",
+   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第3次招考公告",
+   "text": "甄選教師類別及名額： \n 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 \n 2.五年級體育科代理教師 ：正取1名、備取2名（聘期：自116年2月1日起至116年7月31日止）。 \n 報名日期： 115 年12月28日（星期一）上午 9 時至 11 時 \n 報名地點：本校人事室 ( 臺北市中正區仁愛路一段 2-4 號 ) \n 應徵資格條件及甄試日期、榜示等相關訊息詳如附件簡章。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b6000aedc2ce2b1282383?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115-2代理教師甄選簡章1216.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798004735267s9H0L9F8.pdf"
+    }
+   ],
+   "posted": "2026-12-23",
+   "postedAt": "2026-12-23T05:42:00.000Z",
+   "expires": "2027-01-22",
+   "pinned": true,
+   "full": true,
+   "fp": "cwrt5i",
+   "ai": {
+    "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [
+     3,
+     5
+    ],
+    "deadline": "2027-07-31",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b2b5f12071b65e1b20cfc7a",
+   "source": "school",
+   "unit": "人事室",
+   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第2次招考結果",
+   "text": "1. 三年級級任代理教師 ：無人報名。 \n 2. 五年級體育科代理教師 ：無人報名。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b5f12071b65e1b20cfc7a?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-23",
+   "postedAt": "2026-12-23T05:41:00.000Z",
+   "expires": "2027-01-22",
+   "pinned": true,
+   "full": true,
+   "fp": "4xke1u",
+   "ai": {
+    "summary": "1. 三年級級任代理教師 ：無人報名。",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [
+     3,
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2a3e14ea5ae997bd65466c",
    "source": "school",
@@ -446,7 +507,7 @@
    "posted": "2026-12-21",
    "postedAt": "2026-12-21T03:28:00.000Z",
    "expires": "2027-01-20",
-   "pinned": true,
+   "pinned": false,
    "full": true,
    "fp": "zxyixz",
    "ai": {
@@ -474,7 +535,7 @@
    "posted": "2026-12-21",
    "postedAt": "2026-12-21T03:24:00.000Z",
    "expires": "2027-01-20",
-   "pinned": true,
+   "pinned": false,
    "full": true,
    "fp": "526p7l",
    "ai": {
@@ -1160,39 +1221,6 @@
    }
   },
   {
-   "id": "school:6b222caf70e5ec6d855bb111",
-   "source": "school",
-   "unit": "人事室",
-   "title": "本校115學年度第2學期代理教師（級任代理教師、科任代理教師）甄選第1次招考公告（1次公告，多次招考）",
-   "text": "甄選教師類別及名額： \n 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 \n 2.五年級體育科代理教師 ：正取1名、備取2名（聘期：自116年2月1日起至116年7月31日止）。 \n 報名日期： 115 年12月21日（星期ㄧ）上午 9 時至 11 時 \n 報名地點：本校人事室 ( 臺北市中正區仁愛路一段 2-4 號 ) \n 應徵資格條件及甄試日期、榜示等相關訊息詳如附件簡章",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b222caf70e5ec6d855bb111?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115-2代理教師甄選簡章1216.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797401756814ocwXu1BY.pdf"
-    }
-   ],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T06:03:00.000Z",
-   "expires": "2027-01-15",
-   "pinned": false,
-   "full": true,
-   "fp": "8lvpqy",
-   "ai": {
-    "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年…",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [
-     3,
-     5
-    ],
-    "deadline": "2027-07-31",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
    "id": "board:261220015305065",
    "source": "board",
    "unit": "家長會",
@@ -1217,36 +1245,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b22057e14eae96608dadced",
-   "source": "school",
-   "unit": "教務處",
-   "title": "「臺北市STEAM教育期刊」第六期出版，歡迎教師參考運用",
-   "text": "「臺北市STEAM教育期刊」第六期已出版，本期刊係依據115年「臺北STEAM教育期刊實施計畫」辦理，旨在推動本市STEAM教育向下扎根與永續發展，建立交流與知識共享平臺，凝聚教育現場與產官學界能量，協助教師精進專業與創新教學，拓展學生跨域思維。\n 期刊公告於臺北市科技教育網，教師可線上參閱：\n 線上閱讀：臺北市科技教育網 https://techpro.tp.edu.tw/ \n 歡迎老師參考運用期刊內容，將STEAM教育理念融入教學，並多加交流與分享。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b22057e14eae96608dadced?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "臺北市STEAM教育期刊第六期.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797391676394XcL64rxU.pdf"
-    }
-   ],
-   "posted": "2026-12-16",
-   "postedAt": "2026-12-16T03:24:00.000Z",
-   "expires": "2027-01-15",
-   "pinned": false,
-   "full": true,
-   "fp": "orfx3g",
-   "ai": {
-    "summary": "「臺北市STEAM教育期刊」第六期已出版，本期刊係依據115年「臺北STEAM教育期刊實施計畫」…",
-    "category": "行政",
-    "audience": "staff",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
    }
   },
   {
