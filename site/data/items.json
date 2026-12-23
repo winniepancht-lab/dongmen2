@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-23T04:37:41.290Z",
+ "updatedAt": "2026-12-23T04:51:17.124Z",
  "today": "2026-12-23",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-23T04:37:33.588Z"
+   "at": "2026-12-23T04:51:09.863Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-23T04:37:34.359Z"
+   "at": "2026-12-23T04:51:10.437Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -22,14 +22,14 @@
   "board": {
    "name": "家長會布達",
    "state": "ok",
-   "count": 19,
-   "at": "2026-12-23T04:37:36.918Z"
+   "count": 24,
+   "at": "2026-12-23T04:51:13.206Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-23T04:37:36.918Z"
+   "at": "2026-12-23T04:51:13.206Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 416,
+   "count": 421,
    "note": ""
   },
   "issues": {
@@ -1409,6 +1409,33 @@
    "ai": {
     "summary": "同時，家長會團隊亦收到了許多溫暖的鼓勵，無論是在群組中的留言，或是私下傳來的關心與支持，家長會幹部們都由衷感謝各位的…",
     "category": "會議",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "board"
+   }
+  },
+  {
+   "id": "board:261220235615160",
+   "source": "board",
+   "unit": "家長會",
+   "tag": "",
+   "title": "並請大家按時參加喔",
+   "text": "家代們好\n\n煩請轉發各班群讓有報名者知悉\n並請大家按時參加喔\n辛苦大家了\n非常感謝家代們的協助",
+   "full": true,
+   "url": "",
+   "attachments": [],
+   "media": [],
+   "links": [],
+   "posted": "2026-12-08",
+   "postedAt": "2026-12-08T01:57:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "reviewed": true,
+   "ai": {
+    "summary": "辛苦大家了 非常感謝家代們的協助",
+    "category": "報名",
     "audience": "parent",
     "grades": [],
     "deadline": null,
