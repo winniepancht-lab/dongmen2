@@ -1,7 +1,7 @@
 (() => {
 const C = window.CONFIG, { $, E, md, wd } = H, tok = new URLSearchParams(location.search).get("t") || "";
 const MAXPH = 6;
-let info = null, pics = [], view = "";
+let info = null, pics = [], view = "", drop = {};
 const post = async p => { const r = await fetch(C.GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p) }); return r.json(); };
 const ST = { "待審": '<span class="chip wait">⏳ 待幹部審核</span>', "已發布": '<span class="chip ok">✅ 已上線</span>', "退回": '<span class="chip in">↩ 請修改後再送出</span>', "僅記錄": '<span class="chip ok">✅ 已完成</span>' };
 const SRC = s => s && s != "家代填報" ? `<span class="mini">（${E(s)}）</span>` : "";
@@ -16,6 +16,8 @@ function draw() {
   const ed = [...info.open.filter(o => !o.locked), ...subs], done = info.open.filter(o => o.locked);
   if (!view) view = ed.length ? "lunch" : "ask";
   const nMine = info.ask ? info.ask.mine.length : 0;
+  // 重畫前先記住打到一半的內容（送出試菜時，提問區寫到一半的字不會不見；反過來也一樣）
+  const keepV = {}; ["tx", "a-title", "a-text", "a-date"].forEach(k => { if ($(k)) keepV[k] = $(k).value; }); const keepK = $("d") ? $("d").value : "", keepTpl = $("tx") ? $("tx").dataset.tpl || "" : "";
   $("app").innerHTML = `<p class="hello">${E(info.name)} 家長代表，您好 👋<br><span class="mu">今天是 ${md(info.today)}（${wd(info.today)}）</span></p>
 <div class="tabs" id="rtabs"><button data-v="lunch" class="${view == "lunch" ? "on" : ""}">🍱 試菜${ed.filter(o => !o.cand).length ? '<span class="badge2">' + ed.filter(o => !o.cand).length + "</span>" : ""}</button><button data-v="ask" class="${view == "ask" ? "on" : ""}">💬 提問</button><button data-v="mine" class="${view == "mine" ? "on" : ""}">📋 我的提問${nMine ? '<span class="badge2">' + nMine + "</span>" : ""}</button></div>
 <div id="v-lunch" ${view == "lunch" ? "" : "hidden"}>
@@ -37,7 +39,8 @@ ${h.note ? `<p class="mini">幹部備註：${E(h.note)}</p>` : ""}<div class="ht
 <div id="v-ask" ${view == "ask" ? "" : "hidden"}>${ASK.html()}</div>
 <div id="v-mine" ${view == "mine" ? "" : "hidden"}>${ASK.mineHtml()}</div>`;
   $("rtabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.v; [...$("rtabs").children].forEach(x => x.classList.toggle("on", x == b)); ["lunch", "ask", "mine"].forEach(k => $("v-" + k).hidden = k != view); };
-  ASK.bind();
+  ASK.bind(); if (!drop.ask) ["a-title", "a-text", "a-date"].forEach(k => { if ($(k) && keepV[k]) $(k).value = keepV[k]; });
+  const back = !drop.lunch && (keepV.tx || pics.length) ? keepV.tx || "" : null; drop = {};
   if (!ed.length) return;
   const cur = () => ed.find(x => x.k == $("d").value), ta = $("tx");
   const useMenu = () => !!$("um") && $("um").checked && cur().plat && cur().plat.length;
@@ -55,7 +58,9 @@ ${o.pics && o.pics.length ? `<label><input type="checkbox" id="up" ${o.usePics =
     if (!(o.plat && o.plat.length) && !o.menuTried) { const r = await H.moeFetch(o.d, true); o.menuTried = true;
       if (r.dishes.length) { o.plat = r.dishes.map(d => ({ n: d.n, t: d.t })); o.pics = r.dishes.filter(d => d.u).map(d => ({ n: d.n, t: d.t, u: d.u })); o.nut = r.nut; o.ing = r.ing; o.local = { dishes: r.dishes.map(d => ({ n: d.n, t: d.t, u: d.u })), nut: r.nut, ing: r.ing }; }
       if (cur() == o) showMenu(o); } };
-  if ($("d").tagName == "SELECT") $("d").onchange = sync; sync();
+  if ($("d").tagName == "SELECT") $("d").onchange = sync;
+  if (back != null && ed.some(o => o.k == keepK)) $("d").value = keepK; sync();
+  if (back != null && ed.some(o => o.k == keepK)) { ta.value = back; ta.dataset.tpl = keepTpl; $("th").innerHTML = pics.map(p => `<img src="${p.u}" alt="">`).join(""); } else pics = [];
   $("tpl").onclick = () => H.putTpl(ta, H.dishTpl(useMenu() ? cur().plat : ""));
   let phBusy = null;
   $("ph").onchange = e => { pics = []; const fs = [...e.target.files]; $("th").innerHTML = '<span class="mini">照片處理中…</span>'; $("m").textContent = "";
@@ -67,7 +72,7 @@ ${o.pics && o.pics.length ? `<label><input type="checkbox" id="up" ${o.usePics =
     if (!ta.value.trim() && !pics.length) { m.className = "msg er"; m.textContent = "請填寫試菜心得或選照片"; return; }
     b.disabled = true; m.className = "msg"; m.textContent = "送出中…（有照片會比較久）";
     try { const o = cur(), r = await post({ type: "submit", t: tok, date: o.d, sub: o.sub ? o.sub.c : "", text: ta.value.trim(), photos: pics.map(p => p.b64), useMenu: $("um") ? $("um").checked : true, usePics: $("up") ? $("up").checked : true, menu: o.local });
-      if (r.status !== "success") throw new Error(r.message); pics = []; await load(); $("app").insertAdjacentHTML("afterbegin", r.photoFailed ? `<div class="msg er">✅ 文字已送出，但有 ${r.photoFailed} 張照片沒有存進去，請重新選照片再送一次，或告訴幹部。</div>` : '<div class="msg ok">✅ 已送出，等待幹部審核。謝謝您！</div>');
+      if (r.status !== "success") throw new Error(r.message); pics = []; drop = { lunch: 1 }; await load(); $("app").insertAdjacentHTML("afterbegin", r.photoFailed ? `<div class="msg er">✅ 文字已送出，但有 ${r.photoFailed} 張照片沒有存進去，請重新選照片再送一次，或告訴幹部。</div>` : '<div class="msg ok">✅ 已送出，等待幹部審核。謝謝您！</div>'); scrollTo(0, 0);
     } catch (e) { m.className = "msg er"; m.textContent = "⚠️ " + (e.message === "Failed to fetch" ? "無法確認是否成功，請稍後重新整理確認，避免重複送出" : e.message); b.disabled = false; }
   };
 }
@@ -130,14 +135,14 @@ ${x.editable ? `<button class="g" data-edit="${i}">✏️ 修改</button> <butto
       if (t.dataset.rm != null) { media.splice(+t.dataset.rm, 1); drawTh(); }
       if (t.dataset.relrm != null) { rel.splice(+t.dataset.relrm, 1); drawRel(); }
       if (t.closest("[data-rp]")) { const p = recent[+t.closest("[data-rp]").dataset.rp]; if (rel.length < 3 && !rel.some(r => r.id == p.id)) rel.push(p); drawRel(); $("a-relp").hidden = true; $("a-relq").value = ""; }
-      if (t.id == "a-cancel") { reset(); draw(); }
+      if (t.id == "a-cancel") { reset(); drop = { ask: 1 }; draw(); }
       if (t.id == "a-go") send(); };
     $("a-relq").oninput = searchRel; $("a-relq").onfocus = searchRel;
     $("a-files").onchange = e => { upload(e.target.files); e.target.value = ""; };
     drawTh(); drawRel();
     $("v-mine").onclick = async e => { const t = e.target;
       if (t.dataset.edit != null) { const x = info.ask.mine[+t.dataset.edit]; editId = x.id; sel = { main: x.main, sub: x.sub }; media = x.media.slice(); rel = [];
-        view = "ask"; draw(); $("a-title").value = x.title; $("a-text").value = x.question; scrollTo(0, 0); }
+        view = "ask"; drop = { ask: 1 }; draw(); $("a-title").value = x.title; $("a-text").value = x.question; scrollTo(0, 0); }
       if (t.dataset.wd && confirm("確定撤回這則提問嗎？")) { try { await call("apiAskWithdraw", tok, t.dataset.wd); await load(); } catch (x) { alert(x.message); } } };
   }
   async function send() {
@@ -147,7 +152,7 @@ ${x.editable ? `<button class="g" data-edit="${i}">✏️ 修改</button> <butto
     if (media.some(x => !x.id)) { m.className = "msg er"; m.textContent = "檔案還在上傳，請稍等"; return; }
     b.disabled = true; m.className = "msg"; m.textContent = "送出中…";
     try { await call("apiAskSubmit", tok, { id: editId, main: sel.main, sub: sel.sub, title: $("a-title").value.trim(), question: text, date: $("a-date").value, media, related: rel.map(r => ({ id: r.id, title: r.title, src: r.src, url: r.url })) });
-      const was = editId; reset(); view = "mine"; ASK.justSent = true; await load(); ASK.justSent = false;
+      const was = editId; reset(); drop = { ask: 1 }; view = "mine"; ASK.justSent = true; await load(); ASK.justSent = false;
       $("app").insertAdjacentHTML("afterbegin", `<div class="msg ok">✅ ${was ? "已修改" : "已收到您的提問，家長會會盡快處理，謝謝您！"}可在「📋 我的提問」看進度。</div>`); scrollTo(0, 0);
     } catch (e) { m.className = "msg er"; m.textContent = "⚠️ " + e.message; b.disabled = false; }
   }

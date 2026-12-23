@@ -7,13 +7,13 @@
 <title>管理後台｜東門資訊站</title>
 <link rel="icon" href="img/icon-192.png">
 <link rel="stylesheet" href="css/lunch.css?v=2.3.1">
-<link rel="stylesheet" href="admin/lunch-admin.css?v=2.3.1">
-<link rel="stylesheet" href="admin/admin.css?v=2.3.1">
+<link rel="stylesheet" href="admin/lunch-admin.css?v=2.3.1.2">
+<link rel="stylesheet" href="admin/admin.css?v=2.3.1.2">
 </head>
 <body class="adm">
 <div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
 <div class="w">
-  <h1>🛠️ 東門資訊站 管理後台 <small>布達・家代提問・試菜・家代・網站設定</small></h1>
+  <h1>🛠️ 東門資訊站 管理後台 </h1>
   <div class="adm-links"><a id="siteHome" href="./" target="_blank">🏠 看網站</a><a id="siteLink" href="#" target="_blank" style="display:none">📊 試算表</a><button class="linkbtn" id="logoutBtn" type="button">登出</button></div>
   <div id="verWarn" class="warn hide"></div>
 
@@ -29,23 +29,103 @@
   <section class="f hide" id="login">
     <h2>幹部登入</h2>
     <label for="pin">管理密碼</label><input id="pin" type="password" autocomplete="current-password">
-    <label for="who">你的稱呼 <small>例如：公關組 Winnie（會記在操作紀錄）</small></label><input id="who" type="text">
+    <label for="who">你的稱呼 <small>例如：公關組 小美（會記在操作紀錄，讓大家知道是誰改的）</small></label><input id="who" type="text">
     <button id="loginBtn">登入</button>
+    <p class="mini">密碼請向家長會負責網站的幹部索取。登入後這台裝置會記住，用別人的手機或電腦時，用完請按「登出」。</p>
     <div id="loginMsg"></div>
   </section>
 
   <nav class="mods tabs hide" id="mods" aria-label="管理項目">
-    <button class="mod on" data-mod="board">📢 布達</button>
+    <button class="mod on" data-mod="home">🏠 首頁</button>
+    <button class="mod" data-mod="board">📢 布達</button>
     <button class="mod" data-mod="issue">💬 家代提問<span class="badge2 hide" id="pendN"></span></button>
     <button class="mod" data-mod="lunch">🍱 試菜<span class="badge2 hide" id="lunchN"></span></button>
     <button class="mod" data-mod="rep">👥 家代</button>
-    <button class="mod" data-mod="set">⚙️ 網站設定</button>
+    <button class="mod" data-mod="set">⚙️ 設定</button>
   </nav>
 </div>
 
 <div id="app" class="hide">
     <!-- ===================== 布達 ===================== -->
-    <div id="mod-board" class="dm">
+    <!-- ===================== 首頁：今天要處理什麼、使用說明、交接 ===================== -->
+    <div id="mod-home" class="dm">
+      <div class="tabs">
+        <button class="tab on" data-tab="h-today">今天要處理的</button>
+        <button class="tab" data-tab="h-help">使用說明</button>
+        <button class="tab" data-tab="h-hand">交接清單</button>
+      </div>
+
+      <section id="h-today">
+        <div id="hTodo"><p class="meta">讀取中…</p></div>
+        <h2 class="h hh">我想要…</h2>
+        <div class="quick">
+          <button data-goto="board/b-new"><b>📢</b>貼一則公告</button>
+          <button data-goto="board/b-list"><b>✏️</b>修改或下架公告</button>
+          <button data-goto="issue/i-list"><b>💬</b>找議題、補回覆</button>
+          <button data-goto="lunch/add"><b>✍️</b>補登試菜</button>
+          <button data-goto="lunch/sch"><b>🗓️</b>排班、換班</button>
+          <button data-goto="rep/lnk"><b>📱</b>給家代連結或 QR</button>
+          <button data-goto="rep/ros"><b>👪</b>新增、修改家代</button>
+          <button data-goto="lunch/stat"><b>📊</b>看試菜統計</button>
+        </div>
+        <h2 class="h hh">系統狀況</h2>
+        <div class="card" id="hSys"><p class="meta" style="margin:0">檢查中…</p></div>
+      </section>
+
+      <section id="h-help" class="hide">
+        <p class="sec-note">點問題看做法，藍色按鈕會直接帶你過去。</p>
+        <h2 class="h hh">📢 公告（布達）</h2>
+        <details class="card fd"><summary>怎麼貼一則公告？</summary><ol><li>在 LINE 長按訊息 →「複製」。</li><li>貼到「公告內容」，有海報或檔案就一起選。</li><li>按「儲存」。標題、類別、年級、截止日會自動判斷。</li></ol><p>家長重新整理網站就看得到，不用等。</p><button class="btn ghost small" data-goto="board/b-new">去貼公告</button></details>
+        <details class="card fd"><summary>公告貼錯了怎麼辦？</summary><p>「管理布達」找到那一則：<b>編輯</b>可以改內容；<b>下架</b>是從網站拿掉但留著；<b>刪除</b>也救得回來，在「已刪除」按「還原」。</p><button class="btn ghost small" data-goto="board/b-list">去管理布達</button></details>
+        <details class="card fd"><summary>「待審」是什麼？</summary><p>還沒公開的公告。LINE 小幫手從家代群抓到的布達會先放在待審，要有人看過、按「發佈」，家長才看得到。</p></details>
+        <h2 class="h hh">💬 家代提問</h2>
+        <details class="card fd"><summary>家代送來提問，要怎麼處理？</summary><ol><li>到「待審核」看內容。</li><li>大家都該知道的 → <b>整理後公開</b>：寫一段「公開摘要」，不要出現姓名、班級。</li><li>還在問學校的 → <b>收進議題（先不公開）</b>。</li><li>之前有人問過的 → <b>併入既有議題</b>。</li><li>不需要處理的 → <b>不處理</b>，可以留一句說明給那位家代。</li></ol><button class="btn ghost small" data-goto="issue/i-pend">去看待審核</button></details>
+        <details class="card fd"><summary>學校回覆了，要填在哪裡？</summary><p>「議題」找到那一則 → 編輯 →「② 回覆」→ 新增回覆 → 儲存。提問的家代在自己的連結裡會看到。</p><button class="btn ghost small" data-goto="issue/i-list">去議題</button></details>
+        <details class="card fd"><summary>家長看得到是誰問的嗎？</summary><p>看不到。提問人、班級、提問原文都只有後台看得到，網站只顯示標題、公開摘要和回覆。</p></details>
+        <h2 class="h hh">🍱 試菜</h2>
+        <details class="card fd"><summary>試菜紀錄要審核嗎？</summary><p>家代用個人連結填的，要到「待審核」按「核可上線」。在 LINE 試菜群回報的，對得到名冊就直接上線；對不到是誰的，會留在待審核讓你選人。</p><button class="btn ghost small" data-goto="lunch/pend">去待審核</button></details>
+        <details class="card fd"><summary>家代忘記填，怎麼提醒或補登？</summary><p>提醒：「待審核」頁的「複製未填提醒」，貼到 LINE 群就好。<br>補登：輪值後 2 天內家代可以自己補；超過了由幹部在「補登」代填。</p><button class="btn ghost small" data-goto="lunch/add">去補登</button></details>
+        <details class="card fd"><summary>有人要換班或找人代班</summary><p>還沒到的日子：「輪值班表」點那一天修改，或用下面的「調換・代班」，最後記得按<b>儲存班表</b>。<br>已經有人代班試菜了：「補登」時選「代替誰」，原本的人就不會算缺填。</p><button class="btn ghost small" data-goto="lunch/sch">去輪值班表</button></details>
+        <h2 class="h hh">👥 家代</h2>
+        <details class="card fd"><summary>家代說連結不見了、打不開</summary><p>「個人連結與 QR Code」搜尋姓名 →「複製邀請訊息」→ 用 LINE <b>私訊本人</b>。<br>連結外流了：按「更多」→「換新連結」，舊的會立刻失效。</p><button class="btn ghost small" data-goto="rep/lnk">去個人連結</button></details>
+        <details class="card fd"><summary>新增家代、改班級、有人退出</summary><p>「家代名冊」可以新增和修改。不再擔任的請按<b>停用</b>，以前的紀錄會留著；整批更換用最下面的 Excel 匯入。</p><button class="btn ghost small" data-goto="rep/ros">去家代名冊</button></details>
+        <h2 class="h hh">⚠️ 遇到狀況</h2>
+        <details class="card fd"><summary>學校官網有新公告，我們網站還沒有</summary><p>系統會定時自動抓，可能慢一點。急的話按「立即更新學校公告」，等 1～2 分鐘再重新整理網站。</p><button class="btn ghost small" data-goto="set/s-update">去公告更新</button></details>
+        <details class="card fd"><summary>LINE 小幫手沒有反應</summary><p>小幫手本來就不會在群組說話，紀錄會直接出現在後台。真的沒收到時，到「LINE 小幫手」打開第 2 步按「只檢查」，畫面會告訴你哪裡不通、要怎麼做。</p><button class="btn ghost small" data-goto="set/s-line">去 LINE 小幫手</button></details>
+        <details class="card fd"><summary>照片傳不上去</summary><p>單一檔案上限 48MB，影片太大請改貼 YouTube 或雲端連結。畫面寫「上傳中」時先不要關掉；網路不穩時換 Wi-Fi 再試。</p></details>
+        <details class="card fd"><summary>不小心刪掉或改錯了</summary><p>公告和議題的刪除都可以在「已刪除」還原。<b>試菜紀錄刪除後救不回來</b>，不確定時請改按「下架」。誰改了什麼，看「操作紀錄」。</p><button class="btn ghost small" data-goto="set/s-more">看操作紀錄</button></details>
+        <h2 class="h hh">🔒 請一定要注意</h2>
+        <div class="card"><ul style="margin:0;padding-left:1.2em"><li>網站是公開的，任何人都看得到。學生正臉、姓名、電話不要放上去。</li><li>後台網址和密碼不要貼在群組或公開的地方。</li><li>家代的個人連結等於本人，只能私訊給本人。</li></ul></div>
+      </section>
+
+      <section id="h-hand" class="hide">
+        <p class="sec-note">換人負責網站時，舊負責人和新負責人一起看著這頁做一遍。只使用後台的幹部不用做這些，拿到網址和新密碼就可以了。</p>
+        <h2 class="h hh">一、把鑰匙交出去</h2>
+        <div class="card hand">
+          <label><input type="checkbox" data-hand="g1"><span><b>Google 帳號</b>：試算表、照片資料夾和後台程式都存在某一個 Google 帳號裡，這個帳號停用，整個後台就會停。最好用家長會共用的帳號；是個人帳號的話，請先不要刪除，並把試算表共用給新負責人（編輯者）。<br><a id="handSheet" href="#" target="_blank">打開試算表</a></span></label>
+          <label><input type="checkbox" data-hand="g2"><span><b>GitHub 帳號</b>：網站的檔案放在這裡。把新負責人加進網站的 repo：Settings → Collaborators。先不要把 repo 搬到別的帳號，網站網址會跟著變。</span></label>
+          <label><input type="checkbox" data-hand="g3"><span><b>LINE 官方帳號</b>：在 LINE Official Account Manager → 設定 → 權限管理，把新負責人加為管理員。</span></label>
+        </div>
+        <h2 class="h hh">二、換掉密碼和鑰匙</h2>
+        <div class="card hand">
+          <label><input type="checkbox" data-hand="p1"><span><b>換後台密碼</b>：打開試算表，上方選單「東門資訊站」→「② 設定／更換管理密碼」。沒看到這個選單時：打開 Apps Script → 左邊齒輪「專案設定」→ 最下面「指令碼屬性」→ 修改 <code>PIN</code>。換好後，所有人都要用新密碼重新登入。</span></label>
+          <label><input type="checkbox" data-hand="p2"><span><b>換 GitHub 權杖</b>：由新負責人申請一組，貼到「設定 → 公告更新」。記下到期日，過期後學校公告會變慢更新。<br><button type="button" class="btn ghost small" data-goto="set/s-update">去更換</button></span></label>
+        </div>
+        <h2 class="h hh">三、新學年要做的事（每年 8 月）</h2>
+        <div class="card hand">
+          <label><input type="checkbox" data-hand="y1"><span>下載一份「備份與匯出」留存。<br><button type="button" class="btn ghost small" data-goto="lunch/set">去備份</button></span></label>
+          <label><input type="checkbox" data-hand="y2"><span>用新的名冊 Excel 更新家代，停用不再擔任的人。<br><button type="button" class="btn ghost small" data-goto="rep/ros">去家代名冊</button></span></label>
+          <label><input type="checkbox" data-hand="y3"><span>匯入新的輪值表。<br><button type="button" class="btn ghost small" data-goto="lunch/sch">去輪值班表</button></span></label>
+          <label><input type="checkbox" data-hand="y4"><span>把新的個人連結或 QR Code 私訊給每位家代。<br><button type="button" class="btn ghost small" data-goto="rep/lnk">去個人連結</button></span></label>
+          <label><input type="checkbox" data-hand="y5"><span>改網站最下方的學年度和聯絡方式。<br><button type="button" class="btn ghost small" data-goto="set/s-links">去修改</button></span></label>
+          <label><input type="checkbox" data-hand="y6"><span>換最上方的橫幅圖（圖上有寫學年度）：用同樣大小的圖，取代 GitHub 裡的 <code>site/img/banner.jpg</code>。</span></label>
+        </div>
+        <p class="sec-note">勾選只記在這台裝置，方便你做到一半回來繼續。<button type="button" class="btn ghost small" id="handClear">全部取消勾選</button></p>
+        <details class="card fd"><summary>網站壞了，要找誰、給什麼資料？</summary><p>程式和技術說明都在 GitHub 的網站 repo 裡（README.md 和 apps-script/README.md）。會寫程式的人，或把 repo 交給 AI 工具，都可以從那裡接手。回報問題時請附上：哪一頁、按了什麼、畫面上的紅字、手機還是電腦。</p></details>
+      </section>
+    </div>
+
+    <div id="mod-board" class="dm hide">
       <div class="tabs">
         <button class="tab on" data-tab="b-new">貼公告</button>
         <button class="tab" data-tab="b-list">管理布達</button>
@@ -68,8 +148,8 @@
             <label for="dl">截止日</label><input id="dl" type="date">
             <label class="chk" style="margin-top:12px"><input id="urgent" type="checkbox"> 緊急（停課、食安等，會放在網站最上方）</label>
           </details>
-          <label for="status">狀態</label>
-          <select id="status"><option>發佈</option><option>待審</option><option>下架</option></select>
+          <label for="status">儲存後</label>
+          <select id="status"><option value="發佈">直接發佈到網站</option><option value="待審">先存著，不公開（待審）</option><option value="下架">下架，不公開</option></select>
           <div id="saveMsg"></div>
           <p class="row">
             <button class="btn primary" id="saveBtn">儲存</button>
@@ -102,7 +182,7 @@
         </div>
         <div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 10px">
           <span class="meta" id="lCount"></span>
-          <span class="row"><button class="btn ghost small" onclick="loadList()">重新整理</button><button class="btn ghost small" onclick="showLog('list')">操作紀錄</button></span>
+          <span class="row"><button class="btn ghost small" onclick="loadList()">重新整理</button><button class="btn ghost small" data-goto="set/s-more">操作紀錄</button></span>
         </div>
         <div id="list"></div>
       </section>
@@ -141,7 +221,7 @@
       <section id="i-imp" class="hide">
         <div class="card">
           <h2 class="h">從家代群對話整理議題</h2>
-          <p class="meta" style="margin-top:0">一次匯入整學期的 LINE 家代群對話：系統只挑出<b>具體的問題、建議與幹部轉達的回覆</b>，相近的討論併成一則；會去掉口語、客套與署名，姓名自動遮蔽（規則和試菜網的議題萃取一樣，不限午餐）。<br>結果先放在「候選清單」（存在這台裝置，可以分好幾次審），逐則修正後勾選匯入，可直接上架。</p>
+          <p class="meta" style="margin-top:0">把 LINE 家代群的對話紀錄整份放進來，系統會挑出<b>問題、建議和幹部的回覆</b>，並遮蔽姓名。<br>結果先放在下面的「候選清單」，你逐則看過、勾選後才會匯入。清單只存在這台裝置，可以分好幾次看。</p>
           <label for="qFile">LINE 對話紀錄（家代群「傳送聊天記錄」的 .txt）</label><input id="qFile" type="file" accept=".txt,text/plain">
           <div class="grid2">
             <div><label for="qFrom">從</label><input id="qFrom" type="date"></div>
@@ -170,23 +250,23 @@
   <!-- ===================== 試菜／家代（同一套資料，依上方項目切換分頁） ===================== -->
   <div id="mod-lunch" class="w hide">
     <p id="lunchErr" class="mini"></p>
-    <div style="text-align:right"><button class="g" id="rl" style="margin:0">🔄 重新整理</button></div>
     <div class="tabs" id="tabs"></div>
+    <div class="rlrow"><button class="g" id="rl">🔄 重新整理</button></div>
     <div id="pane"><div class="empty">🍚 試菜資料載入中…</div></div>
   </div>
 
   <!-- ===================== 網站設定 ===================== -->
   <div id="mod-set" class="dm hide">
     <div class="tabs">
-      <button class="tab on" data-tab="s-links">連結與製作資訊</button>
-      <button class="tab" data-tab="s-update">更新與版本</button>
+      <button class="tab on" data-tab="s-links">聯絡方式與連結</button>
+      <button class="tab" data-tab="s-update">公告更新</button>
       <button class="tab" data-tab="s-push">手機推播</button>
       <button class="tab" data-tab="s-line">LINE 小幫手</button>
       <button class="tab" data-tab="s-more">操作紀錄</button>
     </div>
 
     <section id="s-links">
-      <p class="sec-note">家代名冊與 QR Code 在「🍱 試菜 → ⚙️ QR 與設定」：試菜填寫和家代提問用同一個個人連結。</p>
+      <p class="sec-note">這裡可以改網站最下方的文字和連結。家代名冊與 QR Code 在上面的「👥 家代」。</p>
       <div class="card">
         <h2 class="h">網站底部的製作資訊</h2>
         <label for="credit">製作單位</label><input id="credit" type="text" placeholder="115 學年度 東門國小家長會 製作">
@@ -203,7 +283,7 @@
       <div class="card">
         <h2 class="h">哪些內容會即時更新？</h2>
         <p class="meta">布達、家代提問、試菜紀錄、相關連結：<b>存檔後網站重新整理就看得到</b>（網站直接讀這裡的資料）。<br>
-        學校官網、家長會網站的公告：由 GitHub 定時抓取整理，可在下方設定頻率，或按「立即更新」。</p>
+        學校官網、家長會網站的公告：系統會定時自動抓。急著要看到最新的，再按「立即更新」。</p>
         <p class="meta">最後一次整理：<span id="lastBuild">讀取中…</span></p>
         <p class="row"><button class="btn primary" id="updNowBtn" onclick="updateNow()">立即更新學校公告</button></p>
       </div>
@@ -215,8 +295,10 @@
         <p class="meta">由 Apps Script 準時通知 GitHub 整理，需要先設定下方的 GitHub 權杖。</p>
       </div>
       <div class="card">
-        <h2 class="h">GitHub 權杖（立即更新、自動更新、推播都需要）</h2>
+        <h2 class="h">GitHub 權杖</h2>
         <p class="meta">狀態：<span id="ghState"></span></p>
+        <p class="meta">這是讓後台能叫網站更新的鑰匙，「立即更新」「自動更新」「推播」都靠它。已設定就不用動；過期（通常一年）才要換。</p>
+        <details class="adv" id="ghBox"><summary>設定或更換權杖</summary>
         <details><summary style="font-weight:700;cursor:pointer">怎麼申請權杖？</summary>
           <ol class="meta"><li>登入 GitHub → 右上頭像 → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token。</li>
           <li>Repository access 選 <b>Only select repositories</b>，只選網站的 repo。</li>
@@ -225,7 +307,7 @@
         <label for="ghRepo">網站的 repo</label><input id="ghRepo" type="text" placeholder="winniepancht-lab/dongmen2">
         <label for="ghToken">權杖 <small>只存在 Apps Script，不會顯示出來；不換就留空</small></label><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
         <p class="row"><button class="btn primary" onclick="saveGitHub()">儲存並測試</button></p>
-        <div id="ghMsg"></div>
+        <div id="ghMsg"></div></details>
       </div>
       <div class="card">
         <h2 class="h">版本</h2>
@@ -237,29 +319,27 @@
     <section id="s-line" class="hide">
       <div class="card">
         <h2 class="h">LINE 小幫手</h2>
-        <p class="meta" style="margin-top:0">把 LINE 官方帳號（小幫手）拉進群組後，在這裡指定每個群組要做什麼。<b>試菜群</b>：試菜回報和照片自動整理成試菜紀錄，一律先進「🍱 試菜 → 待審核」。<b>家代群</b>：只記錄會長、副會的布達，放「📢 布達」待審。沒指定的群組什麼都不保存。小幫手只收不回，不會在群組發言。</p>
+        <p class="meta" style="margin-top:0">把 LINE 官方帳號（小幫手）拉進群組後，在這裡指定每個群組要做什麼。<b>試菜群</b>：試菜回報和照片自動整理成試菜紀錄，對得到家代名冊的直接上線，對不到的先放「🍱 試菜 → 待審核」。<b>家代群</b>：只記錄會長、副會的布達，放「📢 布達」待審。沒指定的群組什麼都不保存。小幫手只收不回，不會在群組發言。</p>
         <p class="meta">狀態：<span id="lnState">讀取中…</span></p>
       </div>
-      <div class="card">
-        <h3 style="margin-top:0">1. 金鑰（只要設定一次）</h3>
+      <details class="card fd" id="lnKeys"><summary>第 1 步：金鑰（只要設定一次）</summary>
         <p class="meta" style="margin-top:0">到 LINE Developers Console → 你的 channel 複製貼上。存好後這裡不會再顯示內容；要換新的再貼一次就好。</p>
         <label for="lnToken">Channel access token（long-lived，在「Messaging API」分頁最下面）</label><input id="lnToken" type="password" autocomplete="off" placeholder="貼上後按儲存">
         <label for="lnSecret">Channel secret（在「Basic settings」分頁）</label><input id="lnSecret" type="password" autocomplete="off" placeholder="貼上後按儲存">
         <p class="row"><button class="btn primary" onclick="lineSave()">儲存並檢查</button></p>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0">2. Webhook 網址</h3>
+      </details>
+      <details class="card fd" id="lnWeb"><summary>第 2 步：Webhook 網址（收不到訊息時按這裡檢查）</summary>
         <p class="meta" style="margin-top:0">按「自動填到 LINE 並檢查」，網址會直接寫進 LINE，不用自己複製貼上；接著會請 LINE 送一次測試，告訴你通不通。「Use webhook」開關還是要自己到 LINE Developers Console →「Messaging API」分頁打開。</p>
         <div class="row" style="flex-wrap:nowrap"><input id="lnHook" type="text" readonly placeholder="先完成第 1 步"><button class="btn ghost small" style="flex-shrink:0" onclick="lineCopy()">複製</button></div>
         <p class="row"><button class="btn primary" onclick="lineCheck(true)">自動填到 LINE 並檢查</button><button class="btn ghost" onclick="lineCheck(false)">只檢查</button></p>
         <div id="lnCheck"></div>
         <p class="meta">網址外流時按 <button class="btn ghost small" onclick="lineKeyReset()">換一個新網址</button>，再按「自動填到 LINE 並檢查」。</p>
-      </div>
+      </details>
       <div class="card">
-        <h3 style="margin-top:0">3. 群組</h3>
+        <h3 style="margin-top:0">第 3 步：每個群組要做什麼</h3>
         <p class="meta" style="margin-top:0">把小幫手邀進群組後（邀請的人要先加小幫手為好友），按「重新整理」，群組就會出現在這裡。如果邀請時連線還沒通，在群組裡傳任何一句話就會補上。</p>
         <div id="lnGroups"></div>
-        <label class="chk" style="margin-top:10px"><input type="checkbox" id="lnAuto" onchange="lineAuto(this.checked)"> 試菜回報對得到家代名冊就<b>直接上線</b>（對不到的才進「待審核」）</label>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="lnAuto" onchange="lineAuto(this.checked)"> <span>試菜回報對得到家代名冊就<b>直接上線</b>（對不到的才進「待審核」）</span></label>
         <p class="meta" style="margin-top:4px">上線時會自動拿掉開頭的日期、班級、姓名，前台只顯示年級。同一人當天再貼一次會取代前一則；回報後 1 小時內傳「補充：…」「更正：…」會接在後面。</p>
         <p class="row"><button class="btn ghost small" onclick="lineLoad(1)">🔄 重新整理</button></p>
       </div>
@@ -281,7 +361,7 @@
     <section id="s-more" class="hide">
       <div class="card">
         <h2 class="h">操作紀錄</h2>
-        <p><button class="btn ghost" onclick="showLog('logBox')">顯示最近 100 筆</button></p>
+        <p class="meta">最近 100 筆：誰在什麼時候改了什麼。刪錯東西時，可以先來這裡找。</p>
         <div id="logBox"></div>
       </div>
     </section>
@@ -310,13 +390,14 @@
 <script src="js/common.js?v=2.3.1"></script>
 <script src="js/qr.js?v=2.3.1"></script>
 <script src="js/linechat.js?v=2.3.1"></script>
-<script src="admin/js/common.js?v=2.3.1"></script>
+<script src="admin/js/common.js?v=2.3.1.2"></script>
 <script src="admin/js/detector.js?v=2.3.1"></script>
-<script src="admin/js/board.js?v=2.3.1"></script>
+<script src="admin/js/home.js?v=2.3.1.2"></script>
+<script src="admin/js/board.js?v=2.3.1.2"></script>
 <script src="admin/js/import.js?v=2.3.1"></script>
-<script src="admin/js/issues.js?v=2.3.1.1"></script>
-<script src="admin/js/settings.js?v=2.3.1"></script>
-<script src="admin/js/lunch-admin.js?v=2.3.1"></script>
+<script src="admin/js/issues.js?v=2.3.1.2"></script>
+<script src="admin/js/settings.js?v=2.3.1.2"></script>
+<script src="admin/js/lunch-admin.js?v=2.3.1.2"></script>
 <script>start();</script>
 </body>
 </html>

@@ -6,24 +6,25 @@
     onTab['s-links'] = function () { loadLinks(); loadSettings(); };
     onTab['s-update'] = loadSettings;
     onTab['s-push'] = loadPush;
-    onTab['s-line'] = lineLoad;
+    onTab['s-line'] = function () { lineLoad(); };
+    onTab['s-more'] = function () { showLog('logBox'); };
   };
 
   // ---------- 網站連結 ----------
   function loadLinks() { run('apiLinks', [PIN], function (l) { LINKS = l; drawLinks(); }); }
   function drawLinks() {
     $('linksList').innerHTML = LINKS.map(function (l, i) {
-      return '<div class="card"><div class="grid2"><div><label>名稱</label><input type="text" data-i="' + i + '" data-k="name" value="' + esc(l.name) + '"></div><div><label>網址</label><input type="text" data-i="' + i + '" data-k="url" value="' + esc(l.url) + '" placeholder="https://"></div></div>' +
+      return '<details class="card lk"' + (l.url || l.name ? '' : ' open') + '><summary><b>' + esc(l.name || '（新連結）') + '</b> ' + (l.on && l.url ? '<span class="pubp">顯示中</span>' : '<span class="privp">' + (l.url ? '沒有顯示' : '沒填網址，不會顯示') + '</span>') + '</summary><div class="grid2"><div><label>名稱</label><input type="text" data-i="' + i + '" data-k="name" value="' + esc(l.name) + '"></div><div><label>網址</label><input type="text" data-i="' + i + '" data-k="url" value="' + esc(l.url) + '" placeholder="https://"></div></div>' +
         '<label>說明</label><input type="text" data-i="' + i + '" data-k="note" value="' + esc(l.note) + '">' +
         '<div class="row" style="margin-top:10px;align-items:center"><label class="chk" style="margin:0"><input type="checkbox" data-i="' + i + '" data-k="on"' + (l.on ? ' checked' : '') + '> 顯示在網站</label>' +
-        '<button class="btn ghost small" onclick="moveLink(' + i + ',-1)" aria-label="往上">↑</button><button class="btn ghost small" onclick="moveLink(' + i + ',1)" aria-label="往下">↓</button><button class="btn danger small" onclick="rmLink(' + i + ')">刪除</button></div></div>';
+        '<button class="btn ghost small" onclick="moveLink(' + i + ',-1)" aria-label="往上">↑</button><button class="btn ghost small" onclick="moveLink(' + i + ',1)" aria-label="往下">↓</button><button class="btn danger small" onclick="rmLink(' + i + ')">刪除</button></div></details>';
     }).join('');
     [].forEach.call($('linksList').querySelectorAll('[data-k]'), function (el) {
       el.oninput = el.onchange = function () { var l = LINKS[Number(el.getAttribute('data-i'))], k = el.getAttribute('data-k'); l[k] = k === 'on' ? el.checked : el.value; };
     });
   }
   window.addLink = function () { LINKS.push({ name: '', url: '', note: '', on: true }); drawLinks(); };
-  window.rmLink = function (i) { LINKS.splice(i, 1); drawLinks(); };
+  window.rmLink = function (i) { if ((LINKS[i].name || LINKS[i].url) && !confirm('刪除「' + (LINKS[i].name || LINKS[i].url) + '」這個連結？\n（按「儲存連結」後才會真的從網站拿掉）')) return; LINKS.splice(i, 1); drawLinks(); };
   window.moveLink = function (i, d) { var j = i + d; if (j < 0 || j >= LINKS.length) return; var t = LINKS[i]; LINKS[i] = LINKS[j]; LINKS[j] = t; drawLinks(); };
   window.saveLinks = function () { run('apiLinksSave', [PIN, LINKS, WHO], function () { toast('已儲存，網站重新整理就看得到'); loadLinks(); }); };
   window.saveCredit = function () {
@@ -35,6 +36,7 @@
     run('apiSettings', [PIN], function (s) {
       ST = s;
       if ($('credit')) { $('credit').value = s.credit; $('contact').value = s.contact; }
+      $('ghBox').open = !s.hasToken;
       $('updHours').value = String(s.updateHours);
       $('ghRepo').value = s.repo || 'winniepancht-lab/dongmen2';
       $('ghState').innerHTML = s.hasToken ? '<span class="pubp">已設定</span>' + (s.lastRun ? '最後一次：' + esc(fmt(s.lastRun)) + '（' + esc(s.lastResult === 'ok' ? '成功' : s.lastResult) + '）' : '') : '<span class="privp">還沒設定</span>';
@@ -109,6 +111,7 @@
     LN = l; var s = l.stat || {};
     $('lnState').innerHTML = (l.hasToken && l.hasSecret ? '<span class="pubp">金鑰已設定</span>' : '<span class="pubn">還沒設定金鑰</span>') +
       (s.last ? '　最後收到訊息：' + esc(fmt(Date.parse(s.last))) : '　還沒收到任何訊息') + (s.lastRec ? '<br>最後整理的試菜：' + esc(s.lastRec) : '') + (s.lastErr ? '<br><span class="er">最近的錯誤：' + esc(s.lastErr) + '</span>' : '');
+    if (!drawLine.done) { drawLine.done = 1; $('lnKeys').open = !(l.hasToken && l.hasSecret); $('lnWeb').open = !(l.hasToken && l.hasSecret && s.last); }
     $('lnHook').value = l.key ? CONFIG.GAS_URL + '?key=' + l.key : '';
     $('lnAuto').checked = l.autoLunch !== false;
     var gs = (l.groups || []).filter(function (g) { return !g.left; });
@@ -123,9 +126,9 @@
   window.lineSave = function () {
     var t = $('lnToken').value.trim(), s = $('lnSecret').value.trim();
     if (!t && !s && !(LN && LN.hasToken)) { toast('請先貼上 Channel access token 和 Channel secret', true); return; }
-    run('apiLineSave', [PIN, { token: t, secret: s }, WHO], function (r) { $('lnToken').value = ''; $('lnSecret').value = ''; toast('✅ 已儲存' + (r.bot ? '，連上「' + r.bot + '」' : '') + '。下一步：複製 Webhook 網址貼到 LINE'); drawLine(r); });
+    run('apiLineSave', [PIN, { token: t, secret: s }, WHO], function (r) { $('lnToken').value = ''; $('lnSecret').value = ''; toast('✅ 已儲存' + (r.bot ? '，連上「' + r.bot + '」' : '') + '。下一步：按第 2 步的「自動填到 LINE 並檢查」', true); drawLine(r); });
   };
   window.lineCopy = function () { var v = $('lnHook').value; if (!v) { toast('先完成第 1 步', true); return; } navigator.clipboard.writeText(v).then(function () { toast('已複製 Webhook 網址'); }, function () { $('lnHook').select(); }); };
-  window.lineKeyReset = function () { if (!confirm('換新網址後，舊網址立刻失效，要把新網址貼回 LINE 才會繼續收訊息。確定嗎？')) return; run('apiLineKeyReset', [PIN, WHO], function (r) { drawLine(r); toast('已換新網址，請貼回 LINE'); }); };
+  window.lineKeyReset = function () { if (!confirm('換新網址後，舊網址立刻失效，換好後要再按一次「自動填到 LINE 並檢查」才會繼續收訊息。確定嗎？')) return; run('apiLineKeyReset', [PIN, WHO], function (r) { drawLine(r); toast('已換新網址，請再按一次「自動填到 LINE 並檢查」', true); }); };
   window.copyPushKey = function () { navigator.clipboard.writeText($('pushKey').value).then(function () { toast('已複製'); }); };
 })();

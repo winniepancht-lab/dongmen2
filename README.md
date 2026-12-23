@@ -7,6 +7,8 @@
 - 截止日可以訂閱到手機行事曆，自動提醒
 - 不需要資料庫、不用租主機
 
+> 幹部日常操作與交接：登入管理後台，看「🏠 首頁 → 使用說明／交接清單」。這份 README 給負責網站程式的人看。
+
 ---
 
 ## 第一次設定（約 5 分鐘）
@@ -100,11 +102,11 @@ https://<你的 GitHub 帳號>.github.io/dongmen-info/
 ```
 site/                     網站（GitHub Pages 直接發佈）
   index.html  app.js      公告首頁
-  issues.html issues.js   家長提問專區
+  issues.html issues.js   家代提問專區
   lunch.html  week.html   營養午餐試菜紀錄、週報（由試菜網搬來）
   digest.html subscribe.html  每週摘要、訂閱通知（行事曆＋手機推播）
   rep.html                家代專屬頁（試菜填寫＋提問）
-  admin.html  admin/      幹部後台（布達、家長提問、試菜、網站設定）
+  admin.html  admin/      幹部後台（布達、家代提問、試菜、網站設定）
   js/config.js            Apps Script 網址與版本（只有這裡要改）
   js/gas.js               呼叫 Apps Script
   lib/                    網站與整理程式共用的規則（布達整理、類別判斷）

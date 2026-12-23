@@ -1,10 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { enrichFromAttachments } from '../scripts/attachments.js';
-import { rm } from 'node:fs/promises';
+import { mkdtemp, mkdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 test('從 PDF 附件找截止日（用假的文字取代下載）', async () => {
-  await rm('data/attach-cache.json', { force: true });
+  // 在暫存資料夾裡測，才不會動到正式的 data/attach-cache.json
+  const dir = await mkdtemp(join(tmpdir(), 'attach-')); await mkdir(join(dir, 'data')); process.chdir(dir);
   const items = [
     { source: 'school', posted: '2026-12-15', attachments: [{ name: '簡章.pdf', url: 'https://x/1.pdf' }], ai: { deadline: null, audience: 'parent' } },
     { source: 'school', posted: '2026-12-15', attachments: [{ name: '計畫.pdf', url: 'https://x/2.pdf' }], ai: { deadline: null, audience: 'staff' } },
@@ -16,5 +19,4 @@ test('從 PDF 附件找截止日（用假的文字取代下載）', async () => 
   assert.equal(items[0].ai.deadline, '2026-12-28');
   assert.equal(items[0].ai.deadlineFrom, '簡章.pdf');
   assert.equal(items[1].ai.deadline, null);
-  await rm('data/attach-cache.json', { force: true });
 });

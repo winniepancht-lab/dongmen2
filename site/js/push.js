@@ -57,5 +57,5 @@
   window.PUSH = { changed() { if (sub) msg('年級改了，記得按「更新通知設定」。'); } };
   if (!window.GAS) { const s = document.createElement('script'); s.src = 'js/gas.js?v=2.3.1'; document.head.append(s); }
   $('pushOn').onclick = on; $('pushOff').onclick = off; $('pushTest').onclick = test;
-  init().catch((e) => msg('⚠️ ' + e.message));
+  init().catch(() => { $('pushOn').disabled = true; msg('這個畫面不能開啟通知。如果是從 LINE 點進來的，請按右上角選單，改用手機的瀏覽器（Safari 或 Chrome）打開。'); });
 })();

@@ -82,7 +82,7 @@ const seg = (id, val, opts) => `<div class="seg" data-seg="${id}">${opts.map(([k
 // ---------- 登入與版面 ----------
 // 2.0：登入改由資訊站後台統一處理（同一組管理密碼），登入後呼叫 LUNCH_ADMIN.start(密碼)
 let started = false;
-window.LUNCH_ADMIN = { start: async k => { KEY = k; await reload(); started = true; }, show: m => { const nm = m == "rep" ? "rep" : "lunch"; if (nm != mode) { mode = nm; tab = localStorage.getItem(tabKey()) || TABS_OF()[0][0]; } if (started) render(); }, reload: () => reload() };
+window.LUNCH_ADMIN = { start: async k => { KEY = k; await reload(); started = true; }, S: () => S, open: (m, t) => { localStorage.setItem(m == "rep" ? "dmpa_tab_rep" : "dmpa_tab", t); if (m == mode) tab = t; }, stOf: (n, d) => stOf(n, d), show: m => { const nm = m == "rep" ? "rep" : "lunch"; if (nm != mode) { mode = nm; tab = localStorage.getItem(tabKey()) || TABS_OF()[0][0]; } if (started) render(); }, reload: () => reload() };
 $("rl").onclick = () => run(reload, "已更新為最新資料", $("rl"));
 // 2.1.1：同一套資料分兩個後台項目——「🍱 試菜」與「👥 家代」（名冊、個人連結共用於試菜與家代提問）
 const TABS_BY = { lunch: [["pend", "📥 待審核"], ["add", "✍️ 補登"], ["rec", "🔍 試菜紀錄"], ["sch", "🗓️ 輪值班表"], ["day", "📅 每日輪值"], ["stat", "📊 統計"], ["set", "🍱 菜單與資料"]],
@@ -101,8 +101,8 @@ const TAB_HINT = { pend: "家代送來、還沒審核的試菜紀錄（核可後
   lnk: "每位家代一個專屬連結（QR Code），試菜填寫與向家長會提問共用。可依輪值日產生當天的 QR 圖卡、複製邀請訊息、整批重設。" };
 const PANES = () => mode == "rep" ? { ros: pRos, lnk: pLnk } : { pend: pPend, add: pAdd, rec: pRec, sch: pSch, stat: pStat, day: pDay, set: pSet };
 function render() {
-  if (!PANES()[tab]) tab = TABS_OF()[0][0]; if (window.setLunchBadge) window.setLunchBadge(pend().length); const y = scrollY; $("tabs").innerHTML = TABS_OF().map(([k, v]) => `<button class="${k == tab ? "on" : ""}" data-t="${k}">${v}${k == "pend" && pend().length + pendIss().length ? `<span class="badge2">${pend().length + pendIss().length}</span>` : ""}${k == "sch" && Object.keys(se.pend).length ? '<span class="badge2">未存</span>' : ""}</button>`).join("");
-  $("pane").innerHTML = verWarn() + `<p class="mini tabhint">${TAB_HINT[tab] || ""}</p>` + PANES()[tab](); ({ add: bindAdd, iss: bindIss, sch: bindSch, set: bindSet, ros: bindRs }[tab] || (() => {}))(); scrollTo(0, y);
+  if (!PANES()[tab]) tab = TABS_OF()[0][0]; if (window.setLunchBadge) window.setLunchBadge(pend().length); const y = scrollY; if (window.drawHome) window.drawHome(); $("tabs").innerHTML = TABS_OF().map(([k, v]) => `<button class="${k == tab ? "on" : ""}" data-t="${k}">${v}${k == "pend" && pend().length + pendIss().length ? `<span class="badge2">${pend().length + pendIss().length}</span>` : ""}${k == "sch" && Object.keys(se.pend).length ? '<span class="badge2">未存</span>' : ""}</button>`).join("");
+  $("pane").innerHTML = verWarn() + `<p class="mini tabhint">${TAB_HINT[tab] || ""}</p>` + PANES()[tab](); ({ add: bindAdd, iss: bindIss, sch: bindSch, set: bindSet, ros: bindRs }[tab] || (() => {}))(); putDrafts(); scrollTo(0, y);
 }
 const tabKey = () => mode == "rep" ? "dmpa_tab_rep" : "dmpa_tab";
 const go = t => { tab = t; try { localStorage.setItem(tabKey(), t); } catch (e) {} render(); scrollTo(0, 0); };
@@ -125,22 +125,36 @@ ${r["審核備註"] ? `<p class="mini">備註：${E(r["審核備註"])}</p>` : "
 ${ph.length ? `<div class="pks">${ph.map(u => `<div class="pk"><a href="${E(H.big(u))}" target="_blank" rel="noopener"><img src="${E(H.thumb(u))}" loading="lazy" referrerpolicy="no-referrer" alt=""></a><label><input type="checkbox" data-rm="${E(u)}"> 移除</label></div>`).join("")}</div>` : ""}
 ${whoRow(r)}
 <textarea data-k="text">${E(r["試菜內容"])}</textarea>
+<details class="more"><summary class="mini">更多：追加照片、代班、前台顯示設定</summary>
 <div class="mini">追加照片：<input type="file" data-k="add" accept="image/*" multiple></div>
 ${(() => { const ns = dutyNames(r["日期"]).filter(n => n != r["姓名"]); return ns.length || r["代班"] ? `<div class="mini">🤝 代班：代替 <select data-k="sub" style="width:auto;display:inline-block"><option value="">（不是代班）</option>${[...new Set([...ns, ...(r["代班"] ? [r["代班"]] : [])])].map(n => `<option ${r["代班"] == n ? "selected" : ""}>${E(n)}</option>`).join("")}</select> 當天的輪值</div>` : ""; })()}
-<div class="opts mini"><label><input type="checkbox" data-k="um" ${r["使用平台菜單"] != "否" ? "checked" : ""}> 前台顯示平台菜單、營養與食材</label><label><input type="checkbox" data-k="up" ${r["使用平台照片"] != "否" ? "checked" : ""}> 前台顯示平台菜色照片（與家代實拍分開標示）</label></div>
-<div><input data-k="note" placeholder="退回原因（家代看得到）" style="margin-top:6px">${acts}</div></div>`; };
-async function recAct(b) {
-  const card = b.closest(".rv"), id = card.dataset.id, a = b.dataset.a, q = k => card.querySelector(`[data-k=${k}]`);
-  const text = q("text").value, note = q("note").value, rm = [...card.querySelectorAll("[data-rm]:checked")].map(x => x.dataset.rm), add = [];
+<div class="opts mini"><label><input type="checkbox" data-k="um" ${r["使用平台菜單"] != "否" ? "checked" : ""}> 前台顯示平台菜單、營養與食材</label><label><input type="checkbox" data-k="up" ${r["使用平台照片"] != "否" ? "checked" : ""}> 前台顯示平台菜色照片（與家代實拍分開標示）</label></div></details>
+<div><input data-k="note" placeholder="要退回時，在這裡寫原因（家代看得到）" style="margin-top:6px"><p class="mini unsaved">✏️ 這張有修改還沒存${s == "待審" ? "：按「核可上線」會連同修改一起上線" : "，請按「存修改」"}</p>${acts}</div></div>`; };
+// 還沒存的修改：存好別張卡片、換分頁、重新整理資料後，畫面重畫也不會把打到一半的字弄丟
+const drafts = {};
+function noteDraft(t) { const c = t.closest(".rv"); if (!c) return; const d = drafts[c.dataset.id] || (drafts[c.dataset.id] = { v: {}, rm: {}, file: null });
+  if (t.dataset.rm) d.rm[t.dataset.rm] = t.checked; else if (t.dataset.k == "add") d.file = t; else if (t.dataset.k) d.v[t.dataset.k] = t.type == "checkbox" ? t.checked : t.value; else return;
+  c.classList.add("dirty"); }
+function putDrafts() { document.querySelectorAll("#pane .rv").forEach(c => { const d = drafts[c.dataset.id]; if (!d) return; c.classList.add("dirty");
+  Object.entries(d.v).forEach(([k, v]) => { const e = c.querySelector(`[data-k=${k}]`); if (e) e.type == "checkbox" ? e.checked = v : e.value = v; });
+  c.querySelectorAll("[data-rm]").forEach(e => { if (e.dataset.rm in d.rm) e.checked = d.rm[e.dataset.rm]; });
+  if (d.file) { const e = c.querySelector("[data-k=add]"); if (e && e != d.file) e.replaceWith(d.file); } }); }
+// 讀出卡片上的修改 → 要送出的內容；沒有改就回傳 null
+async function cardEdits(card) {
+  const id = card.dataset.id, q = k => card.querySelector(`[data-k=${k}]`);
+  const text = q("text").value, rm = [...card.querySelectorAll("[data-rm]:checked")].map(x => x.dataset.rm), add = [];
   for (const f of q("add").files) { const p = await H.shrink(f); if (p) add.push(p.b64); else picBad++; }
   const orig = S.records.find(r => r.ID == id), up = q("up").checked, upCh = up != (orig["使用平台照片"] != "否"), um = q("um").checked, umCh = um != (orig["使用平台菜單"] != "否"), sub = q("sub") ? q("sub").value : (orig["代班"] || ""), subCh = sub != (orig["代班"] || ""), who = q("who") ? q("who").value : orig["姓名"], cls = q("cls") ? q("cls").value.trim() : orig["班級"], dt = q("date") ? q("date").value : orig["日期"],
     whoCh = who != (orig["姓名"] || "") || cls != (orig["班級"] || "") || (dt && dt != orig["日期"]),
     changed = text != orig["試菜內容"] || rm.length || add.length || upCh || umCh || subCh || whoCh;
+  return { who, changed, send: Object.assign({ id, text, removePhotos: rm, addPhotos: add }, upCh ? { usePics: up } : {}, umCh ? { useMenu: um } : {}, subCh ? { sub } : {}, whoCh ? { name: who, cls, date: dt } : {}) }; }
+async function recAct(b) {
+  const card = b.closest(".rv"), id = card.dataset.id, a = b.dataset.a, note = card.querySelector("[data-k=note]").value, { who, changed, send } = await cardEdits(card);
   if (a == "ok" && !who && !confirm("這筆還沒指定是哪位家代，確定要上線嗎？（前台只顯示年級）")) return;
   if (a == "del" && !confirm("確定刪除這筆紀錄與照片？無法復原。")) return;
-  run(async () => { if (a != "del" && (changed || a == "save")) await api("rec_update", Object.assign({ id, text, removePhotos: rm, addPhotos: add }, upCh ? { usePics: up } : {}, umCh ? { useMenu: um } : {}, subCh ? { sub } : {}, whoCh ? { name: who, cls, date: dt } : {}));
+  run(async () => { if (a != "del" && (changed || a == "save")) await api("rec_update", send);
     if (a == "ok") await api("rec_status", { id, status: "已發布" }); if (a == "no") await api("rec_status", { id, status: "退回", note }); if (a == "hide") await api("rec_status", { id, status: "隱藏" });
-    if (a == "del") await api("rec_delete", { id }); await reload(); }, { ok: "✅ 已核可上線", no: "已退回", hide: "已下架", save: "已儲存", del: "已刪除" }[a], b); }
+    if (a == "del") await api("rec_delete", { id }); delete drafts[id]; await reload(); }, { ok: "✅ 已核可上線", no: "已退回", hide: "已下架", save: "已儲存", del: "已刪除" }[a], b); }
 
 // ---------- 待審核＋總覽 ----------
 function pPend() {
@@ -149,7 +163,7 @@ function pPend() {
   const pi = pendIss();
   return `<div class="st"><div><b>${p.length}</b>📝 待審試菜</div><div data-go-issue style="cursor:pointer"><b>💬</b>家代提問 →</div><div><b>${today.filter(x => stOf(x.n, S.today) != "today").length}/${today.length}</b>📅 今日已填</div><div><b>${missWk}</b>❌ 本週缺填</div></div>
 ${today.length ? `<section class="f"><h2>今日輪值（${md(S.today)}）</h2><div class="cxs">${today.map(x => cx(x.n, S.today, ` <span class="mini">${E(x.c)}</span>`)).join("")}</div><button class="g" data-act="todayqr">📱 今日試菜代表 QR Code</button><button class="g" data-act="remind">📋 複製未填提醒（近 3 個輪值日）</button></section>` : `<section class="f"><h2>今日輪值</h2><p class="mini">今天沒有排班。</p><button class="g" data-act="remind">📋 複製未填提醒（近 3 個輪值日）</button></section>`}
-${pi.length ? `<section class="f"><h2>📣 家代提報的議題（${pi.length}）</h2><p class="mini">確認內容沒有姓名、班級等個資後處理；處理完會移到「💬 議題管理」。提報人只有幹部看得到。</p></section><div class="rvs">${pi.map(piCard).join("")}</div>` : ""}
+${pi.length ? `<section class="f"><h2>📣 家代提報的議題（${pi.length}）</h2><p class="mini">確認內容沒有姓名、班級等個資後處理；處理完會移到「💬 家代提問」。提報人只有幹部看得到。</p></section><div class="rvs">${pi.map(piCard).join("")}</div>` : ""}
 <section class="f"><h2>📝 待審試菜紀錄（${p.length}）</h2>${p.length ? `<button data-act="all">✅ 全部核可上線（${p.length}）</button><span class="mini">逐筆檢查文字與照片後，也可一次上線</span>` : '<div class="empty">🎉 沒有待審核的紀錄</div>'}</section><div class="rvs">${p.map(recCard).join("")}</div>`; }
 
 function piCard(i) { const o = jso(i["原始提報"], null), ev = jso(i["佐證"], []), mains = S.issues.filter(x => !x["合併至"] && x.ID != i.ID && progOf(x) != "待查證").sort((a, b) => a["日期"] < b["日期"] ? 1 : -1);
@@ -188,6 +202,9 @@ async function phUpload(sc, key, id) { const a = PH[sc].list[key] || [];
   delete PH[sc].list[key]; return n; }
 
 // ---------- 補登 ----------
+// 補登打到一半切去別的分頁，回來時內容還在
+let aForm = null; const A_KEEP = ["a-d", "a-r", "a-sub", "a-n", "a-c", "a-m", "a-t", "a-p", "a-pub"];
+const aSave = () => { if (!$("a-t")) return; if (!aForm && !$("a-t").value.trim() && !$("a-m").value.trim() && !$("a-p").files.length) return; aForm = {}; A_KEEP.forEach(k => { const e = $(k); if (e && k != "a-p") aForm[k] = e.type == "checkbox" ? e.checked : e.value; }); aForm.tpl = $("a-t").dataset.tpl || ""; };
 let aPics = [], aBad = 0, aBusy = null, aMenu = null, bTxt = "", bSeq = 0;
 const fp = { from: "", to: "", no: true };
 const dutyNames = d => [...new Set(S.schedule.filter(x => x.d == d).map(x => x.n))];
@@ -209,7 +226,7 @@ const pAdd = () => (fp.from || (fp.from = H.addDays(S.today, -30), fp.to = S.tod
 <div class="row"><div><label>紀錄日期（從）</label><input type="date" id="f-from" value="${fp.from}"></div><div><label>到</label><input type="date" id="f-to" value="${fp.to}"></div></div>
 <label style="font-weight:400"><input type="checkbox" id="f-no" ${fp.no ? "checked" : ""}> 只列出還沒有照片的紀錄</label><div id="f-out"></div>`)
 + fold("add2", "📋 匯入已完成名單（內容暫填「試菜完成」）", `<p class="mini">貼上「日期＋姓名」清單（每行一筆，一行可有多位姓名；也可寫「日期＋班級」，系統依班表找人），或選擇 Excel／CSV 檔案。之後可用上方「批次補照片」「LINE 對話批次補登」補上內容與照片。</p>
-<textarea id="d-t" placeholder="11/9 李俞佑 黃鳳盈&#10;2026/11/10 王小明&#10;11/12 206"></textarea><div class="mini">或選檔案：<input type="file" id="d-f" accept=".xlsx,.xls,.csv"></div>
+<textarea id="d-t" placeholder="11/9 王小明 李美麗&#10;2026/11/10 陳大同&#10;11/12 206"></textarea><div class="mini">或選檔案：<input type="file" id="d-f" accept=".xlsx,.xls,.csv"></div>
 <button class="g" id="d-parse">解析</button><div id="d-out"></div>`);
 // 讀取 LINE 匯出檔（UTF-8，部分舊版 Windows 匯出是 UTF-16）
 const readTxt = async f => { const b = new Uint8Array(await f.arrayBuffer()); if (b[0] == 0xFF && b[1] == 0xFE) return new TextDecoder("utf-16le").decode(b); if (b[0] == 0xFE && b[1] == 0xFF) return new TextDecoder("utf-16be").decode(b); return new TextDecoder("utf-8").decode(b); };
@@ -246,7 +263,9 @@ ${aMenu.pics.length ? `<details class="pv"><summary class="mini">看平台菜色
   const subOpts = () => { const d = $("a-d").value, me = $("a-r").value, ns = dutyNames(d).filter(n => n != me && !recFor(n, d)), on = dutyNames(d).includes(me);
     $("a-sub").innerHTML = `<option value="">（不是代班）</option>` + ns.map(n => `<option value="${E(n)}" ${!on && me && ns.length ? (n == ns[0] ? "selected" : "") : ""}>${E((repOf(n) || {})["班級"] || "")} ${E(n)}</option>`).join(""); };
   $("a-r").onchange = () => { $("a-o").style.display = $("a-r").value ? "none" : ""; duty(); subOpts(); }; $("a-r").dispatchEvent(new Event("change"));
-  $("a-tpl").onclick = () => H.putTpl(ta, tplNow());
+  if (aForm) { const f = aForm; $("a-d").value = f["a-d"]; $("a-r").innerHTML = repOpts(f["a-r"], f["a-d"]); $("a-r").value = f["a-r"]; $("a-r").onchange(); A_KEEP.forEach(k => { const e = $(k); if (k in f && e && k != "a-d" && k != "a-r") e.type == "checkbox" ? e.checked = f[k] : e.value = f[k]; }); ta.dataset.tpl = f.tpl; if (f["a-d"] != S.today) fillMenu();
+    $("a-th").innerHTML = aPics.map(p => `<img src="${p.u}" alt="">`).join(""); } else { aPics = []; aBad = 0; }
+  $("a-tpl").onclick = () => { H.putTpl(ta, tplNow()); aSave(); };
   $("a-p").onchange = e => { const fs = [...e.target.files]; aPics = []; $("a-th").innerHTML = '<span class="mini">照片處理中…</span>';
     aBusy = (async () => { let bad = 0; for (const f of fs) { const p = await H.shrink(f); if (p) aPics.push(p); else bad++; } aBad = bad;
       const th = $("a-th"); if (th) th.innerHTML = aPics.map(p => `<img src="${p.u}" alt="">`).join("") + (bad ? `<p class="mini er">${H.badPics(bad)}</p>` : ""); aBusy = null; })(); };
@@ -254,7 +273,7 @@ ${aMenu.pics.length ? `<details class="pv"><summary class="mini">看平台菜色
     const mv = $("a-m").value.trim(), dv = $("a-d").value;
     run(async () => { if (H.isTpl(ta) && ta.value.trim() && !aPics.length && !confirm("範本還沒填寫內容，確定要送出嗎？")) return null;
       const r = await api("rec_add", { items: [{ date: dv, name: rp ? rp["姓名"] : $("a-n").value.trim(), cls: rp ? rp["班級"] : $("a-c").value.trim(), text: t, photos: aPics.map(p => p.b64), status: $("a-pub").checked ? "已發布" : "待審", sub: $("a-sub").value, usePics: $("a-up") ? $("a-up").checked : undefined, useMenu: $("a-um") ? $("a-um").checked : undefined }] });
-      if (mv && (!aMenu || mv != aMenu.dishes)) await api("menu_set", { date: dv, dishes: mv, source: "幹部" }); picBad += aBad; ta.dataset.tpl = ""; aPics = []; aBad = 0; await reload(); return r; }, r => !r ? "" : r.skipped.length ? "這位家代這天已有紀錄，已略過" : "✅ 已補登", $("a-go")); };
+      if (mv && (!aMenu || mv != aMenu.dishes)) await api("menu_set", { date: dv, dishes: mv, source: "幹部" }); picBad += aBad; ta.dataset.tpl = ""; aForm = null; aPics = []; aBad = 0; await reload(); return r; }, r => !r ? "" : r.skipped.length ? "這位家代這天已有紀錄，已略過" : "✅ 已補登", $("a-go")); };
   // 已完成名單
   $("d-f").onchange = e => run(async () => { const f = e.target.files[0]; if (!f) return; await xlsxLib(); const wb = XLSX.read(await f.arrayBuffer(), { type: "array" });
     $("d-t").value = wb.SheetNames.flatMap(n => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true }).map(r => r.map(c => { const i = toIso(c); return typeof c == "number" && i ? i : c; }).filter(c => c !== "" && c != null).join(" "))).filter(Boolean).join("\n"); });
@@ -507,7 +526,7 @@ const pRec = () => { const q = rf.q.trim(); const rs = recShown = S.records.filt
 <div class="row"><div><label>日期（從）</label><input type="date" id="r-from" value="${rf.from}"></div><div><label>日期（到）</label><input type="date" id="r-to" value="${rf.to}"></div></div>
 ${seg("rq", "", [["today", "今天"], ["week", "本週"], ["month", "本月"], ["clear", "不限日期"]])}
 <div class="mini" style="margin-top:6px">共 ${rs.length} 筆${rs.length > rf.n ? `（顯示前 ${rf.n} 筆）` : ""}。點一筆展開，可修改文字、照片或上下架；勾選左邊方框可多筆一起處理。</div>
-<div class="bulk"><span>已選 <b>${selRec.size}</b> 筆</span><button data-bulk="已發布" ${selRec.size ? "" : "disabled"}>✅ 上線</button><button class="g" data-bulk="僅記錄" ${selRec.size ? "" : "disabled"}>📝 僅記錄</button><button class="g" data-bulk="隱藏" ${selRec.size ? "" : "disabled"}>🔽 下架</button><button class="g r" data-bulk="del" ${selRec.size ? "" : "disabled"}>🗑 刪除</button><button class="g" data-act="selall">全選目前列表</button>${selRec.size ? '<button class="g" data-act="selnone">清除勾選</button>' : ""}</div></section>
+<div class="bulk ${selRec.size ? "" : "none"}"><span>已選 <b>${selRec.size}</b> 筆</span><button data-bulk="已發布" ${selRec.size ? "" : "disabled"}>✅ 上線</button><button class="g" data-bulk="僅記錄" ${selRec.size ? "" : "disabled"}>📝 僅記錄</button><button class="g" data-bulk="隱藏" ${selRec.size ? "" : "disabled"}>🔽 下架</button><button class="g r" data-bulk="del" ${selRec.size ? "" : "disabled"}>🗑 刪除</button><button class="g" data-act="selall">全選目前列表</button>${selRec.size ? '<button class="g" data-act="selnone">清除勾選</button>' : ""}</div></section>
 ${rs.slice(0, rf.n).map(r => { const n = H.urls(r["照片連結"]).length; return `<div class="rsel"><input type="checkbox" data-sel="${r.ID}" ${selRec.has(r.ID) ? "checked" : ""} aria-label="勾選"><details class="rvd" data-rid="${r.ID}" ${openRec.has(r.ID) || rs.length == 1 ? "open" : ""}><summary><b>${md(r["日期"])}</b><span class="mu">（${wd(r["日期"])}）</span> ${nm(r["姓名"])} <span class="mu">${E(r["班級"])}</span>${r["代班"] ? ` <span class="mini">🤝代 ${E(r["代班"])}</span>` : ""} ${chipOf(r["狀態"])}${n ? ` <span class="mini">📷${n}</span>` : ""}<span class="mini one">${E(String(r["試菜內容"]).split("\n")[0]).slice(0, 40)}</span></summary>${recCard(r)}</details></div>`; }).join("") || '<div class="empty">沒有符合的紀錄</div>'}${rs.length > rf.n ? '<button class="g" data-act="more">顯示更多</button>' : ""}`; };
 
 // ---------- 家代統計 ----------
@@ -535,9 +554,9 @@ function pStat() { const all = stats(), rows = statRows(), none = all.filter(x =
   return `<section class="f"><h2>家代試菜統計</h2><div class="st"><div><b>${all.length}</b>家代</div><div><b>${T.n ? Math.round(T.tried / T.n * 100) : 0}%</b>覆蓋率（${PER}至少試菜一次 ${T.tried} 位）</div><div><b>${T.due ? Math.round(T.ok / T.due * 100) + "%" : "—"}</b>排班達成率（${T.ok}/${T.due}）</div><div><b>${none}</b>還沒試菜（全部期間）</div><div><b>${all.filter(x => x.miss.length).length}</b>有缺填</div></div>
 <label>統計期間</label>${seg("sper", sts.per, [["all", "全部"], ["sem", "本學期"], ["month", "本月"], ["d30", "近30天"], ["week", "本週"], ["d7", "近7天"], ["custom", "自訂"]])}
 ${sts.per == "custom" ? `<div class="row"><div><label>從</label><input type="date" id="s-from" value="${sts.from || ""}"></div><div><label>到</label><input type="date" id="s-to" value="${sts.to || ""}"></div></div>` : ""}
-<h3>各年級彙總（${PER}）</h3><div class="tb-w"><table class="tb cards"><tr><th>年級</th><th>家代數</th><th>已試菜人數</th><th>覆蓋率</th><th>試菜次數</th><th>排班到期</th><th>已完成</th><th>達成率</th><th>缺填</th></tr>${gr.map(x => `<tr><td data-l="年級">${GN[x.k] ? GN[x.k] + "年級" : "其他"}</td><td data-l="家代數">${x.n}</td><td data-l="已試菜人數">${x.tried}</td><td data-l="覆蓋率">${pct(x.n ? x.tried / x.n : -1)}</td><td data-l="試菜次數">${x.done}</td><td data-l="排班到期">${x.due}</td><td data-l="已完成">${x.ok}</td><td data-l="達成率">${pct(x.due ? x.ok / x.due : -1)}</td><td data-l="缺填">${x.miss}</td></tr>`).join("")}
+<details class="more"><summary><b>各年級彙總（${PER}）</b></summary><div class="tb-w"><table class="tb cards"><tr><th>年級</th><th>家代數</th><th>已試菜人數</th><th>覆蓋率</th><th>試菜次數</th><th>排班到期</th><th>已完成</th><th>達成率</th><th>缺填</th></tr>${gr.map(x => `<tr><td data-l="年級">${GN[x.k] ? GN[x.k] + "年級" : "其他"}</td><td data-l="家代數">${x.n}</td><td data-l="已試菜人數">${x.tried}</td><td data-l="覆蓋率">${pct(x.n ? x.tried / x.n : -1)}</td><td data-l="試菜次數">${x.done}</td><td data-l="排班到期">${x.due}</td><td data-l="已完成">${x.ok}</td><td data-l="達成率">${pct(x.due ? x.ok / x.due : -1)}</td><td data-l="缺填">${x.miss}</td></tr>`).join("")}
 <tr class="avg"><td data-l="年級"><b>全校</b></td><td data-l="家代數">${T.n}</td><td data-l="已試菜人數">${T.tried}</td><td data-l="覆蓋率">${pct(T.n ? T.tried / T.n : -1)}</td><td data-l="試菜次數">${gr.reduce((a, x) => a + x.done, 0)}</td><td data-l="排班到期">${T.due}</td><td data-l="已完成">${T.ok}</td><td data-l="達成率">${pct(T.due ? T.ok / T.due : -1)}</td><td data-l="缺填">${gr.reduce((a, x) => a + x.miss, 0)}</td></tr></table></div>
-<p class="mini">覆蓋率＝這段期間至少試菜一次的家代比例；達成率＝排班日期已到（含今天）的輪值中，有完成紀錄（含補登、僅記錄）的比例。</p>
+<p class="mini">覆蓋率＝這段期間至少試菜一次的家代比例；達成率＝排班日期已到（含今天）的輪值中，有完成紀錄（含補登、僅記錄）的比例。</p></details>
 <h3>各家代明細</h3>
 <div class="row"><div><input id="s-q" placeholder="搜尋姓名／班級" value="${E(sts.q)}"></div><div><select id="s-grade"><option value="">全部年級</option>${[1, 2, 3, 4, 5, 6].map(g => `<option value="${g}" ${sts.grade == g ? "selected" : ""}>${GN[g]}年級</option>`).join("")}</select></div></div>
 <label>顯示</label>${seg("sf", sts.f, [["all", "全部"], ["zero", "還沒試菜"], ["some", "已試菜"], ["miss", "有缺填"], ["soon", "7天內輪值"], ["nosch", "未排班"]])}
@@ -678,7 +697,7 @@ function pLnk() { const lr = linkRows(), dayN = lk.d ? new Set(S.schedule.filter
 <div class="row"><div><input id="l-q" placeholder="搜尋姓名／班級" value="${E(lk.q)}"></div><div><select id="l-grade"><option value="">全部年級</option>${[1, 2, 3, 4, 5, 6].map(g => `<option value="${g}" ${lk.grade == g ? "selected" : ""}>${GN[g]}年級</option>`).join("")}</select></div>
 <div><select id="l-f">${[["all", "全部"], ["sched", "有排班"], ["nosch", "尚未排班"], ["off", "已停用"]].map(([k, v]) => `<option value="${k}" ${lk.f == k ? "selected" : ""}>${v}</option>`).join("")}</select></div><div><select id="l-sort"><option value="cls">依班級</option><option value="name" ${lk.sort == "name" ? "selected" : ""}>依姓名</option></select></div></div>
 ${lk.d ? `<div class="dayqr">📅 <b>${md(lk.d)}（${wd(lk.d)}）</b>輪值 ${dayN} 位${dayN ? ` <button data-act="dayqr">📱 這天全部 QR（合併成一張圖）</button>` : '<span class="mini">　這天沒有排班</span>'}</div>` : ""}
-<p class="mini">顯示 ${lr.length} / ${S.roster.length} 位</p><div class="tb-w"><table class="tb cards"><tr><th>班級</th><th>姓名</th><th>排班／已試</th><th>${lk.d ? "" : "下次輪值"}</th><th>連結</th></tr>${lr.map(({ r, sc, dn }) => `<tr><td data-l="班級">${E(r["班級"])}</td><td data-l="姓名">${E(r["姓名"])}${r["啟用"] == "否" ? " <span class='chip in'>停用</span>" : ""}</td><td data-l="排班／已試">${sc}／${dn}</td><td data-l="下次輪值">${lk.d ? cx(r["姓名"], lk.d) : nextDuty(r["姓名"]) ? md(nextDuty(r["姓名"])) : "—"}</td><td class="acts"><button data-qr="${E(r["姓名"])}">📱 QR</button><button class="g" data-cp="${E(r["姓名"])}">複製連結</button><button class="g" data-cm="${E(r["姓名"])}">複製邀請訊息</button><button class="g" data-nt="${E(r["姓名"])}">重產</button><button class="g" data-en="${E(r["姓名"])}" data-v="${r["啟用"] == "否" ? 1 : 0}">${r["啟用"] == "否" ? "啟用" : "停用"}</button></td></tr>`).join("")}</table></div>
+<p class="mini">顯示 ${lr.length} / ${S.roster.length} 位</p><div class="tb-w"><table class="tb cards"><tr><th>班級</th><th>姓名</th><th>排班／已試</th><th>${lk.d ? "" : "下次輪值"}</th><th>連結</th></tr>${lr.map(({ r, sc, dn }) => `<tr data-lr><td data-l="班級">${E(r["班級"])}</td><td data-l="姓名">${E(r["姓名"])}${r["啟用"] == "否" ? " <span class='chip in'>停用</span>" : ""}</td><td data-l="排班／已試">${sc}／${dn}</td><td data-l="下次輪值">${lk.d ? cx(r["姓名"], lk.d) : nextDuty(r["姓名"]) ? md(nextDuty(r["姓名"])) : "—"}</td><td class="acts"><button data-qr="${E(r["姓名"])}">📱 QR</button><button class="g" data-cp="${E(r["姓名"])}">複製連結</button><button class="g" data-cm="${E(r["姓名"])}">複製邀請訊息</button><details class="more"><summary class="mini">更多</summary><button class="g" data-nt="${E(r["姓名"])}">🔄 換新連結</button><button class="g" data-en="${E(r["姓名"])}" data-v="${r["啟用"] == "否" ? 1 : 0}">${r["啟用"] == "否" ? "啟用" : "停用"}</button></details></td></tr>`).join("")}</table></div>
 <button class="g" data-act="lcsv">⬇️ 下載目前列表連結 CSV</button>
 <div class="danger"><b>🔄 整批重設全部連結</b><p class="mini">所有家代的連結與 QR Code 會一起更換，舊的立即失效（適合每月更換一次）。重設後請重新傳送新的 QR Code。</p><button class="r" data-act="resetall">整批重設全部連結</button></div></section>`; }
 function pSet() { const months = [...new Set(S.menu.map(m => m["日期"].slice(0, 7)))].sort().reverse(); if (!mm.from) { mm.from = H.addDays(S.today, -13); mm.to = S.today; } if (!months.includes(mm.mon)) mm.mon = months[0] || "";
@@ -746,7 +765,9 @@ pane.addEventListener("click", async e => { const t = e.target;
   if (t.dataset.mp) return run(async () => { await api("menu_set", { date: t.dataset.mp, showPics: t.dataset.v == "1" }); await reload(); }, "已更新");
   const g = t.closest("[data-go]"); if (g && !t.closest("button")) { rf.q = g.dataset.go; rf.s = rf.from = rf.to = ""; return go("rec"); }
   const act = t.dataset.act;
-  if (act == "all" && confirm(`確定將 ${pend().length} 筆全部上線？`)) run(async () => { await api("approve", { all: true }); await reload(); }, r => `✅ 已上線 ${r.count} 筆`, t);
+  if (act == "all" && confirm(`確定將 ${pend().length} 筆全部上線？`)) run(async () => { const n = pend().length;
+    for (const c of document.querySelectorAll("#pane .rv.dirty")) { const x = await cardEdits(c); if (x.changed) await api("rec_update", x.send); delete drafts[c.dataset.id]; }   // 改過的字先存，再一起上線
+    await api("approve", { all: true }); await reload(); return { count: n }; }, r => `✅ 已上線 ${r.count} 筆`, t);
   if (act == "more") { rf.n += 60; render(); }
   if (act == "dir") { sts.dir *= -1; render(); }
   if (act == "csv") dl("家代試菜統計.csv", csv([["班級", "姓名", "已試菜次數", "排班次數", "達成率", "缺填次數", "最近試菜", "下次輪值", "已試菜日期", "缺填日期"], ...statRows().map(x => [x.c, x.n, x.done.length, x.sd.length, x.rate < 0 ? "" : Math.round(x.rate * 100) + "%", x.miss.length, x.last ? mdd(x.last) : "", x.next ? mdd(x.next) : "", x.done.map(mdd).join(","), x.miss.map(mdd).join(",")])]));
@@ -786,15 +807,15 @@ pane.addEventListener("click", async e => { const t = e.target;
   if (t.dataset.dx != null) { dn.splice(+t.dataset.dx, 1); drawDone(); }
   if (t.dataset.cp) cp(link(repOf(t.dataset.cp)));
   if (t.dataset.cm) cp(`${t.dataset.cm} 家長代表您好，這是您在「東門資訊站」的專屬連結（請勿轉傳）：\n${link(repOf(t.dataset.cm))}\n・輪值試菜當天：用手機開啟，填寫試菜心得並上傳餐點照片，送出後由幹部審核。\n・有學校或家長會的問題：同一個連結也能提問，並查看處理進度與回覆。\n謝謝！`);
-  if (t.dataset.nt && confirm(`重產 ${t.dataset.nt} 的連結？舊連結立刻失效。`)) run(async () => { await api("rep_set", { name: t.dataset.nt, newToken: true }); await reload(); }, "✅ 已重產");
+  if (t.dataset.nt && confirm(`幫 ${t.dataset.nt} 換一個新的連結？舊的連結和 QR Code 會立刻失效，要重新傳給本人。`)) run(async () => { await api("rep_set", { name: t.dataset.nt, newToken: true }); await reload(); }, "✅ 已換新連結，記得重新傳給本人");
   if (t.dataset.en) run(async () => { await api("rep_set", { name: t.dataset.en, enabled: t.dataset.v == "1" }); await reload(); }, "已更新"); });
 let dbt; const later = fn => { clearTimeout(dbt); dbt = setTimeout(fn, 350); }, keep = id => { render(); const i = $(id); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } };
-pane.addEventListener("input", e => { const t = e.target, i = t.closest(".card2")?.dataset.i;
+pane.addEventListener("input", e => { const t = e.target; noteDraft(t); if (A_KEEP.includes(t.id)) aSave(); const i = t.closest(".card2")?.dataset.i;
   if (t.id == "r-q") { rf.q = t.value; later(() => keep("r-q")); } if (t.id == "s-q") { sts.q = t.value; later(() => keep("s-q")); } if (t.id == "l-q") { lk.q = t.value; later(() => keep("l-q")); }
   if (t.id == "ro-q") { ro.q = t.value; later(() => keep("ro-q")); }
   if (t.dataset.b && i != null && batch[i]) batch[i][t.dataset.b] = t.value; if (t.dataset.d && i != null) { dn[i][t.dataset.d] = t.value; }
   });
-pane.addEventListener("change", e => { const t = e.target, i = t.closest(".card2")?.dataset.i;
+pane.addEventListener("change", e => { const t = e.target; noteDraft(t); if (A_KEEP.includes(t.id) && t.id != "a-d") aSave(); const i = t.closest(".card2")?.dataset.i;
   if (t.dataset.d && i != null) { dn[i][t.dataset.d] = t.value; drawDone(); }
   if (t.dataset.b && i != null && batch[i]) { const x = batch[i], k = t.dataset.b; x[k] = t.value;
     if (k == "act") x.actSet = 1; if (k == "sub") x.subSet = 1; if (k == "name") { x.how = t.value ? "手動" : ""; if (t.value) x.c = String((repOf(t.value) || {})["班級"] || x.c).split("/")[0]; }
@@ -818,11 +839,12 @@ function remind() { const ds = [...new Set(S.schedule.map(x => x.d))].filter(d =
   const lines = ds.map(d => { const ns = dutyNames(d).filter(n => ["miss", "today"].includes(stOf(n, d))); return ns.length ? `${md(d)}（${wd(d)}）${ns.map(n => `${n}（${(repOf(n) || {})["班級"] || ""}）`).join("、")}` : ""; }).filter(Boolean);
   if (!lines.length) return toast("近 3 個輪值日都已填寫 🎉");
   cp(`【營養午餐試菜提醒】\n${lines.join("\n")}\n以上家長代表辛苦了！還沒填寫試菜心得的話，麻煩用個人專屬連結補填（輪值後 ${2} 天內可補填），謝謝 🙏`); }
-addEventListener("beforeunload", e => { if (Object.keys(se.pend).length || batch.length || ib.length) { e.preventDefault(); e.returnValue = ""; } });
+addEventListener("beforeunload", e => { if (Object.keys(drafts).some(id => S.records.some(r => r.ID == id)) || aForm || Object.keys(se.pend).length || batch.length || ib.length) { e.preventDefault(); e.returnValue = ""; } });
 addEventListener("scroll", () => { $("top").style.display = scrollY > 700 ? "block" : "none"; }, { passive: true });
+addEventListener("keydown", e => { if (e.key == "Escape" && $("qrm")) $("qrm").classList.remove("on"); });
 $("top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 // 選了家代就帶入他的班級（可再改）
-pane.addEventListener("change", e => { const t = e.target; if (t.dataset.k != "who") return; const o = t.selectedOptions[0], c = t.closest(".rv")?.querySelector('[data-k="cls"]'); if (o && c && o.dataset.c) c.value = o.dataset.c; t.closest(".who")?.classList.toggle("need", !t.value); });
+pane.addEventListener("change", e => { const t = e.target; if (t.dataset.k != "who") return; const o = t.selectedOptions[0], c = t.closest(".rv")?.querySelector('[data-k="cls"]'); if (o && c && o.dataset.c) { c.value = o.dataset.c; noteDraft(c); } t.closest(".who")?.classList.toggle("need", !t.value); });
 pane.addEventListener("change", e => { const t = e.target; const d = t.dataset.ms || t.dataset.mps; if (!d) return;
   run(async () => { await api("menu_set", Object.assign({ date: d }, t.dataset.ms ? { showMenu: t.value } : { showPics: t.value })); await reload(); }, `已更新 ${md(d)} 的顯示設定`); });
 })();

@@ -13,6 +13,9 @@
   var childrenOf = function (id) { return live().filter(function (x) { return x.mergedTo === id; }); };
   var titleOf = function (x) { return x.title || String(x.question || '').replace(/\s+/g, ' ').slice(0, 40) || '（未命名）'; };
 
+  // 本學期的第一天：依今天日期推算（8/1 或 2/1），換學期不用改程式
+  function semStart() { var t = todayYmd(), y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7)); return m >= 8 ? y + '-08-01' : m === 1 ? (y - 1) + '-08-01' : y + '-02-01'; }
+
   window.issuesInit = function () {
     onTab['i-pend'] = function () { loadIssues(renderPending); };
     onTab['i-list'] = function () { loadIssues(renderList); };
@@ -20,7 +23,7 @@
 
     $('iq').oninput = renderList;
     $('qWho').value = CFG.officer;
-    $('qFrom').value = CFG.semester;
+    $('qFrom').value = semStart();
   };
 
   window.loadIssues = function (then) {
@@ -116,7 +119,7 @@
     var acts = x.deleted ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'restore\',{},\'已還原（不公開）\')">還原</button>'
       : '<button class="btn ghost" onclick="openIssue(\'' + id + '\')">編輯</button>' +
         (x.mergedTo ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unmerge\',{},\'已取消合併\')">取消合併</button>'
-          : (x.pub ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unpublish\',{},\'已取消公開\')">取消公開</button>' : '<button class="btn primary" onclick="issueAct(\'' + id + '\',\'publish\',{},\'已公開\')">公開</button>') +
+          : (x.pub ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unpublish\',{},\'已取消公開\')">取消公開</button>' : '<button class="btn primary" onclick="' + (x.title && x.summary ? 'issueAct(\'' + id + '\',\'publish\',{},\'已公開\')' : 'openIssue(\'' + id + '\',{pub:true})') + '">公開</button>') +
             '<button class="btn ghost" onclick="pickMerge(\'' + id + '\')">併入…</button>') +
         '<button class="btn danger" onclick="delIssue(\'' + id + '\')">刪除</button>';
     return '<div class="card"><div class="meta">' + (x.deleted ? '' : '<input type="checkbox" class="isel" aria-label="選取" onchange="selIssue(\'' + id + '\',this.checked)"' + (sel[x.id] ? ' checked' : '') + '>') + stPill(x.status) + (x.major ? '<span class="pill" style="background:#FDE2DE;color:#A3261B">重大</span>' : '') + (x.mergedTo ? '<span class="privp">已併入</span>' : x.pub ? '<span class="pubp">公開</span>' : '<span class="privp">不公開</span>') +
@@ -158,7 +161,15 @@
 
   // ---------- 編輯視窗 ----------
   function openSheet(title, html) { $('isTitle').textContent = title; $('isBody').innerHTML = html; $('issueSheet').classList.remove('hide'); $('isBody').scrollTop = 0; }
-  window.closeIssue = function () { $('issueSheet').classList.add('hide'); cur = null; };
+  // 有打字或改過東西時，關閉前先問，避免不小心按到就白打
+  var touched = false, saving = false;
+  window.closeIssue = function (force) {
+    if (cur && touched && force !== true && !confirm('剛剛的修改還沒儲存，確定要關閉嗎？')) return;
+    $('issueSheet').classList.add('hide'); cur = null; touched = false;
+  };
+  ['input', 'change'].forEach(function (t) { $('isBody').addEventListener(t, function (e) { if (cur && e.target.id !== 'eRelQ') touched = true; }); });
+  $('isBody').addEventListener('click', function (e) { if (cur && e.target.closest('[onclick^="add"],[onclick^="issueRm"],[onclick^="fill"],[onclick^="major"],#eRelPick button')) touched = true; });
+  window.addEventListener('beforeunload', function (e) { if (cur && touched) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('issueSheet').classList.contains('hide')) closeIssue(); });
 
   window.openIssue = function (id, opt) {
@@ -166,31 +177,33 @@
     var x = id ? JSON.parse(JSON.stringify(byId(id))) : { id: '', main: CATS[0].name, sub: '', title: '', question: '', summary: '', status: '處理中', pub: false, replies: [], related: [], media: [], pinned: false, note: '', source: '幹部新增', asker: '', cls: '', date: todayYmd(), tl: [], qa: [], major: false };
     x.tl = x.tl || []; x.qa = x.qa || [];
     if (opt.pub) { x.pub = true; if (x.status === '待審核') x.status = '處理中'; }
-    cur = x;
+    cur = x; touched = false; saving = false;
     var catOpts = CATS.map(function (c) { return '<option' + (c.name === x.main ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
     var fromRep = x.source === '家代提問';
+    var statusHtml = '<h3 class="sec">③ 進度與公開</h3>' +
+      '<div class="grid2"><div><label for="eDate">事件日期</label><input id="eDate" type="date" value="' + esc(x.date || '') + '"></div><div><label for="eSt">處理進度</label><select id="eSt">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="row" style="margin-top:12px"><label class="chk"><input id="ePub" type="checkbox"' + (x.pub ? ' checked' : '') + '> 公開到網站</label><label class="chk"><input id="ePin" type="checkbox"' + (x.pinned ? ' checked' : '') + '> 置頂</label></div>' +
+      (fromRep || childrenOf(x.id).some(function (c) { return c.source === '家代提問'; }) ? '<label for="eNote">給提問家代的說明 <small>只有提問的家代看得到</small></label><textarea id="eNote" style="min-height:70px">' + esc(x.note) + '</textarea>' : '');
     openSheet(id ? '編輯議題' : '新增議題',
-      '<div class="grid2"><div><label for="eMain">主分類</label><select id="eMain">' + catOpts + '</select></div><div><label for="eSub">子分類</label><select id="eSub"></select></div></div>' +
+      '<h3 class="sec">① 問題</h3><div class="grid2"><div><label for="eMain">主分類</label><select id="eMain">' + catOpts + '</select></div><div><label for="eSub">子分類</label><select id="eSub"></select></div></div>' +
       '<label for="eTitle">標題 <small>前台顯示，簡短說明是什麼問題</small></label><input id="eTitle" type="text" value="' + esc(x.title) + '">' +
       '<label for="eQ">提問原文 <small>' + (fromRep ? '家代送出的內容（不能修改，不會公開）' : '不會公開') + '</small></label><textarea id="eQ" style="min-height:110px"' + (fromRep ? ' readonly' : '') + '>' + esc(x.question) + '</textarea>' +
       (fromRep ? '<p class="meta">提問人：' + esc(x.cls) + ' ' + esc(x.asker) + '（不會公開）</p>' : '<div class="grid2"><div><label for="eAsker">提問人 <small>不公開，統計用</small></label><input id="eAsker" type="text" value="' + esc(x.asker) + '"></div><div><label for="eCls">班級</label><input id="eCls" type="text" value="' + esc(x.cls) + '" placeholder="例如 102"></div></div>') +
       '<label for="eSum">公開摘要 <small>前台顯示。請改寫成大家看得懂的一段話，不要放提問人姓名、班級</small></label><textarea id="eSum" style="min-height:110px">' + esc(x.summary) + '</textarea>' +
       '<p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="fillSummary()">用原文帶入（自動遮蔽姓名）</button></p>' +
-      '<label>回覆 <small>可以有多則：學校、家長會、營養師…</small></label><div id="eReplies"></div><p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="addReply()">＋ 新增回覆</button></p>' +
-      '<label>相關公告 <small>學校公告或家長會布達，前台會互相連結</small></label><div id="eRel"></div>' +
-      '<input id="eRelQ" type="search" placeholder="搜尋公告標題，點選加入…" style="margin-top:6px"><div class="pick hide" id="eRelPick"></div>' +
-      '<label>附件與照片 <small>勾選「公開」才會出現在前台，公開前請確認沒有個資</small></label><div id="eMedia"></div>' +
-      '<input id="eFiles" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.pps,.ppsx,.xls,.xlsx,.csv,.odt,.odp,.ods,.txt,.zip" style="margin-top:6px">' +
-      '<details class="adv"' + (x.major || x.tl.length || x.qa.length ? ' open' : '') + '><summary>進階：重大事件、時間軸、Q&amp;A</summary>' +
+      '<h3 class="sec">② 回覆 <small>可以有多則：學校、家長會、營養師…；還沒有回覆可以先空著</small></h3><div id="eReplies"></div><p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="addReply()">＋ 新增回覆</button></p>' +
+      statusHtml +
+      '<details class="adv"' + (x.media.length ? ' open' : '') + '><summary>附件與照片' + (x.media.length ? '（' + x.media.length + '）' : '') + '</summary><p class="meta">勾選「公開」才會出現在前台，公開前請確認沒有個資</p><div id="eMedia"></div>' +
+      '<input id="eFiles" aria-label="選擇附件" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.pps,.ppsx,.xls,.xlsx,.csv,.odt,.odp,.ods,.txt,.zip" style="margin-top:6px"></details>' +
+      '<details class="adv"' + (x.related.length ? ' open' : '') + '><summary>相關公告' + (x.related.length ? '（' + x.related.length + '）' : '') + '</summary><p class="meta">學校公告或家長會布達，前台會互相連結</p><div id="eRel"></div>' +
+      '<input id="eRelQ" type="search" placeholder="搜尋公告標題，點選加入…" style="margin-top:6px"><div class="pick hide" id="eRelPick"></div></details>' +
+      '<details class="adv"' + (x.major || x.tl.length || x.qa.length ? ' open' : '') + '><summary>重大事件才需要：時間軸、Q&amp;A</summary>' +
       '<div class="row" style="margin-top:10px;align-items:center"><label class="chk"><input id="eMajor" type="checkbox"' + (x.major ? ' checked' : '') + '> 重大事件（置頂，時間軸分四階段顯示）</label><button class="btn ghost small" onclick="majorTemplate()">套用重大事件範本</button></div>' +
       '<label>時間軸 <small>事件經過、查核、校方說明、改善進度；前台依日期排列</small></label><div id="eTl"></div><p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="addTl()">＋ 新增一段</button></p>' +
       '<label>Q&amp;A <small>家長常問的問題與回答</small></label><div id="eQa"></div><p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="addQa()">＋ 新增一題</button></p>' +
       '</details>' +
-      '<div class="grid2"><div><label for="eDate">事件日期</label><input id="eDate" type="date" value="' + esc(x.date || '') + '"></div><div><label for="eSt">處理進度</label><select id="eSt">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
-      '<div class="row" style="margin-top:12px"><label class="chk"><input id="ePub" type="checkbox"' + (x.pub ? ' checked' : '') + '> 公開到網站</label><label class="chk"><input id="ePin" type="checkbox"' + (x.pinned ? ' checked' : '') + '> 置頂</label></div>' +
-      (fromRep || childrenOf(x.id).some(function (c) { return c.source === '家代提問'; }) ? '<label for="eNote">給提問家代的說明 <small>只有提問的家代看得到</small></label><textarea id="eNote" style="min-height:70px">' + esc(x.note) + '</textarea>' : '') +
       kidsHtml(x) +
-      '<div id="eMsg"></div><p class="row" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin:0"><button class="btn primary" onclick="saveIssue()">儲存</button><button class="btn ghost" onclick="closeIssue()">不修改，關閉</button></p>');
+      '<div id="eMsg"></div><p class="row" style="position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:3;background:var(--bg);padding:10px 0 18px;margin:0"><button class="btn primary" onclick="saveIssue()">儲存</button><button class="btn ghost" onclick="closeIssue()">不修改，關閉</button></p>');
     $('eMain').onchange = fillSubs; fillSubs(); $('eSub').value = x.sub;
     drawReplies(); drawRel(); drawMedia(); drawTl(); drawQa();
     $('eRelQ').oninput = searchPosts; $('eRelQ').onfocus = searchPosts;
@@ -276,6 +289,9 @@
   }
   window.drawMediaG = drawMedia;
   window.saveIssue = function () {
+    if (saving) return;
+    if (![$('eTitle').value, $('eQ').value, $('eSum').value].some(function (v) { return v.trim(); })) { msg('eMsg', '還沒有內容，請至少填標題', false); $('eTitle').focus(); return; }
+    if ($('ePub').checked && !$('eSum').value.trim()) { msg('eMsg', '要公開的話，請先寫「公開摘要」（家長看到的就是這一段；可按「用原文帶入」再修改）', false); $('eSum').focus(); return; }
     if (cur.media.some(function (m) { return !m.id; })) { toast('檔案還在上傳，請稍等'); return; }
     var d = {
       id: cur.id, main: $('eMain').value, sub: $('eSub').value, title: $('eTitle').value, question: $('eQ').value, summary: $('eSum').value,
@@ -286,11 +302,11 @@
     if (d.major) d.pinned = true;
     if ($('eAsker')) { d.asker = $('eAsker').value; d.cls = $('eCls').value; }
     if (d.pub && cur.media.some(function (m) { return m.pub; }) && !confirm('有附件設為公開。確認照片和檔案裡沒有學生正臉、姓名等個資？')) return;
-    msg('eMsg', '儲存中…');
+    msg('eMsg', '儲存中…'); saving = true;
     run('apiIssueSave', [PIN, d, WHO], function (r) {
-      toast(d.pub ? '已儲存並公開' + (r.instant ? '，網站約 1～2 分鐘後更新' : '') : '已儲存');
-      closeIssue(); loadIssues(refreshCurrent);
-    }, function (e) { msg('eMsg', esc(e), false); });
+      toast(d.pub ? '已儲存並公開' + '，家長重新整理網站就看得到' : '已儲存');
+      closeIssue(true); loadIssues(refreshCurrent);
+    }, function (e) { saving = false; msg('eMsg', esc(e), false); });
   };
 
   // ---------- 匯出 ----------
@@ -304,7 +320,7 @@
   var period = 'sem';
   function inPeriod(x) {
     var d = ymd(x.created), t = todayYmd();
-    if (period === 'sem') return d >= CFG.semester;
+    if (period === 'sem') return d >= semStart();
     if (period === '30') return d >= ymd(Date.now() - 30 * 86400000);
     if (period === '90') return d >= ymd(Date.now() - 90 * 86400000);
     if (period === 'custom') return (!$('sFrom').value || d >= $('sFrom').value) && (!$('sTo').value || d <= $('sTo').value);
@@ -405,7 +421,7 @@
   window.analyzeQuestions = function () {
     var file = $('qFile').files[0];
     if (!file) { toast('請先選擇 LINE 匯出的 .txt 檔'); return; }
-    var from = $('qFrom').value || CFG.semester, to = $('qTo').value || '9999';
+    var from = $('qFrom').value || semStart(), to = $('qTo').value || '9999';
     var off; try { off = new RegExp($('qWho').value.trim() || CFG.officer); } catch (e) { off = new RegExp(CFG.officer); }
     $('qList').innerHTML = '<p class="meta">分析中…（整學期的對話約需幾秒）</p>';
     var rd = new FileReader();

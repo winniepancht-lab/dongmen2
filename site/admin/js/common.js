@@ -19,11 +19,11 @@ var onTab = {};
 function showMod(m) {
   [].forEach.call(document.querySelectorAll('.mod'), function (b) { b.classList.toggle('on', b.getAttribute('data-mod') === m); });
   var box = m === 'rep' ? 'lunch' : m;   // 「👥 家代」和「🍱 試菜」共用同一個畫面，分頁不同
-  ['board', 'issue', 'lunch', 'set'].forEach(function (k) { $('mod-' + k).classList.toggle('hide', k !== box); });
-  if (box === 'lunch') { if (window.LUNCH_ADMIN) LUNCH_ADMIN.show(m); try { localStorage.setItem('dmMod', m); } catch (e) {} return; }
+  ['home', 'board', 'issue', 'lunch', 'set'].forEach(function (k) { $('mod-' + k).classList.toggle('hide', k !== box); });
+  try { sessionStorage.setItem('dmMod', m); } catch (e) {}   // 重新整理會留在原本的地方；下次重新打開則從首頁開始
+  if (box === 'lunch') { if (window.LUNCH_ADMIN) LUNCH_ADMIN.show(m); return; }
   var cur = document.querySelector('#mod-' + m + ' .tab.on');
   if (cur) showTab(cur.getAttribute('data-tab'));
-  try { localStorage.setItem('dmMod', m); } catch (e) {}
 }
 function showTab(id) {
   var mod = $(id).parentNode;
@@ -34,9 +34,19 @@ function showTab(id) {
 }
 document.addEventListener('click', function (e) {
   if (e.target.closest('[data-go-issue]')) { showMod('issue'); scrollTo(0, 0); return; }
+  var g = e.target.closest('[data-goto]'); if (g) { goTo(g.getAttribute('data-goto')); return; }
   var b = e.target.closest('[data-mod]'); if (b) { showMod(b.getAttribute('data-mod')); return; }
   var t = e.target.closest('[data-tab]'); if (t) showTab(t.getAttribute('data-tab'));
 });
+
+// 一次跳到某個項目的某個分頁，例如 goTo('lunch/pend')、goTo('issue/i-pend')
+function goTo(path) {
+  var p = path.split('/'), m = p[0], t = p[1];
+  if (t === 'b-pend') { bStatus = '待審'; bSource = ''; t = 'b-list'; } else if (t === 'b-list') bStatus = '';
+  if (t && (m === 'lunch' || m === 'rep') && window.LUNCH_ADMIN) LUNCH_ADMIN.open(m, t);
+  showMod(m); if (t && m !== 'lunch' && m !== 'rep') showTab(t);
+  scrollTo(0, 0);
+}
 
 // ---------- 登入 ----------
 function login() {
@@ -48,9 +58,9 @@ function login() {
     window.WHO = WHO; msg('loginMsg', '');
     $('login').classList.add('hide'); $('app').classList.remove('hide'); $('mods').classList.remove('hide');
     run('apiSheetUrl', [PIN], function (u) { var a = $('siteLink'); a.href = u; a.style.display = 'inline-block'; });
-    if (window.LUNCH_ADMIN) LUNCH_ADMIN.start(PIN).then(function () { var mm = localStorage.getItem('dmMod'); if (mm === 'lunch' || mm === 'rep') LUNCH_ADMIN.show(mm); })
+    if (window.LUNCH_ADMIN) LUNCH_ADMIN.start(PIN).then(function () { var mm = sessionStorage.getItem('dmMod'); if (mm === 'lunch' || mm === 'rep') LUNCH_ADMIN.show(mm); })
       .catch(function (e) { $('lunchErr').textContent = '⚠️ 試菜資料讀取失敗：' + e.message; });
-    var m = 'board'; try { m = localStorage.getItem('dmMod') || 'board'; } catch (e) {}
+    var m = 'home'; try { m = sessionStorage.getItem('dmMod') || 'home'; } catch (e) {}
     showMod(m);
     refreshPending();
   }, function (m) { msg('loginMsg', esc(m), false); });
@@ -72,6 +82,7 @@ function refreshPending() {
     window.ISSUES = r.issues;
     var n = r.issues.filter(function (x) { return x.status === '待審核' && !x.deleted; }).length;
     ['pendN', 'pendN2'].forEach(function (id) { $(id).textContent = n; $(id).classList.toggle('hide', !n); });
+    if (window.drawHome) drawHome();
   }, function () {});
 }
 
@@ -119,6 +130,7 @@ function start() {
   $('initBtn').onclick = initPin;
   $('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
   try { $('pin').value = localStorage.getItem('dmPin') || ''; $('who').value = localStorage.getItem('dmWho') || ''; } catch (e) {}
+  if (typeof homeInit === 'function') homeInit();
   if (typeof boardInit === 'function') boardInit();
   if (typeof importInit === 'function') importInit();
   if (typeof issuesInit === 'function') issuesInit();
@@ -126,5 +138,5 @@ function start() {
   run('apiStatus', [], function (st) {
     if (!st.ready) $('init').classList.remove('hide');
     else { $('login').classList.remove('hide'); if ($('pin').value && $('who').value) login(); }
-  }, function (m) { $('login').classList.remove('hide'); msg('loginMsg', '連不到 Apps Script：' + esc(m) + '。請確認 js/config.js 的網址，以及 Apps Script 已部署為「所有人」可存取。', false); });
+  }, function (m) { $('login').classList.remove('hide'); msg('loginMsg', '目前連不到後台資料。請先檢查網路、過幾分鐘再試一次；一直不行的話，請負責網站的幹部看交接資料。<details><summary>給負責網站的人</summary>' + esc(m) + '<br>請確認 js/config.js 的網址，以及 Apps Script 已部署為「所有人」可存取。</details>', false); });
 }

@@ -30,12 +30,12 @@ function isDirty() { return !!(editId || $('text').value.trim() || $('title').va
 function save() {
   if (media.some(function (m) { return !m.id; })) { toast('檔案還在上傳，請稍等'); return; }
   $('saveBtn').disabled = true;
-  var wasEdit = !!editId;
+  var wasEdit = !!editId, st = $('status').value;
   run('apiSave', [PIN, formData(), WHO], function (r) {
     $('saveBtn').disabled = false;
-    msg('saveMsg', '已儲存！' + (r.instant ? '網站約 1～2 分鐘後更新。' : '網站會在下一個整點更新。'));
+    msg('saveMsg', { 發佈: '已發佈！家長重新整理網站就看得到。', 待審: '已存成「待審」，網站上還看不到；到「管理布達」按「發佈」才會公開。', 下架: '已儲存，目前是「下架」，網站上看不到。' }[st]);
     resetForm(true);
-    if (wasEdit) showTab('b-list');
+    if (wasEdit) { showTab('b-list'); toast(st === '發佈' ? '已儲存，家長重新整理網站就看得到' : '已儲存（目前是「' + st + '」，網站上看不到）'); }
   }, function (e) { $('saveBtn').disabled = false; msg('saveMsg', esc(e), false); });
 }
 function resetForm(keepMsg) {
@@ -57,6 +57,7 @@ function cancelEdit() {
 function edit(id) {
   var x = items.filter(function (i) { return i.id == id; })[0];
   if (!x) return;
+  if (isDirty() && editId !== id && !confirm('「貼公告」裡還有沒儲存的內容，改去編輯這一則會清掉它。\n確定嗎？')) return;
   showTab('b-new');
   editId = id; media = x.media.slice(); drawThumbs();
   $('text').value = x.text; $('title').value = x.title; $('cat').value = x.category; $('dl').value = x.deadline;
@@ -105,10 +106,10 @@ function showList() {
   }).join('') : '<p class="meta">沒有符合的布達</p>';
 }
 function doneList(m) { return function () { loadList(); if (m) toast(m); }; }
-function publishItem(id) { run('apiSetStatus', [PIN, id, '發佈', WHO], doneList('已發佈，網站下次更新時會出現')); }
+function publishItem(id) { run('apiSetStatus', [PIN, id, '發佈', WHO], doneList('已發佈，家長重新整理網站就看得到')); }
 function unpublishItem(id) { run('apiSetStatus', [PIN, id, '下架', WHO], doneList('已下架，紀錄保留在「下架」')); }
 function delItem(id) { if (!confirm('確定要刪除嗎？\n會從網站拿掉，並移到「已刪除」保存，之後還可以還原。')) return; run('apiDelete', [PIN, id, WHO], doneList('已刪除，可在「已刪除」還原')); }
-function restoreItem(id) { run('apiRestore', [PIN, id, WHO], doneList('已還原為「下架」，需要時再按發佈')); }
+function restoreItem(id) { bStatus = ''; run('apiRestore', [PIN, id, WHO], doneList('已還原為「下架」，需要時再按發佈')); }
 function showLog(target) {
   var box = target === 'list' ? $('list') : $(target);
   box.innerHTML = '<p class="meta">讀取中…</p>';
@@ -117,4 +118,4 @@ function showLog(target) {
     box.innerHTML = '<div class="card">' + (r.length ? r.map(function (x) { return '<div class="logrow"><span class="meta">' + esc(fmt(x.at)) + '</span> <b>' + esc(x.who || '（未填稱呼）') + '</b> ' + esc(x.action) + (x.title ? '：' + esc(x.title) : '') + '</div>'; }).join('') : '<p class="meta">還沒有紀錄</p>') + '</div>';
   });
 }
-window.addEventListener('beforeunload', function (e) { if (editId && isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', function (e) { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });

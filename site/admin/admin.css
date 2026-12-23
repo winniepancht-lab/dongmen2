@@ -148,3 +148,49 @@ body.adm > .w { padding-bottom: 4px; }
 .dm .cand.off{opacity:.55}
 .dm .chipbox{display:flex;flex-wrap:wrap;gap:6px}
 .dm .cand select{margin-top:0}
+/* ---------- 2.3.1.2：首頁、手機選單不再切掉、少用的收合 ---------- */
+.adm .mods.tabs{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible;gap:6px;padding:6px}
+.adm .mods .mod{padding:8px 4px;border:0;white-space:nowrap;min-height:44px}
+.adm .mods .mod:hover{transform:none}
+@media(max-width:700px){.adm .mods.tabs{grid-template-columns:repeat(3,1fr)}.adm .mods .mod{font-size:.95rem}}
+.dm .tabs,.adm #tabs{flex-wrap:wrap;overflow:visible;gap:6px}
+.dm .tab{min-height:40px;padding:5px 14px}
+.adm #tabs button{padding:5px 12px;min-height:40px}
+.rlrow{text-align:right;margin:-2px 0 4px}.adm .rlrow button{margin:0;padding:3px 12px;font-size:.85rem}
+.adm button.danger,.dm button.danger{margin-top:0;border-style:solid;border-radius:99px}
+.dm .chk>span{min-width:0}
+.dm .sec{margin:22px 0 4px;padding-top:14px;border-top:2px solid var(--line);font-size:16px;color:var(--brand)}.dm .sec:first-child{margin-top:0;padding-top:0;border:0}.dm .sec small{font-weight:400;color:var(--muted);font-size:12px}
+.dm .hh{margin:20px 4px 8px!important}
+.dm .hsum{font-size:18px;margin:4px 4px 10px}
+.dm .todo{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:12px 14px;border:2px solid var(--line);border-radius:18px;background:#fff;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.dm .todo .ti{font-size:24px}.dm .todo .tt{flex:1}.dm .todo .tt b,.dm .todo .tt small{display:block}.dm .todo small{color:var(--muted);font-size:13px}
+.dm .todo .tn{min-width:36px;height:36px;line-height:36px;border-radius:18px;text-align:center;font-weight:700;background:#d9f5e3;color:#1d6b43}
+.dm .todo.on{border-color:#f3a99f;background:#fff8f7}.dm .todo.on .tn{background:var(--hot);color:#fff}
+.dm .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:700px){.dm .quick{grid-template-columns:repeat(2,1fr)}}
+.dm .quick button{min-height:64px;padding:10px;border:2px solid var(--line);border-radius:16px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
+.dm .quick b{margin-right:6px}
+.dm .todo:hover,.dm .quick button:hover{border-color:var(--brand)}
+.dm .hsys{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.7}
+.dm .linkb{border:0;background:none;padding:4px;font:inherit;color:var(--brand);text-decoration:underline;cursor:pointer}
+.dm details.fd>summary,.dm details.lk>summary{cursor:pointer;font-weight:700;min-height:28px;line-height:28px}
+.dm details.fd{padding:12px 16px;margin-bottom:8px;font-size:15px;line-height:1.7}.dm details.fd ol{padding-left:1.4em;margin:8px 0}.dm details.fd p{margin:8px 0}
+.dm details.lk{padding:12px 16px;margin-bottom:8px}
+.dm .hand label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.7;margin:0;padding:10px 0;border-bottom:1px dashed var(--line)}.dm .hand label:last-child{border:0}
+.dm .hand input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--brand)}.dm .hand .btn{margin-top:6px}
+.rv .unsaved{display:none;margin:6px 0;color:#8a5a00;font-weight:700}.rv.dirty .unsaved{display:block}.rv.dirty{border-color:#f6cf6a}
+#pane details.more{margin:6px 0}#pane details.more>summary{cursor:pointer;padding:6px 0}
+#pane .bulk.none button:not([data-act]){display:none}
+@media(max-width:700px){
+  #pane tr[data-ro]{display:grid!important;grid-template-columns:5.5em 1fr;gap:4px 8px;padding:8px 10px}
+  #pane tr[data-ro] td{padding:0;display:block;border:0}#pane tr[data-ro] td::before{display:none}
+  #pane tr[data-ro] td input{max-width:none!important;width:100%;margin:0}
+  #pane tr[data-ro] td:nth-child(3){grid-column:1/3;font-size:.85rem;color:var(--mu);text-align:left}#pane tr[data-ro] td:nth-child(3)::before{display:inline;content:"本學期排班／已試菜 "}
+  #pane tr[data-ro] td.acts{grid-column:1/3}#pane tr[data-ro] td.acts button{margin:0 4px 0 0}
+  #pane tr[data-lr]{display:grid!important;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:10px 12px}
+  #pane tr[data-lr] td{display:block;padding:0;text-align:left}#pane tr[data-lr] td::before{display:none}
+  #pane tr[data-lr] td:nth-child(2){font-weight:700}#pane tr[data-lr] td:nth-child(3){display:none}
+  #pane tr[data-lr] td:nth-child(4)::before{display:inline;content:"輪值 "}
+  #pane tr[data-lr] td.acts{grid-column:1/4}#pane tr[data-lr] td.acts button{padding:5px 12px;margin:4px 4px 0 0}
+}
+@media(min-width:701px){.adm .ban{max-width:560px}}
