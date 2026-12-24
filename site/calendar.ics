@@ -8,6 +8,26 @@ X-WR-TIMEZONE:Asia/Taipei
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:school:6b2cd1fe18837dc6f7e3e879@dongmen-info
+DTSTAMP:20261224T080200Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:【截止】臺北市116學年度未足齡兒童申請提早入國
+ 民小學鑑定計畫
+DESCRIPTION:詳見原文附件。\n原文：https://www.tmps.tp.edu.tw/nss/
+ main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2cd1fe18837dc6f7e3e879?
+ vector=private&static=false
+URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
+ HGsx3849/6b2cd1fe18837dc6f7e3e879?vector=private&static=false
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:明天截止：臺北市116學年度未足齡兒童申請提早
+ 入國民小學鑑定計畫
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:school:6b2c8239038410af82732250@dongmen-info
 DTSTAMP:20261224T021900Z
 DTSTART;VALUE=DATE:20270110

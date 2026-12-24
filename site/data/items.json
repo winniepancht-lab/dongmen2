@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-24T07:04:31.046Z",
+ "updatedAt": "2026-12-24T08:05:17.718Z",
  "today": "2026-12-24",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-24T07:04:21.998Z"
+   "at": "2026-12-24T08:05:03.835Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-24T07:04:23.005Z"
+   "at": "2026-12-24T08:05:04.390Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-24T07:04:26.094Z"
+   "at": "2026-12-24T08:05:07.826Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-24T07:04:26.094Z"
+   "at": "2026-12-24T08:05:07.826Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -40,13 +40,13 @@
   "attach": {
    "name": "附件截止日",
    "state": "ok",
-   "count": 1,
-   "note": "這次讀了 0 個 PDF"
+   "count": 2,
+   "note": "這次讀了 2 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 442,
+   "count": 444,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,69 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2cd1fe18837dc6f7e3e879",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "臺北市116學年度未足齡兒童申請提早入國民小學鑑定計畫",
+   "text": "詳見附件",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2cd1fe18837dc6f7e3e879?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "臺北市116學年度未足齡兒童申請提早入國民小學鑑定計畫.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798099390699rzNykU2o.pdf"
+    }
+   ],
+   "posted": "2026-12-24",
+   "postedAt": "2026-12-24T08:02:00.000Z",
+   "expires": "2027-01-23",
+   "pinned": false,
+   "full": false,
+   "fp": "1vlw2p5",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-24",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5,
+    "deadlineFrom": "臺北市116學年度未足齡兒童申請提早入國民小學鑑定計畫.pdf"
+   }
+  },
+  {
+   "id": "school:6b2cc86c6d73abc3021642a1",
+   "source": "school",
+   "unit": "教務處",
+   "title": "115學年度校內多語文競賽成績公告--五年級國語演說比賽",
+   "text": "詳細名單如附件，恭喜得獎同學 !",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2cc86c6d73abc3021642a1?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "五年級國語演說成績.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798096998699Hi9eyLRb.pdf"
+    }
+   ],
+   "posted": "2026-12-24",
+   "postedAt": "2026-12-24T07:21:00.000Z",
+   "expires": "2027-01-23",
+   "pinned": false,
+   "full": false,
+   "fp": "onnh78",
+   "ai": {
+    "summary": "得獎名單詳見原文。",
+    "category": "榮譽",
+    "audience": "parent",
+    "grades": [
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2c8239038410af82732250",
    "source": "school",
@@ -126,35 +189,35 @@
     },
     {
      "name": "115-3年級徑賽預賽組別道次編配表(60m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133087pHzivaKe.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798096248193RsXyRPqH.pdf"
     },
     {
      "name": "115-4年級徑賽預賽組別道次編配表(60m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133169MAnShoaD.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798096248894Z1v6rE7W.pdf"
     },
     {
      "name": "115-5年級徑賽預賽組別道次編配表(60m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17980821331916BabmgaV.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/17980962487199pblAKow.pdf"
     },
     {
      "name": "115-6年級徑賽預賽組別道次編配表(60m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133268aa8vqMYD.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/17980962487677GyA9MHn.pdf"
     },
     {
      "name": "115-5年級徑賽預賽組別道次編配表(200m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133336qIGeE8iO.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798096248706XlNNwc2n.pdf"
     },
     {
      "name": "115-6年級徑賽預賽組別道次編配表(200m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133337rrIbqsfs.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798096248596KthSrezL.pdf"
     },
     {
      "name": "115-5年級徑賽預賽組別道次編配表(400接力).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/179808213334595H5WXVY.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798096249344A0MwoY0m.pdf"
     },
     {
      "name": "115-6年級徑賽預賽組別道次編配表(400接力).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133304jhkQEZzX.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798096248858XLlGA87A.pdf"
     }
    ],
    "posted": "2026-12-24",
@@ -1109,31 +1172,6 @@
    }
   },
   {
-   "id": "school:6b23941c8f4956ce6a731158",
-   "source": "school",
-   "unit": "總務處",
-   "title": "12/20(日)08:00-17:00後籃球場施工公告，暫停開放使用",
-   "text": "中正運動中心通知12/20(日)08:00-17:00進行修剪學校後籃球場與該中心交界的樹木，當日籃球場上午暫停開放使用，以維護安全，敬請見諒。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b23941c8f4956ce6a731158?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-17",
-   "postedAt": "2026-12-17T07:40:00.000Z",
-   "expires": "2027-01-16",
-   "pinned": false,
-   "full": true,
-   "fp": "1i1xdbf",
-   "ai": {
-    "summary": "中正運動中心通知12/20(日)08:00-17:00進行修剪學校後籃球場與該中心交界的樹木，當…",
-    "category": "異動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
    "id": "board:261220015305042",
    "source": "board",
    "unit": "家長會",
@@ -1164,76 +1202,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b238161506499c56d49f76b",
-   "source": "school",
-   "unit": "學務處",
-   "title": "115學年度第二學期校隊報名簡章",
-   "text": "",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b238161506499c56d49f76b?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115(下)空手道基站晚上招生簡章列印用.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466026gz80bOg4.pdf"
-    },
-    {
-     "name": "115(下)空手道早上校隊招生簡章列印用.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466024IlUA2A8b.pdf"
-    },
-    {
-     "name": "115(下)中低年級桌球培訓班簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466026xc33ZM4A.pdf"
-    },
-    {
-     "name": "115(下)桌球球校隊簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466031WLeWBALZ.pdf"
-    },
-    {
-     "name": "115(下)籃球校隊招生簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466046KM7cXvpL.pdf"
-    },
-    {
-     "name": "115(下)羽球隊招生簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466050o0miBsW3.pdf"
-    },
-    {
-     "name": "115(下)直排輪校隊招生簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466046oE4yWulk.pdf"
-    },
-    {
-     "name": "115(下學期)田徑隊招生簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466050tFCp62OZ.pdf"
-    },
-    {
-     "name": "115下射箭校隊(一四)下午簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17974884660540kbRb0oF.pdf"
-    },
-    {
-     "name": "115下射箭校隊(二~五)簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466059OIEvFv5r.pdf"
-    },
-    {
-     "name": "115下射箭校隊(三)簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488466070Hyti7scj.pdf"
-    }
-   ],
-   "posted": "2026-12-17",
-   "postedAt": "2026-12-17T06:17:00.000Z",
-   "expires": null,
-   "pinned": true,
-   "full": false,
-   "fp": "26n2jg",
-   "ai": {
-    "summary": "詳見原文附件。",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
    }
   },
   {
