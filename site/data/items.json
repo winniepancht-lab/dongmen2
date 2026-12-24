@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-24T02:04:28.723Z",
+ "updatedAt": "2026-12-24T03:04:34.716Z",
  "today": "2026-12-24",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-24T02:04:19.964Z"
+   "at": "2026-12-24T03:04:25.735Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-24T02:04:20.878Z"
+   "at": "2026-12-24T03:04:26.235Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-24T02:04:24.181Z"
+   "at": "2026-12-24T03:04:29.693Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-24T02:04:24.182Z"
+   "at": "2026-12-24T03:04:29.693Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -40,13 +40,13 @@
   "attach": {
    "name": "附件截止日",
    "state": "ok",
-   "count": 1,
-   "note": "這次讀了 0 個 PDF"
+   "count": 2,
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 441,
+   "count": 442,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,41 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2c8239038410af82732250",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "臺北市私立新民高級中等學校「116學年度國中部入學書面審查」實施時程、 申請表件及海報",
+   "text": "請詳見附件",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2c8239038410af82732250?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "0001.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798079030669cnOtHRBd.pdf"
+    },
+    {
+     "name": "0002.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798079030670Ply4ll88.pdf"
+    }
+   ],
+   "posted": "2026-12-24",
+   "postedAt": "2026-12-24T02:19:00.000Z",
+   "expires": "2027-01-23",
+   "pinned": false,
+   "full": false,
+   "fp": "l6uso1",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2027-01-10",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5,
+    "deadlineFrom": "0001.pdf"
+   }
+  },
   {
    "id": "school:6b2c5dd3804376a546e1c87b",
    "source": "school",
@@ -1190,56 +1225,6 @@
    "pinned": true,
    "full": false,
    "fp": "26n2jg",
-   "ai": {
-    "summary": "詳見原文附件。",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b237e36506499c56d483d7c",
-   "source": "school",
-   "unit": "學務處",
-   "title": "115學年度寒訓校隊報名簡章",
-   "text": "",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b237e36506499c56d483d7c?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115(寒假)空手道校隊招生簡章列印版.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17974881624910lqfBxcG.pdf"
-    },
-    {
-     "name": "115(寒假)籃球隊招生簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488162505sKqubzIf.pdf"
-    },
-    {
-     "name": "115(寒假)桌球校隊儲訓班招生簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17974881624972dcWYGaa.pdf"
-    },
-    {
-     "name": "115射箭校隊寒訓簡章1210.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488162492FWsaOEof.pdf"
-    },
-    {
-     "name": "115(寒假)田徑隊招生簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488162491bAMucW8t.pdf"
-    },
-    {
-     "name": "116羽球寒假訓練營招生簡章.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797488162491saphV1Te.pdf"
-    }
-   ],
-   "posted": "2026-12-17",
-   "postedAt": "2026-12-17T06:13:00.000Z",
-   "expires": null,
-   "pinned": true,
-   "full": false,
-   "fp": "1blua02",
    "ai": {
     "summary": "詳見原文附件。",
     "category": "報名",
