@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-24T03:10:12.213Z",
+ "updatedAt": "2026-12-24T04:04:30.898Z",
  "today": "2026-12-24",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-24T03:10:04.472Z"
+   "at": "2026-12-24T04:04:22.572Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-24T03:10:05.530Z"
+   "at": "2026-12-24T04:04:23.187Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-24T03:10:08.202Z"
+   "at": "2026-12-24T04:04:25.773Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-24T03:10:08.203Z"
+   "at": "2026-12-24T04:04:25.774Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,7 +41,7 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 1,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 2 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
@@ -110,51 +110,51 @@
     },
     {
      "name": "115-3年級徑賽預賽組別道次編配表(100m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708686MawUU4wU.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/17980821331634qbdhbVp.pdf"
     },
     {
      "name": "115-4年級徑賽預賽組別道次編配表(100m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708687ERqCCVUo.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133178BuE46TRS.pdf"
     },
     {
      "name": "115-5年級徑賽預賽組別道次編配表(100m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708691anwWJUqf.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133427e5rfezbk.pdf"
     },
     {
      "name": "115-6年級徑賽預賽組別道次編配表(100m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708667iRIahBf4.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/17980821331779kdM3K2V.pdf"
     },
     {
      "name": "115-3年級徑賽預賽組別道次編配表(60m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708371HNlQDVXP.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133087pHzivaKe.pdf"
     },
     {
      "name": "115-4年級徑賽預賽組別道次編配表(60m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708810mBjlvekV.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133169MAnShoaD.pdf"
     },
     {
      "name": "115-5年級徑賽預賽組別道次編配表(60m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709005sBrBH1xA.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/17980821331916BabmgaV.pdf"
     },
     {
      "name": "115-6年級徑賽預賽組別道次編配表(60m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709057D2YiPAq2.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133268aa8vqMYD.pdf"
     },
     {
      "name": "115-5年級徑賽預賽組別道次編配表(200m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709111nNYuKdXf.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133336qIGeE8iO.pdf"
     },
     {
      "name": "115-6年級徑賽預賽組別道次編配表(200m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709102EglxMIzd.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133337rrIbqsfs.pdf"
     },
     {
      "name": "115-5年級徑賽預賽組別道次編配表(400接力).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709143Jj46tyk7.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/179808213334595H5WXVY.pdf"
     },
     {
      "name": "115-6年級徑賽預賽組別道次編配表(400接力).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709158ww3dQ4aN.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798082133304jhkQEZzX.pdf"
     }
    ],
    "posted": "2026-12-24",
