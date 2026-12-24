@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-24T09:04:31.428Z",
+ "updatedAt": "2026-12-24T10:04:36.854Z",
  "today": "2026-12-24",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-24T09:04:22.900Z"
+   "at": "2026-12-24T10:04:25.738Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-24T09:04:23.939Z"
+   "at": "2026-12-24T10:04:26.531Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-24T09:04:26.988Z"
+   "at": "2026-12-24T10:04:30.920Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-24T09:04:26.988Z"
+   "at": "2026-12-24T10:04:30.921Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 1,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 444,
+   "count": 445,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,36 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2ce5d3e00c80d1cfeac041",
+   "source": "school",
+   "unit": "學務處",
+   "title": "住宅防火做得好，居家安全沒煩惱。春節期間請留意防火，祝闔家平安！",
+   "text": "宣導內容請參考附件，內容包含爐火、爆竹、鋰電池等使用安全宣導文字。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2ce5d3e00c80d1cfeac041?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "116年春節期間擴大防火宣導工作宣傳.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17981044814343CyqZYCF.pdf"
+    }
+   ],
+   "posted": "2026-12-24",
+   "postedAt": "2026-12-24T09:22:00.000Z",
+   "expires": "2027-02-10",
+   "pinned": false,
+   "full": true,
+   "fp": "133f3wj",
+   "ai": {
+    "summary": "宣導內容請參考附件，內容包含爐火、爆竹、鋰電池等使用安全宣導文字。",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2cd1fe18837dc6f7e3e879",
    "source": "school",
@@ -1135,36 +1165,6 @@
     "grades": [
      5
     ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b248e922180b419f9a0e1c2",
-   "source": "school",
-   "unit": "學務處",
-   "title": "遺失物公告1151218",
-   "text": "遺失人、所有人或其他有受領權之人認領遺失物注意事項： \n 一、 須能證明其為遺失物之所有權人或合法持有人；本人認領或代理認領者，須持有本人及所有人之身分證件，始得辦理遺失物領回。 \n 二、 遺失物如為重要證件或貴重物品或具名之有價證券等，須由所有權人親自領回。 \n 三、 遺失物公告期滿 (116 年 1 月 11 日 ) 未領回者，由本校逕依相關規定辦理 , 有關遺失物品請詳附件。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b248e922180b419f9a0e1c2?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "東門國民小學1151218.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797557861557bF2nQvCV.pdf"
-    }
-   ],
-   "posted": "2026-12-18",
-   "postedAt": "2026-12-18T01:36:00.000Z",
-   "expires": "2027-01-17",
-   "pinned": false,
-   "full": true,
-   "fp": "1fc8nfx",
-   "ai": {
-    "summary": "遺失人、所有人或其他有受領權之人認領遺失物注意事項： 須能證明其為遺失物之所有權人或合法持有人；…",
-    "category": "行政",
-    "audience": "parent",
-    "grades": [],
     "deadline": null,
     "urgent": false,
     "by": "rule",
