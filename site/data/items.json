@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-24T00:04:36.382Z",
+ "updatedAt": "2026-12-24T00:20:08.281Z",
  "today": "2026-12-24",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-24T00:04:24.124Z"
+   "at": "2026-12-24T00:20:00.723Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-24T00:04:24.673Z"
+   "at": "2026-12-24T00:20:01.353Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-24T00:04:29.415Z"
+   "at": "2026-12-24T00:20:04.057Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-24T00:04:29.416Z"
+   "at": "2026-12-24T00:20:04.058Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,7 +41,7 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 3 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
@@ -312,7 +312,7 @@
    "attachments": [
     {
      "name": "四年級國語演說成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797930514799bmmBtCjX.pdf"
+     "url": "https://www.tmps.tp.edu.tw/uploads/17980708874912rrTj7IS.pdf"
     }
    ],
    "posted": "2026-12-22",
@@ -388,11 +388,10 @@
     "category": "報名",
     "audience": "parent",
     "grades": [],
-    "deadline": "2027-10-15",
+    "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5,
-    "deadlineFrom": "001.pdf"
+    "rv": 5
    }
   },
   {
