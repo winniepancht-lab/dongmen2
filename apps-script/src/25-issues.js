@@ -235,7 +235,6 @@ function apiIssueSave(pin, d, who) {
       '最後修改': new Date(), '修改者': String(who || '').slice(0, 20),
     };
     if (d.pub && !v['標題']) throw new Error('公開前請填標題');
-    if (d.pub && !v['公開摘要']) throw new Error('公開前請寫公開摘要（不要放提問人姓名、班級）');
     var id = d.id;
     if (id) {
       var r = trows_(it).filter(function (x) { return String(x['ID']) === String(id); })[0];
@@ -269,7 +268,8 @@ function apiIssueAction(pin, id, action, who, extra) {
     if (!r) throw new Error('找不到這則議題');
     var now = new Date(), title = r['標題'] || String(r['提問原文']).slice(0, 30), patch = { '最後修改': now, '修改者': String(who || '').slice(0, 20) };
     if (action === 'publish') {
-      if (!r['標題'] || !r['公開摘要']) throw new Error('請先按「編輯」填好標題與公開摘要');
+      if (!r['標題']) throw new Error('請先按「編輯」填好標題');
+      if (!r['公開摘要'] && r['來源'] === '家代提問') throw new Error('家代的提問請先按「編輯」看過、填好公開內容，再公開');
       patch['公開'] = '是'; if (r['狀態'] === '待審核') patch['狀態'] = '處理中';
     } else if (action === 'unpublish') patch['公開'] = '否';
     else if (action === 'status') {

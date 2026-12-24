@@ -44,7 +44,7 @@
     var l = live().filter(function (x) { return x.status === '待審核'; });
     $('pendList').innerHTML = l.length ? l.map(function (x) {
       var id = esc(x.id);
-      return '<div class="card"><div class="meta">' + stPill('待審核') + esc(fmt(x.created)) + '・' + esc(x.source) + '・<b>' + esc(x.cls) + ' ' + esc(x.asker) + '</b></div>' +
+      return '<div class="card"><div class="meta imeta">' + stPill('待審核') + esc(fmt(x.created)) + '・' + esc(x.source) + '・<b>' + esc(x.cls) + ' ' + esc(x.asker) + '</b></div>' +
         '<div style="margin-top:6px">' + catPill(x) + '</div><h3 style="margin:6px 0 0;font-size:16px">' + esc(x.title || '（沒有填標題）') + '</h3>' +
         '<div class="qbox">' + esc(x.question) + '</div>' + mediaThumbs(x.media) + relHtml(x.related) +
         '<div class="acts">' +
@@ -80,7 +80,7 @@
   function drawBulk() {
     var ids = Object.keys(sel).filter(function (k) { return sel[k]; }), box = $('iBulk');
     if (!box) return;
-    box.classList.toggle('hide', !shown.length);
+    box.classList.toggle('hide', !shown.length); box.classList.toggle('none', !ids.length);
     box.innerHTML = '<label class="chk" style="margin:0"><input type="checkbox" id="selAll"' + (ids.length && ids.length === shown.filter(function (x) { return !x.deleted; }).length ? ' checked' : '') + '> 全選</label>' +
       '<span class="meta">已選 ' + ids.length + ' 則</span>' + (ids.length ? '<button class="btn small primary" onclick="bulkAct(\'publish\')">公開</button><button class="btn small ghost" onclick="bulkAct(\'unpublish\')">取消公開</button>' +
       '<select id="bulkSt" style="width:auto"><option value="">改進度…</option>' + ST.filter(function (s) { return s !== '待審核'; }).map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select>' +
@@ -119,10 +119,10 @@
     var acts = x.deleted ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'restore\',{},\'已還原（不公開）\')">還原</button>'
       : '<button class="btn ghost" onclick="openIssue(\'' + id + '\')">編輯</button>' +
         (x.mergedTo ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unmerge\',{},\'已取消合併\')">取消合併</button>'
-          : (x.pub ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unpublish\',{},\'已取消公開\')">取消公開</button>' : '<button class="btn primary" onclick="' + (x.title && x.summary ? 'issueAct(\'' + id + '\',\'publish\',{},\'已公開\')' : 'openIssue(\'' + id + '\',{pub:true})') + '">公開</button>') +
+          : (x.pub ? '<button class="btn ghost" onclick="issueAct(\'' + id + '\',\'unpublish\',{},\'已取消公開\')">取消公開</button>' : '<button class="btn primary" onclick="' + (x.title && (x.summary || (x.source !== '家代提問' && (x.replies || []).some(function (r) { return r.pub !== false && r.text; }))) ? 'issueAct(\'' + id + '\',\'publish\',{},\'已公開\')' : 'openIssue(\'' + id + '\',{pub:true})') + '">公開</button>') +
             '<button class="btn ghost" onclick="pickMerge(\'' + id + '\')">併入…</button>') +
         '<button class="btn danger" onclick="delIssue(\'' + id + '\')">刪除</button>';
-    return '<div class="card"><div class="meta">' + (x.deleted ? '' : '<input type="checkbox" class="isel" aria-label="選取" onchange="selIssue(\'' + id + '\',this.checked)"' + (sel[x.id] ? ' checked' : '') + '>') + stPill(x.status) + (x.major ? '<span class="pill" style="background:#FDE2DE;color:#A3261B">重大</span>' : '') + (x.mergedTo ? '<span class="privp">已併入</span>' : x.pub ? '<span class="pubp">公開</span>' : '<span class="privp">不公開</span>') +
+    return '<div class="card"><div class="meta imeta">' + (x.deleted ? '' : '<input type="checkbox" class="isel" aria-label="選取" onchange="selIssue(\'' + id + '\',this.checked)"' + (sel[x.id] ? ' checked' : '') + '>') + stPill(x.status) + (x.major ? '<span class="pill" style="background:#FDE2DE;color:#A3261B">重大</span>' : '') + (x.mergedTo ? '<span class="privp">已併入</span>' : x.pub ? '<span class="pubp">公開</span>' : '<span class="privp">不公開</span>') +
       (x.pinned ? '<span class="pill" style="background:#FFF3C4;color:#7A5600">置頂</span>' : '') + esc(fmt(x.created)) + '・' + esc(x.source) + (x.asker ? '・' + esc(x.cls) + ' ' + esc(x.asker) : '') + '</div>' +
       '<div style="margin-top:6px">' + catPill(x) + '</div><h3 style="margin:6px 0 0;font-size:16px">' + esc(titleOf(x)) + '</h3>' +
       (x.summary ? '<div class="excerpt" style="margin-top:4px">' + esc(x.summary) + '</div>' : '<div class="excerpt" style="margin-top:4px">' + esc(x.question) + '</div>') +
@@ -180,17 +180,18 @@
     cur = x; touched = false; saving = false;
     var catOpts = CATS.map(function (c) { return '<option' + (c.name === x.main ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
     var fromRep = x.source === '家代提問';
+    var fillBtn = '<p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="fillSummary()">用提問原文帶入公開內容（自動遮蔽姓名）</button></p>';
     var statusHtml = '<h3 class="sec">③ 進度與公開</h3>' +
-      '<div class="grid2"><div><label for="eDate">事件日期</label><input id="eDate" type="date" value="' + esc(x.date || '') + '"></div><div><label for="eSt">處理進度</label><select id="eSt">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
+      '<div class="grid2"><div><label for="eDate">事件日期</label><input id="eDate" type="date" value="' + esc(x.date || '') + '"></div><div><label for="eSt">處理進度</label><select id="eSt">' + ST.map(function (s) { return '<option' + (s === x.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div><p class="meta" style="margin:6px 0 0">只是分享資訊、不用等回覆的，進度選「結案」，前台就不會寫「追蹤中」。</p>' +
       '<div class="row" style="margin-top:12px"><label class="chk"><input id="ePub" type="checkbox"' + (x.pub ? ' checked' : '') + '> 公開到網站</label><label class="chk"><input id="ePin" type="checkbox"' + (x.pinned ? ' checked' : '') + '> 置頂</label></div>' +
       (fromRep || childrenOf(x.id).some(function (c) { return c.source === '家代提問'; }) ? '<label for="eNote">給提問家代的說明 <small>只有提問的家代看得到</small></label><textarea id="eNote" style="min-height:70px">' + esc(x.note) + '</textarea>' : '');
     openSheet(id ? '編輯議題' : '新增議題',
-      '<h3 class="sec">① 問題</h3><div class="grid2"><div><label for="eMain">主分類</label><select id="eMain">' + catOpts + '</select></div><div><label for="eSub">子分類</label><select id="eSub"></select></div></div>' +
-      '<label for="eTitle">標題 <small>前台顯示，簡短說明是什麼問題</small></label><input id="eTitle" type="text" value="' + esc(x.title) + '">' +
-      '<label for="eQ">提問原文 <small>' + (fromRep ? '家代送出的內容（不能修改，不會公開）' : '不會公開') + '</small></label><textarea id="eQ" style="min-height:110px"' + (fromRep ? ' readonly' : '') + '>' + esc(x.question) + '</textarea>' +
-      (fromRep ? '<p class="meta">提問人：' + esc(x.cls) + ' ' + esc(x.asker) + '（不會公開）</p>' : '<div class="grid2"><div><label for="eAsker">提問人 <small>不公開，統計用</small></label><input id="eAsker" type="text" value="' + esc(x.asker) + '"></div><div><label for="eCls">班級</label><input id="eCls" type="text" value="' + esc(x.cls) + '" placeholder="例如 102"></div></div>') +
-      '<label for="eSum">公開摘要 <small>前台顯示。請改寫成大家看得懂的一段話，不要放提問人姓名、班級</small></label><textarea id="eSum" style="min-height:110px">' + esc(x.summary) + '</textarea>' +
-      '<p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="fillSummary()">用原文帶入（自動遮蔽姓名）</button></p>' +
+      '<h3 class="sec">① 內容</h3><div class="grid2"><div><label for="eMain">主分類</label><select id="eMain">' + catOpts + '</select></div><div><label for="eSub">子分類</label><select id="eSub"></select></div></div>' +
+      '<label for="eTitle">標題 <small>前台顯示；不填會用公開內容（或回覆）的第一行</small></label><input id="eTitle" type="text" value="' + esc(x.title) + '">' +
+      (fromRep ? '<label for="eQ">提問原文 <small>家代送出的內容（不能修改，不會公開）</small></label><textarea id="eQ" style="min-height:110px" readonly>' + esc(x.question) + '</textarea><p class="meta">提問人：' + esc(x.cls) + ' ' + esc(x.asker) + '（不會公開）</p>' : '') +
+      '<label for="eSum">公開內容 <small>選填。家長看得到，可以像貼布達一樣整段貼上；只想放回覆就留空。不要放提問人姓名、班級</small></label><textarea id="eSum" style="min-height:140px">' + esc(x.summary) + '</textarea>' +
+      (fromRep ? fillBtn : '<details class="adv"' + (x.question || x.asker ? ' open' : '') + '><summary>提問原文與提問人（選填，不會公開）</summary><label for="eQ">提問原文</label><textarea id="eQ" style="min-height:90px">' + esc(x.question) + '</textarea>' + fillBtn +
+        '<div class="grid2"><div><label for="eAsker">提問人 <small>統計用</small></label><input id="eAsker" type="text" value="' + esc(x.asker) + '"></div><div><label for="eCls">班級</label><input id="eCls" type="text" value="' + esc(x.cls) + '" placeholder="例如 102"></div></div></details>') +
       '<h3 class="sec">② 回覆 <small>可以有多則：學校、家長會、營養師…；還沒有回覆可以先空著</small></h3><div id="eReplies"></div><p class="row" style="margin:6px 0 0"><button class="btn ghost small" onclick="addReply()">＋ 新增回覆</button></p>' +
       statusHtml +
       '<details class="adv"' + (x.media.length ? ' open' : '') + '><summary>附件與照片' + (x.media.length ? '（' + x.media.length + '）' : '') + '</summary><p class="meta">勾選「公開」才會出現在前台，公開前請確認沒有個資</p><div id="eMedia"></div>' +
@@ -291,7 +292,14 @@
   window.saveIssue = function () {
     if (saving) return;
     if (![$('eTitle').value, $('eQ').value, $('eSum').value].some(function (v) { return v.trim(); })) { msg('eMsg', '還沒有內容，請至少填標題', false); $('eTitle').focus(); return; }
-    if ($('ePub').checked && !$('eSum').value.trim()) { msg('eMsg', '要公開的話，請先寫「公開摘要」（家長看到的就是這一段；可按「用原文帶入」再修改）', false); $('eSum').focus(); return; }
+    if ($('ePub').checked) {
+      var shown1 = cur.replies.filter(function (r) { return r.pub !== false && String(r.text || '').trim(); }), body1 = $('eSum').value.trim() || (shown1[0] ? shown1[0].text.trim() : '');
+      if (!$('eTitle').value.trim()) {   // 只從會公開的文字取標題，不用提問原文
+        if (!body1) { msg('eMsg', '要公開的話，請填標題，或寫一點公開內容', false); $('eTitle').focus(); return; }
+        $('eTitle').value = body1.split('\n')[0].trim().slice(0, 40);
+      }
+      if (!body1 && !cur.media.some(function (m) { return m.pub; }) && !cur.tl.some(function (t) { return String(t.t).trim(); }) && !cur.qa.some(function (t) { return String(t.q).trim(); }) && !confirm('沒有填公開內容，也沒有回覆，網站上只會看到標題：\n「' + $('eTitle').value.trim() + '」\n\n確定要這樣公開嗎？')) return;
+    }
     if (cur.media.some(function (m) { return !m.id; })) { toast('檔案還在上傳，請稍等'); return; }
     var d = {
       id: cur.id, main: $('eMain').value, sub: $('eSub').value, title: $('eTitle').value, question: $('eQ').value, summary: $('eSum').value,

@@ -194,3 +194,45 @@ body.adm > .w { padding-bottom: 4px; }
   #pane tr[data-lr] td.acts{grid-column:1/4}#pane tr[data-lr] td.acts button{padding:5px 12px;margin:4px 4px 0 0}
 }
 @media(min-width:701px){.adm .ban{max-width:560px}}
+
+/* ---------- 2.3.3：手機版面整理 ---------- */
+.adm .mods .mod i,.adm #tabs i,.scn em{font-style:normal}
+.dm .row[data-l]{margin-top:8px;align-items:center}.dm .row[data-l]::before{content:attr(data-l);font-size:12px;color:var(--muted);flex:none;width:2.2em}
+.dm .imeta .st,.dm .imeta .pill{margin:0 6px 0 0;border:0;display:inline-block}
+.dm .bulk-bar.none{background:none;border-color:transparent;padding:0 2px;position:static}
+.adm input::file-selector-button{font:inherit;font-size:15px;color:var(--brand,#3f7ddb);background:#fff;border:2px solid currentColor;border-radius:99px;padding:6px 14px;margin-right:10px;cursor:pointer}
+.adm-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}
+.dm .sheet-box{max-height:94dvh}
+.fold>summary h2{flex:1;min-width:0}
+@media(max-width:700px){
+  .adm .ban,.adm .dk{display:none}
+  .adm-head{padding-top:calc(8px + env(safe-area-inset-top))}
+  .adm h1{margin:0;font-size:1.15rem}.adm-links{margin:0;gap:12px}.adm-links a,.adm-links button{min-height:36px;display:inline-flex;align-items:center}.adm-links a[style*=inline]{display:inline-flex!important}
+  /* 主選單一排：圖示在上、文字在下 */
+  .adm .mods.tabs{grid-template-columns:repeat(6,1fr);gap:2px;padding:4px;margin:6px 0 8px;border-radius:18px}
+  .adm .mods .mod{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:54px;padding:2px 0;font-size:12.5px;line-height:1.3;border-radius:14px}
+  .adm .mods .mod i{font-size:19px;line-height:1.2}
+  .adm .mods .badge2{position:absolute;top:2px;right:4px;margin:0;padding:0 5px;min-width:17px;font-size:11px;line-height:17px;text-align:center}
+  /* 分頁：平均分配、排滿一到兩排 */
+  .dm .tabs,.adm #tabs{gap:6px;padding:2px 0 6px;margin:0 0 6px;position:static}
+  .dm .tab{flex:1 1 auto;padding:4px 8px;font-size:14px;min-height:38px}
+  .adm #tabs button{flex:1 1 calc(25% - 6px);padding:4px 2px;font-size:14px;min-height:38px;white-space:nowrap}.adm #tabs i{display:none}
+  .adm .rlrow{float:right;margin:0 0 6px 10px}#pane .tabhint{background:none;padding:0 2px;min-height:36px;line-height:1.5}
+  .pendbar{top:0}
+  .dm .meta .chipb,.duty .pick{min-height:32px}.dm .linkb{min-height:36px}.dm .row#sPeriod{gap:6px}.dm #sPeriod .chipb{flex:1 1 auto;padding:0 8px}
+  /* 小於 16px 的輸入欄，iPhone 點下去會自動放大整頁 */
+  .adm input:not([type=checkbox]):not([type=radio]):not([type=file]),.adm select,.adm textarea{font-size:16px!important}
+  .adm input[type=checkbox]{width:20px;height:20px;flex:none}
+  .dm .card{padding:14px;border-radius:18px}.dm .card>label:first-child,.dm .sheet-body label:first-child{margin-top:0}
+  .dm textarea{min-height:150px}
+  .dm .row[data-l]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dm .row[data-l]::-webkit-scrollbar{display:none}.dm .row[data-l] .chipb{flex:none}
+  .dm .imeta{word-break:keep-all;overflow-wrap:anywhere;line-height:1.9}
+  .dm .kpi{padding:8px 12px}.dm .kpi b{font-size:22px}
+  .adm .w .st,.adm .st:not(.dm *){gap:8px;margin:10px 0}.adm #pane .st div{padding:6px}.adm #pane .st b{font-size:1.3rem}
+  .adm .row.r2>div{min-width:calc(50% - 3px);flex:1 1 calc(50% - 3px)}
+  #pane .seg{margin-bottom:8px}
+  section.f,.rv,.card2{padding:12px 14px;margin:10px 0;border-radius:18px}
+  .scd-h span,.scn em{display:none}.scn{font-size:.75rem}.scd-h i{padding:0 5px}
+  .mnav{flex-wrap:nowrap}.mnav input{flex:1;min-width:0}
+}
+@media(min-width:701px){.adm .mods .mod i{margin-right:6px}.adm-links{margin:8px 0 0}}

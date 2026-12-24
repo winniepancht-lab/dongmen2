@@ -6,15 +6,15 @@
 <meta name="robots" content="noindex,nofollow">
 <title>管理後台｜東門資訊站</title>
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="css/lunch.css?v=2.3.2">
-<link rel="stylesheet" href="admin/lunch-admin.css?v=2.3.2">
-<link rel="stylesheet" href="admin/admin.css?v=2.3.2">
+<link rel="stylesheet" href="css/lunch.css?v=2.3.3">
+<link rel="stylesheet" href="admin/lunch-admin.css?v=2.3.3">
+<link rel="stylesheet" href="admin/admin.css?v=2.3.3">
 </head>
 <body class="adm">
 <div class="ban"><img src="img/banner.jpg" alt="115東門國小學生家長會"></div>
 <div class="w">
-  <h1>🛠️ 東門資訊站 管理後台 </h1>
-  <div class="adm-links"><a id="siteHome" href="./" target="_blank">🏠 看網站</a><a id="siteLink" href="#" target="_blank" style="display:none">📊 試算表</a><button class="linkbtn" id="logoutBtn" type="button">登出</button></div>
+  <div class="adm-head"><h1>🛠️ <span class="dk">東門資訊站 </span>管理後台</h1>
+  <div class="adm-links"><a id="siteHome" href="./" target="_blank">🏠 看網站</a><a id="siteLink" href="#" target="_blank" style="display:none">📊 試算表</a><button class="linkbtn" id="logoutBtn" type="button">登出</button></div></div>
   <div id="verWarn" class="warn hide"></div>
 
   <section class="f hide" id="init">
@@ -36,12 +36,12 @@
   </section>
 
   <nav class="mods tabs hide" id="mods" aria-label="管理項目">
-    <button class="mod on" data-mod="home">🏠 首頁</button>
-    <button class="mod" data-mod="board">📢 布達</button>
-    <button class="mod" data-mod="issue">💬 家代提問<span class="badge2 hide" id="pendN"></span></button>
-    <button class="mod" data-mod="lunch">🍱 試菜<span class="badge2 hide" id="lunchN"></span></button>
-    <button class="mod" data-mod="rep">👥 家代</button>
-    <button class="mod" data-mod="set">⚙️ 設定</button>
+    <button class="mod on" data-mod="home"><i>🏠</i><span>首頁</span></button>
+    <button class="mod" data-mod="board"><i>📢</i><span>布達</span></button>
+    <button class="mod" data-mod="issue"><i>💬</i><span>家代提問</span><span class="badge2 hide" id="pendN"></span></button>
+    <button class="mod" data-mod="lunch"><i>🍱</i><span>試菜</span><span class="badge2 hide" id="lunchN"></span></button>
+    <button class="mod" data-mod="rep"><i>👥</i><span>家代</span></button>
+    <button class="mod" data-mod="set"><i>⚙️</i><span>設定</span></button>
   </nav>
 </div>
 
@@ -79,9 +79,9 @@
         <details class="card fd"><summary>公告貼錯了怎麼辦？</summary><p>「管理布達」找到那一則：<b>編輯</b>可以改內容；<b>下架</b>是從網站拿掉但留著；<b>刪除</b>也救得回來，在「已刪除」按「還原」。</p><button class="btn ghost small" data-goto="board/b-list">去管理布達</button></details>
         <details class="card fd"><summary>「待審」是什麼？</summary><p>還沒公開的公告。LINE 小幫手從家代群抓到的布達會先放在待審，要有人看過、按「發佈」，家長才看得到。</p></details>
         <h2 class="h hh">💬 家代提問</h2>
-        <details class="card fd"><summary>家代送來提問，要怎麼處理？</summary><ol><li>到「待審核」看內容。</li><li>大家都該知道的 → <b>整理後公開</b>：寫一段「公開摘要」，不要出現姓名、班級。</li><li>還在問學校的 → <b>收進議題（先不公開）</b>。</li><li>之前有人問過的 → <b>併入既有議題</b>。</li><li>不需要處理的 → <b>不處理</b>，可以留一句說明給那位家代。</li></ol><button class="btn ghost small" data-goto="issue/i-pend">去看待審核</button></details>
+        <details class="card fd"><summary>家代送來提問，要怎麼處理？</summary><ol><li>到「待審核」看內容。</li><li>大家都該知道的 → <b>整理後公開</b>：寫一段「公開內容」，不要出現姓名、班級。</li><li>還在問學校的 → <b>收進議題（先不公開）</b>。</li><li>之前有人問過的 → <b>併入既有議題</b>。</li><li>不需要處理的 → <b>不處理</b>，可以留一句說明給那位家代。</li></ol><button class="btn ghost small" data-goto="issue/i-pend">去看待審核</button></details>
         <details class="card fd"><summary>學校回覆了，要填在哪裡？</summary><p>「議題」找到那一則 → 編輯 →「② 回覆」→ 新增回覆 → 儲存。提問的家代在自己的連結裡會看到。</p><button class="btn ghost small" data-goto="issue/i-list">去議題</button></details>
-        <details class="card fd"><summary>家長看得到是誰問的嗎？</summary><p>看不到。提問人、班級、提問原文都只有後台看得到，網站只顯示標題、公開摘要和回覆。</p></details>
+        <details class="card fd"><summary>家長看得到是誰問的嗎？</summary><p>看不到。提問人、班級、提問原文都只有後台看得到，網站只顯示標題、公開內容和回覆。</p></details>
         <h2 class="h hh">🍱 試菜</h2>
         <details class="card fd"><summary>試菜紀錄要審核嗎？</summary><p>家代用個人連結填的，要到「待審核」按「核可上線」。在 LINE 試菜群回報的，對得到名冊就直接上線；對不到是誰的，會留在待審核讓你選人。</p><button class="btn ghost small" data-goto="lunch/pend">去待審核</button></details>
         <details class="card fd"><summary>家代忘記填，怎麼提醒或補登？</summary><p>提醒：「待審核」頁的「複製未填提醒」，貼到 LINE 群就好。<br>補登：輪值後 2 天內家代可以自己補；超過了由幹部在「補登」代填。</p><button class="btn ghost small" data-goto="lunch/add">去補登</button></details>
@@ -177,8 +177,8 @@
       <section id="b-list" class="hide">
         <div class="card" style="padding:12px">
           <input id="lq" type="search" placeholder="搜尋標題、內容、發布者…" aria-label="搜尋布達">
-          <div class="row" id="lStatus" style="margin-top:10px"></div>
-          <div class="row" id="lSource" style="margin-top:8px"></div>
+          <div class="row" id="lStatus" data-l="狀態"></div>
+          <div class="row" id="lSource" data-l="來源"></div>
         </div>
         <div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 10px">
           <span class="meta" id="lCount"></span>
@@ -194,7 +194,7 @@
       <div class="tabs">
         <button class="tab on" data-tab="i-pend">待審核<span class="n hide" id="pendN2"></span></button>
         <button class="tab" data-tab="i-list">議題</button>
-        <button class="tab" data-tab="i-imp">家代群對話匯入</button>
+        <button class="tab" data-tab="i-imp">對話匯入</button>
         <button class="tab" data-tab="i-stat">統計</button>
       </div>
 
@@ -206,9 +206,9 @@
       <section id="i-list" class="hide">
         <div class="card" style="padding:12px">
           <div class="row" style="flex-wrap:nowrap"><input id="iq" type="search" placeholder="搜尋標題、內容、回覆、提問人…" aria-label="搜尋議題"><button class="btn primary small" style="flex-shrink:0;height:46px" onclick="openIssue()">＋ 新增</button></div>
-          <div class="row" id="iStatus" style="margin-top:10px"></div>
-          <div class="row" id="iCat" style="margin-top:8px"></div>
-          <div class="row" id="iMisc" style="margin-top:8px"></div>
+          <div class="row" id="iStatus" data-l="進度"></div>
+          <div class="row" id="iCat" data-l="分類"></div>
+          <div class="row" id="iMisc" data-l="公開"></div>
         </div>
         <div class="row" style="justify-content:space-between;align-items:center;margin:4px 0 10px">
           <span class="meta" id="iCount"></span>
@@ -258,7 +258,7 @@
   <!-- ===================== 網站設定 ===================== -->
   <div id="mod-set" class="dm hide">
     <div class="tabs">
-      <button class="tab on" data-tab="s-links">聯絡方式與連結</button>
+      <button class="tab on" data-tab="s-links">聯絡與連結</button>
       <button class="tab" data-tab="s-update">公告更新</button>
       <button class="tab" data-tab="s-push">手機推播</button>
       <button class="tab" data-tab="s-line">LINE 小幫手</button>
@@ -384,20 +384,20 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="ltoast"></div><button id="top" aria-label="回到最上方">↑</button>
 
-<script src="js/config.js?v=2.3.2"></script>
-<script src="js/gas.js?v=2.3.2"></script>
-<script src="admin/js/cfg.js?v=2.3.2"></script>
-<script src="js/common.js?v=2.3.2"></script>
-<script src="js/qr.js?v=2.3.2"></script>
-<script src="js/linechat.js?v=2.3.2"></script>
-<script src="admin/js/common.js?v=2.3.2"></script>
-<script src="admin/js/detector.js?v=2.3.2"></script>
-<script src="admin/js/home.js?v=2.3.2"></script>
-<script src="admin/js/board.js?v=2.3.2"></script>
-<script src="admin/js/import.js?v=2.3.2"></script>
-<script src="admin/js/issues.js?v=2.3.2"></script>
-<script src="admin/js/settings.js?v=2.3.2"></script>
-<script src="admin/js/lunch-admin.js?v=2.3.2"></script>
+<script src="js/config.js?v=2.3.3"></script>
+<script src="js/gas.js?v=2.3.3"></script>
+<script src="admin/js/cfg.js?v=2.3.3"></script>
+<script src="js/common.js?v=2.3.3"></script>
+<script src="js/qr.js?v=2.3.3"></script>
+<script src="js/linechat.js?v=2.3.3"></script>
+<script src="admin/js/common.js?v=2.3.3"></script>
+<script src="admin/js/detector.js?v=2.3.3"></script>
+<script src="admin/js/home.js?v=2.3.3"></script>
+<script src="admin/js/board.js?v=2.3.3"></script>
+<script src="admin/js/import.js?v=2.3.3"></script>
+<script src="admin/js/issues.js?v=2.3.3"></script>
+<script src="admin/js/settings.js?v=2.3.3"></script>
+<script src="admin/js/lunch-admin.js?v=2.3.3"></script>
 <script>start();</script>
 </body>
 </html>
