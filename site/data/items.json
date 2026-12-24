@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-23T16:20:04.290Z",
+ "updatedAt": "2026-12-24T00:04:36.382Z",
  "today": "2026-12-24",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-23T16:19:58.278Z"
+   "at": "2026-12-24T00:04:24.124Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-23T16:19:58.822Z"
+   "at": "2026-12-24T00:04:24.673Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-23T16:20:00.797Z"
+   "at": "2026-12-24T00:04:29.415Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-23T16:20:00.798Z"
+   "at": "2026-12-24T00:04:29.416Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 3 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 440,
+   "count": 441,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,84 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b2c5dd3804376a546e1c87b",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "115學年度體育表演會個人徑賽預賽相關訊息公告",
+   "text": "115學年度體育表演會個人徑賽預賽於12/28(一)上午8點10分舉行！ \n 相關賽程、出賽名單及組別道次請詳見附件或學務處公告欄",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2c5dd3804376a546e1c87b?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115體育表演會預賽程序表1228.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069707613HOCar09i.pdf"
+    },
+    {
+     "name": "115-3年級徑賽預賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708686MawUU4wU.pdf"
+    },
+    {
+     "name": "115-4年級徑賽預賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708687ERqCCVUo.pdf"
+    },
+    {
+     "name": "115-5年級徑賽預賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708691anwWJUqf.pdf"
+    },
+    {
+     "name": "115-6年級徑賽預賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708667iRIahBf4.pdf"
+    },
+    {
+     "name": "115-3年級徑賽預賽組別道次編配表(60m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708371HNlQDVXP.pdf"
+    },
+    {
+     "name": "115-4年級徑賽預賽組別道次編配表(60m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069708810mBjlvekV.pdf"
+    },
+    {
+     "name": "115-5年級徑賽預賽組別道次編配表(60m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709005sBrBH1xA.pdf"
+    },
+    {
+     "name": "115-6年級徑賽預賽組別道次編配表(60m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709057D2YiPAq2.pdf"
+    },
+    {
+     "name": "115-5年級徑賽預賽組別道次編配表(200m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709111nNYuKdXf.pdf"
+    },
+    {
+     "name": "115-6年級徑賽預賽組別道次編配表(200m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709102EglxMIzd.pdf"
+    },
+    {
+     "name": "115-5年級徑賽預賽組別道次編配表(400接力).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709143Jj46tyk7.pdf"
+    },
+    {
+     "name": "115-6年級徑賽預賽組別道次編配表(400接力).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798069709158ww3dQ4aN.pdf"
+    }
+   ],
+   "posted": "2026-12-24",
+   "postedAt": "2026-12-23T23:43:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "full": true,
+   "fp": "d4wmke",
+   "ai": {
+    "summary": "115學年度體育表演會個人徑賽預賽於12/28上午8點10分舉行！",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2b960065574d75056bc8e5",
    "source": "school",
@@ -1167,31 +1245,6 @@
     "summary": "詳見原文附件。",
     "category": "報名",
     "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b23416baa4dd8b7c84a1a32",
-   "source": "school",
-   "unit": "教務處",
-   "title": "【研習公告】臺北市115年度教師資訊素養研習暨數位學習教師增能工作坊",
-   "text": "臺北市立大學資訊科學系舉辦兩系列教師研習，誠摯邀請各校 資訊人員及有興趣的教師 踴躍參加，並請惠予 公假 出席。\n 參加小撇步\n 研習時數： 依實際參與課程授予研習時數。\n 報名方式： 請於各場次研習前，至「臺北市教師在職研習網」完成報名， 依完成報名順序遴選 。\n 報名網址： https://insc.tp.edu.tw \n 一、教師資訊素養暨資訊組長／系統管理師教育訓練研習\n 共計 7 場課程，部分為線上進行，課程內容涵蓋 Vibe Coding、Apple 裝置應用、資安等主題。\n 場次 日期／時間 課程名稱 講師 研習對象 地點 1 12月2日（三）13:00–16:00 Vibe Coding 入門：零基礎！用說的開發班級經營神器 臺北市立農國小 吳老師 一般教師皆可 線上（Google Meet：jtj-fjjr-kwj） 2 12月3日（四）20:00–21:00 彙記通享，人人需要的無邊記作業流 蘋果鬥陣 一般教師皆可 線上（Google Meet：fqm-uhkw-cvj） 3 12月9日（三）13:00–16:00 Vibe Coding 進階：再說開發班級經營神器（Google Sheet） 臺北市立農國小 吳老師 一般教師皆可 線上（Google Meet：mjh-bbkm-wic） 4 12月10日（四）20:00–21:00 Apple Intelligence，簡單好用又有隱私 蘋果鬥陣 一般教師皆可 線上（Google Meet：fqm-uhkw-cvj） 5 12月30日（三）13:30–16:30 整合 iPad 和 Mac，讓你的備課授課更加優雅 蘋果鬥陣 一般教師皆可 臺北市立大學 公誠樓5樓509教室 6 1月8日（五）13:00–16:00 【系管師研習】WorkSpace Domain Management Training-QA 臺北歐洲學校 盧老師 資訊組長／系統管理師 線上（Google Meet：uhf-trzs-dip） 7 3月24日（三）13:00–16:00 資安與生活 中華資安國際 一般教師皆可 線上（Google Meet：ehs-ognn-bvc） \n 二、數位學習教師增能工作坊\n 共計 4 場課程，均於 臺北市立大學 公誠樓5樓509教室 實體進行，聚焦生成式AI與教育應用、因材網教學、PBL教學等主題。\n 場次 日期／時間 課程名稱 講師 1 12月18日（五）13:30–16:30 【精進數位】B5-1 生成式AI與教育應用工作坊 新北市大豐國小 許老師 2 1月13日（三）13:30–16:30 【精進數位】B4 國小國語領域—AI工具與iPad應用 臺北市志清國小 李老師 3 1月15日（五）13:30–16:30 【精進數位】B4 自然科學領域—運用因材網e度教學實務 新北市大豐國小 許老師 4 1月26日（二）09:00–16:00 【精進數位】B2 PBL教學應用工作坊 新北市文德國小 丁老師",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b23416baa4dd8b7c84a1a32?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-17",
-   "postedAt": "2026-12-17T01:54:00.000Z",
-   "expires": "2027-01-16",
-   "pinned": false,
-   "full": true,
-   "fp": "1ipnpw1",
-   "ai": {
-    "summary": "臺北市立大學資訊科學系舉辦兩系列教師研習，誠摯邀請各校 資訊人員及有興趣的教師 踴躍參加，並請惠…",
-    "category": "報名",
-    "audience": "staff",
     "grades": [],
     "deadline": null,
     "urgent": false,
