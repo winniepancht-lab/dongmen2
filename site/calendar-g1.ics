@@ -69,27 +69,6 @@ TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:school:6b28737ebe92771bd8bfa4f0@dongmen-info
-DTSTAMP:20261221T001700Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:【截止】本校116年01~03月活動中心羽球場開放租借
- 登記公告
-DESCRIPTION:登記時間及方式： 115 年 12 月 21 日至 115 年 12 
- 月 25 日，請至以下連結…\n原文：https://www.tmps.tp.edu.tw/ns
- s/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b28737ebe92771bd8bfa4f
- 0?vector=private&static=false
-URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
- HGsx3849/6b28737ebe92771bd8bfa4f0?vector=private&static=false
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:明天截止：本校116年01~03月活動中心羽球場開放
- 租借登記公告
-TRIGGER:-PT15H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:board:261220015305050@dongmen-info
 DTSTAMP:20261216T120100Z
 DTSTART;VALUE=DATE:20261231
