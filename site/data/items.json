@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-28T08:04:30.894Z",
+ "updatedAt": "2026-12-28T09:04:34.149Z",
  "today": "2026-12-28",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-28T08:04:23.273Z"
+   "at": "2026-12-28T09:04:25.149Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-28T08:04:23.786Z"
+   "at": "2026-12-28T09:04:25.681Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-28T08:04:26.110Z"
+   "at": "2026-12-28T09:04:28.551Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-28T08:04:26.110Z"
+   "at": "2026-12-28T09:04:28.551Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 1,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 447,
+   "count": 449,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,61 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b3225090df017580eb9c6e1",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "輔導知能研習-熱鍋上的家庭讀書會",
+   "text": "一、研習目的：\n(一)透過讀書會研讀，協助輔導教師建立家庭系統評估視角，跳脫單一「問題學生」的病理框架。\n(二)藉由讀書會討論，提升親師生會談與家庭系統介入實務處理能力。\n二、講師：陳政雄醫師(北市聯醫兼任兒童精神科主治醫師)，國小專輔督導10年以上資歷。\n三、課程資訊：\n(一)[教師自我成長工作坊]《熱鍋上的家庭》讀書會(一)\n１、時間：115年12月31日(四)下午1400~1600。\n２、主題：系統視角下的校園危機評估。\n(二)[教師自我成長工作坊]《熱鍋上的家庭》讀書會(二)\n １、時間：116年1月7日(四)下午1400~1600。\n２、主題：系統評估與邀約實務。\n(三)[教師自我成長工作坊]《熱鍋上的家庭》讀書會(三)\n１、時間：116年1月14日(四)下午1400~1600。\n２、主題：啟動家庭改變的會談策略。\n四、研習地點：市大附小活動中心2樓第二會議室 (地址：臺北市中正區公園路29號)。\n五、開課說明：\n(一)三次課程皆開放報名，每單元課程內容會有延續，但每堂課的內容均不相同，亦可單次報名。其他與課程相關\n的問題，請電話或e-mail聯繫課程承辦人。\n(二)請於開課前三天，至臺北市教師在職研習網報名，額滿為止。\n(三)注意事項：\n１、本研習將採電子簽到，敬請參加的老師先行下載「酷課app」，以響應環保。\n２、本研習現場備有「熱鍋上的家庭」書籍，勿在書本上劃記，統一回收。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b3225090df017580eb9c6e1?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-28",
+   "postedAt": "2026-12-28T08:54:00.000Z",
+   "expires": "2027-01-27",
+   "pinned": false,
+   "full": true,
+   "fp": "1t81rpk",
+   "ai": {
+    "summary": "研習目的： 透過讀書會研讀，協助輔導教師建立家庭系統評估視角，跳脫單一「問題學生」的病理框架。",
+    "category": "資訊",
+    "audience": "staff",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b3223be08b49c56f15701b2",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "臺北市高級中等學校技能暨技藝競賽學生及指導老師獎勵實施計畫",
+   "text": "請詳見附件",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b3223be08b49c56f15701b2?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "001.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798447971540dtPNIknE.pdf"
+    }
+   ],
+   "posted": "2026-12-28",
+   "postedAt": "2026-12-28T08:51:00.000Z",
+   "expires": "2027-01-27",
+   "pinned": false,
+   "full": false,
+   "fp": "1qklx4b",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "行政",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b31f4539f8d834a2d65e4cb",
    "source": "school",
@@ -490,7 +545,7 @@
    "posted": "2026-12-23",
    "postedAt": "2026-12-23T05:41:00.000Z",
    "expires": "2027-01-22",
-   "pinned": true,
+   "pinned": false,
    "full": true,
    "fp": "4xke1u",
    "ai": {
@@ -1110,72 +1165,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b24ecd7e12fe6414ffd341c",
-   "source": "school",
-   "unit": "學務處",
-   "title": "116年1月菜單(第一餐盒供應)",
-   "text": "116年1月菜單(第一餐盒供應)，詳見附件。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b24ecd7e12fe6414ffd341c?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "116年1月菜單 -東門國小.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17975820324778PYtjwuZ.pdf"
-    }
-   ],
-   "posted": "2026-12-18",
-   "postedAt": "2026-12-18T08:19:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "full": false,
-   "fp": "1qmkgzs",
-   "ai": {
-    "summary": "詳見原文附件。",
-    "category": "資訊",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b24ec882190b041c9692963",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告-- 四五年級國語朗讀比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b24ec882190b041c9692963?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "四年級國語朗讀成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797582056116Sj5R8QIq.pdf"
-    },
-    {
-     "name": "五年級國語朗讀成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797582056115UxrkaEta.pdf"
-    }
-   ],
-   "posted": "2026-12-18",
-   "postedAt": "2026-12-18T08:19:00.000Z",
-   "expires": "2027-01-17",
-   "pinned": false,
-   "full": false,
-   "fp": "9ygjr0",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
    }
   },
   {
