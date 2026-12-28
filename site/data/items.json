@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-28T05:04:34.590Z",
+ "updatedAt": "2026-12-28T05:47:35.827Z",
  "today": "2026-12-28",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-28T05:04:26.503Z"
+   "at": "2026-12-28T05:47:28.821Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-28T05:04:27.268Z"
+   "at": "2026-12-28T05:47:29.412Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-28T05:04:30.454Z"
+   "at": "2026-12-28T05:47:31.119Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-28T05:04:30.454Z"
+   "at": "2026-12-28T05:47:31.120Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 446,
+   "count": 447,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,44 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b31f4539f8d834a2d65e4cb",
+   "source": "school",
+   "unit": "總務處",
+   "title": "本校116年01~03月活動中心羽球場抽籤會議公告，抽籤地點:本校會議室(一)",
+   "text": "抽籤時間及地點：115年 12月 29 日(星期二)，上午 09時 00 分，於本校會議室(一)採現場公開抽籤，登記人(或委託人)請攜帶身分證明文件於當日08:30~09:00至本校會議室(一)完成報到手續，如需委託他人代為報到，請出示委託人證件影本及受託人證件正本並填寫委託書。(登記人不得為他人之受託人，登記人或受託人僅得參加1時段抽籤)。\n 當日抽籤全程錄影，登記人(或委託人)於報到後可先行離開，抽籤結果會公布於學校網站上。\n 登記名單如附件，如有相關問題請於09:00-12:00,13:30至16:00 ，以電話聯繫總務處承辦人鄒先生，登記電話：02-23412822轉27。\n 正取及備取繳費時間：正取者請於抽籤程序結束後，填寫場地借用申請書至總務處繳費，正取者繳費時間至 12 月 30日 16:00止，截止後依序通知備取者依備取順序遞補，繳費時間至 01 月 04日 16:00 截止。\n 再次提醒借借用場地不得有營業行為，不受理分租，亦不得轉租，如經學校發現有上述行為者，立即中止使用，其所繳費用不予退還，且一年內不受理其申請。也請不要傳在網路上要招生收費 。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b31f4539f8d834a2d65e4cb?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "臺北市東門國民小學活動中心羽球場借用抽籤委託書.odt",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798435914054AvF2lg2u.odt"
+    },
+    {
+     "name": "116年01月-03月活動中心羽球場登記公告.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798436061039WdhjhQO2.pdf"
+    },
+    {
+     "name": "臺北市東門國民小學 116年01月116年03月活動中心羽球場開放使用登記要點.odt",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798436274896NjXwiCCm.odt"
+    }
+   ],
+   "posted": "2026-12-28",
+   "postedAt": "2026-12-28T05:25:00.000Z",
+   "expires": "2027-01-06",
+   "pinned": false,
+   "full": true,
+   "fp": "blzjs9",
+   "ai": {
+    "summary": "抽籤時間及地點：115年 12月 29 日(星期，上午 09時 00 分，於本校會議室採現場公開…",
+    "category": "會議",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-30",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b31bb0c6936d13ca6224237",
    "source": "school",
@@ -1127,42 +1165,6 @@
    "pinned": false,
    "full": false,
    "fp": "9ygjr0",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b24ec52d5b89b419161f943",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告-- 四五年級英語演說比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b24ec52d5b89b419161f943?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "四年級英語演說成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797581901217zSDXUseh.pdf"
-    },
-    {
-     "name": "五年級英語演說成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797581901210jMIW5Cf2.pdf"
-    }
-   ],
-   "posted": "2026-12-18",
-   "postedAt": "2026-12-18T08:17:00.000Z",
-   "expires": "2027-01-17",
-   "pinned": false,
-   "full": false,
-   "fp": "9dg7zp",
    "ai": {
     "summary": "得獎名單詳見原文。",
     "category": "榮譽",

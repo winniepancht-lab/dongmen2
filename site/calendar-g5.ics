@@ -8,6 +8,27 @@ X-WR-TIMEZONE:Asia/Taipei
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:school:6b31f4539f8d834a2d65e4cb@dongmen-info
+DTSTAMP:20261228T052500Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:【截止】本校116年01~03月活動中心羽球場抽籤會議
+ 公告，抽籤地點:本校會議室(一)
+DESCRIPTION:抽籤時間及地點：115年 12月 29 日(星期，上午 09
+ 時 00 分，於本校會議室採現場公開…\n原文：https://www.tm
+ ps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b31f453
+ 9f8d834a2d65e4cb?vector=private&static=false
+URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
+ HGsx3849/6b31f4539f8d834a2d65e4cb?vector=private&static=false
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:明天截止：本校116年01~03月活動中心羽球場抽籤
+ 會議公告，抽籤地點:本校會議室(一)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:school:6b2cd1fe18837dc6f7e3e879@dongmen-info
 DTSTAMP:20261224T080200Z
 DTSTART;VALUE=DATE:20261224
