@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-28T01:04:33.422Z",
+ "updatedAt": "2026-12-28T02:04:30.896Z",
  "today": "2026-12-28",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-28T01:04:24.656Z"
+   "at": "2026-12-28T02:04:22.360Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-28T01:04:25.148Z"
+   "at": "2026-12-28T02:04:23.014Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-28T01:04:29.024Z"
+   "at": "2026-12-28T02:04:26.964Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-28T01:04:29.025Z"
+   "at": "2026-12-28T02:04:26.964Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 445,
+   "count": 446,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,45 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b31bb0c6936d13ca6224237",
+   "source": "school",
+   "unit": "教務處",
+   "title": "轉知「跟著因材網國小社會去走讀！」116年寒假活動，歡迎三至六年級師生參考運用",
+   "text": "教育部委請臺北市立大學辦理「115年至116年國小社會適性教學教材開發計畫」，推出「跟著因材網國小社會去走讀！」主題式寒假作業，鼓勵學生結合數位自主學習與生活場域探索，歡迎三至六年級師生參考運用。\n 一、活動對象：國小三至六年級學生。\n 二、活動時間：116年寒假期間。\n 三、活動方式：\n1. 看影片：於因材網自選感興趣的國小社會教學影片觀看。\n2. 去探索：由家人陪同，實地走訪相關場域，進行走讀探索。\n3. 分享發現：完成走讀心得、拍攝現場照片，並上傳因材網平臺繳交任務。\n 四、教師派發方式：參加教師可洽資訊組，或閱讀教師週會報告資料。\n 五、參與教師請於寒假結束後、**116年3月15日前**填寫「116年國小社會寒假作業：教師回饋表單」，協助提供後續教材研發及推廣參考。\n 六、相關連結：\n- 活動說明及派發步驟：https://reurl.cc/Nnr1kp\n- 國小社會三至六年級已上架教學媒體：https://reurl.cc/QN1ka5\n- 因材網課程包使用教學指南：https://reurl.cc/GgM60G\n- 教師回饋表單：https://forms.gle/pVBM9Q7RSB77x9Eu6",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b31bb0c6936d13ca6224237?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "116年寒假活動海報、推薦主題及課程包說明.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17984213686336nGQuQke.pdf"
+    },
+    {
+     "name": "因材網課程包使用教學指南.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17984213686141ItlK6vt.pdf"
+    }
+   ],
+   "posted": "2026-12-28",
+   "postedAt": "2026-12-28T01:26:00.000Z",
+   "expires": "2027-01-27",
+   "pinned": false,
+   "full": true,
+   "fp": "1e0ekfd",
+   "ai": {
+    "summary": "教育部委請臺北市立大學辦理「115年至116年國小社會適性教學教材開發計畫」，推出「跟著因材網國…",
+    "category": "活動",
+    "audience": "staff",
+    "grades": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "deadline": "2027-03-15",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b2ce5d3e00c80d1cfeac041",
    "source": "school",
@@ -1131,36 +1170,6 @@
     "grades": [
      5
     ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b248e922180b419f9a0e1c2",
-   "source": "school",
-   "unit": "學務處",
-   "title": "遺失物公告1151218",
-   "text": "遺失人、所有人或其他有受領權之人認領遺失物注意事項： \n 一、 須能證明其為遺失物之所有權人或合法持有人；本人認領或代理認領者，須持有本人及所有人之身分證件，始得辦理遺失物領回。 \n 二、 遺失物如為重要證件或貴重物品或具名之有價證券等，須由所有權人親自領回。 \n 三、 遺失物公告期滿 (116 年 1 月 11 日 ) 未領回者，由本校逕依相關規定辦理 , 有關遺失物品請詳附件。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b248e922180b419f9a0e1c2?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "東門國民小學1151218.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797557861557bF2nQvCV.pdf"
-    }
-   ],
-   "posted": "2026-12-18",
-   "postedAt": "2026-12-18T01:36:00.000Z",
-   "expires": "2027-01-17",
-   "pinned": false,
-   "full": true,
-   "fp": "1fc8nfx",
-   "ai": {
-    "summary": "遺失人、所有人或其他有受領權之人認領遺失物注意事項： 須能證明其為遺失物之所有權人或合法持有人；…",
-    "category": "行政",
-    "audience": "parent",
-    "grades": [],
     "deadline": null,
     "urgent": false,
     "by": "rule",
