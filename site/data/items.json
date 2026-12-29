@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-29T23:04:43.565Z",
+ "updatedAt": "2026-12-29T23:31:01.804Z",
  "today": "2026-12-30",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-29T23:04:37.085Z"
+   "at": "2026-12-29T23:30:54.625Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-29T23:04:37.681Z"
+   "at": "2026-12-29T23:30:55.387Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-29T23:04:40.096Z"
+   "at": "2026-12-29T23:30:57.450Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-29T23:04:40.096Z"
+   "at": "2026-12-29T23:30:57.450Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -40,7 +40,7 @@
   "attach": {
    "name": "附件截止日",
    "state": "ok",
-   "count": 1,
+   "count": 3,
    "note": "這次讀了 0 個 PDF"
   },
   "archive": {
@@ -103,12 +103,12 @@
    "ai": {
     "summary": "報名網址： 臺北酷課雲 。",
     "category": "繳費",
-    "audience": "staff",
+    "audience": "parent",
     "grades": [],
-    "deadline": "2027-01-04",
+    "deadline": "2027-01-06",
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -136,7 +136,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -214,7 +214,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -242,7 +242,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -276,7 +276,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -306,7 +306,7 @@
     "deadline": "2027-05-07",
     "urgent": false,
     "by": "rule",
-    "rv": 5,
+    "rv": 6,
     "deadlineFrom": "02.pdf"
    }
   },
@@ -337,7 +337,7 @@
     "deadline": "2027-02-28",
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -367,7 +367,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -392,7 +392,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -422,7 +422,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -460,7 +460,7 @@
     "deadline": "2026-12-30",
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -499,7 +499,7 @@
     "deadline": "2027-03-15",
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -529,7 +529,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -556,11 +556,10 @@
     "category": "報名",
     "audience": "parent",
     "grades": [],
-    "deadline": "2026-12-24",
+    "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5,
-    "deadlineFrom": "臺北市116學年度未足齡兒童申請提早入國民小學鑑定計畫.pdf"
+    "rv": 6
    }
   },
   {
@@ -592,7 +591,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -626,7 +625,7 @@
     "deadline": "2027-01-10",
     "urgent": false,
     "by": "rule",
-    "rv": 5,
+    "rv": 6,
     "deadlineFrom": "0001.pdf"
    }
   },
@@ -705,7 +704,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -735,7 +734,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -771,7 +770,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -807,7 +806,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -840,7 +839,7 @@
     "deadline": "2027-07-31",
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -868,7 +867,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -900,7 +899,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -930,7 +929,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -960,7 +959,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -994,7 +993,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -1019,7 +1018,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -1044,7 +1043,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -1077,7 +1076,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -1148,7 +1147,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -1178,7 +1177,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -1993,7 +1992,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   },
   {
@@ -2021,7 +2020,7 @@
     "deadline": null,
     "urgent": false,
     "by": "rule",
-    "rv": 5
+    "rv": 6
    }
   }
  ]
