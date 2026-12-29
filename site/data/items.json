@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-29T06:04:27.299Z",
+ "updatedAt": "2026-12-29T07:04:29.196Z",
  "today": "2026-12-29",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-29T06:04:17.735Z"
+   "at": "2026-12-29T07:04:20.544Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-29T06:04:18.461Z"
+   "at": "2026-12-29T07:04:21.248Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-29T06:04:21.360Z"
+   "at": "2026-12-29T07:04:23.986Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-29T06:04:21.360Z"
+   "at": "2026-12-29T07:04:23.986Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 1,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 3 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 455,
+   "count": 457,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,112 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b335b1e2176f29bf1b1898e",
+   "source": "school",
+   "unit": "人事室",
+   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第3次招考結果",
+   "text": "1. 三年級級任代理教師 ：正取翁Ｏ亞。　　　　　　　　　　 \n 2. 五年級體育科代理教師 ：正取許Ｏ傑。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b335b1e2176f29bf1b1898e?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-29",
+   "postedAt": "2026-12-29T06:59:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "full": true,
+   "fp": "1eajtva",
+   "ai": {
+    "summary": "1. 三年級級任代理教師 ：正取翁Ｏ亞。",
+    "category": "資訊",
+    "audience": "staff",
+    "grades": [
+     3,
+     5
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
+  {
+   "id": "school:6b335986df40cf9f57929058",
+   "source": "school",
+   "unit": "學務處 體育組",
+   "title": "115學年度體育表演會個人徑賽決賽相關訊息公告",
+   "text": "115學年度體育表演會個人徑賽決賽於12/30(三)上午8點10分舉行！ \n 相關賽程、出賽名單及組別道次請詳見附件或學務處公告欄！",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b335986df40cf9f57929058?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115體育表演會決賽程序表1230.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240194mKXdHtf7.pdf"
+    },
+    {
+     "name": "115-3年級徑賽決賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17985272402878t9n9kEg.pdf"
+    },
+    {
+     "name": "115-4年級徑賽決賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240334s77yt3AQ.pdf"
+    },
+    {
+     "name": "115-5年級徑賽決賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240362dZnIjR6F.pdf"
+    },
+    {
+     "name": "115-6年級徑賽決賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/179852724033451qtzULc.pdf"
+    },
+    {
+     "name": "115-3年級徑賽決賽組別道次編配表(60m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240335HltoMDeH.pdf"
+    },
+    {
+     "name": "115-4年級徑賽決賽組別道次編配表(60m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17985272403452ZjjsEkW.pdf"
+    },
+    {
+     "name": "115-5年級徑賽決賽組別道次編配表(60m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240357DDQhAcuw.pdf"
+    },
+    {
+     "name": "115-6年級徑賽決賽組別道次編配表(60m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240655QJ4pf9UU.pdf"
+    },
+    {
+     "name": "115-5年級徑賽決賽組別道次編配表(200m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240597tYdkvwft.pdf"
+    },
+    {
+     "name": "115-6年級徑賽決賽組別道次編配表(200m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240609fsiK10cZ.pdf"
+    },
+    {
+     "name": "115-5年級徑賽決賽組別道次編配表(400接力).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17985272406825mpZ6sZt.pdf"
+    },
+    {
+     "name": "115-6年級徑賽決賽組別道次編配表(400接力).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798527240668jXOG9g9n.pdf"
+    }
+   ],
+   "posted": "2026-12-29",
+   "postedAt": "2026-12-29T06:48:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "full": true,
+   "fp": "1v5qev",
+   "ai": {
+    "summary": "115學年度體育表演會個人徑賽決賽於12/30上午8點10分舉行！",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "pa:1458",
    "source": "pa",
@@ -670,7 +776,7 @@
    "posted": "2026-12-23",
    "postedAt": "2026-12-23T05:42:00.000Z",
    "expires": "2027-01-22",
-   "pinned": true,
+   "pinned": false,
    "full": true,
    "fp": "cwrt5i",
    "ai": {
@@ -1048,69 +1154,6 @@
      6
     ],
     "deadline": "2027-02-12",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b289da7e4d7a82314caa743",
-   "source": "school",
-   "unit": "學務處 訓育組",
-   "title": "東吳大學舉辦2027年寒假兒童營隊",
-   "text": "一、本次共計招生三個研習營：匹克球 ( 上午班 ) 、 AI 星際開拓者麥塊 AIGC+ 麥塊 NASA 太空探索營 ( 全天班 ) 、 Roblox 賽車宇宙開發營 ( 下午班 ) 。 \n 二、研習營於 2027 年 1 月 9 日前報名享優惠價，額滿即止。課程網址 https://www.ext.scu.edu.tw/courses3.php?cid=57c0010f-dcef-11e8-8f6e-000c29ad6982#search",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b289da7e4d7a82314caa743?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "東吳大學2027兒童營隊.jpg",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797823910554W8YM9oSn.jpg"
-    }
-   ],
-   "posted": "2026-12-21",
-   "postedAt": "2026-12-21T03:31:00.000Z",
-   "expires": "2027-01-20",
-   "pinned": false,
-   "full": true,
-   "fp": "1swa8hz",
-   "ai": {
-    "summary": "本次共計招生三個研習營：匹克球 ( 上午班 ) 、 AI 星際開拓者麥塊 AIGC+ 麥塊 NA…",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [],
-    "deadline": "2027-01-09",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b289d37c67d392836ebe386",
-   "source": "school",
-   "unit": "人事室",
-   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第2次招考公告",
-   "text": "甄選教師類別及名額： \n 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 \n 2.五年級體育科代理教師 ：正取1名、備取2名（聘期：自116年2月1日起至116年7月31日止）。 \n 報名日期： 115 年12月23日（星期三）上午 9 時至 11 時 \n 報名地點：本校人事室 ( 臺北市中正區仁愛路一段 2-4 號 ) \n 應徵資格條件及甄試日期、榜示等相關訊息詳如附件簡章。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b289d37c67d392836ebe386?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115-2代理教師甄選簡章1216.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797823792565qXduyL2r.pdf"
-    }
-   ],
-   "posted": "2026-12-21",
-   "postedAt": "2026-12-21T03:28:00.000Z",
-   "expires": "2027-01-20",
-   "pinned": false,
-   "full": true,
-   "fp": "zxyixz",
-   "ai": {
-    "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年…",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [
-     3,
-     5
-    ],
-    "deadline": "2027-07-31",
     "urgent": false,
     "by": "rule",
     "rv": 5
