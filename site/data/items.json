@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-29T11:04:31.088Z",
+ "updatedAt": "2026-12-29T12:04:30.393Z",
  "today": "2026-12-29",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-29T11:04:22.666Z"
+   "at": "2026-12-29T12:04:22.651Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-29T11:04:23.461Z"
+   "at": "2026-12-29T12:04:23.103Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-29T11:04:26.537Z"
+   "at": "2026-12-29T12:04:25.935Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-29T11:04:26.538Z"
+   "at": "2026-12-29T12:04:25.935Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 457,
+   "count": 458,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,56 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b339f61b98541ade3de958f",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "115學年度第2學期臺北市東門國小課後社團報名與繳費說明",
+   "text": "一、報名網址： 臺北酷課雲 https://actregister.tp.edu.tw/ 。\n 二、第一階段報名與繳費日期： \n 1. 報名： 116.01.04(一)12:30至116.01.06(三)12:30，依報名先後錄取之。 \n 2. 繳費： 116.01.08(五)至116.01.11(一)【 第一階段逾期未繳費，名額將釋出供第二階段報名。 】。 \n 三、第二階段報名與繳費日期： \n 1. 報名： 116.01.22(五)12:30至116.01.25(一)12:30。 \n 2. 繳費： 116.01.27( 三 ) 至 116.01.29( 五 ) \n 四、詳細資訊請參考附件【 115-2臺北市東門國小課後社團報名簡章及列表】及【115-2臺北市東門國小社團課程計畫表】 \n 五、 參加課後社團之學生，應具備良好之學習態度與行為表現 ；如未能遵守課後社團任課教師之指導，且發生《本校教師輔導與管教學生注意事項》第十五條所列行為者，將提報學生獎勵管教委員會開會討論；議決退團者，依課外社團退費規則退費之。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b339f61b98541ade3de958f?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "115-2臺北市東門國小課後社團報名簡章及列表.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798545151199oRZnt84m.pdf"
+    },
+    {
+     "name": "115-2臺北市東門國小社團課程計畫表-週一.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798545150653yJ5qCwRZ.pdf"
+    },
+    {
+     "name": "115-2臺北市東門國小社團課程計畫表-週二.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/179854515094339ilaTX3.pdf"
+    },
+    {
+     "name": "115-2臺北市東門國小社團課程計畫表-週三.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798545151633dnXz5MWv.pdf"
+    },
+    {
+     "name": "115-2臺北市東門國小社團課程計畫表-週四.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798545151056pDaJNt5W.pdf"
+    },
+    {
+     "name": "115-2臺北市東門國小社團課程計畫表-週五.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798545151364rxXtMrtL.pdf"
+    }
+   ],
+   "posted": "2026-12-29",
+   "postedAt": "2026-12-29T11:47:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "full": true,
+   "fp": "1m75b8a",
+   "ai": {
+    "summary": "報名網址： 臺北酷課雲 。",
+    "category": "繳費",
+    "audience": "staff",
+    "grades": [],
+    "deadline": "2027-01-04",
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b335b1e2176f29bf1b1898e",
    "source": "school",
@@ -1126,34 +1176,6 @@
     "audience": "staff",
     "grades": [],
     "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b28c8c9e8685d330dcc7f37",
-   "source": "school",
-   "unit": "教務處",
-   "title": "轉知臺北市立大學博愛校區辦理115學年第2學期「言心翎兒童線上寫作班」線上課程",
-   "text": "一、旨揭活動業公告於本校博愛校區進修推廣處網站 （https://cee.utaipei.edu.tw/），課程詳細資訊請至網 站查詢。 \n 二、課程時間：116年2月17日至116年6月24日，每週三A班及週 四B班。 \n 三、招生對象：國小四年級至六年級學生。 \n 四、報名日期：即日起至116年2月12日止。 \n 五、如有課程相關疑問，請逕洽本案承 辦人翁小姐（02-23113040轉分機1523）。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b28c8c9e8685d330dcc7f37?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-21",
-   "postedAt": "2026-12-21T06:35:00.000Z",
-   "expires": "2027-01-20",
-   "pinned": false,
-   "full": true,
-   "fp": "1rqcgz",
-   "ai": {
-    "summary": "活動業公告於本校博愛校區進修推廣處網站 （ 站查詢。",
-    "category": "報名",
-    "audience": "external",
-    "grades": [
-     4,
-     6
-    ],
-    "deadline": "2027-02-12",
     "urgent": false,
     "by": "rule",
     "rv": 5
