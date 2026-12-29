@@ -48,7 +48,7 @@ export async function main() {
       status[s.key] = { name: s.name, state: 'ok', count: items.length, at: new Date().toISOString() };
     } catch (e) {
       failed.add(s.key);
-      status[s.key] = { name: s.name, state: 'error', note: String(e.message || e).slice(0, 200), at: new Date().toISOString() };
+      status[s.key] = { name: s.name, state: 'error', note: String(e.message || e).slice(0, 200), at: new Date().toISOString(), ...failState(prev.sources?.[s.key]) };
       console.error(`✗ ${s.name} 抓取失敗：`, e.message);
     }
   }
@@ -144,7 +144,18 @@ export async function main() {
 
   console.log(`完成：共 ${final.length} 則，AI 整理 ${done} 則`);
   for (const s of Object.values(status)) console.log(`  ${s.name}：${s.state}${s.count !== undefined ? ' ' + s.count : ''}${s.note ? '（' + s.note + '）' : ''}`);
-  return failed.size ? 2 : 0;
+  // 剛壞的先不通知：下一小時通常就好了，網站也還有上次的資料
+  return Object.values(status).some((s) => s.alert) ? 2 : 0;
+}
+
+// 來源抓取失敗時，記下從何時開始壞。連續壞滿 3 小時才通知（讓這次執行標成失敗），之後還沒好就每 24 小時提醒一次。
+export function failState(prev, now = Date.now()) {
+  const was = prev?.state === 'error' ? prev : {};
+  const since = was.since || new Date(now).toISOString();
+  const hours = (t) => (now - Date.parse(t)) / 3600000;
+  const alert = hours(since) >= 3 && (!was.alertedAt || hours(was.alertedAt) >= 24);
+  const alertedAt = alert ? new Date(now).toISOString() : was.alertedAt;
+  return { since, ...(alertedAt && { alertedAt }), ...(alert && { alert }) };
 }
 
 // config.noDeadline 列出的公告不採用截止日（附件、AI、規則判讀的都不算）

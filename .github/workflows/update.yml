@@ -83,9 +83,9 @@ jobs:
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
-      # 有來源抓取失敗時讓這次執行標成失敗，GitHub 會寄 email 通知（網站仍會用上次的資料）
+      # 有來源連續 3 小時抓不到（或整理程式出錯）時，讓這次執行標成失敗，GitHub 會寄 email 通知（網站仍會用上次的資料）
       - name: 檢查抓取結果
         if: steps.fetch.outcome == 'failure'
         run: |
-          echo "有資料來源抓取失敗，請看「抓取並整理公告」這一步的紀錄。"
+          echo "有資料來源連續 3 小時以上抓不到，或整理程式出錯，請看「抓取並整理公告」這一步的紀錄。"
           exit 1
