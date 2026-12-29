@@ -56,3 +56,10 @@ test('家長會網站：文章圖片與網址', async () => {
   const keep = config.pa.postUrl; config.pa.postUrl = 'https://example.org/posts/{id}';
   [it] = pa(posts, '2026-12-02'); assert.equal(it.url, 'https://example.org/posts/99'); config.pa.postUrl = keep;
 });
+
+test('課後社團報名：給家長，截止日是報名期間的最後一天', () => {
+  const text = '二、第一階段報名與繳費日期： \n 1. 報名： 116.01.04(一)12:30至116.01.06(三)12:30，依報名先後錄取之。 \n 2. 繳費： 116.01.08(五)至116.01.11(一)。 五、參加課後社團之學生，如未能遵守任課教師之指導';
+  assert.equal(guessAudience('115學年度第2學期臺北市東門國小課後社團報名與繳費說明', text), 'parent');
+  assert.equal(guessDeadline(text, '2026-12-29'), '2027-01-06');
+  assert.equal(guessAudience('課後社團開課申請', '校內教師開設之社團'), 'staff');
+});

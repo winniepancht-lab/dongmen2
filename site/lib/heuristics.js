@@ -1,7 +1,7 @@
 // 沒有 AI 金鑰、或 AI 失敗時的備案：用規則判斷。也用來檢查 AI 的輸出是否合理。
 import { daysBetween } from './util.js';
 
-export const RULE_VERSION = 5; // 改了規則就加 1，舊資料會用新規則重算
+export const RULE_VERSION = 6; // 改了規則就加 1，舊資料會用新規則重算
 export const CATEGORIES = ['繳費', '回條', '報名', '活動', '異動', '會議', '榮譽', '行政', '資訊'];
 const CN = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
 
@@ -31,13 +31,20 @@ export function findDates(text, posted) {
   return out.sort((a, b) => a.idx - b.idx);
 }
 
+// 從一個日期開始，到「至／～」為止（中間可以有星期和時間），後面緊接著另一個日期
+const RANGE = /^(\d{3,4}\s*[年\/.-]\s*)?\d{1,2}\s*[月\/.-]\s*\d{1,2}\s*日?\s*([（(][^)）]{0,8}[)）])?\s*(\d{1,2}[:：]\d{2})?\s*起?\s*(至|到|~|～|-|–|—)\s*$/;
+
 export function guessDeadline(text, posted) {
   const kw = /(截止|為止|期限|報名|繳交|繳費|交回|填寫|申請|前(完成|填寫|報名|繳|交|回覆|提出|申請|登記))|至.{0,12}止/;
   const dates = findDates(text, posted);
-  for (const d of dates) {
+  for (const [i, d] of dates.entries()) {
     const around = text.slice(Math.max(0, d.idx - 12), d.idx + 22);
     if (/^\s*\d{1,2}[:：]\d{2}\s*前/.test(text.slice(d.idx).replace(/^[^）)]*[）)]/, ''))) continue; // 「12/22（二）7:30前」是集合時間
-    if (kw.test(around) && daysBetween(posted, d.date) >= 0) return d.date;
+    if (kw.test(around) && daysBetween(posted, d.date) >= 0) {
+      // 「1/4 12:30 至 1/6 12:30」是一段期間：截止日是後面那天
+      const end = dates.slice(i + 1).find((n) => n.date > d.date && RANGE.test(text.slice(d.idx, n.idx)));
+      return end ? end.date : d.date;
+    }
   }
   return null;
 }
@@ -57,6 +64,8 @@ export function guessGrades(text) {
 
 // parent＝家長要知道；staff＝給老師或行政；external＝轉知的校外資訊（顯示在消息，但不列入待辦）
 export function guessAudience(title, text = '') {
+  // 社團報名、繳費是給學生和家長的，內文常會提到「任課教師」，不能因此當成給老師的公告（老師的「開課申請」不算）
+  if (/社團.{0,8}(報名|繳費|選課|加退選)/.test(title) && !/(開課|開班|教師|師資)/.test(title)) return 'parent';
   if (/(代理教師|教師甄選|研習|工作坊|種子教師|教師專業|教育人員|教學實踐|教師參考|歡迎教師)/.test(title)) return 'staff';
   if (/(教師|老師們|種子教師|研習|工作坊|教學設計|行政人員|校長|甄選簡章|廚工|代理教師|教育人員)/.test(text) &&
     !/(家長|親子|小朋友|同學|學童|學生參加|學生報名)/.test(title + text)) return 'staff';
