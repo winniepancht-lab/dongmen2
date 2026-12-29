@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-29T01:05:07.013Z",
+ "updatedAt": "2026-12-29T02:04:28.619Z",
  "today": "2026-12-29",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-29T01:04:59.344Z"
+   "at": "2026-12-29T02:04:20.928Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 4,
-   "at": "2026-12-29T01:05:00.075Z"
+   "at": "2026-12-29T02:04:21.656Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-29T01:05:03.236Z"
+   "at": "2026-12-29T02:04:24.477Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-29T01:05:03.236Z"
+   "at": "2026-12-29T02:04:24.478Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 452,
+   "count": 453,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,40 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b3312b662b8038b9e56a077",
+   "source": "school",
+   "unit": "輔導室",
+   "title": "師範大學辦理融合教育班級教學新解方－正向課室關係(PIC)研習實施計畫",
+   "text": "詳情請見附件",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b3312b662b8038b9e56a077?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "融合教育班級教學新解方－正向課室關係（PIC）研習.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798509219707m3huHlPu.pdf"
+    },
+    {
+     "name": "融合教育班級教學新解方－正向課室關係（PIC）研習.jpg",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798509220867mUlgh9wN.jpg"
+    }
+   ],
+   "posted": "2026-12-29",
+   "postedAt": "2026-12-29T01:52:00.000Z",
+   "expires": "2027-01-28",
+   "pinned": false,
+   "full": false,
+   "fp": "1qn5kvs",
+   "ai": {
+    "summary": "詳情請見附件",
+    "category": "行政",
+    "audience": "staff",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 5
+   }
+  },
   {
    "id": "school:6b3232a726216b5bf4992fb7",
    "source": "school",
@@ -476,7 +510,7 @@
    "posted": "2026-12-24",
    "postedAt": "2026-12-23T23:43:00.000Z",
    "expires": null,
-   "pinned": true,
+   "pinned": false,
    "full": true,
    "fp": "d4wmke",
    "ai": {
@@ -1049,34 +1083,6 @@
      5
     ],
     "deadline": "2027-07-31",
-    "urgent": false,
-    "by": "rule",
-    "rv": 5
-   }
-  },
-  {
-   "id": "school:6b289c24c14604279a138497",
-   "source": "school",
-   "unit": "人事室",
-   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第1次招考結果",
-   "text": "1. 三年級級任代理教師 ：無人報名。 \n 2. 五年級體育科代理教師 ：無人報名。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b289c24c14604279a138497?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-21",
-   "postedAt": "2026-12-21T03:24:00.000Z",
-   "expires": "2027-01-20",
-   "pinned": false,
-   "full": true,
-   "fp": "526p7l",
-   "ai": {
-    "summary": "1. 三年級級任代理教師 ：無人報名。",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [
-     3,
-     5
-    ],
-    "deadline": null,
     "urgent": false,
     "by": "rule",
     "rv": 5
