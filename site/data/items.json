@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-29T10:04:47.645Z",
+ "updatedAt": "2026-12-29T10:45:45.930Z",
  "today": "2026-12-29",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-29T10:04:39.394Z"
+   "at": "2026-12-29T10:45:35.689Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-29T10:04:40.170Z"
+   "at": "2026-12-29T10:45:36.391Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-29T10:04:43.349Z"
+   "at": "2026-12-29T10:45:39.397Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-29T10:04:43.349Z"
+   "at": "2026-12-29T10:45:39.398Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,7 +41,7 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 1,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
@@ -102,10 +102,6 @@
      "url": "https://www.tmps.tp.edu.tw/uploads/1798527240194mKXdHtf7.pdf"
     },
     {
-     "name": "115-3年級徑賽決賽組別道次編配表(100m).pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17985272402878t9n9kEg.pdf"
-    },
-    {
      "name": "115-4年級徑賽決賽組別道次編配表(100m).pdf",
      "url": "https://www.tmps.tp.edu.tw/uploads/1798527240334s77yt3AQ.pdf"
     },
@@ -148,6 +144,10 @@
     {
      "name": "115-6年級徑賽決賽組別道次編配表(400接力).pdf",
      "url": "https://www.tmps.tp.edu.tw/uploads/1798527240668jXOG9g9n.pdf"
+    },
+    {
+     "name": "115-3年級徑賽決賽組別道次編配表(100m).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798538876473OituOcbw.pdf"
     }
    ],
    "posted": "2026-12-29",
