@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-30T10:05:30.038Z",
+ "updatedAt": "2026-12-30T11:04:41.978Z",
  "today": "2026-12-30",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-30T10:05:22.132Z"
+   "at": "2026-12-30T11:04:32.853Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 6,
-   "at": "2026-12-30T10:05:22.888Z"
+   "at": "2026-12-30T11:04:33.545Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-30T10:05:25.733Z"
+   "at": "2026-12-30T11:04:36.210Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-30T10:05:25.734Z"
+   "at": "2026-12-30T11:04:36.211Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -40,13 +40,13 @@
   "attach": {
    "name": "附件截止日",
    "state": "ok",
-   "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "count": 1,
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 467,
+   "count": 472,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,178 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b34dce79c3ecbf9c83bb057",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "國家表演藝術中心衛武營國家藝術文化中心「2027衛武營音樂營」營隊開放報名",
+   "text": "一、為推廣藝文及培育音樂人才，本場邀請國際音樂家、臺灣旅外音樂家及臺灣音樂家，為管風琴、木管的專業人士與愛樂者提供學習平台，規劃為期七天（ 7 月 5 日至 7 月 11 日）密集訓練課程，分為「專業指導」、「演奏參與」、「跨界探索」三大主軸，涵蓋分組課、樂團合奏、工作坊，讓學員不用出國就可和國際頂尖師資學習且高品質的教學系統，並在營隊最後和國際師資們一同在音樂廳舞台上帶來師生百人音樂會。 \n 二、本營隊報名對象及報名期程： \n ( 一 ) 管風琴組：即日起至 2027 年 3 月 8 日開放線上甄選報名。招收年滿 18 歲 ( 含 ) 具備管風琴基本演奏能力之學生及社會人士。 \n ( 二 ) 木管組：即日起至 2027 年 3 月 1 日開放線上報名。 2027 年 1 月 31 日前報名可享早鳥優惠。招收長笛、雙簧管、單簧管、低音管、法國號，暑假過後升小五 ( 含 ) 以上，具備報名樂器基本演奏能力之學生及社會人士。 \n 三、詳細申請資訊可至本場館官網查詢「 2027 【衛武營音樂營】管風琴 & 木管」（查詢途徑：衛武營官網首頁→學習推廣→大眾）（ https://npacwwy.tw/en19rQ7Bv ），敬請於報名時留意報名注意事項。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b34dce79c3ecbf9c83bb057?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T10:26:00.000Z",
+   "expires": "2027-01-29",
+   "pinned": false,
+   "full": true,
+   "fp": "cs1a2u",
+   "ai": {
+    "summary": "為推廣藝文及培育音樂人才，本場邀請國際音樂家、臺灣旅外音樂家及臺灣音樂家，為管風琴、木管的專業人…",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [],
+    "deadline": "2027-03-08",
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
+  {
+   "id": "school:6b34dc5b9c3ecbf9c83b835e",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "新北市私立格致高中辦理「2027格致中學寒假特色營隊」",
+   "text": "一、為提供國小學生多元探索與適性發展機會，本校規劃辦理寒假特色營隊，結合語文、數理、藝術、人文及科技等領域，讓學生於體驗中學習、於實作中成長。 \n 二、營隊課程介紹如下： \n 116 年 1 月 25 日 (9:00~16:00) English Creator CampYouTuber / Vlogger ( 透過短影音與 Vlog 拍攝活動，提升學生英語口說自信與表達能力 ) \n 116 年 1 月 25 日 (9:00~12:00) 鷺江采風 - 地方學創意工作坊 ( 暸解在地記憶與各類創作藝術及產物。運用 AI 協助圖文的創作及知能相關應用 ) \n 116 年 1 月 25 日 (9:00~12:00) 繩結小達人－生活技能大挑戰 ( 挑戰自我與生活實作的結合 ) \n 116 年 1 月 26 日 (9:00~16:00) TI 與數學的相遇 ( 如何善用工具提升學習數學的動機與效率 ) \n 116 年 1 月 27 日 (9:00~16:00) 科學動手做 - 從藝術到工程 ( 體驗科學理論與生活實作的結合 ) \n 116 年 1 月 27 日 (9:00~12:00) 心靈圖像靜心之旅 ~ 曼陀羅 ( 透過畫筆抒發情緒、壓力等，同時認識身心小宇宙，與之相處，達到抒壓效果 ) \n 三、參加對象：國小五、六年級學生。 \n 四、相關營隊資訊詳如附件。 \n 五、報名網址 https://forms.gle/yypJFqV43gkoK5rP6",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b34dc5b9c3ecbf9c83b835e?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "格致心靈圖像靜心之旅.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798626392284sqA4FoqH.pdf"
+    },
+    {
+     "name": "格致科學動手做.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17986263922940SU50CLS.pdf"
+    },
+    {
+     "name": "格致TI與數學的相遇.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798626392283BxSL8k6g.pdf"
+    },
+    {
+     "name": "格致繩結小達人.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798626392303r5aUew0E.pdf"
+    },
+    {
+     "name": "格致鷺江采風.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798626392369YB2ntjDC.pdf"
+    },
+    {
+     "name": "格致English Creator Camp-YouTuber.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798626392312oaupJafe.pdf"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T10:23:00.000Z",
+   "expires": "2027-01-29",
+   "pinned": false,
+   "full": true,
+   "fp": "f0uzjq",
+   "ai": {
+    "summary": "為提供國小學生多元探索與適性發展機會，本校規劃辦理寒假特色營隊，結合語文、數理、藝術、人文及科技…",
+    "category": "活動",
+    "audience": "staff",
+    "grades": [
+     6
+    ],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
+  {
+   "id": "school:6b34dbb5b322f1f9060a5686",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "臺北市北投區桃源國小辦理「116年寒假棒球體驗營」",
+   "text": "一、為推廣基層棒球運動，培養學生良好運動習慣與團隊合作精神，並提供暑期正當休閒活動，本校特辦理暑期棒球體驗營。 \n 二、活動相關資訊如下： \n ( 一 ) 活動名稱：寒假棒球體驗營 \n ( 二 ) 活動日期： 116 年 1 月 25 日 ( 一 ) 至 1 月 29 日 ( 五 ) \n ( 三 ) 活動時間：每日下午 13 時 50 分至 18 時 00 分。 \n ( 四 ) 活動地點：本校上操場。 \n ( 五 ) 招收對象：本市國小學生。 \n ( 六 ) 指導教練：林宇祥教練。 \n ( 七 ) 課程費用：共計新臺幣 1920 元（共 25 節課）。 \n 三、報名方式及相關細節請參閱附件活動簡章。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b34dbb5b322f1f9060a5686?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "臺北市北投區桃源國民小學116年度寒假營隊招生簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17986262262951fe8j4ny.pdf"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T10:14:00.000Z",
+   "expires": "2027-01-29",
+   "pinned": false,
+   "full": true,
+   "fp": "3tckd0",
+   "ai": {
+    "summary": "為推廣基層棒球運動，培養學生良好運動習慣與團隊合作精神，並提供暑期正當休閒活動，本校特辦理暑期棒…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2026-12-31",
+    "urgent": false,
+    "by": "rule",
+    "rv": 6,
+    "deadlineFrom": "臺北市北投區桃源國民小學116年度寒假營隊招生簡章.pdf"
+   }
+  },
+  {
+   "id": "school:6b34d963876c10f7a6af2bdf",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "「116年度戶外教育及海洋教育計畫」之子計畫「1-4-4-3辦理海洋教育週活動－永續戶海科普繪本徵件活動」",
+   "text": "一、依據教育部國民及學前教育署 115 學年度補助實施戶外教育與海洋教育計畫辦理。 \n 二、徵件活動旨在鼓勵學校將永續戶外、海洋議題教育內涵及循環經濟概念融入教學設計並實際運用於課程中，相關資訊如下： \n ( 一 ) 徵件對象：分為國中組及國小組。 \n ( 二 ) 徵件期程：即日起至 116 年 6 月 18 日（星期五）止（以郵戳為憑）。 \n ( 三 ) 送件方式：請將參賽作品紙本寄送至本市戶外教育及海洋教育中心（ 106 臺北市大安區仁愛路三段 22 號），並將電子檔及報名表以電子郵件寄送至承辦人信箱。 \n 三、為提供本市教師有關戶外及海洋科普繪本創作與教學策略之增能，本中心特辦理研習，資訊如下： \n ( 一 ) 研習時間： 116 年 1 月 14 日（星期四）上午 8 時 40 分至下午 4 時。 \n ( 二 ) 研習地點：臺北市大安區幸安國民小學 3 樓智慧教室（地址：臺北市大安區仁愛路三段 22 號）。 \n ( 三 ) 研習對象：本市各公私立高級中等以下學校有興趣參與「臺北市 116 年度戶海科普繪本創作徵選」之指導教師、主任及校長，共計 30 名。 \n ( 四 ) 報名方式：請至臺北市教師在職研習網（網址： http://insc.tp.edu.tw ）搜尋「北市研習字第 1151214040 號」（臺北市 115 學年度戶外及海洋科普繪本創作與教學策略增能研習－永續生活科學）進行報名。 \n ( 五 ) 公假核予：依據教育局北市教國字第 1153131015 號函，同意核予參與人員公假及課務派代。 \n 四、本案如有相關疑問，請逕洽本市戶外教育及海洋教育中心黃老師，聯絡電話： 02-27074191 分機 2304 。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b34d963876c10f7a6af2bdf?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "116年度戶外及海洋科普繪本創作徵選活動簡章.odt",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798625593120cae5dq9c.odt"
+    },
+    {
+     "name": "116年度戶外及海洋科普繪本創作徵選活動簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798625593144iGPHsxme.pdf"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T10:11:00.000Z",
+   "expires": "2027-01-29",
+   "pinned": false,
+   "full": true,
+   "fp": "1d3b1mw",
+   "ai": {
+    "summary": "依據教育部國民及學前教育署 115 學年度補助實施戶外教育與海洋教育計畫辦理。",
+    "category": "報名",
+    "audience": "staff",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
+  {
+   "id": "school:6b34d8ad876c10f7a6aefbd8",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "交通部公路局自115年12月28日起至116年3月28日止，於臺灣公路博物館辦理「共生通道：臺灣公路工程美學特展」",
+   "text": "一、依據本府交通局 115 年 12 月 22 日北市交秘字第 1150160270 號函及交通部公路局 115 年 12 月 21 日路用服字第 1155025564 號函辦理。 \n 二、特展延續淡江大橋工程美學特展，並納入蘇花改、南橫公路梅山段及合歡山公路等主題，呈現臺灣公路建設與養護成果。為推廣公路工程知識及深化環境教育，敬邀各校結合相關課程、校外教學或團體參訪活動踴躍參觀。 \n 三、相關展覽資訊摘述如下： \n ( 一 ) 展覽名稱：共生通道：臺灣公路工程美學特展。 \n ( 二 ) 展覽期間： 115 年 12 月 28 日至 116 年 3 月 28 日（週一至週五上午 9 時至下午 4 時）。 \n ( 三 ) 展覽地點：臺灣公路博物館（臺北市萬華區東園街 65 號 1 樓）。 \n ( 四 ) 參觀方式：免費入場，個人參觀免預約；團體參觀請至臺灣公路博物館官網辦理預約（ https://reurl.cc/XpWlea ）。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b34d8ad876c10f7a6aefbd8?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "「共生通道：臺灣公路工程美學特展」海報.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/17986254306199C9kgEps.pdf"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T10:09:00.000Z",
+   "expires": "2027-01-29",
+   "pinned": false,
+   "full": true,
+   "fp": "3lm9oi",
+   "ai": {
+    "summary": "依據本府交通局 115 年 12 月 22 日北市交秘字第 1150160270 號函及交通部公…",
+    "category": "活動",
+    "audience": "external",
+    "grades": [],
+    "deadline": "2027-03-28",
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
   {
    "id": "school:6b34c76d9fc149f2737e95e1",
    "source": "school",
@@ -1026,171 +1198,6 @@
     "category": "資訊",
     "audience": "parent",
     "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2b7896902bbce74b4d1aaf",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告-- 四五年級臺灣客語朗讀比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b7896902bbce74b4d1aaf?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "四年級臺灣客語朗讀成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798011028441xpk6eJW1.pdf"
-    },
-    {
-     "name": "五年級臺灣客語朗讀成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798011028459KNcvHbwa.pdf"
-    }
-   ],
-   "posted": "2026-12-23",
-   "postedAt": "2026-12-23T07:29:00.000Z",
-   "expires": "2027-01-22",
-   "pinned": false,
-   "full": false,
-   "fp": "1sacayy",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2b7848755c0fe8c5dbdd23",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告--四五年級作文比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b7848755c0fe8c5dbdd23?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "四年級作文成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798010949253V64h00lz.pdf"
-    },
-    {
-     "name": "五年級作文成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17980109492661GV1yaDe.pdf"
-    }
-   ],
-   "posted": "2026-12-23",
-   "postedAt": "2026-12-23T07:28:00.000Z",
-   "expires": "2027-01-22",
-   "pinned": false,
-   "full": false,
-   "fp": "dh0fxz",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2b6000aedc2ce2b1282383",
-   "source": "school",
-   "unit": "人事室",
-   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第3次招考公告",
-   "text": "甄選教師類別及名額： \n 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年7月31日止）。 \n 2.五年級體育科代理教師 ：正取1名、備取2名（聘期：自116年2月1日起至116年7月31日止）。 \n 報名日期： 115 年12月28日（星期一）上午 9 時至 11 時 \n 報名地點：本校人事室 ( 臺北市中正區仁愛路一段 2-4 號 ) \n 應徵資格條件及甄試日期、榜示等相關訊息詳如附件簡章。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b6000aedc2ce2b1282383?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115-2代理教師甄選簡章1216.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798004735267s9H0L9F8.pdf"
-    }
-   ],
-   "posted": "2026-12-23",
-   "postedAt": "2026-12-23T05:42:00.000Z",
-   "expires": "2027-01-22",
-   "pinned": false,
-   "full": true,
-   "fp": "cwrt5i",
-   "ai": {
-    "summary": "甄選教師類別及名額： 1.三年級級任代理教師：正取1名、備取2名（聘期：自實際報到日起至116年…",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [
-     3,
-     5
-    ],
-    "deadline": "2027-07-31",
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2b5f12071b65e1b20cfc7a",
-   "source": "school",
-   "unit": "人事室",
-   "title": "本校115學年度第2學期代理教師（級任、科任）甄選第2次招考結果",
-   "text": "1. 三年級級任代理教師 ：無人報名。 \n 2. 五年級體育科代理教師 ：無人報名。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b5f12071b65e1b20cfc7a?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-23",
-   "postedAt": "2026-12-23T05:41:00.000Z",
-   "expires": "2027-01-22",
-   "pinned": false,
-   "full": true,
-   "fp": "4xke1u",
-   "ai": {
-    "summary": "1. 三年級級任代理教師 ：無人報名。",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [
-     3,
-     5
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2a3e14ea5ae997bd65466c",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告--四年級國語演說比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a3e14ea5ae997bd65466c?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "四年級國語演說成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17980708874912rrTj7IS.pdf"
-    }
-   ],
-   "posted": "2026-12-22",
-   "postedAt": "2026-12-22T09:07:00.000Z",
-   "expires": "2027-01-21",
-   "pinned": false,
-   "full": false,
-   "fp": "1a9hhf1",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     4
-    ],
     "deadline": null,
     "urgent": false,
     "by": "rule",
