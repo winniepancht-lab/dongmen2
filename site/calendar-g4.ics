@@ -8,6 +8,27 @@ X-WR-TIMEZONE:Asia/Taipei
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:school:6b3452e5ef0b8bd5f12771a9@dongmen-info
+DTSTAMP:20261230T002400Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:【截止】116年國小學童高度近視防治服務─專業視
+ 力檢查補助內容與注意事項
+DESCRIPTION:國小學童專業視力檢查補助憑證為「護眼護照」
+ 或「護眼卡」（自111年起已統一版本，詳見網址： 11…\n
+ 原文：https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1
+ b0/7qiHGsx3849/6b3452e5ef0b8bd5f12771a9?vector=private&static=false
+URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
+ HGsx3849/6b3452e5ef0b8bd5f12771a9?vector=private&static=false
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:明天截止：116年國小學童高度近視防治服務─專
+ 業視力檢查補助內容與注意事項
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:school:6b339f61b98541ade3de958f@dongmen-info
 DTSTAMP:20261229T114700Z
 DTSTART;VALUE=DATE:20270106

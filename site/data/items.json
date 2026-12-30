@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-30T00:24:16.571Z",
+ "updatedAt": "2026-12-30T01:04:36.036Z",
  "today": "2026-12-30",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-30T00:24:07.804Z"
+   "at": "2026-12-30T01:04:27.926Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-30T00:24:08.594Z"
+   "at": "2026-12-30T01:04:28.535Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-30T00:24:12.140Z"
+   "at": "2026-12-30T01:04:31.447Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-30T00:24:12.141Z"
+   "at": "2026-12-30T01:04:31.447Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 458,
+   "count": 460,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,68 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b3452164e2f37d48aa051ef",
+   "source": "school",
+   "unit": "學務處",
+   "title": "原定今日12/30運動會徑賽決賽，因天候不佳延後舉行，確認時間再行公告",
+   "text": "",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b3452164e2f37d48aa051ef?vector=private&static=false",
+   "attachments": [],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T00:36:00.000Z",
+   "expires": "2027-01-29",
+   "pinned": true,
+   "full": false,
+   "fp": "hb4tdx",
+   "ai": {
+    "summary": "",
+    "category": "活動",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
+  {
+   "id": "school:6b3452e5ef0b8bd5f12771a9",
+   "source": "school",
+   "unit": "學務處",
+   "title": "116年國小學童高度近視防治服務─專業視力檢查補助內容與注意事項",
+   "text": "一、國小學童專業視力檢查補助憑證為「護眼護照」或「護眼卡」（自111年起已統一版本，詳見網址：https://psee.io/5hagnd），請貴校於每年9月新學年度開學時，發予國小一年級新生每人1本「護眼護照」；「護眼護照」使用期限為國小一年級至六年級，每年享1次補助，如遺失則補發「護眼卡」，其補助資格同「護眼護照」。\n 二、116年補助內容及注意事項，說明如下：\n (一)補助對象：就讀或設籍臺北市國小一至六年級學童。\n (二)補助期間：116年1月1日至116年12月31日（115學年之六年級學生，補助至畢業當年度6月30日止）。\n (三)補助內容：\n １、專業視力檢查項目包括：散瞳前後驗光、裸視視力、最佳矯正視力、裂隙燈檢查及衛教指導。\n ２、補助範圍為「專業視力檢查費」及「掛號費」。如因檢查結果需進一步治療，或有其他醫療需求，仍需依循健保規定，另行掛號就診，未含在本補助範圍內。\n (四)使用方式：持本局發放之「護眼護照」或「護眼卡」至眼科合約醫療院所（合約院所偶有異動，最新名單詳本局網站／主題專區／兒童及青少年保健／臺北市高度近視防治，網址：https://psee.io/5hagj2）。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b3452e5ef0b8bd5f12771a9?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "視力海報.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798591148587NcHpxa9a.pdf"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T00:24:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "full": true,
+   "fp": "1fh3579",
+   "ai": {
+    "summary": "國小學童專業視力檢查補助憑證為「護眼護照」或「護眼卡」（自111年起已統一版本，詳見網址： 11…",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "deadline": "2027-06-30",
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
   {
    "id": "school:6b339f61b98541ade3de958f",
    "source": "school",
@@ -1104,80 +1166,6 @@
     "deadline": null,
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "school:6b28f1376cf87c4233453b5a",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度校內多語文競賽成績公告-- 四五年級臺灣台語情境式演說、朗讀比賽",
-   "text": "詳細名單如附件，恭喜得獎同學 !",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b28f1376cf87c4233453b5a?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "五年級臺灣台語朗讀成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797845297807rIQH20D7.pdf"
-    },
-    {
-     "name": "四年級臺灣台語朗讀成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797845297799VE3Cmnxf.pdf"
-    },
-    {
-     "name": "五年級臺灣台語情境式演說成績.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797845297818BqGCFK4P.pdf"
-    },
-    {
-     "name": "四年級臺灣台語情境式演說.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797845297801s1AW34oT.pdf"
-    }
-   ],
-   "posted": "2026-12-21",
-   "postedAt": "2026-12-21T09:24:00.000Z",
-   "expires": "2027-01-20",
-   "pinned": false,
-   "full": false,
-   "fp": "1sry24e",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
-    "audience": "parent",
-    "grades": [
-     5
-    ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b28cb8233538e36f0fd7a3a",
-   "source": "school",
-   "unit": "教務處",
-   "title": "115學年度國民中小學本土語言（閩南語、客家語）教學支援工作人員認證計畫",
-   "text": "一、依據《國民中小學教學支援工作人員聘任辦法》及「臺北 市國民中等學校本土教育計畫推動工作小組計畫」辦理。 \n 二、旨揭計畫內容如下：\n (一)參加資格：年滿20歲以上，持有教育部臺灣閩南語語文 能力認證中高級（含）以上證書或國立成功大學台灣語 文測驗中心全民台語認證中高級（含）以上證書或行政 院客家委員會中高級（含）以上客家語能力認證證書 （已持有閩南語或客家語教學支援工作人員證書者，請 勿報名）。\n (二)認證辦法：認證工作分兩階段進行，兩階段均合格者， 由本局核發認證合格證書。 １、第一階段：報名資格審查。\n ２、第二階段：通過第一階段認證之人員，須參加本局安 排之36小時專業培訓課程（以語言別分為2組，共通之 教學專業能力課程合班進行課程，語言專業教學能力 課程為分組授課，如附件1），及試教成績平均達 80 分以上者，方為合格。\n (三)報名方式及資格審查時間:\n １、報名方式：請於115年1月8日（星期五）下午4點前， 至下列表單填寫報名資料：https://forms.gle /jfu4eB3ZQV1HygfDA \n ２、1月12日（星期二）公告審查通過名單，各語言別報名 人數上限30名，若報名人數不足3人，則該組取消開 課。\n (四)實施方式：本市立關渡國民中學（臺北市北投區知行路 212號）實體研習方式辦理。 (五)研習內容及課表如附件。\n 三、檢附臺北市115學年度國民中小學本土語文（閩南語、客家 語）教學支援工作人員認證計畫1份。 \n 四、如有相關疑問，請洽關渡國中教務處陳主任、李組長，聯 絡電話：02-28581770分機200、210。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b28cb8233538e36f0fd7a3a?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115本土語言教學支援工作人員認證計畫.odt",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797835571228gbVPA5CM.odt"
-    }
-   ],
-   "posted": "2026-12-21",
-   "postedAt": "2026-12-21T06:40:00.000Z",
-   "expires": "2027-01-20",
-   "pinned": false,
-   "full": true,
-   "fp": "m9i6pi",
-   "ai": {
-    "summary": "依據《國民中小學教學支援工作人員聘任辦法》及「臺北 市國民中等學校本土教育計畫推動工作小組計畫」…",
-    "category": "報名",
-    "audience": "staff",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
    }
   },
   {
