@@ -16,7 +16,7 @@
     cats: list('c'),
     orgs: list('o'),
     q: url.get('q') || '',
-    showStaff: url.get('staff') === '1',
+    hideStaff: url.get('staff') === '0',
     lastVisit: store('lastVisit'),
     data: null,
     asks: {},
@@ -56,7 +56,7 @@
     if (state.cats.length) p.set('c', state.cats.join(','));
     if (state.orgs.length) p.set('o', state.orgs.join(','));
     if (state.q) p.set('q', state.q);
-    if (state.showStaff) p.set('staff', '1');
+    if (state.hideStaff) p.set('staff', '0');
     if (state.range === 'all') p.set('r', 'all');
     if (state.range === 'all' && state.month) p.set('m', state.month);
     const s = p.toString();
@@ -70,7 +70,10 @@
   // ---------- 篩選 ----------
   const inScope = (it) => state.scope === 'all' || scopeOf(it) === state.scope;
   const pool = () => (state.range === 'all' && state.arc ? allItems() : state.data.items);
-  const base = () => pool().filter((it) => it.ai && inScope(it) && (state.showStaff || it.ai.audience !== 'staff'));
+  // 給老師的公告預設照常顯示（自動判斷不一定準，收起來會讓家長漏看）；標題就看得出是教師研習、甄選的才標示，也只有這些能在篩選裡隱藏
+  const forStaff = (it) => it.ai.audience === 'staff' && /教師|老師|研習|甄選|教育人員/.test(it.title);
+  const visible = (it) => it.ai && !(state.hideStaff && forStaff(it));
+  const base = () => pool().filter((it) => visible(it) && inScope(it));
   const matchQ = (it) => {
     if (!state.q) return true;
     const hay = [it.title, it.ai.summary, it.unit, it.ai.category, SRC[it.source], it.full ? it.text : ''].join(' ').toLowerCase();
@@ -96,7 +99,7 @@
 
   function renderScope() {
     const box = $('scopeTabs'); box.replaceChildren();
-    const all = pool().filter((it) => it.ai && (state.showStaff || it.ai.audience !== 'staff'));
+    const all = pool().filter(visible);
     Object.entries(SCOPES).forEach(([k, label]) => {
       const n = k === 'all' ? all.length : all.filter((it) => scopeOf(it) === k).length;
       const b = el('button', 'scope-tab scope-' + k + (state.scope === k ? ' on' : ''));
@@ -133,7 +136,7 @@
       const n = poolO.filter((it) => org(it) === o).length;
       fo.append(facetButton(o, n, state.orgs.includes(o), () => { state.orgs = toggle(state.orgs, o); update(); }));
     });
-    $('fStaff').checked = state.showStaff;
+    $('fStaff').checked = state.hideStaff;
 
     const qg = $('quickGrades'); qg.replaceChildren();
     GRADES.forEach((label, i) => {
@@ -160,7 +163,7 @@
     $('applyFilters').textContent = '顯示結果（' + filtered().length + '）';
   }
 
-  function clearAll() { state.grades = []; state.cats = []; state.orgs = []; state.q = ''; $('q').value = ''; update(); }
+  function clearAll() { state.grades = []; state.cats = []; state.orgs = []; state.hideStaff = false; state.q = ''; $('q').value = ''; update(); }
 
   // ---------- 問候區 ----------
   function renderHero(items) {
@@ -347,7 +350,7 @@
         if (isNew(it)) top.append(el('span', 'new-tag', '新'));
         top.append(badge(it), el('span', 'meta-cat', it.ai.category), el('span', 'dot-sep', '・'), el('span', 'unit', it.unit || org(it)));
         if (it.ai.audience === 'external') top.append(el('span', 'tag', '轉知'));
-        if (it.ai.audience === 'staff') top.append(el('span', 'tag', '給老師'));
+        if (forStaff(it)) top.append(el('span', 'tag', '教師・研習'));
         if (it.ai.grades && it.ai.grades.length) top.append(el('span', 'tag grade', gradeText(it.ai.grades)));
         if (hasDue(it)) top.append(el('span', 'tag due', (it.ai.deadline.slice(0, 4) !== today.slice(0, 4) && !isTodo(it) ? it.ai.deadline.slice(0, 4) + '/' : '') + md(it.ai.deadline).replace(/（.）/, '') + ' 截止'));
         top.append(el('span', 'news-date', Number(it.posted.slice(5, 7)) + '/' + Number(it.posted.slice(8))));
@@ -375,10 +378,6 @@
       if (filtering) btn('重設篩選', clearAll);
       box.append(e);
     }
-    const staffN = state.data.items.filter((it) => it.ai && it.ai.audience === 'staff' && inScope(it)).length;
-    const t = $('staffToggle');
-    t.hidden = !staffN;
-    t.textContent = state.showStaff ? '收起給老師／行政的公告' : '另有 ' + staffN + ' 則給老師／行政的公告，點此顯示';
   }
 
   // 最近／全部（依月份）切換，搜尋時提示更早的結果
@@ -429,7 +428,7 @@
     renderScope();
     renderFacets();
     const items = filtered();
-    const recent = state.data.items.filter((it) => it.ai && inScope(it) && (state.showStaff || it.ai.audience !== 'staff'));
+    const recent = state.data.items.filter((it) => visible(it) && inScope(it));
     renderHero(recent.filter((it) => mine(it, state.grades)));
     // 看「全部」時只列消息，不重複顯示即將截止、賀報
     $('todoBlock').hidden = state.range === 'all';
@@ -449,8 +448,7 @@
   scrim.onclick = closeSheet;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
   $('clearAll').onclick = clearAll;
-  $('fStaff').onchange = (e) => { state.showStaff = e.target.checked; update(); };
-  $('staffToggle').onclick = () => { state.showStaff = !state.showStaff; update(); };
+  $('fStaff').onchange = (e) => { state.hideStaff = e.target.checked; update(); };
   let timer;
   $('q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 200); });
 

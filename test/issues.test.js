@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { cleanIssues, cleanSite } from '../scripts/sources/board.js';
 
 test('cleanIssues 不帶出提問人、班級、原文', () => {
-  const d = cleanIssues({ cats: [{ name: '其他', color: '#000', subs: [], secret: 1 }], issues: [{ id: 'A', title: 't', asker: '王小明', cls: '102', question: '原文', note: 'x', replies: [{ by: '學校', text: '好', at: '2026-12-01', src: 'LINE' }], related: [], media: [{ id: 'abc1234567890', type: 'image', pub: true, from: 'rep' }] }] });
+  const d = cleanIssues({ updatedAt: '2026-12-01T00:00:00.000Z', cats: [{ name: '其他', color: '#000', subs: [], secret: 1 }], issues: [{ id: 'A', title: 't', asker: '王小明', cls: '102', question: '原文', note: 'x', replies: [{ by: '學校', text: '好', at: '2026-12-01', src: 'LINE' }], related: [], media: [{ id: 'abc1234567890', type: 'image', pub: true, from: 'rep' }] }] });
   const s = JSON.stringify(d);
   for (const bad of ['王小明', '102', '原文', 'LINE', 'secret', 'from']) assert.ok(!s.includes(bad), bad);
   assert.equal(d.issues[0].replies[0].text, '好');
