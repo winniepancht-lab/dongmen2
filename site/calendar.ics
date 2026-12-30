@@ -8,6 +8,26 @@ X-WR-TIMEZONE:Asia/Taipei
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:school:6b34a8374f7812ebb01d67a8@dongmen-info
+DTSTAMP:20261230T064200Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:【截止】臺北市政府教育局116年度「健康體位比賽
+ 」，歡迎有興趣者洽學務處衛生組
+DESCRIPTION:依據本市115學年度健康促進學校實施計畫辦理。
+ \n原文：https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27b
+ f1b0/7qiHGsx3849/6b34a8374f7812ebb01d67a8?vector=private&static=false
+URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
+ HGsx3849/6b34a8374f7812ebb01d67a8?vector=private&static=false
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:明天截止：臺北市政府教育局116年度「健康體位
+ 比賽」，歡迎有興趣者洽學務處衛生組
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:school:6b3498675dc9dee6ce3551a0@dongmen-info
 DTSTAMP:20261230T052700Z
 DTSTART;VALUE=DATE:20270507

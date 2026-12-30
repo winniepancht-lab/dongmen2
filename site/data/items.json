@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-30T06:04:33.723Z",
+ "updatedAt": "2026-12-30T07:05:10.576Z",
  "today": "2026-12-30",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-30T06:04:23.783Z"
+   "at": "2026-12-30T07:04:58.608Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-30T06:04:24.579Z"
+   "at": "2026-12-30T07:04:59.143Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-30T06:04:27.802Z"
+   "at": "2026-12-30T07:05:02.283Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-30T06:04:27.803Z"
+   "at": "2026-12-30T07:05:02.284Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -40,13 +40,13 @@
   "attach": {
    "name": "附件截止日",
    "state": "ok",
-   "count": 1,
-   "note": "這次讀了 0 個 PDF"
+   "count": 0,
+   "note": "這次讀了 2 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 463,
+   "count": 465,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,73 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b34a8374f7812ebb01d67a8",
+   "source": "school",
+   "unit": "學務處",
+   "title": "臺北市政府教育局116年度「健康體位比賽」，歡迎有興趣者洽學務處衛生組",
+   "text": "一、依據本市115學年度健康促進學校實施計畫辦理。\n 二、為養成學生良好的生活習慣，促進健康體位，並提供簡易執行之方法，以達到身心健康的生活目標，特舉辦旨揭活動。\n 三、本市115學年度以「健康體位」為健康促進主要議題推動議題之學校，請務必指導學生參加；非健康體位議題之學校亦鼓勵踴躍報名參加，活動概要如下：\n (一)對象：本市高中職以下在籍學生，以同校學生10人組隊報名參加，每校不限隊數。\n (二)分組：分為國小1至3年級組、4至6年級組、國中組、高中職組，共4組分組競賽。\n (三)報名期間：116年3月2日（星期二）至3月12日（星期五）止。\n (四)報名網址：https://eatingright.tp.edu.tw/mybmi/index.php。\n 四、檢附臺北市政府教育局116年度「健康體位比賽」活動簡章1份。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b34a8374f7812ebb01d67a8?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "臺北市政府教育局116年度「健康體位比賽」活動簡章.odt",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798613044457u2OmP2iP.odt"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T06:42:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "full": true,
+   "fp": "zo82zf",
+   "ai": {
+    "summary": "依據本市115學年度健康促進學校實施計畫辦理。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "deadline": "2027-03-12",
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
+  {
+   "id": "school:6b34a0ad12992ce98e56d021",
+   "source": "school",
+   "unit": "學務處",
+   "title": "品德報第43期公告，歡迎親子或師生共讀，見賢思齊，培養好品德！",
+   "text": "品德報第43期公告，歡迎親子或師生共讀，見賢思齊，培養好品德！\n 品德報內容請詳閱附件。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b34a0ad12992ce98e56d021?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "品德報43期.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798610822071512OGuqV.pdf"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T06:03:00.000Z",
+   "expires": "2027-01-29",
+   "pinned": false,
+   "full": true,
+   "fp": "1y4w4om",
+   "ai": {
+    "summary": "品德報內容請詳閱附件。",
+    "category": "行政",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
   {
    "id": "school:6b3498675dc9dee6ce3551a0",
    "source": "school",
@@ -102,7 +169,12 @@
    "title": "115學年度運動會徑賽決賽補賽時間及相關應變說明",
    "text": "主旨：公告本校運動會「徑賽決賽」補賽時間及天候應變辦法，請全校親師生留意。\n說明：\n一、原定於今日（12月30日）舉行之運動會徑賽決賽，因天候與場地因素延後辦理。經行政會議研議後，相關補賽與應變規劃如下：\n1. 預定補賽日期：定於 下週一（116年1月4日）上午8:10舉行。\n2. 彈性時段調整：下週一當日將視實際天候與跑道乾溼狀況決定是否開賽；若上午天候未達安全標準，賽程可能彈性調整至 1月4日（週一）下午 進行。\n3. 順延與最終判定原則：\no 若下週一全天天候仍不理想，賽程最晚將順延至 下週二（116年1月5日）上午8:10 辦理；若上午天候未達安全標準，賽程可能彈性調整至 1月5日（週二）下午 進行。\no 倘若至下週二天候及場地條件仍無法安全進行比賽，為維護學生運動安全並配合學期行事規劃，本屆徑賽決賽將不再另行擇期舉辦，並直接以 「預賽成績」作為最終名次判定之依據。\n二、請各班導師協助轉知參賽同學，下週一、週二務必穿著運動服裝到校預作準備，並請密切留意學務處廣播及校網最新動態。",
    "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b3481bf04324be2c71f5e2b?vector=private&static=false",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "115體育表演會決賽程序表0104.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798611488968b2gO1QFV.pdf"
+    }
+   ],
    "posted": "2026-12-30",
    "postedAt": "2026-12-30T03:57:00.000Z",
    "expires": null,
@@ -1077,70 +1149,6 @@
    "ai": {
     "summary": "詳見原文附件。",
     "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2a28184ebac9900f596ab2",
-   "source": "school",
-   "unit": "輔導室",
-   "title": "基隆市立中山高級中學國中部大德分校 115學年度慈輝班招生簡章",
-   "text": "請詳見附件",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a28184ebac9900f596ab2?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "001.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/179792487335334xT7tGR.pdf"
-    }
-   ],
-   "posted": "2026-12-22",
-   "postedAt": "2026-12-22T07:30:00.000Z",
-   "expires": "2027-01-21",
-   "pinned": false,
-   "full": false,
-   "fp": "hupwcq",
-   "ai": {
-    "summary": "詳見原文附件。",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2a1a36f74bfc8da957b963",
-   "source": "school",
-   "unit": "學務處",
-   "title": "115學年度體育表演會徑賽預賽、決賽程序表",
-   "text": "12月28、30日徑賽比賽程序表",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a1a36f74bfc8da957b963?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115體育表演會預賽程序表完整版1208.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17979213290145Yu1NGOq.pdf"
-    },
-    {
-     "name": "115體育表演會決賽程序表完整版1208.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1797921329018VXqZhA4g.pdf"
-    }
-   ],
-   "posted": "2026-12-22",
-   "postedAt": "2026-12-22T06:30:00.000Z",
-   "expires": null,
-   "pinned": true,
-   "full": false,
-   "fp": "1m2ceu2",
-   "ai": {
-    "summary": "12月28、30日徑賽比賽程序表",
-    "category": "活動",
     "audience": "parent",
     "grades": [],
     "deadline": null,
