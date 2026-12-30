@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-30T08:05:16.302Z",
+ "updatedAt": "2026-12-30T09:04:31.991Z",
  "today": "2026-12-30",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-30T08:05:06.996Z"
+   "at": "2026-12-30T09:04:24.437Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 6,
-   "at": "2026-12-30T08:05:07.545Z"
+   "at": "2026-12-30T09:04:25.002Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-30T08:05:10.712Z"
+   "at": "2026-12-30T09:04:27.328Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-30T08:05:10.713Z"
+   "at": "2026-12-30T09:04:27.329Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 466,
+   "count": 467,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,44 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b34c76d9fc149f2737e95e1",
+   "source": "school",
+   "unit": "學務處 訓育組",
+   "title": "財團法人國語日報社辦理「2027艋舺龍山寺兒童繪畫比賽－童心畫節慶‧彩繪好年節」活動",
+   "text": "一、為引導兒童認識廟宇文化、歲時節慶與傳統民俗，本社協助艋舺龍山寺舉辦「 2027 艋舺龍山寺兒童繪畫比賽－童心畫節慶‧彩繪好年節」。 \n 二、本活動屬公益性質，不需報名費用。徵件自 116 年 1 月 5 日起至 3 月 15 日，限八開標準圖畫紙繪製。僅接受平面作品，不得使用立體材料或拼貼。繪畫媒材不拘，惟版畫及電腦繪圖不列入。作品背面須貼上參賽者報名表。畫作請以郵寄交件。 \n 三、本活動簡章、單頁傳單、 A4 報名表，詳如附件。 \n 四、「 2027 艋舺龍山寺兒童繪畫比賽－童心畫節慶‧彩繪好年節」活動網址 https://www.mdnkids.com/events/20261215-lungshan/ ，競賽內容詢問，可於上班時間聯繫國語日報社「艋舺龍山寺兒童繪畫比賽」小組，電話： (02)2392-1133 分機 2208 。",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b34c76d9fc149f2737e95e1?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "繪畫競賽A4報名表.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798620989986MkMazP3S.pdf"
+    },
+    {
+     "name": "活動單頁傳單.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798620990701Fu7j3Bmf.pdf"
+    },
+    {
+     "name": "「2027 艋舺龍山寺兒童繪畫比賽－童心畫節慶‧彩繪好年節」活動簡章.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798620990533iPcwsmLv.pdf"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T08:55:00.000Z",
+   "expires": "2027-01-29",
+   "pinned": false,
+   "full": true,
+   "fp": "1exwklr",
+   "ai": {
+    "summary": "為引導兒童認識廟宇文化、歲時節慶與傳統民俗，本社協助艋舺龍山寺舉辦「 2027 艋舺龍山寺兒童繪…",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2027-03-15",
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
   {
    "id": "pa:1460",
    "source": "pa",
@@ -1153,36 +1191,6 @@
     "grades": [
      4
     ],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2a28d26041ce91b883d674",
-   "source": "school",
-   "unit": "輔導室",
-   "title": "臺北市私立新民高級中等學校116學年度國中部雙語／國際招生說明會",
-   "text": "請詳見附件",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2a28d26041ce91b883d674?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "002.pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/17979250709648j7WefV1.pdf"
-    }
-   ],
-   "posted": "2026-12-22",
-   "postedAt": "2026-12-22T07:35:00.000Z",
-   "expires": "2027-01-21",
-   "pinned": false,
-   "full": false,
-   "fp": "8dnfat",
-   "ai": {
-    "summary": "詳見原文附件。",
-    "category": "報名",
-    "audience": "parent",
-    "grades": [],
     "deadline": null,
     "urgent": false,
     "by": "rule",
