@@ -8,6 +8,26 @@ X-WR-TIMEZONE:Asia/Taipei
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:school:6b347c780c968edd6b024efc@dongmen-info
+DTSTAMP:20261230T033200Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:【截止】115學年度第二學期課後照顧班報名資訊
+DESCRIPTION:1. 報名前請詳閱簡章，若有社團或學習扶助班需
+ 求，請審慎考量。\n原文：https://www.tmps.tp.edu.tw/nss/main/fre
+ eze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b347c780c968edd6b024efc?vector=p
+ rivate&static=false
+URL:https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qi
+ HGsx3849/6b347c780c968edd6b024efc?vector=private&static=false
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:明天截止：115學年度第二學期課後照顧班報名資
+ 訊
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:school:6b3452e5ef0b8bd5f12771a9@dongmen-info
 DTSTAMP:20261230T002400Z
 DTSTART;VALUE=DATE:20270630
