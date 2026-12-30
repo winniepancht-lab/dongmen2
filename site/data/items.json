@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-30T05:04:26.396Z",
+ "updatedAt": "2026-12-30T06:04:33.723Z",
  "today": "2026-12-30",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-30T05:04:18.588Z"
+   "at": "2026-12-30T06:04:23.783Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 5,
-   "at": "2026-12-30T05:04:19.281Z"
+   "at": "2026-12-30T06:04:24.579Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-30T05:04:22.132Z"
+   "at": "2026-12-30T06:04:27.802Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-30T05:04:22.132Z"
+   "at": "2026-12-30T06:04:27.803Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 462,
+   "count": 463,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,40 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b3498675dc9dee6ce3551a0",
+   "source": "school",
+   "unit": "教務處",
+   "title": "公告~115學年度應屆畢業生表現傑出類市長獎辦法",
+   "text": "一、公告本校115學年度應屆畢業生表現傑出類市長獎審查辦法。\n 二、 送件時間為 4/26( 一 ) 至 5/7( 五 ) 中午 12:00 交給班級導師 ，報名截止日為 5/7( 五 ) 中午 12:00 ，逾期將不受理，請有意願申請之應屆畢業生留意期程。 \n 三、若有相關問題請洽教務處註冊組蔡老師02-23412822轉14",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b3498675dc9dee6ce3551a0?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "東門國小115學年度表現傑出類「市長獎」審查辦法115.12.30.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/179860899707075fcC5pH.pdf"
+    },
+    {
+     "name": "114全國性錦標賽及全國性國小單項運動競賽項目表.pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798608997012FomgE1l9.pdf"
+    }
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T05:27:00.000Z",
+   "expires": null,
+   "pinned": true,
+   "full": true,
+   "fp": "x4ycy3",
+   "ai": {
+    "summary": "公告本校115學年度應屆畢業生表現傑出類市長獎審查辦法。",
+    "category": "報名",
+    "audience": "parent",
+    "grades": [],
+    "deadline": "2027-05-07",
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
   {
    "id": "school:6b3481bf04324be2c71f5e2b",
    "source": "school",
@@ -1107,31 +1141,6 @@
    "ai": {
     "summary": "12月28、30日徑賽比賽程序表",
     "category": "活動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b29d34afe5a1c78cc904723",
-   "source": "school",
-   "unit": "學務處 體育組",
-   "title": "賀！本校參加115年全國第二次少年擊劍錦標賽榮獲佳績！",
-   "text": "310 沈永承 榮獲 U9 男子鈍劍 第七名",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b29d34afe5a1c78cc904723?vector=private&static=false",
-   "attachments": [],
-   "posted": "2026-12-22",
-   "postedAt": "2026-12-22T01:31:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "full": false,
-   "fp": "18qromo",
-   "ai": {
-    "summary": "得獎名單詳見原文。",
-    "category": "榮譽",
     "audience": "parent",
     "grades": [],
     "deadline": null,
