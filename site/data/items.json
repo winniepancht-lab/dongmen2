@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-30T07:49:44.531Z",
+ "updatedAt": "2026-12-30T08:05:16.302Z",
  "today": "2026-12-30",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-30T07:49:37.301Z"
+   "at": "2026-12-30T08:05:06.996Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
-   "count": 5,
-   "at": "2026-12-30T07:49:38.060Z"
+   "count": 6,
+   "at": "2026-12-30T08:05:07.545Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-30T07:49:40.478Z"
+   "at": "2026-12-30T08:05:10.712Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-30T07:49:40.478Z"
+   "at": "2026-12-30T08:05:10.713Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -46,7 +46,7 @@
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 465,
+   "count": 466,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,34 @@
   }
  },
  "items": [
+  {
+   "id": "pa:1460",
+   "source": "pa",
+   "unit": "家長會・每日試菜紀錄",
+   "title": "每日試菜紀錄",
+   "text": "每日試菜紀錄QR CODE",
+   "full": false,
+   "url": "https://winniepancht-lab.github.io/115dmpaslunch/index.html",
+   "attachments": [],
+   "images": [
+    "https://uschoolnet.ai/api/storage/objects/uploads/f6fb2675-3561-403e-88bb-0262dcd4a6b5"
+   ],
+   "posted": "2026-12-30",
+   "postedAt": "2026-12-30T07:31:00.000Z",
+   "expires": null,
+   "pinned": false,
+   "fp": "1eevcls",
+   "ai": {
+    "summary": "QR CODE",
+    "category": "資訊",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
   {
    "id": "school:6b34a8374f7812ebb01d67a8",
    "source": "school",
