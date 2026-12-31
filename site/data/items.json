@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-31T02:04:47.684Z",
+ "updatedAt": "2026-12-31T02:28:08.071Z",
  "today": "2026-12-31",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2026-12-31T02:04:40.013Z"
+   "at": "2026-12-31T02:27:59.045Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 6,
-   "at": "2026-12-31T02:04:40.501Z"
+   "at": "2026-12-31T02:27:59.875Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2026-12-31T02:04:43.456Z"
+   "at": "2026-12-31T02:28:02.469Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2026-12-31T02:04:43.457Z"
+   "at": "2026-12-31T02:28:02.469Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -41,12 +41,12 @@
    "name": "附件截止日",
    "state": "ok",
    "count": 0,
-   "note": "這次讀了 0 個 PDF"
+   "note": "這次讀了 1 個 PDF"
   },
   "archive": {
    "name": "歷史公告",
    "state": "ok",
-   "count": 472,
+   "count": 473,
    "note": ""
   },
   "issues": {
@@ -61,6 +61,36 @@
   }
  },
  "items": [
+  {
+   "id": "school:6b35ba0ebed9892d834a8c48",
+   "source": "school",
+   "unit": "學務處",
+   "title": "1151214營養午餐說明會會議記錄(新北食品)",
+   "text": "",
+   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b35ba0ebed9892d834a8c48?vector=private&static=false",
+   "attachments": [
+    {
+     "name": "2026.12.14 東門國小營養午餐說明會紀錄(新北).pdf",
+     "url": "https://www.tmps.tp.edu.tw/uploads/1798683148924bSEQTlMs.pdf"
+    }
+   ],
+   "posted": "2026-12-31",
+   "postedAt": "2026-12-31T02:07:00.000Z",
+   "expires": "2027-01-30",
+   "pinned": false,
+   "full": false,
+   "fp": "g039qw",
+   "ai": {
+    "summary": "詳見原文附件。",
+    "category": "會議",
+    "audience": "parent",
+    "grades": [],
+    "deadline": null,
+    "urgent": false,
+    "by": "rule",
+    "rv": 6
+   }
+  },
   {
    "id": "school:6b34dce79c3ecbf9c83bb057",
    "source": "school",
@@ -477,7 +507,7 @@
    "posted": "2026-12-30",
    "postedAt": "2026-12-30T00:36:00.000Z",
    "expires": "2027-01-29",
-   "pinned": true,
+   "pinned": false,
    "full": false,
    "fp": "hb4tdx",
    "ai": {
@@ -1166,36 +1196,6 @@
    "ai": {
     "summary": "115學年度體育表演會個人徑賽預賽於12/28上午8點10分舉行！",
     "category": "活動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "school:6b2b960065574d75056bc8e5",
-   "source": "school",
-   "unit": "學務處",
-   "title": "新北食品食材更換通知",
-   "text": "因產地因素影響導致養殖水產品供應時程及供應量不穩定，故更改菜單。 \n 12/29(二)【沙嗲花生雞】更改為【烤無骨雞腿排*1】。 \n 12/31(四)【蒜蓉蒸九孔鮑*2】更改為【燒烤嫩雞】。",
-   "url": "https://www.tmps.tp.edu.tw/nss/main/freeze/5a9759adef37531ea27bf1b0/7qiHGsx3849/6b2b960065574d75056bc8e5?vector=private&static=false",
-   "attachments": [
-    {
-     "name": "115.12.29新北食品改菜通知(東門)@ .pdf",
-     "url": "https://www.tmps.tp.edu.tw/uploads/1798018545294YT4rzgK6.pdf"
-    }
-   ],
-   "posted": "2026-12-23",
-   "postedAt": "2026-12-23T09:33:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "full": true,
-   "fp": "xn6z55",
-   "ai": {
-    "summary": "因產地因素影響導致養殖水產品供應時程及供應量不穩定，故更改菜單。",
-    "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
