@@ -1,18 +1,18 @@
 {
- "updatedAt": "2027-01-01T15:04:31.965Z",
- "today": "2027-01-01",
+ "updatedAt": "2027-01-01T16:04:23.793Z",
+ "today": "2027-01-02",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2027-01-01T15:04:24.598Z"
+   "at": "2027-01-01T16:04:17.305Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 6,
-   "at": "2027-01-01T15:04:25.154Z"
+   "at": "2027-01-01T16:04:17.824Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2027-01-01T15:04:28.205Z"
+   "at": "2027-01-01T16:04:20.798Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2027-01-01T15:04:28.206Z"
+   "at": "2027-01-01T16:04:20.798Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -2038,34 +2038,6 @@
    "ai": {
     "summary": "115學年度十月～十一月會務與活動分享",
     "category": "活動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
-   }
-  },
-  {
-   "id": "pa:1452",
-   "source": "pa",
-   "unit": "家長會・捐款芳名錄",
-   "title": "114-2 家長會捐款芳名錄",
-   "text": "愛心捐款芳名錄 \n 114-2學年度捐款 (自2026/1/1至2026/5/5止)",
-   "full": true,
-   "url": "https://uschoolnet.ai/pa/3?tab=posts",
-   "attachments": [],
-   "images": [
-    "https://uschoolnet.ai/api/storage/objects/uploads/0da93053-f6e7-460e-b54c-e0c5309b180d"
-   ],
-   "posted": "2026-11-02",
-   "postedAt": "2026-11-02T08:30:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "1fhz2n0",
-   "ai": {
-    "summary": "愛心捐款芳名錄 114-2學年度捐款 (自2026/1/1至2026/5/5止)",
-    "category": "資訊",
     "audience": "parent",
     "grades": [],
     "deadline": null,
