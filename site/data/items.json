@@ -1,18 +1,18 @@
 {
- "updatedAt": "2027-01-02T15:04:24.207Z",
- "today": "2027-01-02",
+ "updatedAt": "2027-01-02T16:04:26.625Z",
+ "today": "2027-01-03",
  "sources": {
   "school": {
    "name": "學校官網",
    "state": "ok",
    "count": 30,
-   "at": "2027-01-02T15:04:16.724Z"
+   "at": "2027-01-02T16:04:19.960Z"
   },
   "pa": {
    "name": "家長會網站",
    "state": "ok",
    "count": 6,
-   "at": "2027-01-02T15:04:17.457Z"
+   "at": "2027-01-02T16:04:20.644Z"
   },
   "fb": {
    "name": "家長會粉專",
@@ -23,13 +23,13 @@
    "name": "家長會布達",
    "state": "ok",
    "count": 38,
-   "at": "2027-01-02T15:04:20.482Z"
+   "at": "2027-01-02T16:04:23.228Z"
   },
   "manual": {
    "name": "手動補充",
    "state": "ok",
    "count": 0,
-   "at": "2027-01-02T15:04:20.482Z"
+   "at": "2027-01-02T16:04:23.229Z"
   },
   "ai": {
    "name": "AI 整理",
@@ -2016,34 +2016,6 @@
     "deadline": "2026-11-05",
     "urgent": false,
     "by": "board"
-   }
-  },
-  {
-   "id": "pa:1453",
-   "source": "pa",
-   "unit": "家長會・家長會計畫",
-   "title": "115學年度十月~十一月計畫",
-   "text": "115學年度十月～十一月會務與活動分享",
-   "full": false,
-   "url": "https://uschoolnet.ai/pa/3?tab=posts",
-   "attachments": [],
-   "images": [
-    "https://uschoolnet.ai/api/storage/objects/uploads/84063f98-309e-4445-8390-c400e15bcc34"
-   ],
-   "posted": "2026-11-03",
-   "postedAt": "2026-11-03T01:38:00.000Z",
-   "expires": null,
-   "pinned": false,
-   "fp": "usy7x3",
-   "ai": {
-    "summary": "115學年度十月～十一月會務與活動分享",
-    "category": "活動",
-    "audience": "parent",
-    "grades": [],
-    "deadline": null,
-    "urgent": false,
-    "by": "rule",
-    "rv": 6
    }
   }
  ]
